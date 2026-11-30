@@ -324,16 +324,6 @@ For supported GPU shapes, regions, pricing, and behavior, see Spot GPU node pool
 8 September The following models are deprecated from DigitalOcean Inference as of 8 September 2026: Kimi K2.5 GLM 5 GLM-5.1 Nemotron-3-Super-120B (Public Preview) Migrate Kimi K2.5 to Kimi K3 ( kimi-k3 ), GLM 5 and GLM-5.1 to GLM-5.3 ( glm-5.3 ), and Nemotron-3-Super-120B (Public Preview) to Nemotron 3 Ultra ( nemotron-3-ultra-550b ) to avoid service disruption.
 For information on our model deprecation policy and recommended replacement models, see Model Support Policy .
 4 September The following OpenAI model is now available on DigitalOcean Inference for serverless inference , Agent Development Kit, and agents : GPT-6 Astra For more information, see the Available Models page .
-1 September DigitalOcean Kubernetes (DOKS) now supports Isolated Worker Nodes in public preview .
-Every worker node in an isolated cluster runs without a public IPv4 address, so nodes are removed from the public internet at the network level rather than only protected by a firewall.
-Outbound traffic, including node provisioning and container image pulls, routes through a VPC NAT Gateway, and other resources in the same VPC reach the nodes over private addresses.
-The Kubernetes API server stays publicly reachable so you can still manage the cluster.
-You enable isolation when you create a cluster running Kubernetes 1.36 or later.
-The peer-to-peer OCI registry plugin for DigitalOcean Kubernetes (DOKS) is now in general availability .
-The plugin uses Spegel to mirror container image layers across cluster nodes, so a node can pull layers from a peer that already has them instead of the origin registry.
-This reduces the number of pulls that leave the cluster, lowers your exposure to external registries’ rate limits, and speeds up image pulls on clusters that reuse the same images across many nodes.
-The plugin is disabled by default and is available on clusters running Kubernetes 1.36 or later.
-The following Anthropic model is now available on DigitalOcean Inference for serverless inference , Agent Development Kit, and agents : Claude Fable 5.1 For more information, see the Available Models page .
 Release Notes Regional Availability Accounts Teams Organizations Billing AI Assistant public Support DDoS Protection Product Lifecycle Stages Resource Limits Service-Level Agreements Security on DigitalOcean DigitalOcean IP ranges (CSV) In this article...
 Release Notes Company About Careers Blog Docs Docs Home API Reference CLI Reference Release Notes llms.txt Trust Platform Community Tutorials Q&A Write for DOnations Currents Research Legal Code of Conduct Support Support Center Report Abuse © 2026 DigitalOcean, LLC.
 All rights reserved We can't find any results for your search.

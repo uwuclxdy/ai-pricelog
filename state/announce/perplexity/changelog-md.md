@@ -2,6 +2,11 @@
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**November 2026** **Time Machine: request limits** Search API and Context API requests with `snapshot_as_of` have their own limits.
+On usage Tiers 0 to 5, you can make 50 Time Machine requests in total to each API.
+A request uses 1 unit, also when it has more than one query or URL, and a request over the limit fails with `429`.
+Read the `x-ratelimit-remaining` response header to see how many requests you have left.
+See [Time Machine limits](https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md#time-machine-limits).
 **November 2026** **Perplexity API MCP Server: `perplexity_context` tool** The Perplexity API MCP server now includes `perplexity_context`, backed by `POST /v1/context` in the [Context API](https://docs.perplexity.ai/docs/context/quickstart.md).
 Pass known URLs to retrieve Markdown by default, along with optional HTML, links, query-relevant `highlights`, yes/no `criteria` scores, freshness controls (`if_modified_since`, `max_age_seconds`, `cache_only`, `snapshot_as_of`), `timeout_ms`, and page metadata.
 `perplexity_context` is live on the hosted MCP server (`https://api.perplexity.ai/mcp`) for both OAuth and API key connections, and in `@perplexity-ai/mcp-server` version `1.5.0` for local stdio setups.
