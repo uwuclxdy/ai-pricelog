@@ -1,4 +1,5 @@
-Mistral Blog Latest news and updates from Mistral https://mistral.ai/ Le Chonk brings the brains.
+Mistral Blog Latest news and updates from Mistral https://mistral.ai/ Introducing Mistral Multimodal Embed https://mistral.ai/news/mistral-multimodal-embed/ https://mistral.ai/news/mistral-multimodal-embed/ Clipstral is Mistral's 1.2B open-weight multimodal embedding model unifying images, videos and multilingual text, with fast, flexible deployment.
+Le Chonk brings the brains.
 Studio puts it to work.
 https://mistral.ai/news/build-with-studio/ https://mistral.ai/news/build-with-studio/ Build and deploy enterprise agents, workflows and apps faster with Mistral Studio and Le Chonk full control over your models, data and infrastructure.
 Le Chonk: Built for Coders, Trusted by Defenders.

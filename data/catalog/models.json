@@ -7984,6 +7984,15 @@
       },
       "vendor": "inclusionai"
     },
+    "openrouter/inclusionai/ling-3.2-air": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "inclusionai/ling-3.2-air"
+        ]
+      },
+      "vendor": "inclusionai"
+    },
     "openrouter/inclusionai/ling-3.2-flash": {
       "curated": false,
       "sources": {
