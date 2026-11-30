@@ -46,20 +46,20 @@
     },
     "https://platform.kimi.ai/docs/llms.txt": {
       "file": "state/announce/moonshot/llms-txt.md",
-      "sha256": "a8674baf1a9583327c4ead3b9f66e6639768213db9e7fd7096ce762e04d58c8c",
-      "fetched": "2026-11-26T10:00:16Z"
+      "sha256": "e105ee295725b749c9e9afc39ca8c1365babe8774c06a5c02719ae882d1f0d54",
+      "fetched": "2026-11-30T17:00:20Z"
     }
   },
   "minimax": {
     "https://platform.minimax.io/docs/release-notes/models": {
       "file": "state/announce/minimax/models.md",
-      "sha256": "15fec283736db2847b046273da83102a1b592d351bdb42d311ab448dce6525bc",
-      "fetched": "2026-11-13T17:00:19Z"
+      "sha256": "90ed25966ddb14dd94f55f5c945e5993effeced09f006cbc6cc152d2e05ca557",
+      "fetched": "2026-11-30T17:00:20Z"
     },
     "https://www.minimax.io/blog": {
       "file": "state/announce/minimax/blog.md",
-      "sha256": "b0867bacf4a2431385a8c5ae816b78a212bd045cc0645647abf7caa234b3bcba",
-      "fetched": "2026-11-26T10:00:16Z"
+      "sha256": "cae823f434ce539581ff73a61a2fab266eff3b8edfdbe70d6edf2c9465f4a817",
+      "fetched": "2026-11-30T17:00:20Z"
     }
   },
   "xai": {
@@ -72,13 +72,13 @@
   "mistral": {
     "https://docs.mistral.ai/resources/changelogs": {
       "file": "state/announce/mistral/changelogs.md",
-      "sha256": "33698dc09d0be3b4946587961b2691d06b1cca6194acd211987f25e044c1fdaa",
-      "fetched": "2026-11-27T14:00:17Z"
+      "sha256": "0e36a538a5297bd18db94e6077d17b771d39512d626e5ce4f9287155a3ca2057",
+      "fetched": "2026-11-30T17:00:20Z"
     },
     "https://mistral.ai/news/rss": {
       "file": "state/announce/mistral/rss.md",
-      "sha256": "1e4b52bdc82bb981ee9c5e574a78cdb71c21d5c6a5a51169c072253940065fc2",
-      "fetched": "2026-11-08T10:00:26Z"
+      "sha256": "af0378d6acde4eb0887c55feca4138b14c25402ccb825f6d67e830703fdc3d76",
+      "fetched": "2026-11-30T17:00:20Z"
     }
   },
   "perplexity": {
@@ -143,8 +143,8 @@
   "digitalocean": {
     "https://docs.digitalocean.com/release-notes/": {
       "file": "state/announce/digitalocean/release-notes.md",
-      "sha256": "08ef2e75ccea594b7f950511df7bcc56a762473cef69af57bc0201cdd648f205",
-      "fetched": "2026-11-26T01:00:19Z"
+      "sha256": "50d43d22e496afdf3c6e03821c40d0f635fd219ef0d8ba09d372834fe2132c8e",
+      "fetched": "2026-11-30T17:00:20Z"
     }
   },
   "databricks": {

@@ -11505,6 +11505,15 @@
       },
       "vendor": "stepfun"
     },
+    "openrouter/stepfun/step-5": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "stepfun/step-5"
+        ]
+      },
+      "vendor": "stepfun"
+    },
     "openrouter/stepfun/step-5-preview": {
       "curated": false,
       "sources": {
