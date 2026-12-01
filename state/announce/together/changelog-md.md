@@ -86,6 +86,10 @@ They don't report false spikes when a replica restarts, scales down, or goes idl
 The counters and histograms they replace are deprecated, and Together AI plans to remove them.
 See [Deprecated metrics](https://docs.together.ai/docs/dedicated-endpoints/monitoring.md#deprecated-metrics) for replacements and query migration.
 **November 7, 2026** ## New dedicated endpoint models The following models are now available for deployment on [dedicated endpoints](https://docs.together.ai/docs/dedicated-endpoints/models.md): * `ricursive-ai/Ripple-65B-Preview`.
+## Model deprecations The following model has been deprecated and is no longer available on serverless: * `MiniMaxAI/MiniMax-M3`.
+Use `MiniMaxAI/MiniMax-M3.1-Flash` instead.
+`MiniMaxAI/MiniMax-M3` remains available through on-demand [dedicated endpoints](https://docs.together.ai/docs/dedicated-endpoints.md).
+See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration options.
 **November 6, 2026** ## Source validation for remote model uploads Remote uploads of [custom models](https://docs.together.ai/docs/dedicated-endpoints/custom-models.md#upload-from-hugging-face-or-cloud-storage) and [adapters](https://docs.together.ai/docs/dedicated-endpoints/adapter.md#upload-from-hugging-face-or-cloud-storage) now reject unsupported sources, such as `s3://` paths and `http://` URLs, before the upload starts.
 The source must be a Hugging Face repo ID or URL, or a presigned `https://` URL on Amazon S3, Google Cloud Storage, or Cloudflare R2.
 To import from an `s3://` path, pass a presigned URL for the object instead.
