@@ -22,6 +22,7 @@
 {"schema":4,"source":"openrouter","model_id":"alibaba/wan-3.0-prime","observed_at":"2026-10-26","modality":"video","rates":{"input":0.0,"output":0.0},"provenance":{"name":"Wan 3.0 Prime"}}
 {"schema":4,"source":"openrouter","model_id":"allenai/olmo-3-32b-think","observed_at":"2026-08-26","rates":{"input":0.15,"output":0.5},"limits":{"context":65536},"provenance":{"name":"Olmo 3 32B Think"}}
 {"schema":4,"source":"openrouter","model_id":"allenai/olmo-3-32b-think","observed_at":"2026-08-29","removed":true}
+{"schema":4,"source":"openrouter","model_id":"amazon/ergo-1.0","observed_at":"2026-12-01","rates":{"input":1.0,"output":3.0,"cache_read":0.03},"fees":{"web_search":0.01},"limits":{"context":1048568},"provenance":{"name":"Ergo 1.0"}}
 {"schema":4,"source":"openrouter","model_id":"amazon/nova-2-lite-v1","observed_at":"2025-12-28","rates":{"input":0.3,"output":2.5},"limits":{"context":1000000},"provenance":{"url":"https://arquivo.pt/wayback/20251228042826id_/https://openrouter.ai/api/v1/models"}}
 {"schema":4,"source":"openrouter","model_id":"amazon/nova-2-lite-v1","observed_at":"2026-08-26","rates":{"input":0.3,"output":2.5},"limits":{"context":1000000},"provenance":{"name":"Nova 2 Lite"}}
 {"schema":4,"source":"openrouter","model_id":"amazon/nova-lite-v1","observed_at":"2025-09-22","rates":{"input":0.06,"output":0.24},"limits":{"context":300000},"provenance":{"url":"https://arquivo.pt/wayback/20250922191342id_/https://openrouter.ai/api/v1/models"}}
