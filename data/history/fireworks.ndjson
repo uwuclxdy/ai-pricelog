@@ -12,11 +12,13 @@
 {"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash","observed_at":"2026-09-20","rates":{"input":0.3,"output":1.2,"cache_read":0.006},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-1017","observed_at":"2026-10-18","rates":{"input":0.3,"output":1.2,"cache_read":0.006},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-1017-flex","observed_at":"2026-11-19","rates":{"input":0.15,"output":0.6,"cache_read":0.003},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
+{"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-1017-spot","observed_at":"2026-12-01","rates":{"input":0.15,"output":0.6,"cache_read":0.003},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-1017-ultra-fast","observed_at":"2026-11-25","rates":{"input":1.2,"output":4.8,"cache_read":0.024},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-1017-ultra-fast-preview","observed_at":"2026-11-03","rates":{"input":2.4,"output":9.6,"cache_read":0.048},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-1017-ultra-fast-preview","observed_at":"2026-11-19","rates":{"input":1.2,"output":4.8,"cache_read":0.024},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-1017-ultra-fast-preview","observed_at":"2026-11-25","removed":true,"rates":{"input":1.2,"output":4.8,"cache_read":0.024}}
 {"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-1017-us","observed_at":"2026-10-22","rates":{"input":0.45,"output":1.8,"cache_read":0.009},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
+{"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-spot","observed_at":"2026-12-01","rates":{"input":0.15,"output":0.6,"cache_read":0.003},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-us","observed_at":"2026-09-18","rates":{"input":0.45,"output":1.8,"cache_read":0.009},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"ember-1","observed_at":"2026-09-29","rates":{"input":3.0,"output":15.0,"cache_read":0.3},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"glm-5.2","observed_at":"2026-08-29","rates":{"input":1.4,"output":4.4,"cache_read":0.14},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
@@ -48,6 +50,7 @@
 {"schema":4,"source":"fireworks","model_id":"kimi-k2.7-code-fast","observed_at":"2026-08-30","removed":true,"rates":{"input":1.9,"output":8.0,"cache_read":0.38}}
 {"schema":4,"source":"fireworks","model_id":"kimi-k3","observed_at":"2026-08-29","rates":{"input":3.0,"output":15.0,"cache_read":0.3},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"kimi-k3-fast","observed_at":"2026-08-29","rates":{"input":4.5,"output":22.5,"cache_read":0.45},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
+{"schema":4,"source":"fireworks","model_id":"kimi-k3-spot","observed_at":"2026-12-01","rates":{"input":1.5,"output":7.5,"cache_read":0.15},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"kimi-k3-us","observed_at":"2026-08-29","rates":{"input":3.3,"output":16.5,"cache_read":0.33},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"kimi-k3-us","observed_at":"2026-09-16","rates":{"input":4.5,"output":22.5,"cache_read":0.45},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"kimi-k3.1-pro","observed_at":"2026-11-04","rates":{"input":2.0,"output":10.0,"cache_read":0.2},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}

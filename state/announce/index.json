@@ -84,15 +84,15 @@
   "perplexity": {
     "https://docs.perplexity.ai/docs/resources/changelog.md": {
       "file": "state/announce/perplexity/changelog-md.md",
-      "sha256": "d328d2d088a3cab66ed5197b8a8ffbb4d70f20b3f44d69093061d553c7ce6412",
-      "fetched": "2026-12-01T02:00:24Z"
+      "sha256": "efbc294294bd012deb6ec09a9536012b9003bd23c5d620d84a2c2cc76ec69d4e",
+      "fetched": "2026-12-01T23:00:16Z"
     }
   },
   "together": {
     "https://docs.together.ai/docs/changelog.md": {
       "file": "state/announce/together/changelog-md.md",
-      "sha256": "9b29bcd3063ee9f1eb50ac6ebae1324d009f26a24e644157889070e533b03965",
-      "fetched": "2026-12-01T17:00:20Z"
+      "sha256": "6b1529dcb4315991f91633233b3a760704b7707563d3de1065b302efc4f928b9",
+      "fetched": "2026-12-01T23:00:16Z"
     },
     "https://www.together.ai/blog/rss.xml": {
       "file": "state/announce/together/rss-xml.md",
@@ -110,8 +110,8 @@
   "fireworks": {
     "https://docs.fireworks.ai/updates/changelog": {
       "file": "state/announce/fireworks/changelog.md",
-      "sha256": "a3cf0f7e2083f5e6db7b3494263987be435d6ef3901ce0a8a128cbfae480026b",
-      "fetched": "2026-11-26T01:00:19Z"
+      "sha256": "80b2b4ae689df979b2ad40769a6b1750a63e63365220cf831b54283fcb8126f9",
+      "fetched": "2026-12-01T23:00:16Z"
     }
   },
   "cohere": {
@@ -124,8 +124,8 @@
   "google": {
     "https://ai.google.dev/gemini-api/docs/changelog?hl=en": {
       "file": "state/announce/google/changelog.md",
-      "sha256": "70848c2b73a49f4764c9c674170eba8c0a1fa4091d97d22787b81e385970e59f",
-      "fetched": "2026-12-01T18:00:21Z"
+      "sha256": "5f7fbea3d8efbbaabeae1b385da0a03bd071404e64710676c29dca12ba109618",
+      "fetched": "2026-12-01T23:00:16Z"
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",
@@ -143,8 +143,8 @@
   "digitalocean": {
     "https://docs.digitalocean.com/release-notes/": {
       "file": "state/announce/digitalocean/release-notes.md",
-      "sha256": "ddfb5603cdd59dcd66aaf65a18fa263fe1b638e4615b87dce74a9e0ebc31c904",
-      "fetched": "2026-12-01T17:00:20Z"
+      "sha256": "ebd67a261970809cc65934939bb59e2617f59710570935844cba8499a021a69e",
+      "fetched": "2026-12-01T23:00:16Z"
     }
   },
   "databricks": {
