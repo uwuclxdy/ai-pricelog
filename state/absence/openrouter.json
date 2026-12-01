@@ -1,1 +1,1 @@
-{"moonshotai/kimi-k2": {"absent_runs": 1, "since": "2026-11-30"}, "nvidia/nemotron-3.5-content-safety": {"absent_runs": 1, "since": "2026-11-30"}}
+{"inclusionai/ling-3.0-tiny": {"absent_runs": 1, "since": "2026-11-30"}, "moonshotai/kimi-k2": {"absent_runs": 1, "since": "2026-11-30"}, "nvidia/nemotron-3.5-content-safety": {"absent_runs": 1, "since": "2026-11-30"}, "z-ai/glm-5.2:batch": {"absent_runs": 1, "since": "2026-11-30"}}
