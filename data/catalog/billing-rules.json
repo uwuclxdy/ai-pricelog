@@ -459,6 +459,16 @@
       "citation": [
         "https://docs.digitalocean.com/release-notes/"
       ]
+    },
+    {
+      "id": "together-serverless-deprecation-2026-11-07",
+      "provider": "together",
+      "effective": "2026-11-07",
+      "timezone": "UTC",
+      "statement": "the November 7, 2026 changelog entry (its Model deprecations section, first observed 2026-12-01) deprecates MiniMaxAI/MiniMax-M3 and removes it from serverless, migrating it to MiniMaxAI/MiniMax-M3.1-Flash; MiniMaxAI/MiniMax-M3 remains available through on-demand dedicated endpoints. the page names no timezone; UTC is the recorded frame. the stored together rows already carry the removal row (observed 2026-11-11) through the absence machinery",
+      "citation": [
+        "https://docs.together.ai/docs/changelog.md"
+      ]
     }
   ]
 }
