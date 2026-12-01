@@ -469,6 +469,16 @@
       "citation": [
         "https://docs.together.ai/docs/changelog.md"
       ]
+    },
+    {
+      "id": "digitalocean-claude-opus-4.8-fast-mode-retirement-2026-11-30",
+      "provider": "digitalocean",
+      "effective": "2026-11-30",
+      "timezone": "UTC",
+      "statement": "the release notes' 30 November 2026 entry retires fast mode for Claude Opus 4.8 (anthropic-claude-opus-4.8) from DigitalOcean Inference: requests that enable fast mode return an error, and the entry directs fast-mode traffic to Claude Opus 5.5 (anthropic-claude-opus-5.5), so the stored claude-opus-4.8-fast-mode row's rates stop applying from that instant. the entry names no timezone; UTC is the recorded frame. the stored row gets a removal row through the absence machinery",
+      "citation": [
+        "https://docs.digitalocean.com/release-notes/"
+      ]
     }
   ]
 }
