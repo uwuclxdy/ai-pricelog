@@ -137,7 +137,7 @@
     "https://developers.cloudflare.com/workers-ai/changelog/": {
       "file": "state/announce/cloudflare/changelog.md",
       "sha256": "d3592c3b8b6acfb15f606874fe4e70de1e642b1c22ea2d917c75c28653dab7e9",
-      "fetched": "2026-11-30T23:00:15Z"
+      "fetched": "2026-12-01T01:00:19Z"
     }
   },
   "digitalocean": {
