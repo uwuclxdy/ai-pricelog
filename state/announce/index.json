@@ -103,8 +103,8 @@
   "novita": {
     "https://novita.ai/docs/changelog": {
       "file": "state/announce/novita/changelog.md",
-      "sha256": "2f4d76bf2c6134a03db355df90fab59178bec05346226459f26982d9802b420f",
-      "fetched": "2026-11-21T16:00:12Z"
+      "sha256": "c378c8f38110d59049c74925d58a62b2d06c39eae2a821abd1de36db65b9578a",
+      "fetched": "2026-12-01T04:00:20Z"
     }
   },
   "fireworks": {
