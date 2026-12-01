@@ -35,8 +35,9 @@ as a merged PR. the step passes only branches the pass marked
   same way: a pipeline path the branch carries as a symlink or submodule is
   refused by name (`git show` would hand the merge a link target or a commit
   as file bytes), so is an indexed channel .md the branch's tree lacks, each
-  catalog copy the union will parse (the branch's models.json and its merge
-  base's, the branch's billing-rules.json and HEAD's) parses first, the
+  catalog copy the union will parse parses first (among them the branch's
+  models.json and its merge base's, the billing-rules.json on either side,
+  and HEAD's models.json, which the burst's union parses), the
   billing rules the union would land pass the committed loader's own rule
   check (`announce.check_billing_rules`), and each channel or absence file it
   copies from the branch decodes as UTF-8 text
@@ -857,7 +858,11 @@ def _check_churn(churn: dict[str, tuple[int, int, int]]) -> None:
 
 
 def _check_carried_claims(
-    runner: pr.PrRunner, repo_root: Path, branches: list[str], claims: set[tuple[str, str]]
+    runner: pr.PrRunner,
+    repo_root: Path,
+    branches: list[str],
+    claims: set[tuple[str, str]],
+    dropped_by: dict[tuple[str, str], str],
 ) -> None:
     """Every appended price row needs a claim in the catalog the burst lands.
 
@@ -867,10 +872,22 @@ def _check_carried_claims(
     commits land before the push, the default branch never sees the
     transient). a claim only a needs-human sibling carries, or one a branch
     carries in an entry the union drops (unchanged against its merge base, or
-    overlapping a claim already landed), refuses the merge by name. a removal
-    row is exempt: its claim landed with its first price row, and refusing it
-    would block a delisting on a coverage gap this merge did not create.
+    overlapping a claim already landed), refuses the merge by name.
+    ``dropped_by`` names, for a pair whose claim a branch's union dropped,
+    that branch (_burst_catalog): the refusal names it beside the pair so the
+    branch whose entry replaced the claim is not mistaken for the branch
+    carrying the row. a removal row is exempt: its claim landed with its
+    first price row, and refusing it would block a delisting on a coverage
+    gap this merge did not create.
+
+    the rows are collected before the raise (_refuse_whitespace's shape), so
+    one refusal names every unclaimed appended pair of the burst, each with
+    the branch carrying it and, where ``dropped_by`` names one, the branch
+    whose union dropped the claim: the whole gap reads at once. a row missing
+    a string source or model_id is skipped here, left to the append
+    validation.
     """
+    unclaimed: list[tuple[str, tuple[str, str]]] = []
     for branch in branches:
         for path in _branch_shard_paths(runner, repo_root, branch):
             branch_text = _branch_text(runner, repo_root, branch, path)
@@ -887,18 +904,30 @@ def _check_carried_claims(
                 model_id = row.get("model_id")
                 if not (isinstance(source, str) and isinstance(model_id, str)):
                     continue  # the append validation names the missing field
-                if (source, model_id) not in claims:
-                    raise AutoMergeError(
-                        f"branch {branch}: appended row {(source, model_id)!r} has no catalog"
-                        " claim in the catalog the burst lands (HEAD's entries plus each entry"
-                        " the union lands from a branch of the burst); fix: merge the branch"
-                        " carrying its seed together with it, or close the PR"
-                    )
+                pair = (source, model_id)
+                # a pair two of the branch's rows carry needs one claim
+                pair_on_branch = (branch, pair)
+                if pair not in claims and pair_on_branch not in unclaimed:
+                    unclaimed.append(pair_on_branch)
+    if unclaimed:
+        items = []
+        for branch, pair in unclaimed:
+            item = f"{pair!r} on branch {branch}"
+            dropper = dropped_by.get(pair)
+            if dropper:
+                item += f", its claim dropped by branch {dropper}"
+            items.append(item)
+        raise AutoMergeError(
+            "appended rows with no claim in the catalog the burst lands (the models.json"
+            " union run over the burst's branches in merge order):"
+            f" {', '.join(items)}; fix: for each pair named, make that catalog claim it,"
+            " or close every PR that carries its rows"
+        )
 
 
 def _burst_catalog(
     runner: pr.PrRunner, repo_root: Path, branches: list[str], head_keys: set[tuple[str, str]]
-) -> str:
+) -> tuple[str, dict[tuple[str, str], str]]:
     """models.json as the burst lands it: the merge's own union over ``branches`` in order.
 
     starting from HEAD's copy, each branch whose diff names the catalog (the
@@ -920,7 +949,8 @@ def _burst_catalog(
     missing, emptied or other-version file), and the module docstring names
     that class. each entry is
     named by the revision that landed it: HEAD, or the last branch whose union
-    changed it.
+    changed it. returns that text and ``dropped_by``: for each pair whose
+    claim a branch's union dropped, the last branch whose union dropped it.
     """
     landed = _head_text(runner, repo_root, models.MODELS_FILE)
     head_models = _parse_models(landed, "HEAD", _FIX_HEAD_COPY) if landed else {}
@@ -948,7 +978,7 @@ def _burst_catalog(
             _parse_models(branch_text, f"branch {branch}", _FIX_BRANCH_COPY)
     if landed:
         _check_landed_catalog(landed, landed_by, head_models, head_keys, dropped_by)
-    return landed
+    return landed, dropped_by
 
 
 def _models_claims(entries: dict[str, dict[str, Any]]) -> set[tuple[str, str]]:
@@ -1430,12 +1460,13 @@ def _refuse_non_regular(branch: str, paths: set[str], modes: dict[str, str]) -> 
 def _check_branch_catalogs(
     runner: pr.PrRunner, repo_root: Path, branch: str, paths: set[str]
 ) -> None:
-    """Parse every catalog copy the merge will parse for this branch, before any merge.
+    """Parse the catalog copies the merge reads for this branch, HEAD's models.json aside.
 
     the merge unions a catalog file only when the branch's diff names it, and
     then reads the branch's copy beside HEAD's (models.json also beside the
-    merge base's); an emptied or malformed copy is a change, not a deletion,
-    so the deletion check passes it and only this parse stops it.
+    merge base's); HEAD's models.json parses in _burst_catalog, the union the
+    burst lands. an emptied or malformed copy is a change, not a deletion, so
+    the deletion check passes it and only this parse stops it.
     """
     if models.MODELS_FILE in paths:
         _parse_models(
@@ -1630,13 +1661,13 @@ def merge_branches(
                 )
     else:
         _check_churn(churn)
+    landed_catalog, dropped_by = _burst_catalog(runner, repo_root, branches, head_keys)
     _check_carried_claims(
         runner,
         repo_root,
         branches,
-        _catalog_claims(
-            _burst_catalog(runner, repo_root, branches, head_keys), "HEAD", _FIX_HEAD_COPY
-        ),
+        _catalog_claims(landed_catalog, "HEAD", _FIX_HEAD_COPY),
+        dropped_by,
     )
 
     # the burst base, captured once before the first merge commit advances

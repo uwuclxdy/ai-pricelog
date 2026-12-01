@@ -924,7 +924,7 @@ def test_burst_catalog_is_the_catalog_the_merge_lands(tmp_path):
     )
     branches = ["pricelog/alpha-00000001", "pricelog/beta-00000002"]
 
-    landed = automerge._burst_catalog(
+    landed, _dropped = automerge._burst_catalog(
         pr.PrRunner(), repo, branches, automerge._head_store_keys(pr.PrRunner(), repo)
     )
     automerge.merge_branches(branches, repo, pr.PrRunner(), "main", push=False)
@@ -944,6 +944,33 @@ def test_burst_catalog_is_the_catalog_the_merge_lands(tmp_path):
         "zai/glm-5": {"vendor": "zai", "curated": False, "sources": {"zai": ["glm-5"]}},
     }
     assert git(repo, "status", "--porcelain") == ""
+
+
+def test_merge_reads_a_head_without_a_catalog_as_claiming_nothing(tmp_path, monkeypatch):
+    # a HEAD carrying no models.json that no branch's diff names leaves the
+    # catalog the burst lands empty, so the entry check skips the empty text
+    # and the claim check reads no claims: the appended row is refused by name
+    repo, _bare = build_repo(tmp_path)
+    git(repo, "rm", "-q", models.MODELS_FILE)
+    git(repo, "commit", "-m", "drop the catalog")
+    git(repo, "push", "origin", "main")
+    commit_on_branch(
+        repo,
+        "pricelog/nocat-00000001",
+        append_rows([make_row("deepseek", "deepseek-v4-pro", "2026-08-31", 0.5)]),
+    )
+    before = git(repo, "rev-parse", "HEAD").strip()
+    calls = merge_spy(monkeypatch)
+
+    with pytest.raises(automerge.AutoMergeError) as excinfo:
+        automerge.merge_branches(
+            ["pricelog/nocat-00000001"], repo, pr.PrRunner(), "main", push=False
+        )
+
+    assert str(excinfo.value) == unclaimed_refusal(
+        ("pricelog/nocat-00000001", "deepseek", "deepseek-v4-pro")
+    )
+    assert_refused_before_any_merge(repo, before, calls)
 
 
 def test_merge_burst_lands_a_seed_that_is_another_branchs_base_entry(tmp_path):
@@ -4150,7 +4177,7 @@ def test_human_waiver_never_waives_the_claim_check(tmp_path):
             ["pricelog/human-gap-00000001"], repo, pr.PrRunner(), "main", push=False, human=True
         )
 
-    assert "no catalog claim" in str(excinfo.value)
+    assert "appended rows with no claim in the catalog the burst lands" in str(excinfo.value)
     assert git(repo, "rev-parse", "main").strip() == before
 
 
@@ -4262,12 +4289,18 @@ def drop_key_on_main(repo: Path, source: str, model_id: str) -> None:
     git(repo, "push", "origin", "main")
 
 
-def unclaimed_refusal(branch: str, source: str, model_id: str) -> str:
+def unclaimed_refusal(*rows: tuple[str, str, str] | tuple[str, str, str, str]) -> str:
+    items = []
+    for branch, source, model_id, *dropper in rows:
+        item = f"{(source, model_id)!r} on branch {branch}"
+        if dropper:
+            item += f", its claim dropped by branch {dropper[0]}"
+        items.append(item)
     return (
-        f"branch {branch}: appended row {(source, model_id)!r} has no catalog claim in the"
-        " catalog the burst lands (HEAD's entries plus each entry the union lands from a"
-        " branch of the burst); fix: merge the branch carrying its seed together with it,"
-        " or close the PR"
+        "appended rows with no claim in the catalog the burst lands (the models.json"
+        " union run over the burst's branches in merge order):"
+        f" {', '.join(items)}; fix: for each pair named, make that catalog claim it, or"
+        " close every PR that carries its rows"
     )
 
 
@@ -4293,7 +4326,228 @@ def test_row_for_a_key_head_deleted_is_refused_though_the_branch_carries_its_ent
         )
 
     assert str(excinfo.value) == unclaimed_refusal(
-        "pricelog/stale-00000001", "deepseek", "deepseek-fake"
+        ("pricelog/stale-00000001", "deepseek", "deepseek-fake")
+    )
+    assert_refused_before_any_merge(repo, before, calls)
+
+
+def test_claim_refusal_names_both_unclaimed_keys_of_one_branch(tmp_path, monkeypatch):
+    # one refusal names every appended row the landed catalog leaves
+    # unclaimed: a stale branch carrying two deleted keys' rows is refused
+    # naming both pairs, not only the first one met
+    repo, _bare = build_repo(tmp_path)
+    land_key_on_main(repo, make_row("deepseek", "deepseek-fake-a", "2026-08-30", 0.2))
+    land_key_on_main(repo, make_row("deepseek", "deepseek-fake-b", "2026-08-30", 0.2))
+    make_branch(
+        repo,
+        "pricelog/stale-00000001",
+        [
+            make_row("deepseek", "deepseek-fake-a", "2026-08-31", 0.3),
+            make_row("deepseek", "deepseek-fake-b", "2026-08-31", 0.3),
+        ],
+    )
+    drop_key_on_main(repo, "deepseek", "deepseek-fake-a")
+    drop_key_on_main(repo, "deepseek", "deepseek-fake-b")
+    before = git(repo, "rev-parse", "HEAD").strip()
+    calls = merge_spy(monkeypatch)
+
+    with pytest.raises(automerge.AutoMergeError) as excinfo:
+        automerge.merge_branches(
+            ["pricelog/stale-00000001"], repo, pr.PrRunner(), "main", push=False
+        )
+
+    assert str(excinfo.value) == unclaimed_refusal(
+        ("pricelog/stale-00000001", "deepseek", "deepseek-fake-a"),
+        ("pricelog/stale-00000001", "deepseek", "deepseek-fake-b"),
+    )
+    assert_refused_before_any_merge(repo, before, calls)
+
+
+def test_claim_refusal_names_each_unclaimed_row_with_its_branch(tmp_path, monkeypatch):
+    # the refusal spans the burst: two stale branches, each carrying one
+    # deleted key's row, are named together, each pair with its branch
+    repo, _bare = build_repo(tmp_path)
+    land_key_on_main(repo, make_row("deepseek", "deepseek-fake-a", "2026-08-30", 0.2))
+    make_branch(
+        repo,
+        "pricelog/stale-a-00000001",
+        [make_row("deepseek", "deepseek-fake-a", "2026-08-31", 0.3)],
+    )
+    drop_key_on_main(repo, "deepseek", "deepseek-fake-a")
+    land_key_on_main(repo, make_row("deepseek", "deepseek-fake-b", "2026-08-30", 0.2))
+    make_branch(
+        repo,
+        "pricelog/stale-b-00000002",
+        [make_row("deepseek", "deepseek-fake-b", "2026-08-31", 0.3)],
+    )
+    drop_key_on_main(repo, "deepseek", "deepseek-fake-b")
+    before = git(repo, "rev-parse", "HEAD").strip()
+    calls = merge_spy(monkeypatch)
+
+    with pytest.raises(automerge.AutoMergeError) as excinfo:
+        automerge.merge_branches(
+            ["pricelog/stale-a-00000001", "pricelog/stale-b-00000002"],
+            repo,
+            pr.PrRunner(),
+            "main",
+            push=False,
+        )
+
+    assert str(excinfo.value) == unclaimed_refusal(
+        ("pricelog/stale-a-00000001", "deepseek", "deepseek-fake-a"),
+        ("pricelog/stale-b-00000002", "deepseek", "deepseek-fake-b"),
+    )
+    assert_refused_before_any_merge(repo, before, calls)
+
+
+def test_claim_refusal_names_a_pair_carried_by_two_branches(tmp_path, monkeypatch):
+    # the dedup is keyed per branch, not per pair: two branches carrying rows
+    # for the same deleted key are both named, so a sibling's identical pair
+    # never hides this branch's row
+    repo, _bare = build_repo(tmp_path)
+    land_key_on_main(repo, make_row("deepseek", "deepseek-fake", "2026-08-30", 0.2))
+    make_branch(
+        repo,
+        "pricelog/same-a-00000001",
+        [make_row("deepseek", "deepseek-fake", "2026-08-31", 0.3)],
+    )
+    make_branch(
+        repo,
+        "pricelog/same-b-00000002",
+        [make_row("deepseek", "deepseek-fake", "2026-09-01", 0.4)],
+    )
+    drop_key_on_main(repo, "deepseek", "deepseek-fake")
+    before = git(repo, "rev-parse", "HEAD").strip()
+    calls = merge_spy(monkeypatch)
+
+    with pytest.raises(automerge.AutoMergeError) as excinfo:
+        automerge.merge_branches(
+            ["pricelog/same-a-00000001", "pricelog/same-b-00000002"],
+            repo,
+            pr.PrRunner(),
+            "main",
+            push=False,
+        )
+
+    assert str(excinfo.value) == unclaimed_refusal(
+        ("pricelog/same-a-00000001", "deepseek", "deepseek-fake"),
+        ("pricelog/same-b-00000002", "deepseek", "deepseek-fake"),
+    )
+    assert_refused_before_any_merge(repo, before, calls)
+
+
+def test_claim_refusal_names_the_branch_whose_union_dropped_the_claim(tmp_path, monkeypatch):
+    # HEAD's catalog claims a pair its shards do not store yet (a seed whose
+    # rows have not landed); a hand edit on one branch swaps that entry's
+    # source, and a pipeline branch appends the pair's first row. the union
+    # lands the swapped entry, so the claim never lands: the refusal names
+    # the row's branch and the branch whose union dropped the claim
+    repo, _bare = build_repo(tmp_path)
+    commit_on_main(
+        repo,
+        set_entries(
+            {
+                "deepseek/deepseek-seeded": {
+                    "vendor": "deepseek",
+                    "curated": False,
+                    "sources": {"deepseek": ["deepseek-seeded"]},
+                }
+            }
+        ),
+    )
+    make_branch(
+        repo,
+        "pricelog/rows-00000001",
+        [make_row("deepseek", "deepseek-seeded", "2026-09-01", 0.1)],
+    )
+    make_branch(
+        repo,
+        "pricelog/swap-00000002",
+        [],
+        catalog_models={
+            "deepseek/deepseek-seeded": {
+                "vendor": "deepseek",
+                "curated": False,
+                "sources": {"deepseek": ["deepseek-other"]},
+            }
+        },
+    )
+    before = git(repo, "rev-parse", "HEAD").strip()
+    calls = merge_spy(monkeypatch)
+
+    with pytest.raises(automerge.AutoMergeError) as excinfo:
+        automerge.merge_branches(
+            ["pricelog/rows-00000001", "pricelog/swap-00000002"],
+            repo,
+            pr.PrRunner(),
+            "main",
+            push=False,
+        )
+
+    assert str(excinfo.value) == unclaimed_refusal(
+        (
+            "pricelog/rows-00000001",
+            "deepseek",
+            "deepseek-seeded",
+            "pricelog/swap-00000002",
+        )
+    )
+    assert_refused_before_any_merge(repo, before, calls)
+
+
+def test_claim_refusal_names_the_branch_that_replaced_an_earlier_branchs_entry(
+    tmp_path, monkeypatch
+):
+    # two branches each append a row and carry an entry under one canonical id
+    # seeding that row; the union lands the first branch's entry, then the
+    # second's replaces it, so the first branch's pair is unclaimed in the
+    # catalog the burst lands: the refusal names its claim's dropper
+    repo, _bare = build_repo(tmp_path)
+    make_branch(
+        repo,
+        "pricelog/b1-00000001",
+        [make_row("deepseek", "deepseek-m1", "2026-09-01", 0.1)],
+        catalog_models={
+            "deepseek/shared": {
+                "vendor": "deepseek",
+                "curated": False,
+                "sources": {"deepseek": ["deepseek-m1"]},
+            }
+        },
+        auto_seed=False,
+    )
+    make_branch(
+        repo,
+        "pricelog/b2-00000002",
+        [make_row("deepseek", "deepseek-m2", "2026-09-01", 0.1)],
+        catalog_models={
+            "deepseek/shared": {
+                "vendor": "deepseek",
+                "curated": False,
+                "sources": {"deepseek": ["deepseek-m2"]},
+            }
+        },
+        auto_seed=False,
+    )
+    before = git(repo, "rev-parse", "HEAD").strip()
+    calls = merge_spy(monkeypatch)
+
+    with pytest.raises(automerge.AutoMergeError) as excinfo:
+        automerge.merge_branches(
+            ["pricelog/b1-00000001", "pricelog/b2-00000002"],
+            repo,
+            pr.PrRunner(),
+            "main",
+            push=False,
+        )
+
+    assert str(excinfo.value) == unclaimed_refusal(
+        (
+            "pricelog/b1-00000001",
+            "deepseek",
+            "deepseek-m1",
+            "pricelog/b2-00000002",
+        )
     )
     assert_refused_before_any_merge(repo, before, calls)
 
@@ -4323,6 +4577,44 @@ def test_row_for_a_key_head_deleted_lands_with_a_seed_the_branch_adds(tmp_path):
     assert git(repo, "status", "--porcelain") == ""
 
 
+def test_row_for_a_key_head_deleted_lands_with_a_siblings_seed(tmp_path):
+    # the stale branch's carried entry lands nothing, so a sibling cut after
+    # the fix adds the key's seed against its own merge base: the union lands
+    # that entry and the stale branch's row merges beside it
+    repo, _bare = build_repo(tmp_path)
+    land_key_on_main(repo, make_row("deepseek", "deepseek-fake", "2026-08-30", 0.2))
+    row = make_row("deepseek", "deepseek-fake", "2026-08-31", 0.3)
+    make_branch(repo, "pricelog/stale-00000001", [row])
+    drop_key_on_main(repo, "deepseek", "deepseek-fake")
+    make_branch(
+        repo,
+        "pricelog/seed-00000002",
+        [],
+        catalog_models={
+            "deepseek/deepseek-fake": {
+                "vendor": "deepseek",
+                "curated": False,
+                "sources": {"deepseek": ["deepseek-fake"]},
+            }
+        },
+    )
+
+    sha, results = automerge.merge_branches(
+        ["pricelog/stale-00000001", "pricelog/seed-00000002"],
+        repo,
+        pr.PrRunner(),
+        "main",
+        push=False,
+    )
+
+    assert [r.branch for r in results] == ["pricelog/stale-00000001", "pricelog/seed-00000002"]
+    assert row in [json.loads(line) for line in shard_lines(repo)]
+    merged = json.loads((repo / models.MODELS_FILE).read_text(encoding="utf-8"))["models"]
+    assert merged["deepseek/deepseek-fake"]["sources"] == {"deepseek": ["deepseek-fake"]}
+    assert git(repo, "status", "--porcelain") == ""
+    assert git(repo, "rev-parse", "HEAD").strip() == sha
+
+
 def test_sibling_carrying_a_deleted_entry_unchanged_lends_no_claim(tmp_path, monkeypatch):
     # the sibling was cut before HEAD's fix and carries the deleted entry
     # unchanged from its merge base, so its union drops the entry: the claim
@@ -4350,7 +4642,7 @@ def test_sibling_carrying_a_deleted_entry_unchanged_lends_no_claim(tmp_path, mon
         )
 
     assert str(excinfo.value) == unclaimed_refusal(
-        "pricelog/carried-00000002", "deepseek", "deepseek-fake"
+        ("pricelog/carried-00000002", "deepseek", "deepseek-fake")
     )
     assert_refused_before_any_merge(repo, before, calls)
 
@@ -4391,9 +4683,45 @@ def test_sibling_seed_overlapping_a_head_claim_lends_no_claim(tmp_path, monkeypa
         )
 
     assert str(excinfo.value) == unclaimed_refusal(
-        "pricelog/carried-00000001", "deepseek", "deepseek-v4-flash"
+        ("pricelog/carried-00000001", "deepseek", "deepseek-v4-flash")
     )
     assert_refused_before_any_merge(repo, before, calls)
+
+
+def test_carried_row_lands_when_the_siblings_seed_leaves_the_head_claim_alone(tmp_path):
+    # the near miss of the overlap: the sibling's entry claims the carried
+    # row's pair and no pair HEAD already claims, so the union lands it and
+    # the carried row merges
+    repo, _bare = build_repo(tmp_path)
+    row = make_row("deepseek", "deepseek-v4-flash", "2026-09-01", 0.1)
+    make_branch(repo, "pricelog/carried-00000001", [row], auto_seed=False)
+    make_branch(
+        repo,
+        "pricelog/seeder-00000002",
+        [],
+        catalog_models={
+            "deepseek/deepseek-v4-flash": {
+                "vendor": "deepseek",
+                "curated": True,
+                "sources": {"deepseek": ["deepseek-v4-flash"]},
+            }
+        },
+    )
+
+    sha, results = automerge.merge_branches(
+        ["pricelog/carried-00000001", "pricelog/seeder-00000002"],
+        repo,
+        pr.PrRunner(),
+        "main",
+        push=False,
+    )
+
+    assert [r.branch for r in results] == ["pricelog/carried-00000001", "pricelog/seeder-00000002"]
+    assert row in [json.loads(line) for line in shard_lines(repo)]
+    merged = json.loads((repo / models.MODELS_FILE).read_text(encoding="utf-8"))["models"]
+    assert merged["deepseek/deepseek-v4-flash"]["sources"] == {"deepseek": ["deepseek-v4-flash"]}
+    assert git(repo, "status", "--porcelain") == ""
+    assert git(repo, "rev-parse", "HEAD").strip() == sha
 
 
 def test_row_for_a_source_an_edit_adds_to_a_head_entry_is_refused(tmp_path, monkeypatch):
@@ -4421,9 +4749,47 @@ def test_row_for_a_source_an_edit_adds_to_a_head_entry_is_refused(tmp_path, monk
         )
 
     assert str(excinfo.value) == unclaimed_refusal(
-        "pricelog/edit-00000001", "zai", "deepseek-v4-pro"
+        ("pricelog/edit-00000001", "zai", "deepseek-v4-pro")
     )
     assert_refused_before_any_merge(repo, before, calls)
+
+
+def test_row_for_an_edited_entrys_added_source_lands_with_a_seed_entry(tmp_path):
+    # the near miss of the added-source edit: the branch also adds an entry
+    # claiming the appended row's pair that claims none of HEAD's pairs, so
+    # the union lands that entry, HEAD's entry stays, and the row merges
+    repo, _bare = build_repo(tmp_path)
+    edited = {
+        "vendor": "deepseek",
+        "curated": True,
+        "sources": {"deepseek": ["deepseek-v4-pro"], "zai": ["deepseek-v4-pro"]},
+    }
+    row = make_row("zai", "deepseek-v4-pro", "2026-09-01", 0.4)
+    make_branch(
+        repo,
+        "pricelog/edit-00000001",
+        [row],
+        catalog_models={
+            "deepseek/deepseek-v4-pro": edited,
+            "zai/deepseek-v4-pro": {
+                "vendor": "zai",
+                "curated": False,
+                "sources": {"zai": ["deepseek-v4-pro"]},
+            },
+        },
+    )
+
+    sha, results = automerge.merge_branches(
+        ["pricelog/edit-00000001"], repo, pr.PrRunner(), "main", push=False
+    )
+
+    assert [r.appended for r in results] == [1]
+    assert row in [json.loads(line) for line in shard_lines(repo, "zai")]
+    merged = json.loads((repo / models.MODELS_FILE).read_text(encoding="utf-8"))["models"]
+    assert merged["deepseek/deepseek-v4-pro"] == HEAD_ENTRY
+    assert merged["zai/deepseek-v4-pro"]["sources"] == {"zai": ["deepseek-v4-pro"]}
+    assert git(repo, "status", "--porcelain") == ""
+    assert git(repo, "rev-parse", "HEAD").strip() == sha
 
 
 HEAD_ENTRY = {"vendor": "deepseek", "curated": False, "sources": {"deepseek": ["deepseek-v4-pro"]}}
