@@ -2728,6 +2728,15 @@
       },
       "vendor": "deepseek"
     },
+    "fireworks/deepseek-v4.1-flash-1017-spot": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "deepseek-v4.1-flash-1017-spot"
+        ]
+      },
+      "vendor": "deepseek"
+    },
     "fireworks/deepseek-v4.1-flash-1017-ultra-fast": {
       "curated": false,
       "sources": {
@@ -2751,6 +2760,15 @@
       "sources": {
         "fireworks": [
           "deepseek-v4.1-flash-1017-us"
+        ]
+      },
+      "vendor": "deepseek"
+    },
+    "fireworks/deepseek-v4.1-flash-spot": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "deepseek-v4.1-flash-spot"
         ]
       },
       "vendor": "deepseek"
@@ -2907,6 +2925,15 @@
       "sources": {
         "fireworks": [
           "kimi-k3-fast"
+        ]
+      },
+      "vendor": "moonshot"
+    },
+    "fireworks/kimi-k3-spot": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "kimi-k3-spot"
         ]
       },
       "vendor": "moonshot"

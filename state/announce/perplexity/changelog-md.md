@@ -2,6 +2,23 @@
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Agent API: Code Mode** The Agent API now has Code Mode.
+The model writes a JavaScript program that calls your built-in tools, MCP tools, and custom functions, and Perplexity runs the program.
+One program can make many tool calls in parallel and send only the necessary data to the model.
+To turn on Code Mode, add `{"type": "programmatic_tool_calling"}` to `tools`.
+Then, for each tool that programs can call, put `programmatic` in `allowed_callers`.
+For each program that stops, the response has a `program` item and a `program_output` item.
+See [Code Mode](https://docs.perplexity.ai/docs/agent-api/tools/code-mode.md).
+**December 2026** **Pricing for GPT-5.6 Sol, Gemini 4 Argon, and Gemini 4 Carbon** | Model | API | Input (\$/1M) | Cached input (\$/1M) | Output (\$/1M) | | - | - | - | - | - | | `openai/gpt-5.6-sol` | Agent API, Orchestrator API | 5.00 | 0.50 | 30.00 | | `google/gemini-4-argon` | Agent API | 4.00 | 0.20 | 20.00 | | `google/gemini-4-carbon` | Agent API | 4.00 | 0.20 | 20.00 | The `openai/gpt-5.6-sol` rates apply to inputs up to 272k tokens.
+For all rates, see [Agent API Models](https://docs.perplexity.ai/docs/agent-api/models.md) and [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
+**December 2026** **\$0.00 rates for DeepSeek V4.1 Flash and GLM 5.3 Flash on the Orchestrator API** The Orchestrator API now supports `perplexity/deepseek-v4.1-flash`.
+The model has a 262,144-token context window and returns up to 65,536 output tokens.
+Through December 15, 2026, the Orchestrator API bills `perplexity/deepseek-v4.1-flash` and `perplexity/glm-5.3-flash` at \$0.00 per million input tokens, cached input tokens, and output tokens.
+After that date, `perplexity/glm-5.3-flash` returns to the rates in [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
+During the promotion, each API organization can use 1,000,000 tokens per minute and 5,000,000 tokens per hour on each of the two models.
+The limits for `perplexity/glm-5.3-flash` also apply to Agent API requests.
+Requests above a limit return `429` and are not billed.
+See [Orchestrator API Rate Limits](https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md#orchestrator-api-rate-limits).
 **November 2026** **Time Machine: request limits** Search API and Context API requests with `snapshot_as_of` have their own limits.
 On usage Tiers 0 to 5, you can make 50 Time Machine requests in total to each API.
 A request uses 1 unit, also when it has more than one query or URL, and a request over the limit fails with `429`.

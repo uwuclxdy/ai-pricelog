@@ -1,5 +1,9 @@
 > ## Documentation Index > Fetch the complete documentation index at: https://docs.together.ai/llms.txt > Use this file to discover all available pages before exploring further.
-# Changelog **November 25, 2026** ## Together Python SDK and CLI 3.5.0 **What's new:** * **Placement flags for A/B tests and shadows:** [`tg endpoints ab` and `tg endpoints shadow`](https://docs.together.ai/reference/cli/endpoints) accept the same placement flags as `tg endpoints deploy`.
+# Changelog **December 1, 2026** ## Together Python SDK and CLI 3.6.0 **What's new:** * **Leave an A/B test or shadow experiment without a rollout:** [`tg endpoints update`](https://docs.together.ai/reference/cli/endpoints#update) takes `--detach`, which removes a deployment from its A/B test or shadow experiment without starting a rollout.
+A removed A/B variant's percent goes to the control.
+The CLI deletes the test when the deployment is its control or the test would have fewer than two members left, and deletes a shadow experiment when no targets are left.
+See [Remove a variant](https://docs.together.ai/docs/dedicated-endpoints/ab-tests.md#remove-a-variant) for details.
+**November 25, 2026** ## Together Python SDK and CLI 3.5.0 **What's new:** * **Placement flags for A/B tests and shadows:** [`tg endpoints ab` and `tg endpoints shadow`](https://docs.together.ai/reference/cli/endpoints) accept the same placement flags as `tg endpoints deploy`.
 Pass `--placement` with a placement profile ID, or set inline placement with `--placement.regions` and `--placement.constraint`.
 You can't combine `--placement` with the inline `--placement.*` flags.
 **November 24, 2026** ## Preemptible compute is generally available [Preemptible compute](https://docs.together.ai/docs/preemptible-compute.md) is generally available for Kubernetes and Slurm GPU clusters.

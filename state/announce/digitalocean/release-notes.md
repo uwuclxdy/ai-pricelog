@@ -18,13 +18,32 @@ Secrets Manager stores passwords, API keys, access tokens, and other credentials
 Secrets Manager also integrates with DigitalOcean Kubernetes (DOKS), so pods can read secret values as mounted files or from synced Kubernetes Secrets.
 To get started, see Secrets Manager Overview .
 For cluster setup steps, see How to Use Secrets Manager with DigitalOcean Kubernetes .
-November 2026 26 November You can add, change, or remove custom MCP servers on an existing DigitalOcean Harness Runtime session without creating a new session.
+Droplet autoscale pools that use an image with a slug, such as ubuntu-24-04-x64 , now create new Droplets from the latest version of that image, so scaling no longer fails when we retire an older version.
+Pools created or last updated before 1 December 2026 keep their current image version until you update the pool’s Droplet configuration.
+For more information, see Droplet Images .
+November 2026 30 November Fast mode for Claude Opus 4.8 ( anthropic-claude-opus-4.8 ) is retired.
+Requests that enable it return an error.
+For fast mode, use Claude Opus 5.5 ( anthropic-claude-opus-5.5 ).
+For more information, see Available Models .
+26 November You can add, change, or remove custom MCP servers on an existing DigitalOcean Harness Runtime session without creating a new session.
 The agent restarts between turns to apply the change, and the session keeps its conversation history and workspace files.
 Changing custom MCP servers is enabled per team.
 For more information, see Change Custom MCP Servers .
 You can replace the inline skills of an existing DigitalOcean Harness Runtime session without creating a new session.
 Skills updates apply on Claude Code, Codex, and OpenCode sessions, reload without restarting the agent, and are enabled per team.
 For more information, see How to Update the Settings of a Session .
+We have updated the following buildpacks for App Platform: Python buildpack : We updated the buildpack from version 358 to 362 .
+The default Python version is now 3.15.2 (was 3.14.9 ), and the major-version alias targets are now 3.11.18 , 3.12.16 , 3.13.18 , 3.14.10 , and 3.15.2 .
+Added the previously missing exact patch versions 3.11.16 , 3.12.14 , 3.13.14 - 3.13.16 , 3.14.5 - 3.14.8 , and 3.15.0 , so apps pinned to these versions build successfully.
+Python 3.10 and 3.11 are deprecated and emit a build warning; we recommend upgrading to a newer Python version.
+Updated uv to 0.13.6 and Pipenv to 2026.10.4 .
+Ruby buildpack : We updated the buildpack from version 352 to 368 and added the following Ruby versions.
+Ruby 3.3.12-3.3.14 Ruby 3.4.10-3.4.13 Ruby 4.0.3-4.0.10 The default Ruby version is now 3.4.13 , which includes fixes for multiple security vulnerabilities, including CVE-2026-132825 .
+To use a patched runtime, force rebuild and deploy your app or, if you pin a Ruby version, update it to a fixed version such as 3.3.14 , 3.4.13 , or 4.0.10 .
+Ruby 3.2 is end of life and does not receive these security fixes.
+Upgrade to Ruby 3.3 or later.
+Node.js buildpack : We updated the buildpack from version 375 to 380 and added Node.js versions 22.23.5 , 24.22.2 , 24.22.3 , 26.13.0 , and 26.13.1 .
+Go buildpack : We updated the buildpack from version 238 to 240 and added Go versions 1.26.11 and 1.27.4 .
 24 November In public preview, agents in DigitalOcean Harness Runtime sessions can deploy the apps they build to App Platform.
 When you add the App Builder pack to an environment, the agent proposes a deployment plan, then pushes the code to GitHub and creates or updates the app after you approve it.
 See How to Deploy Apps from Harness Runtime Sessions .
