@@ -6120,6 +6120,15 @@
       },
       "vendor": "allenai"
     },
+    "openrouter/amazon/ergo-1.0": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "amazon/ergo-1.0"
+        ]
+      },
+      "vendor": "amazon"
+    },
     "openrouter/amazon/nova-2-lite-v1": {
       "curated": false,
       "sources": {
