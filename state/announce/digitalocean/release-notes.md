@@ -13,6 +13,11 @@ Beginning 15 October 2026 for accounts that have never created a PostgreSQL or M
 On 15 October 2026, Advanced Edition adds Basic - Shared CPU plans with 8 GiB to 64 GiB of RAM.
 Existing clusters are not affected.
 Learn more on PostgreSQL and MySQL Plan Changes Beginning 15 October 2026 .
+December 2026 1 December DigitalOcean Secrets Manager is now generally available.
+Secrets Manager stores passwords, API keys, access tokens, and other credentials as named secrets in a DigitalOcean region, and you can manage them in the DigitalOcean Control Panel, with doctl, or through the API.
+Secrets Manager also integrates with DigitalOcean Kubernetes (DOKS), so pods can read secret values as mounted files or from synced Kubernetes Secrets.
+To get started, see Secrets Manager Overview .
+For cluster setup steps, see How to Use Secrets Manager with DigitalOcean Kubernetes .
 November 2026 26 November You can add, change, or remove custom MCP servers on an existing DigitalOcean Harness Runtime session without creating a new session.
 The agent restarts between turns to apply the change, and the session keeps its conversation history and workspace files.
 Changing custom MCP servers is enabled per team.
