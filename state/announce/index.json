@@ -65,8 +65,8 @@
   "xai": {
     "https://docs.x.ai/developers/release-notes": {
       "file": "state/announce/xai/release-notes.md",
-      "sha256": "4bd4d1055ea3841942072557eeef1b1698cbaf0fa2461b6d87d5f200713cca0e",
-      "fetched": "2026-12-01T02:00:24Z"
+      "sha256": "23f183c244eea6374e528f4171f1d514783a88e514bb8086e7187fe47f161742",
+      "fetched": "2026-12-01T18:00:21Z"
     }
   },
   "mistral": {
@@ -124,8 +124,8 @@
   "google": {
     "https://ai.google.dev/gemini-api/docs/changelog?hl=en": {
       "file": "state/announce/google/changelog.md",
-      "sha256": "ff959880200ecde9eea0ebd72a638440795596194c8f86200666aaa9142210e6",
-      "fetched": "2026-11-25T22:00:19Z"
+      "sha256": "70848c2b73a49f4764c9c674170eba8c0a1fa4091d97d22787b81e385970e59f",
+      "fetched": "2026-12-01T18:00:21Z"
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",
