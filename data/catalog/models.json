@@ -11361,6 +11361,15 @@
       },
       "vendor": "scaledown"
     },
+    "openrouter/scaledown/toolcall:free": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "scaledown/toolcall:free"
+        ]
+      },
+      "vendor": "scaledown"
+    },
     "openrouter/sentence-transformers/all-minilm-l12-v2": {
       "curated": false,
       "sources": {

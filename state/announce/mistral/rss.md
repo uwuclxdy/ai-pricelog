@@ -1,4 +1,7 @@
-Mistral Blog Latest news and updates from Mistral https://mistral.ai/ Introducing Mistral Multimodal Embed https://mistral.ai/news/mistral-multimodal-embed/ https://mistral.ai/news/mistral-multimodal-embed/ Clipstral is Mistral's 1.2B open-weight multimodal embedding model unifying images, videos and multilingual text, with fast, flexible deployment.
+Mistral Blog Latest news and updates from Mistral https://mistral.ai/ Voxtral Transcribe 3: Under the hood.
+https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/ https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/ Voxtral Transcribe 3 achieves state-of-the-art transcription and diarization with support for more than 50 languages.
+It provides fast, accurate and realtime transcriptions to a global audience.
+Introducing Mistral Multimodal Embed https://mistral.ai/news/mistral-multimodal-embed/ https://mistral.ai/news/mistral-multimodal-embed/ Clipstral is Mistral's 1.2B open-weight multimodal embedding model unifying images, videos and multilingual text, with fast, flexible deployment.
 Le Chonk brings the brains.
 Studio puts it to work.
 https://mistral.ai/news/build-with-studio/ https://mistral.ai/news/build-with-studio/ Build and deploy enterprise agents, workflows and apps faster with Mistral Studio and Le Chonk full control over your models, data and infrastructure.
