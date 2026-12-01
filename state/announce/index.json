@@ -65,15 +65,15 @@
   "xai": {
     "https://docs.x.ai/developers/release-notes": {
       "file": "state/announce/xai/release-notes.md",
-      "sha256": "09351de3b38ac2851032c269d8dad9b5e92828c17fa27eac9abce166049ddded",
-      "fetched": "2026-11-27T01:00:16Z"
+      "sha256": "4bd4d1055ea3841942072557eeef1b1698cbaf0fa2461b6d87d5f200713cca0e",
+      "fetched": "2026-12-01T01:00:19Z"
     }
   },
   "mistral": {
     "https://docs.mistral.ai/resources/changelogs": {
       "file": "state/announce/mistral/changelogs.md",
-      "sha256": "0e36a538a5297bd18db94e6077d17b771d39512d626e5ce4f9287155a3ca2057",
-      "fetched": "2026-11-30T17:00:20Z"
+      "sha256": "da67d2a73a9b150be1646403cf55aa49d77eaf58bbae0c24e9150b84085e954e",
+      "fetched": "2026-12-01T01:00:19Z"
     },
     "https://mistral.ai/news/rss": {
       "file": "state/announce/mistral/rss.md",
@@ -84,8 +84,8 @@
   "perplexity": {
     "https://docs.perplexity.ai/docs/resources/changelog.md": {
       "file": "state/announce/perplexity/changelog-md.md",
-      "sha256": "afd5f481a5654d4a9816b767ce943b204016c61c9e9d2e86f3f2adcf38913db3",
-      "fetched": "2026-11-25T23:00:20Z"
+      "sha256": "d328d2d088a3cab66ed5197b8a8ffbb4d70f20b3f44d69093061d553c7ce6412",
+      "fetched": "2026-12-01T01:00:19Z"
     }
   },
   "together": {
@@ -129,15 +129,15 @@
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",
-      "sha256": "0152ff81124e770d4567817c07e1d59cee3023acbab3d3d438929bad0072d9a0",
-      "fetched": "2026-11-24T23:00:15Z"
+      "sha256": "884885292687157cfdd3178b5e5ae2b6b72cf3f36765afcbd412a4470f05225a",
+      "fetched": "2026-12-01T01:00:19Z"
     }
   },
   "cloudflare": {
     "https://developers.cloudflare.com/workers-ai/changelog/": {
       "file": "state/announce/cloudflare/changelog.md",
-      "sha256": "14840de96bf1610690a31017ab9c363122d863b251bf79f322e4be5dfc2cbaa6",
-      "fetched": "2026-11-18T19:00:02Z"
+      "sha256": "d3592c3b8b6acfb15f606874fe4e70de1e642b1c22ea2d917c75c28653dab7e9",
+      "fetched": "2026-12-01T01:00:19Z"
     }
   },
   "digitalocean": {

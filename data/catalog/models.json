@@ -8211,6 +8211,15 @@
       },
       "vendor": "liquid"
     },
+    "openrouter/liquid/d1.3-ultra": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "liquid/d1.3-ultra"
+        ]
+      },
+      "vendor": "liquid"
+    },
     "openrouter/liquid/lfm-2.5-2.6b": {
       "curated": false,
       "sources": {
