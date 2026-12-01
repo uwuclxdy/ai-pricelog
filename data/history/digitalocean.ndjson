@@ -24,6 +24,7 @@
 {"schema":4,"source":"digitalocean","model_id":"claude-sonnet-5.5","observed_at":"2026-10-15","rates":{"input":2.0,"output":10.0,"cache_read":0.2},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
 {"schema":4,"source":"digitalocean","model_id":"deepseek-v3.2","observed_at":"2026-08-29","rates":{"input":0.25,"output":0.8,"cache_read":0.075},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
 {"schema":4,"source":"digitalocean","model_id":"deepseek-v3.2","observed_at":"2026-09-22","rates":{"input":0.5,"output":1.6,"cache_read":0.15},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
+{"schema":4,"source":"digitalocean","model_id":"deepseek-v3.2","observed_at":"2026-12-01","removed":true,"rates":{"input":0.5,"output":1.6,"cache_read":0.15}}
 {"schema":4,"source":"digitalocean","model_id":"deepseek-v4-flash","observed_at":"2026-08-29","rates":{"input":0.068,"output":0.168,"cache_read":0.017},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
 {"schema":4,"source":"digitalocean","model_id":"deepseek-v4-flash","observed_at":"2026-09-18","rates":{"input":0.0679,"output":0.168,"cache_read":0.0168},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
 {"schema":4,"source":"digitalocean","model_id":"deepseek-v4-flash","observed_at":"2026-09-22","rates":{"input":0.14,"output":0.28,"cache_read":0.028},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
@@ -33,6 +34,7 @@
 {"schema":4,"source":"digitalocean","model_id":"deepseek-v4-flash-0731","observed_at":"2026-09-22","rates":{"input":0.14,"output":0.28,"cache_read":0.028},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
 {"schema":4,"source":"digitalocean","model_id":"deepseek-v4-pro","observed_at":"2026-08-29","rates":{"input":0.87,"output":1.74,"cache_read":0.174},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
 {"schema":4,"source":"digitalocean","model_id":"deepseek-v4-pro","observed_at":"2026-09-22","rates":{"input":1.74,"output":3.48,"cache_read":0.348},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
+{"schema":4,"source":"digitalocean","model_id":"deepseek-v4-pro","observed_at":"2026-12-01","removed":true,"rates":{"input":1.74,"output":3.48,"cache_read":0.348}}
 {"schema":4,"source":"digitalocean","model_id":"deepseek-v4-pro-0813","observed_at":"2026-08-29","rates":{"input":1.32,"output":3.96,"cache_read":0.044},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
 {"schema":4,"source":"digitalocean","model_id":"deepseek-v4.1-flash","observed_at":"2026-09-18","rates":{"input":0.3,"output":1.2,"cache_read":0.006},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
 {"schema":4,"source":"digitalocean","model_id":"deepseek-v4.1-flash-1017","observed_at":"2026-10-22","rates":{"input":0.3,"output":1.2,"cache_read":0.006},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
@@ -134,6 +136,7 @@
 {"schema":4,"source":"digitalocean","model_id":"llama-4-maverick-17b-128e-instruct","observed_at":"2026-11-18","removed":true,"rates":{"input":0.25,"output":0.87,"cache_read":0.05}}
 {"schema":4,"source":"digitalocean","model_id":"mimo-v2.5-pro","observed_at":"2026-08-29","rates":{"input":0.4,"output":1.5,"cache_read":0.08},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
 {"schema":4,"source":"digitalocean","model_id":"mimo-v2.5-pro","observed_at":"2026-09-22","rates":{"input":0.8,"output":3.0,"cache_read":0.16},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
+{"schema":4,"source":"digitalocean","model_id":"mimo-v2.5-pro","observed_at":"2026-12-01","removed":true,"rates":{"input":0.8,"output":3.0,"cache_read":0.16}}
 {"schema":4,"source":"digitalocean","model_id":"minimax-m2.5","observed_at":"2026-08-29","rates":{"input":0.3,"output":1.2,"cache_read":0.06},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
 {"schema":4,"source":"digitalocean","model_id":"minimax-m3.1-flash","observed_at":"2026-10-23","rates":{"input":0.15,"output":0.6,"cache_read":0.015},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
 {"schema":4,"source":"digitalocean","model_id":"ministral-3-14b-instruct","observed_at":"2026-08-29","rates":{"input":0.2,"output":0.2},"provenance":{"url":"https://docs.digitalocean.com/products/inference/details/pricing/"}}
