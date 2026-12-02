@@ -3247,4 +3247,5 @@
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.3:batch","observed_at":"2026-11-15","rates":{"input":0.45,"output":2.0,"cache_read":0.1},"limits":{"context":1048576},"provenance":{"name":"GLM 5.3 (batch)"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.3:batch","observed_at":"2026-11-17","rates":{"input":0.281,"output":1.25,"cache_read":0.062},"limits":{"context":1048576},"provenance":{"name":"GLM 5.3 (batch)"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.3:batch","observed_at":"2026-11-20","rates":{"input":0.28,"output":1.249,"cache_read":0.061},"limits":{"context":1048576},"provenance":{"name":"GLM 5.3 (batch)"}}
+{"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.4","observed_at":"2026-12-02","rates":{"input":0.4,"output":2.464,"cache_read":0.0744},"limits":{"context":1048576},"provenance":{"name":"GLM 5.4"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5v-turbo","observed_at":"2026-08-26","rates":{"input":1.2,"output":4.0,"cache_read":0.24},"limits":{"context":202752},"provenance":{"name":"GLM 5V Turbo"}}
