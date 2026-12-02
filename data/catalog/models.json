@@ -13584,6 +13584,15 @@
       },
       "vendor": "zai"
     },
+    "zai/glm-5.4": {
+      "curated": false,
+      "sources": {
+        "zai": [
+          "glm-5.4"
+        ]
+      },
+      "vendor": "zai"
+    },
     "zai/glm-ocr": {
       "curated": false,
       "sources": {
