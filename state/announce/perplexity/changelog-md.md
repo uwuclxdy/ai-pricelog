@@ -13,10 +13,9 @@ See [Code Mode](https://docs.perplexity.ai/docs/agent-api/tools/code-mode.md).
 For all rates, see [Agent API Models](https://docs.perplexity.ai/docs/agent-api/models.md) and [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
 **December 2026** **\$0.00 rates for DeepSeek V4.1 Flash and GLM 5.3 Flash on the Orchestrator API** The Orchestrator API now supports `perplexity/deepseek-v4.1-flash`.
 The model has a 262,144-token context window and returns up to 65,536 output tokens.
-Through December 15, 2026, the Orchestrator API bills `perplexity/deepseek-v4.1-flash` and `perplexity/glm-5.3-flash` at \$0.00 per million input tokens, cached input tokens, and output tokens.
-After that date, `perplexity/glm-5.3-flash` returns to the rates in [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
+The Orchestrator API bills `perplexity/deepseek-v4.1-flash` and `perplexity/glm-5.3-flash` at \$0.00 per million input tokens, cached input tokens, and output tokens.
+The \$0.00 rates for both models end after December 15, 2026.
 During the promotion, each API organization can use 1,000,000 tokens per minute and 5,000,000 tokens per hour on each of the two models.
-The limits for `perplexity/glm-5.3-flash` also apply to Agent API requests.
 Requests above a limit return `429` and are not billed.
 See [Orchestrator API Rate Limits](https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md#orchestrator-api-rate-limits).
 **November 2026** **Time Machine: request limits** Search API and Context API requests with `snapshot_as_of` have their own limits.
