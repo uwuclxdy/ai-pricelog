@@ -1767,6 +1767,7 @@
 {"schema":4,"source":"openrouter","model_id":"openai/gpt-4-turbo-preview","observed_at":"2026-08-26","rates":{"input":10.0,"output":30.0},"limits":{"context":128000},"provenance":{"name":"GPT-4 Turbo Preview"}}
 {"schema":4,"source":"openrouter","model_id":"openai/gpt-4-turbo-preview","observed_at":"2026-09-18","removed":true,"rates":{"input":10.0,"output":30.0},"limits":{"context":128000}}
 {"schema":4,"source":"openrouter","model_id":"openai/gpt-4-turbo:batch","observed_at":"2026-10-28","rates":{"input":5.0,"output":15.0},"fees":{"web_search":0.01},"limits":{"context":128000},"provenance":{"name":"GPT-4 Turbo (batch)"}}
+{"schema":4,"source":"openrouter","model_id":"openai/gpt-4-turbo:batch","observed_at":"2026-12-02","removed":true,"rates":{"input":5.0,"output":15.0},"fees":{"web_search":0.01},"limits":{"context":128000}}
 {"schema":4,"source":"openrouter","model_id":"openai/gpt-4.1","observed_at":"2025-09-22","rates":{"input":2.0,"output":8.0,"cache_read":0.5},"limits":{"context":1047576},"provenance":{"url":"https://arquivo.pt/wayback/20250922191342id_/https://openrouter.ai/api/v1/models"}}
 {"schema":4,"source":"openrouter","model_id":"openai/gpt-4.1","observed_at":"2025-12-28","rates":{"input":2.0,"output":8.0,"cache_read":0.5},"limits":{"context":1047576},"provenance":{"url":"https://arquivo.pt/wayback/20251228042826id_/https://openrouter.ai/api/v1/models"}}
 {"schema":4,"source":"openrouter","model_id":"openai/gpt-4.1","observed_at":"2026-08-26","rates":{"input":2.0,"output":8.0,"cache_read":0.5},"fees":{"web_search":0.01},"limits":{"context":1047576},"provenance":{"name":"GPT-4.1"}}
@@ -1787,6 +1788,7 @@
 {"schema":4,"source":"openrouter","model_id":"openai/gpt-4.1-nano:batch","observed_at":"2026-08-26","rates":{"input":0.05,"output":0.2,"cache_read":0.0125},"fees":{"web_search":0.01},"limits":{"context":1047576},"provenance":{"name":"GPT-4.1 Nano (batch)"}}
 {"schema":4,"source":"openrouter","model_id":"openai/gpt-4.1-nano:batch","observed_at":"2026-08-29","removed":true}
 {"schema":4,"source":"openrouter","model_id":"openai/gpt-4.1-nano:batch","observed_at":"2026-08-31","rates":{"input":0.05,"output":0.2,"cache_read":0.0125},"fees":{"web_search":0.01},"limits":{"context":1047576},"provenance":{"name":"GPT-4.1 Nano (batch)"}}
+{"schema":4,"source":"openrouter","model_id":"openai/gpt-4.1-nano:batch","observed_at":"2026-12-02","removed":true,"rates":{"input":0.05,"output":0.2,"cache_read":0.0125},"fees":{"web_search":0.01},"limits":{"context":1047576}}
 {"schema":4,"source":"openrouter","model_id":"openai/gpt-4.1:batch","observed_at":"2026-08-26","rates":{"input":1.0,"output":4.0,"cache_read":0.25},"fees":{"web_search":0.01},"limits":{"context":1047576},"provenance":{"name":"GPT-4.1 (batch)"}}
 {"schema":4,"source":"openrouter","model_id":"openai/gpt-4.1:batch","observed_at":"2026-08-29","removed":true}
 {"schema":4,"source":"openrouter","model_id":"openai/gpt-4.1:batch","observed_at":"2026-08-31","rates":{"input":1.0,"output":4.0,"cache_read":0.25},"fees":{"web_search":0.01},"limits":{"context":1047576},"provenance":{"name":"GPT-4.1 (batch)"}}
@@ -2110,6 +2112,7 @@
 {"schema":4,"source":"openrouter","model_id":"openai/o4-mini:batch","observed_at":"2026-08-26","rates":{"input":0.55,"output":2.2,"cache_read":0.1375},"fees":{"web_search":0.01},"limits":{"context":200000},"provenance":{"name":"o4 Mini (batch)"}}
 {"schema":4,"source":"openrouter","model_id":"openai/o4-mini:batch","observed_at":"2026-08-29","removed":true}
 {"schema":4,"source":"openrouter","model_id":"openai/o4-mini:batch","observed_at":"2026-08-31","rates":{"input":0.55,"output":2.2,"cache_read":0.1375},"fees":{"web_search":0.01},"limits":{"context":200000},"provenance":{"name":"o4 Mini (batch)"}}
+{"schema":4,"source":"openrouter","model_id":"openai/o4-mini:batch","observed_at":"2026-12-02","removed":true,"rates":{"input":0.55,"output":2.2,"cache_read":0.1375},"fees":{"web_search":0.01},"limits":{"context":200000}}
 {"schema":4,"source":"openrouter","model_id":"openai/text-embedding-3-large","observed_at":"2026-10-26","modality":"embeddings","rates":{"input":0.13,"output":0.0},"limits":{"context":8192},"provenance":{"name":"Text Embedding 3 Large"}}
 {"schema":4,"source":"openrouter","model_id":"openai/text-embedding-3-small","observed_at":"2026-10-26","modality":"embeddings","rates":{"input":0.02,"output":0.0},"limits":{"context":8192},"provenance":{"name":"Text Embedding 3 Small"}}
 {"schema":4,"source":"openrouter","model_id":"openai/text-embedding-ada-002","observed_at":"2026-10-26","modality":"embeddings","rates":{"input":0.1,"output":0.0},"limits":{"context":8192},"provenance":{"name":"Text Embedding Ada 002"}}
@@ -2954,6 +2957,7 @@
 {"schema":4,"source":"openrouter","model_id":"xiaomi/mimo-v2.6-flash-mopd","observed_at":"2026-11-25","rates":{"input":0.5,"output":1.0,"cache_read":0.05},"limits":{"context":1048576},"provenance":{"name":"MiMo-V2.6-Flash-MOPD"}}
 {"schema":4,"source":"openrouter","model_id":"xiaomi/mimo-v2.6-flash-mopd","observed_at":"2026-11-27","rates":{"input":0.35,"output":0.7,"cache_read":0.035},"limits":{"context":1048576},"provenance":{"name":"MiMo-V2.6-Flash-MOPD"}}
 {"schema":4,"source":"openrouter","model_id":"xiaomi/mimo-v2.6-flash-mopd","observed_at":"2026-11-27","rates":{"input":0.5,"output":1.0,"cache_read":0.05},"limits":{"context":1048576},"provenance":{"name":"MiMo-V2.6-Flash-MOPD"}}
+{"schema":4,"source":"openrouter","model_id":"xiaomi/mimo-v2.6-flash-mopd","observed_at":"2026-12-02","rates":{"input":0.25,"output":0.5,"cache_read":0.025},"limits":{"context":1048576},"provenance":{"name":"MiMo-V2.6-Flash-MOPD"}}
 {"schema":4,"source":"openrouter","model_id":"xiaomi/mimo-v2.6-pro","observed_at":"2026-09-21","rates":{"input":0.435,"output":0.87,"cache_read":0.0036},"limits":{"context":1048576},"provenance":{"name":"MiMo-V2.6-Pro"}}
 {"schema":4,"source":"openrouter","model_id":"xiaomi/mimo-v2.6-pro","observed_at":"2026-09-25","rates":{"input":0.435,"output":0.87,"cache_read":0.0036},"limits":{"context":1050000},"provenance":{"name":"MiMo-V2.6-Pro"}}
 {"schema":4,"source":"openrouter","model_id":"xiaomi/mimo-v2.6-pro","observed_at":"2026-11-20","rates":{"input":0.435,"output":0.87,"cache_read":0.0036},"limits":{"context":1048576},"provenance":{"name":"MiMo-V2.6-Pro"}}
