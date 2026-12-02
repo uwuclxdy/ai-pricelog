@@ -479,6 +479,16 @@
       "citation": [
         "https://docs.digitalocean.com/release-notes/"
       ]
+    },
+    {
+      "id": "digitalocean-claude-sonnet-4.5-deprecation-2026-11-30",
+      "provider": "digitalocean",
+      "effective": "2026-11-30",
+      "timezone": "UTC",
+      "statement": "the release notes' 30 November 2026 entry deprecates Claude Sonnet 4.5 (the stored row id claude-sonnet-4.5) from DigitalOcean Inference as of 30 November 2026, migrating it to Claude Sonnet 5.5 (anthropic-claude-sonnet-5.5) to avoid service disruption, so the stored claude-sonnet-4.5 row's rates stop applying from that instant. the entry names no timezone; UTC is the recorded frame. the stored row gets a removal row through the absence machinery",
+      "citation": [
+        "https://docs.digitalocean.com/release-notes/"
+      ]
     }
   ]
 }
