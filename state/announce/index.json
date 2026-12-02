@@ -65,8 +65,8 @@
   "xai": {
     "https://docs.x.ai/developers/release-notes": {
       "file": "state/announce/xai/release-notes.md",
-      "sha256": "23f183c244eea6374e528f4171f1d514783a88e514bb8086e7187fe47f161742",
-      "fetched": "2026-12-01T18:00:21Z"
+      "sha256": "fcd0115da3632d0b1dcfb82fb8bf306c04816fc3d78fc4a5463cd0bed939412e",
+      "fetched": "2026-12-02T00:00:18Z"
     }
   },
   "mistral": {
@@ -143,8 +143,8 @@
   "digitalocean": {
     "https://docs.digitalocean.com/release-notes/": {
       "file": "state/announce/digitalocean/release-notes.md",
-      "sha256": "ebd67a261970809cc65934939bb59e2617f59710570935844cba8499a021a69e",
-      "fetched": "2026-12-01T23:00:16Z"
+      "sha256": "cf0f5b15fa5ea179422a600b0e091845bfe7277801e9f13f9617831e0815c142",
+      "fetched": "2026-12-02T00:00:18Z"
     }
   },
   "databricks": {

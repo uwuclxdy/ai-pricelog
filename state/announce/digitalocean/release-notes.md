@@ -142,6 +142,10 @@ Secrets Manager stores passwords, API keys, access tokens, and other credentials
 You can create and update secrets in the DigitalOcean Control Panel or with doctl secrets .
 For rates and the monthly allowance, see Secrets Manager Pricing .
 For more information, see Secrets Manager Overview .
+Action Gateway supports tool result caching in public preview .
+Enable caching on an endpoint version to reuse recent results from eligible read-only tools without calling the provider again.
+Cached results incur the standard gateway invocation charge with no additional provider charge.
+See Enable Tool Result Caching to configure caching in the Control Panel, an SDK, or the API.
 Persistent workspaces for DigitalOcean Harness Runtime are in public preview and are enabled per team.
 A persistent workspace keeps the files in /workspace after you remove the session or take a checkpoint, so a later session can start from those files.
 To create one and attach it to a session, see How to Use Persistent Workspaces with Harness Runtime .
