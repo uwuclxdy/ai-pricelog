@@ -499,6 +499,16 @@
       "citation": [
         "https://ai.google.dev/gemini-api/docs/changelog?hl=en"
       ]
+    },
+    {
+      "id": "perplexity-openai-gpt-5-shutdown-2026-12-11",
+      "provider": "perplexity",
+      "effective": "2026-12-11",
+      "timezone": "UTC",
+      "statement": "the changelog's December 2026 entry announces that OpenAI shuts down openai/gpt-5, openai/gpt-5-mini and openai/gpt-5-nano on 2026-12-11: callers on the Perplexity Agent API and Orchestrator API must move to a current model before that date, after which those ids are no longer served and their rates stop applying. the same changelog adds a correction that the earlier 2026-10-24 retirement of seven older OpenAI ids (openai/gpt-5.4, openai/gpt-5.4-mini, openai/gpt-5.4-nano, openai/gpt-5.2, openai/gpt-5.1, openai/gpt-5 and openai/gpt-5-mini) did not occur: as of 2026-12-02 they are still available on both APIs, so that cutoff did not take effect; openai/gpt-5 and openai/gpt-5-mini instead end 2026-12-11 with openai/gpt-5-nano. the changelog names no timezone; UTC is the recorded frame. the perplexity detector keys only perplexity/-prefixed Agent API catalog rows, so no perplexity store row is keyed by this rule; the index stores the same ids as openrouter rows, whose listings are unaffected",
+      "citation": [
+        "https://docs.perplexity.ai/docs/resources/changelog.md"
+      ]
     }
   ]
 }
