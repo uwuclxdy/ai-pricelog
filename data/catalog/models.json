@@ -6813,6 +6813,15 @@
       },
       "vendor": "bytedance-seed"
     },
+    "openrouter/bytedance-seed/seed-audio-1-5": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "bytedance-seed/seed-audio-1-5"
+        ]
+      },
+      "vendor": "bytedance-seed"
+    },
     "openrouter/bytedance-seed/seed-tts-3-0": {
       "curated": false,
       "sources": {
@@ -7187,6 +7196,15 @@
       "sources": {
         "openrouter": [
           "deepseek/deepseek-v4.1-flash-1017:batch"
+        ]
+      },
+      "vendor": "deepseek"
+    },
+    "openrouter/deepseek/deepseek-v4.1-flash-1017:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "deepseek/deepseek-v4.1-flash-1017:tee"
         ]
       },
       "vendor": "deepseek"
@@ -12248,6 +12266,15 @@
       "sources": {
         "openrouter": [
           "z-ai/glm-5.3-flash:batch"
+        ]
+      },
+      "vendor": "z-ai"
+    },
+    "openrouter/z-ai/glm-5.3-flash:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "z-ai/glm-5.3-flash:tee"
         ]
       },
       "vendor": "z-ai"
