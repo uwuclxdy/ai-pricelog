@@ -2085,6 +2085,7 @@
 {"schema":4,"source":"openrouter","model_id":"openai/o3-mini:batch","observed_at":"2026-08-26","rates":{"input":0.55,"output":2.2,"cache_read":0.275},"fees":{"web_search":0.01},"limits":{"context":200000},"provenance":{"name":"o3 Mini (batch)"}}
 {"schema":4,"source":"openrouter","model_id":"openai/o3-mini:batch","observed_at":"2026-08-29","removed":true}
 {"schema":4,"source":"openrouter","model_id":"openai/o3-mini:batch","observed_at":"2026-08-31","rates":{"input":0.55,"output":2.2,"cache_read":0.275},"fees":{"web_search":0.01},"limits":{"context":200000},"provenance":{"name":"o3 Mini (batch)"}}
+{"schema":4,"source":"openrouter","model_id":"openai/o3-mini:batch","observed_at":"2026-12-02","removed":true,"rates":{"input":0.55,"output":2.2,"cache_read":0.275},"fees":{"web_search":0.01},"limits":{"context":200000}}
 {"schema":4,"source":"openrouter","model_id":"openai/o3-pro","observed_at":"2025-09-22","rates":{"input":20.0,"output":80.0},"limits":{"context":200000},"provenance":{"url":"https://arquivo.pt/wayback/20250922191342id_/https://openrouter.ai/api/v1/models"}}
 {"schema":4,"source":"openrouter","model_id":"openai/o3-pro","observed_at":"2025-12-28","rates":{"input":20.0,"output":80.0},"limits":{"context":200000},"provenance":{"url":"https://arquivo.pt/wayback/20251228042826id_/https://openrouter.ai/api/v1/models"}}
 {"schema":4,"source":"openrouter","model_id":"openai/o3-pro","observed_at":"2026-08-26","rates":{"input":20.0,"output":80.0},"fees":{"web_search":0.01},"limits":{"context":200000},"provenance":{"name":"o3 Pro"}}
