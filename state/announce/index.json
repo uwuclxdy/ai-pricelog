@@ -72,13 +72,13 @@
   "mistral": {
     "https://docs.mistral.ai/resources/changelogs": {
       "file": "state/announce/mistral/changelogs.md",
-      "sha256": "da67d2a73a9b150be1646403cf55aa49d77eaf58bbae0c24e9150b84085e954e",
-      "fetched": "2026-12-01T02:00:24Z"
+      "sha256": "6e82879cca9d02c5111df6096b29f0dab51e1d6362045b724717f1b1c533e2a6",
+      "fetched": "2026-12-02T17:00:19Z"
     },
     "https://mistral.ai/news/rss": {
       "file": "state/announce/mistral/rss.md",
-      "sha256": "410d286e6b6404e302c6b09240ed7ef07155f2a1e0c45e48e78aa40aa77b5f32",
-      "fetched": "2026-12-01T15:00:17Z"
+      "sha256": "9536eb4aa3e7cc4d95398d82885a6b7341406a9bdda4187290cf3a1262330853",
+      "fetched": "2026-12-02T17:00:19Z"
     }
   },
   "perplexity": {
@@ -129,8 +129,8 @@
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",
-      "sha256": "884885292687157cfdd3178b5e5ae2b6b72cf3f36765afcbd412a4470f05225a",
-      "fetched": "2026-12-01T02:00:24Z"
+      "sha256": "665ade1a4f72b7cd0efbf6d0e5a229371c3245f83142aabd5675c5df6e61c624",
+      "fetched": "2026-12-02T17:00:19Z"
     }
   },
   "cloudflare": {
