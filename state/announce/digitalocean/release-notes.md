@@ -20,6 +20,8 @@ Secrets Manager stores passwords, API keys, access tokens, and other credentials
 Secrets Manager also integrates with DigitalOcean Kubernetes (DOKS), so pods can read secret values as mounted files or from synced Kubernetes Secrets.
 To get started, see Secrets Manager Overview .
 For cluster setup steps, see How to Use Secrets Manager with DigitalOcean Kubernetes .
+The following OpenAI model is deprecated from DigitalOcean Inference as of 1 December 2026: GPT Image 1.5 Migrate to GPT Image 2 ( openai-gpt-image-2 ) to avoid service disruption.
+For information on our model deprecation policy and recommended replacement models, see Model Support Policy .
 Droplet autoscale pools that use an image with a slug, such as ubuntu-24-04-x64 , now create new Droplets from the latest version of that image, so scaling no longer fails when we retire an older version.
 Pools created or last updated before 1 December 2026 keep their current image version until you update the pool’s Droplet configuration.
 For more information, see Droplet Images .

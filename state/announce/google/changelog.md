@@ -12,7 +12,16 @@ This release improves accuracy and everyday phrasing across complex language pai
 Voices created via the Voices API are not supported.
 Token [pricing](/docs/pricing#gemini-4-live-translate) matches Gemini 3.5 Live Translate, with higher Tier 2 and Tier 3 [rate limits](/docs/rate-limits#gemini-4-live-translate).
 See the [Live translation guide](/docs/live-api/live-translate).
-## December 1, 2026 {% id="12-01-2026" %} * **Gemini 2.5 Pro deprecation and automatic routing**: [`gemini-2.5-pro`](/docs/models/gemini-2.5-pro) is [deprecated](/docs/deprecations#gemini-2.5-pro-models).
+## December 1, 2026 {% id="12-01-2026" %} * **Gemini 4 Argon deprecation**: [`gemini-4-argon`](/docs/models/gemini-4-argon) is [deprecated](/docs/deprecations#gemini-4-models).
+Effective December 15, 2026, Gemini 4 Argon will no longer be available to select in Google AI Studio.
+All API requests to `gemini-4-argon` will automatically route to [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon).
+Both models share the same API schema and rate limits, so existing integrations keep working.
+Standard, Batch, Flex, and Priority rates also match ($4.00 per 1M input tokens and $20.00 per 1M output tokens on Standard).
+`gemini-4-carbon` can spend more thinking tokens on complex tasks, which can raise your output token spend and latency per request.
+Review your `thinking_level`, `max_output_tokens`, and client timeouts before December 15, 2026.
+See the [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon).
+For faster responses and lower per-turn token spend, see the [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4) (`gemini-4-neon`).
+* **Gemini 2.5 Pro deprecation and automatic routing**: [`gemini-2.5-pro`](/docs/models/gemini-2.5-pro) is [deprecated](/docs/deprecations#gemini-2.5-pro-models).
 Effective December 1, 2026, API requests to `gemini-2.5-pro` automatically route to [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash) at [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash).
 Update your model string to `gemini-3.8-flash` and review the [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash) for breaking API changes.
 * **Gemini 2.5 Flash deprecation and automatic routing**: [`gemini-2.5-flash`](/docs/models/gemini-2.5-flash) is [deprecated](/docs/deprecations#gemini-2.5-flash-models).
