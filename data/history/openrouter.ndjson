@@ -403,6 +403,7 @@
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v4-flash","observed_at":"2026-10-28","rates":{"input":0.091,"output":0.182,"cache_read":0.0182},"limits":{"context":1048576},"provenance":{"name":"DeepSeek V4 Flash 0423"}}
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v4-flash","observed_at":"2026-11-11","rates":{"input":0.09,"output":0.18,"cache_read":0.018},"limits":{"context":1048576},"provenance":{"name":"DeepSeek V4 Flash 0423"}}
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v4-flash","observed_at":"2026-12-02","rates":{"input":0.12,"output":0.17,"cache_read":0.024},"limits":{"context":1048576},"provenance":{"name":"DeepSeek V4 Flash 0423"}}
+{"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v4-flash","observed_at":"2026-12-02","rates":{"input":0.09,"output":0.18,"cache_read":0.018},"limits":{"context":1048576},"provenance":{"name":"DeepSeek V4 Flash 0423"}}
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v4-flash-0731","observed_at":"2026-08-26","rates":{"input":0.04,"output":0.08,"cache_read":0.008},"limits":{"context":1310720},"provenance":{"name":"DeepSeek V4 Flash 0731"}}
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v4-flash-0731","observed_at":"2026-08-26","rates":{"input":0.06,"output":0.12,"cache_read":0.012},"limits":{"context":1310720},"provenance":{"name":"DeepSeek V4 Flash 0731"}}
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v4-flash-0731","observed_at":"2026-08-29","rates":{"input":0.045,"output":0.09,"cache_read":0.009},"limits":{"context":1310720},"provenance":{"name":"DeepSeek V4 Flash 0731"}}
@@ -1469,6 +1470,7 @@
 {"schema":4,"source":"openrouter","model_id":"moonshotai/kimi-k2-0905","observed_at":"2026-08-26","rates":{"input":0.6,"output":2.5},"limits":{"context":262144},"provenance":{"name":"Kimi K2 0905"}}
 {"schema":4,"source":"openrouter","model_id":"moonshotai/kimi-k2-0905","observed_at":"2026-11-24","removed":true,"rates":{"input":0.6,"output":2.5},"limits":{"context":262144}}
 {"schema":4,"source":"openrouter","model_id":"moonshotai/kimi-k2-0905","observed_at":"2026-11-26","rates":{"input":0.6,"output":2.5},"limits":{"context":262144},"provenance":{"name":"Kimi K2 0905"}}
+{"schema":4,"source":"openrouter","model_id":"moonshotai/kimi-k2-0905","observed_at":"2026-12-02","removed":true,"rates":{"input":0.6,"output":2.5},"limits":{"context":262144}}
 {"schema":4,"source":"openrouter","model_id":"moonshotai/kimi-k2-thinking","observed_at":"2026-08-26","rates":{"input":0.6,"output":2.5,"cache_read":0.15},"limits":{"context":262144},"provenance":{"name":"Kimi K2 Thinking"}}
 {"schema":4,"source":"openrouter","model_id":"moonshotai/kimi-k2-thinking","observed_at":"2026-09-08","rates":{"input":0.6,"output":2.5},"limits":{"context":262144},"provenance":{"name":"Kimi K2 Thinking"}}
 {"schema":4,"source":"openrouter","model_id":"moonshotai/kimi-k2-thinking","observed_at":"2026-09-10","rates":{"input":0.6,"output":2.5,"cache_read":0.15},"limits":{"context":262144},"provenance":{"name":"Kimi K2 Thinking"}}
