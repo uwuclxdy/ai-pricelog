@@ -13,7 +13,9 @@ Beginning 15 October 2026 for accounts that have never created a PostgreSQL or M
 On 15 October 2026, Advanced Edition adds Basic - Shared CPU plans with 8 GiB to 64 GiB of RAM.
 Existing clusters are not affected.
 Learn more on PostgreSQL and MySQL Plan Changes Beginning 15 October 2026 .
-December 2026 1 December DigitalOcean Secrets Manager is now generally available.
+December 2026 2 December Fedora 43 has reached end of life.
+Per our image deprecation policy , this image is available exclusively via the API for the next 30 days before we remove it from our platform.
+1 December DigitalOcean Secrets Manager is now generally available.
 Secrets Manager stores passwords, API keys, access tokens, and other credentials as named secrets in a DigitalOcean region, and you can manage them in the DigitalOcean Control Panel, with doctl, or through the API.
 Secrets Manager also integrates with DigitalOcean Kubernetes (DOKS), so pods can read secret values as mounted files or from synced Kubernetes Secrets.
 To get started, see Secrets Manager Overview .
@@ -21,7 +23,9 @@ For cluster setup steps, see How to Use Secrets Manager with DigitalOcean Kubern
 Droplet autoscale pools that use an image with a slug, such as ubuntu-24-04-x64 , now create new Droplets from the latest version of that image, so scaling no longer fails when we retire an older version.
 Pools created or last updated before 1 December 2026 keep their current image version until you update the pool’s Droplet configuration.
 For more information, see Droplet Images .
-November 2026 30 November Fast mode for Claude Opus 4.8 ( anthropic-claude-opus-4.8 ) is retired.
+November 2026 30 November The following Anthropic model is deprecated from DigitalOcean Inference as of 30 November 2026: Claude Sonnet 4.5 Migrate to Claude Sonnet 5.5 ( anthropic-claude-sonnet-5.5 ) to avoid service disruption.
+For information on our model deprecation policy and recommended replacement models, see Model Support Policy .
+Fast mode for Claude Opus 4.8 ( anthropic-claude-opus-4.8 ) is retired.
 Requests that enable it return an error.
 For fast mode, use Claude Opus 5.5 ( anthropic-claude-opus-5.5 ).
 For more information, see Available Models .

@@ -7371,6 +7371,15 @@
       },
       "vendor": "fish-audio"
     },
+    "openrouter/fish-audio/s3-pro:free": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "fish-audio/s3-pro:free"
+        ]
+      },
+      "vendor": "fish-audio"
+    },
     "openrouter/fish-audio/transcribe-1": {
       "curated": false,
       "sources": {
@@ -7385,6 +7394,15 @@
       "sources": {
         "openrouter": [
           "fish-audio/transcribe-1-pro"
+        ]
+      },
+      "vendor": "fish-audio"
+    },
+    "openrouter/fish-audio/transcribe-2-pro:free": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "fish-audio/transcribe-2-pro:free"
         ]
       },
       "vendor": "fish-audio"

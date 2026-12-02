@@ -84,15 +84,15 @@
   "perplexity": {
     "https://docs.perplexity.ai/docs/resources/changelog.md": {
       "file": "state/announce/perplexity/changelog-md.md",
-      "sha256": "4fa39766eeb394aeed421b758e8de1ff64af8f91b8286b89879a98b9321ecabf",
-      "fetched": "2026-12-02T07:00:15Z"
+      "sha256": "e066c7f9130343b8d7a8228d833c9d364de7183b8df59decd143d912c3c7b340",
+      "fetched": "2026-12-02T19:00:24Z"
     }
   },
   "together": {
     "https://docs.together.ai/docs/changelog.md": {
       "file": "state/announce/together/changelog-md.md",
-      "sha256": "00be5db9e7b109d50e1ae41ddf8db09fde172fb6da236353fe5846f1e54a1eee",
-      "fetched": "2026-12-02T14:00:24Z"
+      "sha256": "bff4bf610a779e55c8da2698ce9b61f1f69730ea3590a9bf6d683d3167982546",
+      "fetched": "2026-12-02T19:00:24Z"
     },
     "https://www.together.ai/blog/rss.xml": {
       "file": "state/announce/together/rss-xml.md",
@@ -129,8 +129,8 @@
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",
-      "sha256": "665ade1a4f72b7cd0efbf6d0e5a229371c3245f83142aabd5675c5df6e61c624",
-      "fetched": "2026-12-02T17:00:19Z"
+      "sha256": "0d2ea2aa4624cfd12bcb9a2912df6dca61e8e521e7b0c86c515dfe17da1d5516",
+      "fetched": "2026-12-02T19:00:24Z"
     }
   },
   "cloudflare": {
@@ -143,15 +143,15 @@
   "digitalocean": {
     "https://docs.digitalocean.com/release-notes/": {
       "file": "state/announce/digitalocean/release-notes.md",
-      "sha256": "cf0f5b15fa5ea179422a600b0e091845bfe7277801e9f13f9617831e0815c142",
-      "fetched": "2026-12-02T00:00:18Z"
+      "sha256": "3f0eeb740b6be5fdc5683166ede05e5ae1718169b32dfe9815bae720679cb900",
+      "fetched": "2026-12-02T19:00:24Z"
     }
   },
   "databricks": {
     "https://docs.databricks.com/aws/en/release-notes/": {
       "file": "state/announce/databricks/release-notes.md",
-      "sha256": "136d3f717955036e3e8dcf47dfdec4ae4ff9671c4e49d2294850b183af8a6a0a",
-      "fetched": "2026-10-30T23:00:16Z"
+      "sha256": "c746bc3acfe9ec29bb76322e9c1441127e2a704f8fbf2318ac7b95d17f07d0d6",
+      "fetched": "2026-12-02T19:00:24Z"
     }
   }
 }
