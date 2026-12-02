@@ -8463,6 +8463,15 @@
       },
       "vendor": "meta"
     },
+    "openrouter/microsoft/azure-llm-speech": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "microsoft/azure-llm-speech"
+        ]
+      },
+      "vendor": "microsoft"
+    },
     "openrouter/microsoft/mai-image-2.5": {
       "curated": false,
       "sources": {
