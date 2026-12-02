@@ -3,8 +3,40 @@
 from __future__ import annotations
 
 import json
+import re
+from pathlib import Path
 
 from ai_pricelog import health
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+AUTOPR_WF = REPO_ROOT / ".github" / "workflows" / "autopr.yml"
+# the runner prefix `gh run view --log` puts before every line of a run's log
+GH_LOG_PREFIX = "run\tend a dispatch that overlapped another run\t2026-12-01T00:00:00.0000000Z "
+
+
+def _dedupe_step(text: str) -> str:
+    """the dedupe step's lines, up to the next step or job."""
+    step = re.search(
+        r"^      - name: end a dispatch that overlapped another run\n"
+        r"(?P<body>.*?)(?=^      - |^  \S|\Z)",
+        text,
+        re.M | re.S,
+    )
+    assert step is not None, "autopr lost its dedupe step"
+    return step.group("body")
+
+
+def _hold_marker_echoes(body: str) -> list[str]:
+    """the WARNING-form lines the dedupe step's shell echoes."""
+    return re.findall(r'^ +echo "(WARNING:[^"]*)"', body, re.M)
+
+
+def _deduped_marker_line() -> str:
+    """the dedupe step's hold marker as the workflow prints it, read from the
+    workflow's own echo line so the text is not copied into this test."""
+    markers = _hold_marker_echoes(_dedupe_step(AUTOPR_WF.read_text(encoding="utf-8")))
+    assert len(markers) == 1, f"the dedupe step prints {markers}, not one hold marker"
+    return markers[0]
 
 
 def test_parse_log_hard_failures():
@@ -185,6 +217,23 @@ def test_hold_reason_detects_the_seed_skip():
 
 def test_hold_reason_none_when_providers_ran():
     assert health.hold_reason(["INFO:ai_pricelog.pipeline:opened pr for deepseek: url"]) is None
+
+
+def test_hold_marker_scan_has_a_positive_and_a_negative_control():
+    # the scan that derives the marker from the workflow must flag a WARNING
+    # echo and leave a notice echo alone, so a scan matching nothing can never
+    # keep the derivation green
+    step = '          echo "WARNING:ai_pricelog.autopr:deduped run: x"\n'
+    assert _hold_marker_echoes(step) == ["WARNING:ai_pricelog.autopr:deduped run: x"]
+    assert _hold_marker_echoes(step.replace("WARNING:", "::notice::")) == []
+
+
+def test_hold_reason_detects_the_deduped_skip():
+    # a deduped run's log holds the dedupe step's hold marker, in the runtime's
+    # LEVEL:logger: form and behind the runner prefix `gh run view --log`
+    # prints; the test takes the text from the workflow's own echo line and the
+    # module's constant at once, so the two files cannot drift
+    assert health.hold_reason([GH_LOG_PREFIX + _deduped_marker_line()]) == health.HOLD_DEDUPED
 
 
 def test_previous_run_skips_a_held_run(monkeypatch):
@@ -496,6 +545,55 @@ def test_main_hard_held_hard_opens_issue_on_third_run(monkeypatch, tmp_path):
         "2": [
             f"WARNING:ai_pricelog.pipeline:{health.HOLD_PENDING_SCAN}: pending branch fetch failed"
         ],
+        "3": ["ERROR:ai_pricelog.pipeline:detector for deepseek failed"],
+    }
+
+    class _FakeProc:
+        def __init__(self, lines):
+            self.stdout = iter(lines)
+
+    monkeypatch.setattr(health, "_gh", gh)
+    monkeypatch.setattr(
+        health.subprocess,
+        "Popen",
+        lambda cmd, **kwargs: _FakeProc(logs[cmd[3]]),
+    )
+    monkeypatch.setenv("GITHUB_REPOSITORY", "uwuclxdy/ai-pricelog")
+    monkeypatch.setenv("GITHUB_RUN_ID", "1")
+    assert health.main([str(log_path)]) == 0
+    created = [c for c in calls if c[:2] == ["issue", "create"]]
+    assert len(created) == 1
+    assert created[0][3] == "provider broken: deepseek"
+
+
+def test_main_hard_deduped_hard_opens_issue_on_third_run(monkeypatch, tmp_path):
+    # a deduped run is no provider evidence either: hard, deduped, hard on one
+    # provider must open its issue on the third run, exactly as with a held
+    # middle run, so previous_run skips the deduped run's log
+    log_path = tmp_path / "run.log"
+    log_path.write_text(
+        "ERROR:ai_pricelog.pipeline:detector for deepseek failed\n", encoding="utf-8"
+    )
+    calls: list[list[str]] = []
+
+    def gh(args: list[str]) -> str:
+        calls.append(args)
+        if args[0] == "api":
+            return json.dumps(
+                {
+                    "workflow_runs": [
+                        {"id": 1, "status": "completed"},
+                        {"id": 2, "status": "completed"},
+                        {"id": 3, "status": "completed"},
+                    ]
+                }
+            )
+        if args[:2] == ["issue", "list"]:
+            return "[]"
+        return ""
+
+    logs = {
+        "2": [GH_LOG_PREFIX + _deduped_marker_line()],
         "3": ["ERROR:ai_pricelog.pipeline:detector for deepseek failed"],
     }
 

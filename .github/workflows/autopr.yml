@@ -32,18 +32,25 @@ on:
         type: boolean
         default: false
 
+# actions: read lets the dedupe step list this workflow's runs when GH_TOKEN
+# falls back to the GITHUB_TOKEN
 permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: read
 
-# a duplicate dispatch is priced as a no-op (the pending scan finds every
-# model covered), which only holds when it never overlaps the run it
-# duplicates: concurrent runs race the scan and both open PRs for the same
-# models (observed 2026-09-22: a late fallback mark fired 14s before the box
-# timer; the pair opened duplicate PRs and one merge step died on the
-# other's unfetched branch ref). the group serializes them; the queued run
-# then opens nothing and stays green
+# overlapping dispatches (the box timer and a late fallback mark firing around
+# the same hour, or a dispatch by hand mid-run) must do one run's work. the
+# group serializes the runs: concurrent runs race the pending scan and both
+# open PRs for the same models, so a second dispatch waits for the live run,
+# its smoke job included, to end. its `end a dispatch that overlapped another
+# run` step then ends it green when another autopr run was created before it
+# and had not completed at its creation, and every later step of the job reads
+# that step's work output. the run job checks out the base branch's tip at job
+# start, never the dispatch sha, so a run that does work plans against the
+# rows earlier runs merged: the pending scan reads open PRs only, and a tree
+# from before those merges would re-plan their rows
 concurrency:
   group: autopr
   cancel-in-progress: false
@@ -62,16 +69,48 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: mommy
           fetch-depth: 0
+
+      - name: end a dispatch that overlapped another run
+        id: dedupe
+        # a failed read reds the run and writes no work output, so the work
+        # neither runs twice nor skips silently
+        run: |
+          runs=$(gh run list --workflow autopr --limit 20 --json databaseId,status,createdAt,updatedAt)
+          verdict=$(bash .github/autopr-dedupe.sh "$GITHUB_RUN_ID" <<< "$runs")
+          case "$verdict" in
+            run)
+              echo "no earlier autopr run was in flight when this run was dispatched"
+              echo "work=true" >> "$GITHUB_OUTPUT"
+              ;;
+            "skip "*)
+              echo "::notice::autopr run ${verdict#skip } was in flight when this run was dispatched; ending green without work"
+              # provider health reads this line as a hold marker: a deduped run
+              # is no provider evidence (src/ai_pricelog/health.py)
+              echo "WARNING:ai_pricelog.autopr:deduped run: another autopr run was in flight when this run was dispatched" >&2
+              echo "work=false" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "::error::unexpected dedupe verdict: $verdict"
+              exit 1
+              ;;
+          esac
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
+
       - uses: astral-sh/setup-uv@v6
+        if: steps.dedupe.outputs.work == 'true'
         with:
           python-version: "3.12"
           enable-cache: true
 
       - name: uv sync
+        if: steps.dedupe.outputs.work == 'true'
         run: uv sync --frozen
 
       - name: run watchdog
+        if: steps.dedupe.outputs.work == 'true'
         run: set -o pipefail; uv run ai-pricelog 2>&1 | tee /tmp/run.log
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
@@ -83,7 +122,7 @@ jobs:
         # the prompt pastes in; the cat makes it visible in the run log. the
         # queue is decoupled from this run's own output, so it lists even
         # when the watchdog step failed
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.dedupe.outputs.work == 'true' }}
         timeout-minutes: 10
         run: |
           uv run ai-pricelog-merge-verified --awaiting-review 10 > /tmp/review-queue.txt
@@ -93,7 +132,7 @@ jobs:
 
       - name: claude review pass
         continue-on-error: true
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.dedupe.outputs.work == 'true' }}
         # the pass itself gets 50 min: a pass that finished its work but hung
         # (observed 2026-09-09: merged everything by min 45, then sat idle
         # until the job cap cancelled it) must die early enough that the
@@ -184,7 +223,7 @@ jobs:
         # moved mid-run reds by name instead of rejecting at the push
         # (observed 2026-09-18). -f discards the pass's leftover edits,
         # which are already pushed
-        if: always()
+        if: always() && steps.dedupe.outputs.work == 'true'
         timeout-minutes: 10
         run: |
           git fetch origin
@@ -208,7 +247,7 @@ jobs:
         # orphan a merge. a killed pass never writes /tmp/pass.rc, which
         # reads as dead here and in the health step. due only when the
         # queue was non-empty
-        if: always()
+        if: always() && steps.dedupe.outputs.work == 'true'
         run: |
           [ -s /tmp/review-queue.txt ] || exit 0
           if [ ! -f /tmp/pass.rc ] || [ "$(cat /tmp/pass.rc)" != "0" ]; then
@@ -217,7 +256,7 @@ jobs:
           fi
 
       - name: provider health check
-        if: always()
+        if: always() && steps.dedupe.outputs.work == 'true'
         run: |
           args=(/tmp/run.log)
           if [ -s /tmp/review-queue.txt ]; then

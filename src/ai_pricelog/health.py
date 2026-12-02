@@ -22,9 +22,9 @@ issue (its hold still logs a `::warning::`). the pass state flags sync the
 awaiting review, closed on a later clean pass. the merge state flags
 sync the `merge step failed` ping the same way: opened when the merge
 step failed, closed by a later run whose merge step finishes clean. the
-merge step runs every run, so a transient failure's ping closes on a
-later clean run, while a deterministic refusal reds every later run
-until it is resolved; the ping is what ends that silence.
+merge step runs on every run that does work, so a transient failure's ping
+closes on a later clean run, while a deterministic refusal reds every later
+run that does work until it is resolved; the ping is what ends that silence.
 """
 
 from __future__ import annotations
@@ -57,11 +57,12 @@ CHECKED_PROVIDERS = "providers checked:"
 # return None for every id, so a provider blinded that way logs no other hard line
 PRICED_NONE = "priced none of the tried ids for"
 
-# the lines a run that ran no provider logs; the pipeline writes them through
-# these constants and this module parses them, so a held run's warning names
-# the reason (the DETECT_SKIP precedent)
+# the lines a run that ran no provider logs; the pipeline writes the first two
+# and the autopr workflow's dedupe step the third, and this module parses all
+# three, so a held run's warning names the reason (the DETECT_SKIP precedent)
 HOLD_PENDING_SCAN = "pending scan failed; opening no pr this run"
 HOLD_SEED_PR = "store empty at load and the seed pr is still open; skipping the run"
+HOLD_DEDUPED = "deduped run: another autopr run was in flight when this run was dispatched"
 
 # (pattern, class, fixed provider key or None when the pattern carries the key)
 _RULES: tuple[tuple[re.Pattern[str], str, str | None], ...] = (
@@ -121,10 +122,11 @@ def parse_log(lines: Iterable[str]) -> dict[str, dict[str, list[str]]]:
 def hold_reason(lines: Iterable[str]) -> str | None:
     """The reason this run's log shows no provider ran, or None when one did.
 
-    A held run (the pending hold or the empty-store seed skip) is not provider
-    evidence, so its `::warning::` names the reason instead of the issue list.
-    The reason is the full log message: the pending hold's cause rides it, and
-    the seed skip's message is exactly `HOLD_SEED_PR`.
+    A held run (the pending hold, the empty-store seed skip or the dedupe
+    skip) is not provider evidence, so previous_run skips it, and a run whose
+    own log holds one prints the reason instead of the issue list. The reason
+    is the full log message: the pending hold's cause rides it, and the seed
+    skip's message is exactly `HOLD_SEED_PR`.
     """
     for line in lines:
         message = _message(line)
@@ -133,6 +135,8 @@ def hold_reason(lines: Iterable[str]) -> str | None:
         if message.startswith(HOLD_PENDING_SCAN):
             return message
         if message.startswith(HOLD_SEED_PR):
+            return message
+        if message.startswith(HOLD_DEDUPED):
             return message
     return None
 
@@ -246,7 +250,8 @@ def weekly_smoke(repo: str) -> str | None:
 
 def previous_run(repo: str, current_run_id: str) -> tuple[str, Iterable[str]] | None:
     """the previous completed autopr run whose log is provider evidence
-    (a held run is skipped), as (id, log lines), or None."""
+    (a held, seed-skipped or deduped run is skipped), as (id, log lines),
+    or None."""
     raw = _gh(["api", f"repos/{repo}/actions/workflows/autopr.yml/runs?per_page=10"])
     try:
         runs = json.loads(raw)["workflow_runs"]
