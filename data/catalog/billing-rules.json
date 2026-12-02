@@ -489,6 +489,16 @@
       "citation": [
         "https://docs.digitalocean.com/release-notes/"
       ]
+    },
+    {
+      "id": "google-gemini-4-argon-deprecation-2026-12-15",
+      "provider": "google",
+      "effective": "2026-12-15",
+      "timezone": "UTC",
+      "statement": "the changelog's December 1, 2026 entry deprecates Gemini 4 Argon (gemini-4-argon): effective December 15, 2026 it is no longer available to select in Google AI Studio and all API requests to gemini-4-argon automatically route to Gemini 4 Carbon (gemini-4-carbon) at Gemini 4 Carbon rates, so the stored gemini-4-argon row's rates stop applying from that instant. Standard, Batch, Flex and Priority rates match ($4.00 per 1M input tokens and $20.00 per 1M output tokens on Standard), so no rate change lands; the page names no timezone, so UTC is the recorded frame",
+      "citation": [
+        "https://ai.google.dev/gemini-api/docs/changelog?hl=en"
+      ]
     }
   ]
 }
