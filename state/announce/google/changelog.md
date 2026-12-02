@@ -1,4 +1,17 @@
 > ## AI Agent Context > - Full documentation index: https://aistudio.google.com/llms.txt > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md # Release notes This page documents updates to the Gemini API.
+## December 2, 2026 {% id="12-02-2026" %} * **Gemini 4 Live (`gemini-4-live`)**: Released [Gemini 4 Live](/docs/models/gemini-4-live) (`gemini-4-live`) on the [Gemini Live API](/docs/live-api).
+It unifies fast default dialogue and deeper background reasoning on one endpoint.
+Omit `thinking_level` (or set `MINIMAL`) for over 3x faster Time to First Audio than Gemini 3.8 Live.
+Set `thinking_level` to `LOW`, `MEDIUM`, or `HIGH` for multi-step reasoning and asynchronous tool use.
+New capabilities include the extended voice library (over 2,000 preset voices), custom [voice replication](/docs/voice-replication) for Tier 3 projects (designed voices are not supported), [Proactive Video](/docs/live-api/capabilities#proactive-video), mid-session instruction and tool updates via [`send_context_update`](/docs/live-api/session-management#context-updates), and upgraded telephony VAD.
+Token [pricing](/docs/pricing#gemini-4-live) matches Gemini 3.8 Live, with higher paid-tier [rate limits](/docs/rate-limits#gemini-4-live).
+See [Live API capabilities](/docs/live-api/capabilities) and [Thinking in the Live API](/docs/live-api/thinking).
+* **Gemini 4 Live Translate (`gemini-4-live-translate`)**: Released [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate) (`gemini-4-live-translate`) on the [Gemini Live API](/docs/live-api) for real-time speech-to-speech translation across more than 70 languages (4,900+ language pairs).
+Initial wait time drops roughly in half compared to Gemini 3.5 Live Translate, starting in under two seconds.
+This release improves accuracy and everyday phrasing across complex language pairs, improves speaker echo handling, and adds optional support for the extended voice library (over 2,000 preset voices) via `speechConfig` while keeping instant voice replication (speaker voice matching) as the default.
+Voices created via the Voices API are not supported.
+Token [pricing](/docs/pricing#gemini-4-live-translate) matches Gemini 3.5 Live Translate, with higher Tier 2 and Tier 3 [rate limits](/docs/rate-limits#gemini-4-live-translate).
+See the [Live translation guide](/docs/live-api/live-translate).
 ## December 1, 2026 {% id="12-01-2026" %} * **Gemini 2.5 Pro deprecation and automatic routing**: [`gemini-2.5-pro`](/docs/models/gemini-2.5-pro) is [deprecated](/docs/deprecations#gemini-2.5-pro-models).
 Effective December 1, 2026, API requests to `gemini-2.5-pro` automatically route to [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash) at [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash).
 Update your model string to `gemini-3.8-flash` and review the [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash) for breaking API changes.

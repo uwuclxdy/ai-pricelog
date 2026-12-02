@@ -3831,6 +3831,24 @@
       },
       "vendor": "google"
     },
+    "google/gemini-4-live": {
+      "curated": false,
+      "sources": {
+        "google": [
+          "gemini-4-live"
+        ]
+      },
+      "vendor": "google"
+    },
+    "google/gemini-4-live-translate": {
+      "curated": false,
+      "sources": {
+        "google": [
+          "gemini-4-live-translate"
+        ]
+      },
+      "vendor": "google"
+    },
     "google/gemini-4-neon": {
       "curated": false,
       "sources": {

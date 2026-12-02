@@ -124,8 +124,8 @@
   "google": {
     "https://ai.google.dev/gemini-api/docs/changelog?hl=en": {
       "file": "state/announce/google/changelog.md",
-      "sha256": "5f7fbea3d8efbbaabeae1b385da0a03bd071404e64710676c29dca12ba109618",
-      "fetched": "2026-12-01T23:00:16Z"
+      "sha256": "1a93059994c7e9c47204c29e2a9402cd0ed3a7889a3cc1e28278717fdfbfb1a2",
+      "fetched": "2026-12-02T18:00:21Z"
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",
