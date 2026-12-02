@@ -2,6 +2,9 @@
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **OpenAI shuts down three GPT-5 models on December 11, 2026** OpenAI shuts down `gpt-5`, `gpt-5-mini`, and `gpt-5-nano` on December 11, 2026.
+See [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations).
+If you call one of these model IDs on the Agent API or the Orchestrator API, change to a different model before that date: * `openai/gpt-5` * `openai/gpt-5-mini` * `openai/gpt-5-nano` For current models, see [Agent API Models](https://docs.perplexity.ai/docs/agent-api/models.md) and [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
 **December 2026** **Agent API: Code Mode** The Agent API now has Code Mode.
 The model writes a JavaScript program that calls your built-in tools, MCP tools, and custom functions, and Perplexity runs the program.
 One program can make many tool calls in parallel and send only the necessary data to the model.
@@ -330,6 +333,9 @@ See the [Agent API Models reference](https://docs.perplexity.ai/docs/agent-api/m
 The models remain available until then.
 After the cutoff, the retired IDs will no longer be accepted or returned by model-list endpoints.
 For new integrations, choose a current OpenAI model in the [Agent API Models reference](https://docs.perplexity.ai/docs/agent-api/models.md).
+**Correction:** This retirement did not occur.
+As of December 2, 2026, the seven model IDs are still available on the Agent API and the Orchestrator API.
+For `openai/gpt-5` and `openai/gpt-5-mini`, see the December 2026 entry about the OpenAI shutdown on December 11, 2026.
 **September 2026** **Fast preset uses Fast Search** The Agent API `fast` preset now uses Fast Search (`search_type: "fast"`).
 `web_search` drops from \$2.50 to \$1.00 per 1,000 invocations, and search is about 800 ms faster.
 See [Agent API Web Search](https://docs.perplexity.ai/docs/agent-api/tools/web-search.md#search-type).
