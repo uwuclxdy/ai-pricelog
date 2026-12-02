@@ -12225,6 +12225,15 @@
       },
       "vendor": "z-ai"
     },
+    "openrouter/z-ai/glm-5.4": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "z-ai/glm-5.4"
+        ]
+      },
+      "vendor": "z-ai"
+    },
     "perplexity/llama-3.1-sonar-huge-128k-online": {
       "curated": false,
       "sources": {
