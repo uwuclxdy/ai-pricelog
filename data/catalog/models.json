@@ -10713,6 +10713,24 @@
       },
       "vendor": "qwen"
     },
+    "openrouter/qwen/qwen-audio-3.1-tts-flash": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "qwen/qwen-audio-3.1-tts-flash"
+        ]
+      },
+      "vendor": "qwen"
+    },
+    "openrouter/qwen/qwen-audio-3.1-tts-plus": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "qwen/qwen-audio-3.1-tts-plus"
+        ]
+      },
+      "vendor": "qwen"
+    },
     "openrouter/qwen/qwen-image-2.1-pro": {
       "curated": false,
       "sources": {

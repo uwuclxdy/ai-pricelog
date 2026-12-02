@@ -1,4 +1,6 @@
-Mistral Blog Latest news and updates from Mistral https://mistral.ai/ Voxtral Transcribe 3: Under the hood.
+Mistral Blog Latest news and updates from Mistral https://mistral.ai/ Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding https://mistral.ai/news/keyrings-textorca-watermark/ https://mistral.ai/news/keyrings-textorca-watermark/ Content authenticity and detection tools for generative AI transparency https://mistral.ai/news/content-authenticity/ https://mistral.ai/news/content-authenticity/ GLM-5.4 is now available on Mistral Cloud, on day zero.
+https://mistral.ai/news/glm-5-4/ https://mistral.ai/news/glm-5-4/ Mistral Cloud now offers GLM-5.4 featuring advanced reasoning, image input support, and a 1M-token context window.
+Voxtral Transcribe 3: Under the hood.
 https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/ https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/ Voxtral Transcribe 3 achieves state-of-the-art transcription and diarization with support for more than 50 languages.
 It provides fast, accurate and realtime transcriptions to a global audience.
 Introducing Mistral Multimodal Embed https://mistral.ai/news/mistral-multimodal-embed/ https://mistral.ai/news/mistral-multimodal-embed/ Clipstral is Mistral's 1.2B open-weight multimodal embedding model unifying images, videos and multilingual text, with fast, flexible deployment.
