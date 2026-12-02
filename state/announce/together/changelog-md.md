@@ -5,6 +5,9 @@ See [Vision fine-tuning](https://docs.together.ai/docs/fine-tuning/vision.md) fo
 A removed A/B variant's percent goes to the control.
 The CLI deletes the test when the deployment is its control or the test would have fewer than two members left, and deletes a shadow experiment when no targets are left.
 See [Remove a variant](https://docs.together.ai/docs/dedicated-endpoints/ab-tests.md#remove-a-variant) for details.
+## Model deprecations The following models have been deprecated and are no longer available on serverless: * `canopylabs/orpheus-3b-0.1-ft`.
+Use `hexgrad/Kokoro-82M` or `Qwen/Qwen3-TTS-12Hz-1.7B` instead.
+See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration options.
 **November 25, 2026** ## Together Python SDK and CLI 3.5.0 **What's new:** * **Placement flags for A/B tests and shadows:** [`tg endpoints ab` and `tg endpoints shadow`](https://docs.together.ai/reference/cli/endpoints) accept the same placement flags as `tg endpoints deploy`.
 Pass `--placement` with a placement profile ID, or set inline placement with `--placement.regions` and `--placement.constraint`.
 You can't combine `--placement` with the inline `--placement.*` flags.
