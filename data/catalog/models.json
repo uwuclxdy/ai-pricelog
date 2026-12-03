@@ -8607,6 +8607,15 @@
       },
       "vendor": "microsoft"
     },
+    "openrouter/microsoft/mai-transcribe-2.5": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "microsoft/mai-transcribe-2.5"
+        ]
+      },
+      "vendor": "microsoft"
+    },
     "openrouter/microsoft/mai-voice-2": {
       "curated": false,
       "sources": {
