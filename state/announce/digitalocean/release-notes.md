@@ -13,7 +13,10 @@ Beginning 15 October 2026 for accounts that have never created a PostgreSQL or M
 On 15 October 2026, Advanced Edition adds Basic - Shared CPU plans with 8 GiB to 64 GiB of RAM.
 Existing clusters are not affected.
 Learn more on PostgreSQL and MySQL Plan Changes Beginning 15 October 2026 .
-December 2026 2 December Fedora 43 has reached end of life.
+December 2026 3 December v5 Droplet configurations are now available in the nyc2 and sfo3 datacenters.
+DigitalOcean Kubernetes (DOKS) also supports v5 worker nodes in these datacenters.
+For all regions that support v5 configurations, see Droplet availability and DOKS availability .
+2 December Fedora 43 has reached end of life.
 Per our image deprecation policy , this image is available exclusively via the API for the next 30 days before we remove it from our platform.
 1 December DigitalOcean Secrets Manager is now generally available.
 Secrets Manager stores passwords, API keys, access tokens, and other credentials as named secrets in a DigitalOcean region, and you can manage them in the DigitalOcean Control Panel, with doctl, or through the API.

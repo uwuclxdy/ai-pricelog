@@ -6678,6 +6678,15 @@
       },
       "vendor": "baseten"
     },
+    "openrouter/black-forest-labs/flux-3-1-image": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "black-forest-labs/flux-3-1-image"
+        ]
+      },
+      "vendor": "black-forest-labs"
+    },
     "openrouter/black-forest-labs/flux-3-image": {
       "curated": false,
       "sources": {
