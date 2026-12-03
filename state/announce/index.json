@@ -84,8 +84,8 @@
   "perplexity": {
     "https://docs.perplexity.ai/docs/resources/changelog.md": {
       "file": "state/announce/perplexity/changelog-md.md",
-      "sha256": "76066ec87c175b5013d6f2e7d5c836012686c950bf8733aacc3db79a226ea278",
-      "fetched": "2026-12-02T21:00:21Z"
+      "sha256": "d40aa327b579c6f9392e018cb18d6f4ea4f9402c0582ee24c052f7e4ae65d70b",
+      "fetched": "2026-12-03T00:00:28Z"
     }
   },
   "together": {
@@ -150,8 +150,8 @@
   "databricks": {
     "https://docs.databricks.com/aws/en/release-notes/": {
       "file": "state/announce/databricks/release-notes.md",
-      "sha256": "c746bc3acfe9ec29bb76322e9c1441127e2a704f8fbf2318ac7b95d17f07d0d6",
-      "fetched": "2026-12-02T19:00:24Z"
+      "sha256": "120eac59c7c4718bdf3a73867aaa1ad095634d549125a16282145881df30d272",
+      "fetched": "2026-12-03T00:00:28Z"
     }
   }
 }
