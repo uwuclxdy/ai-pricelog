@@ -8787,6 +8787,15 @@
       },
       "vendor": "minimax"
     },
+    "openrouter/minimax/minimax-m4": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "minimax/minimax-m4"
+        ]
+      },
+      "vendor": "minimax"
+    },
     "openrouter/minimax/speech-2.8-hd": {
       "curated": false,
       "sources": {

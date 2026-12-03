@@ -53,13 +53,13 @@
   "minimax": {
     "https://platform.minimax.io/docs/release-notes/models": {
       "file": "state/announce/minimax/models.md",
-      "sha256": "06a90552caa705cbf8d7423953a15699a576eaee6b9fb754ddf0321bfaaa1fe9",
-      "fetched": "2026-12-03T15:00:27Z"
+      "sha256": "ed40a3ef2e41a4ef5f957579e6b74c7fb995c71de8c72f38cf3d31ad5f9d0913",
+      "fetched": "2026-12-03T16:00:28Z"
     },
     "https://www.minimax.io/blog": {
       "file": "state/announce/minimax/blog.md",
-      "sha256": "fd0dee0755c9c4f7f243710c02b7f39139413fc24c114e077171a03b5bae4a0b",
-      "fetched": "2026-12-03T13:00:22Z"
+      "sha256": "cba7d02bfa3fce3a7d75085bd8b4f521cb3ac5dac6920a7a5633baacaee6f384",
+      "fetched": "2026-12-03T16:00:28Z"
     }
   },
   "xai": {
@@ -91,8 +91,8 @@
   "together": {
     "https://docs.together.ai/docs/changelog.md": {
       "file": "state/announce/together/changelog-md.md",
-      "sha256": "bff4bf610a779e55c8da2698ce9b61f1f69730ea3590a9bf6d683d3167982546",
-      "fetched": "2026-12-02T19:00:24Z"
+      "sha256": "9d65aa5068cc681c53085d2768364f80e8eabdaa61ade97c428208932dda0701",
+      "fetched": "2026-12-03T16:00:28Z"
     },
     "https://www.together.ai/blog/rss.xml": {
       "file": "state/announce/together/rss-xml.md",
