@@ -58,8 +58,8 @@
     },
     "https://www.minimax.io/blog": {
       "file": "state/announce/minimax/blog.md",
-      "sha256": "cba7d02bfa3fce3a7d75085bd8b4f521cb3ac5dac6920a7a5633baacaee6f384",
-      "fetched": "2026-12-03T16:00:28Z"
+      "sha256": "8fe1387fbc654312fa27b5ec7ace35c81c3ebaf11e44ae26990c721bddfe7a60",
+      "fetched": "2026-12-03T17:00:24Z"
     }
   },
   "xai": {
@@ -129,8 +129,8 @@
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",
-      "sha256": "0d2ea2aa4624cfd12bcb9a2912df6dca61e8e521e7b0c86c515dfe17da1d5516",
-      "fetched": "2026-12-02T19:00:24Z"
+      "sha256": "a00e13f13cc358baba076d5f6ef1206566c0ba4d0d9472320ff6e3148e6cba58",
+      "fetched": "2026-12-03T17:00:24Z"
     }
   },
   "cloudflare": {
