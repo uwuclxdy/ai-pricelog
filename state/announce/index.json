@@ -46,8 +46,8 @@
     },
     "https://platform.kimi.ai/docs/llms.txt": {
       "file": "state/announce/moonshot/llms-txt.md",
-      "sha256": "e105ee295725b749c9e9afc39ca8c1365babe8774c06a5c02719ae882d1f0d54",
-      "fetched": "2026-11-30T17:00:20Z"
+      "sha256": "459fedcbbe13e9b38610d27af7eb8d50c2db892fa632d1a7296a833711cae5e8",
+      "fetched": "2026-12-03T08:00:23Z"
     }
   },
   "minimax": {
