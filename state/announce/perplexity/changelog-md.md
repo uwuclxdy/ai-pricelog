@@ -2,6 +2,17 @@
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **AI Content Marking & Detection documentation** Perplexity has published [AI Content Marking & Detection](https://www.perplexity.ai/hub/legal/ai-content-marking-detection) on the Legal Hub, explaining how AI-generated outputs are marked under Article 50 of the EU AI Act and how to check content using provider and Perplexity detection tools.
+Marking support varies by model.
+On the Orchestrator API, `amazon/ergo-1.0` does not currently support watermarking.
+See [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md), [Agent API Models](https://docs.perplexity.ai/docs/agent-api/models.md), and [Privacy & Security](https://docs.perplexity.ai/docs/resources/privacy-security.md).
+**December 2026** **xhigh and ultra now use Code Mode** The `xhigh` effort level now selects `xhigh@2026-12-01.0`, and the `ultra` effort level now selects `ultra@2026-12-01.0`.
+These versions turn on [Code Mode](https://docs.perplexity.ai/docs/agent-api/tools/code-mode.md), and the response can have `program` and `program_output` items.
+It is not necessary to add `programmatic_tool_calling` to your request.
+For `xhigh`, the model calls `web_search`, `finance_search`, and `sandbox` only from programs.
+The model, high reasoning effort, the 300-step limit, and context compaction settings are unchanged.
+Pin `xhigh@2026-11-18.0` to keep direct tool calls.
+See [Effort](https://docs.perplexity.ai/docs/agent-api/effort.md#pinning-an-effort-level-version).
 **December 2026** **OpenAI shuts down three GPT-5 models on December 11, 2026** OpenAI shuts down `gpt-5`, `gpt-5-mini`, and `gpt-5-nano` on December 11, 2026.
 See [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations).
 If you call one of these model IDs on the Agent API or the Orchestrator API, change to a different model before that date: * `openai/gpt-5` * `openai/gpt-5-mini` * `openai/gpt-5-nano` For current models, see [Agent API Models](https://docs.perplexity.ai/docs/agent-api/models.md) and [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
@@ -10,12 +21,12 @@ The model writes a JavaScript program that calls your built-in tools, MCP tools,
 One program can make many tool calls in parallel and send only the necessary data to the model.
 To turn on Code Mode, add `{"type": "programmatic_tool_calling"}` to `tools`.
 Then, for each tool that programs can call, put `programmatic` in `allowed_callers`.
-For each program that stops, the response has a `program` item and a `program_output` item.
+For each program that stops or runs for more than 10 seconds, the response has a `program` item and a `program_output` item.
 See [Code Mode](https://docs.perplexity.ai/docs/agent-api/tools/code-mode.md).
 **December 2026** **Amazon Ergo 1.0 on the Orchestrator API** The Orchestrator API now supports `amazon/ergo-1.0`.
 The model has a 1,000,000-token context window and returns up to 131,072 output tokens.
 It is available at every usage tier.
-It is not available to organizations with zero data retention enabled.
+It is not available to organizations with zero data retention enabled, and it does not currently support AI content watermarking (see [AI Content Marking & Detection](https://www.perplexity.ai/hub/legal/ai-content-marking-detection)).
 | Model | Input (\$/1M) | Cached input (\$/1M) | Output (\$/1M) | | - | - | - | - | | `amazon/ergo-1.0` | 1.00 | 0.03 | 3.00 | See [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
 **December 2026** **Pricing for GPT-5.6 Sol, Gemini 4 Argon, and Gemini 4 Carbon** | Model | API | Input (\$/1M) | Cached input (\$/1M) | Output (\$/1M) | | - | - | - | - | - | | `openai/gpt-5.6-sol` | Agent API, Orchestrator API | 5.00 | 0.50 | 30.00 | | `google/gemini-4-argon` | Agent API | 4.00 | 0.20 | 20.00 | | `google/gemini-4-carbon` | Agent API | 4.00 | 0.20 | 20.00 | The `openai/gpt-5.6-sol` rates apply to inputs up to 272k tokens.
 For all rates, see [Agent API Models](https://docs.perplexity.ai/docs/agent-api/models.md) and [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
