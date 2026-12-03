@@ -53,8 +53,8 @@
   "minimax": {
     "https://platform.minimax.io/docs/release-notes/models": {
       "file": "state/announce/minimax/models.md",
-      "sha256": "90ed25966ddb14dd94f55f5c945e5993effeced09f006cbc6cc152d2e05ca557",
-      "fetched": "2026-11-30T17:00:20Z"
+      "sha256": "06a90552caa705cbf8d7423953a15699a576eaee6b9fb754ddf0321bfaaa1fe9",
+      "fetched": "2026-12-03T15:00:27Z"
     },
     "https://www.minimax.io/blog": {
       "file": "state/announce/minimax/blog.md",
@@ -72,13 +72,13 @@
   "mistral": {
     "https://docs.mistral.ai/resources/changelogs": {
       "file": "state/announce/mistral/changelogs.md",
-      "sha256": "6e82879cca9d02c5111df6096b29f0dab51e1d6362045b724717f1b1c533e2a6",
-      "fetched": "2026-12-02T17:00:19Z"
+      "sha256": "fde93e3765100d7843346054da24902394fa401b2cefc26a06c41345f0913154",
+      "fetched": "2026-12-03T15:00:27Z"
     },
     "https://mistral.ai/news/rss": {
       "file": "state/announce/mistral/rss.md",
-      "sha256": "9536eb4aa3e7cc4d95398d82885a6b7341406a9bdda4187290cf3a1262330853",
-      "fetched": "2026-12-02T17:00:19Z"
+      "sha256": "69ce45605d3bd63e9299c78438bf97670639846a387799ba0cfebf89b1247dfa",
+      "fetched": "2026-12-03T15:00:27Z"
     }
   },
   "perplexity": {

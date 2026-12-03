@@ -1737,6 +1737,7 @@
 {"schema":4,"source":"openrouter","model_id":"nvidia/nemotron-3.5-lightning","observed_at":"2026-11-28","rates":{"input":0.05,"output":0.2,"cache_read":0.01},"limits":{"context":1048576},"provenance":{"name":"Nemotron 3.5 Lightning"}}
 {"schema":4,"source":"openrouter","model_id":"nvidia/nemotron-3.5-lightning","observed_at":"2026-11-29","rates":{"input":0.07,"output":0.2,"cache_read":0.04},"limits":{"context":1048576},"provenance":{"name":"Nemotron 3.5 Lightning"}}
 {"schema":4,"source":"openrouter","model_id":"nvidia/nemotron-3.5-lightning","observed_at":"2026-12-02","rates":{"input":0.05,"output":0.16,"cache_read":0.01},"limits":{"context":1048576},"provenance":{"name":"Nemotron 3.5 Lightning"}}
+{"schema":4,"source":"openrouter","model_id":"nvidia/nemotron-3.5-lightning","observed_at":"2026-12-03","rates":{"input":0.06,"output":0.16,"cache_read":0.03},"limits":{"context":1048576},"provenance":{"name":"Nemotron 3.5 Lightning"}}
 {"schema":4,"source":"openrouter","model_id":"nvidia/nemotron-3.5-lightning:free","observed_at":"2026-08-26","rates":{"input":0.0,"output":0.0},"limits":{"context":1000000},"provenance":{"name":"Nemotron 3.5 Lightning (free)"}}
 {"schema":4,"source":"openrouter","model_id":"nvidia/nemotron-3.5-rerank-8b:free","observed_at":"2026-10-26","modality":"rerank","rates":{"input":0.0,"output":0.0},"limits":{"context":32768},"provenance":{"name":"Nemotron 3.5 Rerank 8B (free)"}}
 {"schema":4,"source":"openrouter","model_id":"nvidia/nemotron-3.5-super-vl","observed_at":"2026-10-15","rates":{"input":0.15,"output":0.5,"cache_read":0.02},"limits":{"context":1048576},"provenance":{"name":"Nemotron 3.5 Super VL"}}
@@ -2632,6 +2633,7 @@
 {"schema":4,"source":"openrouter","model_id":"sourceful/riverflow-v2.6-pro","observed_at":"2026-10-29","modality":"image","rates":{"input":0.0,"output":0.0,"image_output":31.137725},"limits":{"context":32768},"unmapped":{"image_token":"0.0000311377245508982"},"provenance":{"name":"Riverflow V2.6 Pro"}}
 {"schema":4,"source":"openrouter","model_id":"speechify/simba-3.5","observed_at":"2026-11-11","modality":"speech","rates":{"input":15.0,"output":0.0},"provenance":{"name":"Simba 3.5"}}
 {"schema":4,"source":"openrouter","model_id":"speechify/simba-3.5","observed_at":"2026-11-19","modality":"speech","rates":{"input":11.25,"output":0.0},"provenance":{"name":"Simba 3.5"}}
+{"schema":4,"source":"openrouter","model_id":"speechify/simba-3.5","observed_at":"2026-12-03","modality":"speech","rates":{"input":15.0,"output":0.0},"provenance":{"name":"Simba 3.5"}}
 {"schema":4,"source":"openrouter","model_id":"stealth/crouton-alpha","observed_at":"2026-11-03","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Crouton Alpha"}}
 {"schema":4,"source":"openrouter","model_id":"stealth/crouton-alpha","observed_at":"2026-11-10","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":1048576}}
 {"schema":4,"source":"openrouter","model_id":"stealth/ox-alpha","observed_at":"2026-08-20","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"url":"https://tech.yahoo.com/ai/articles/mystery-ai-model-ox-alpha-121212892.html"}}

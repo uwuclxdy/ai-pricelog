@@ -2,7 +2,8 @@ Models - MiniMax API Docs Documentation Index Fetch the complete documentation i
 Skip to main content The next-generation image model MiniMax H3 Image is now available!
 View docs → MiniMax API Docs home page Search...
 ⌘ K Contact Sales Console Console Search...
-Navigation Models Developer Guides API M Plan Pricing Release Notes Developer Program Models APIs On this page Back to top Nov.
+Navigation Models Developer Guides API M Plan Pricing Release Notes Developer Program Models APIs On this page Back to top Dec.
+3, 2026 Nov.
 10, 2026 Oct.
 19, 2026 Jul.
 31, 2026 Jul.
@@ -27,7 +28,9 @@ Navigation Models Developer Guides API M Plan Pricing Release Notes Developer Pr
 15, 2025 Feb.
 11, 2025 Jan.
 15, 2025 Models Copy page Copy page Stay updated on MiniMax’s latest model releases across language, video, image, audio, and music.
-Copy page Copy page Nov.
+Copy page Copy page Dec.
+3, 2026 MiniMax M4 New Open-Weight Flagship: Scaling Model Intelligence Under Compute Constraints.
+Learn More Nov.
 10, 2026 MiniMax H3 Image A leading open-weight image model.
 From ideas to new worlds.
 Learn More Oct.
@@ -36,7 +39,8 @@ Learn More Jul.
 31, 2026 MiniMax H3 A new-generation open general-purpose multimodal video model.
 It understands creative intent across multimodal context — text, image, video, and audio — and delivers more natural, coherent generation and expression.
 Learn More Jul.
-16, 2026 Music-3.0 Experience the New Music Generation Capabilities Learn More Jun.
+16, 2026 Music-3.0 Experience the New Music Generation Capabilities.
+Learn More Jun.
 1, 2026 MiniMax M3 Released MiniMax-M3, the latest M-series language model for agentic reasoning, tool use, coding, multimodal chat input, and long-context tasks.
 Learn More Apr.
 2026 Music-2.6 Cover Reborn.
@@ -45,11 +49,13 @@ Learn More Mar.
 18, 2026 MiniMax M2.7 Released MiniMax-M2.7 series (MiniMax-M2.7 / M2.7-highspeed).
 Beginning the journey of recursive self-improvement.
 Learn More Mar.
-2026 Music2.5+ Released Music2.5+, Instrumental Unlocked, break through style boundaries Learn More Feb.
+2026 Music2.5+ Released Music2.5+, Instrumental Unlocked, break through style boundaries.
+Learn More Feb.
 2026 MiniMax M2.5 Released MiniMax-M2.5 series models (MiniMax-M2.5 / M2.5-highspeed).
 Achieving or setting new SOTA benchmarks in programming, tool calling and search, office productivity and other scenarios.
 Learn More Jan.
-23, 2026 Speech-2.8 Natural Sound Tags, lifelike voice, pristine audio quality Learn More Jan.
+23, 2026 Speech-2.8 Natural Sound Tags, lifelike voice, pristine audio quality.
+Learn More Jan.
 16, 2026 Music-2.5 Released Music 2.5, Direct the Detail.
 Define the Real.
 Learn More Dec.
