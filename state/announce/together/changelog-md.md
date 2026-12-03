@@ -1,5 +1,7 @@
 > ## Documentation Index > Fetch the complete documentation index at: https://docs.together.ai/llms.txt > Use this file to discover all available pages before exploring further.
-# Changelog **December 2, 2026** ## Vision fine-tuning for Nemotron 3.5 Super VL You can now fine-tune `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B` on image and text data.
+# Changelog **December 2, 2026** ## New serverless models The following models are now available on [serverless](https://docs.together.ai/docs/serverless/models.md): * `stepfun-ai/Step-5`: 1,048,576 context length, NVFP4 quantization, text and image input, and function calling.
+Pricing: \$1.00 input / \$2.70 output / \$0.10 cached input (per 1M tokens).
+**December 2, 2026** ## Vision fine-tuning for Nemotron 3.5 Super VL You can now fine-tune `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B` on image and text data.
 See [Vision fine-tuning](https://docs.together.ai/docs/fine-tuning/vision.md) for details.
 **December 1, 2026** ## Together Python SDK and CLI 3.6.0 **What's new:** * **Leave an A/B test or shadow experiment without a rollout:** [`tg endpoints update`](https://docs.together.ai/reference/cli/endpoints#update) takes `--detach`, which removes a deployment from its A/B test or shadow experiment without starting a rollout.
 A removed A/B variant's percent goes to the control.
