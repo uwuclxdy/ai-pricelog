@@ -58,8 +58,8 @@
     },
     "https://www.minimax.io/blog": {
       "file": "state/announce/minimax/blog.md",
-      "sha256": "cae823f434ce539581ff73a61a2fab266eff3b8edfdbe70d6edf2c9465f4a817",
-      "fetched": "2026-11-30T17:00:20Z"
+      "sha256": "fd0dee0755c9c4f7f243710c02b7f39139413fc24c114e077171a03b5bae4a0b",
+      "fetched": "2026-12-03T13:00:22Z"
     }
   },
   "xai": {
