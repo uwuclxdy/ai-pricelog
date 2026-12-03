@@ -84,8 +84,8 @@
   "perplexity": {
     "https://docs.perplexity.ai/docs/resources/changelog.md": {
       "file": "state/announce/perplexity/changelog-md.md",
-      "sha256": "3ac8d8f0646787f351ff2a229dc2c81d6b884ba474e5c8cb20f7f018173e3367",
-      "fetched": "2026-12-03T18:00:24Z"
+      "sha256": "a061346ca6ba668804faf540bf5b5e134af18ee2f3c922713a162d66c6e79428",
+      "fetched": "2026-12-03T23:00:21Z"
     }
   },
   "together": {
@@ -129,8 +129,8 @@
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",
-      "sha256": "a00e13f13cc358baba076d5f6ef1206566c0ba4d0d9472320ff6e3148e6cba58",
-      "fetched": "2026-12-03T17:00:24Z"
+      "sha256": "fa9f304540671f8689f450181e79feb52a2c1c7e90c7c6e643a152b98bf02cf1",
+      "fetched": "2026-12-03T23:00:21Z"
     }
   },
   "cloudflare": {

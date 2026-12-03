@@ -11127,6 +11127,15 @@
       },
       "vendor": "radixark"
     },
+    "openrouter/recraft/recraft-v2": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "recraft/recraft-v2"
+        ]
+      },
+      "vendor": "recraft"
+    },
     "openrouter/recraft/recraft-v3": {
       "curated": false,
       "sources": {

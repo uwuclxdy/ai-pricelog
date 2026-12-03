@@ -2,6 +2,23 @@
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **high now uses Code Mode** The `high` effort level now selects `high@2026-12-01.0`.
+This version turns on [Code Mode](https://docs.perplexity.ai/docs/agent-api/tools/code-mode.md), and the response can have `program` and `program_output` items.
+It is not necessary to add `programmatic_tool_calling` to your request.
+* **Tools:** `high` now includes [`sandbox`](https://docs.perplexity.ai/docs/agent-api/tools/sandbox).
+By default, the model calls `web_search`, `fetch_url`, and `sandbox` only from programs.
+A run that starts a sandbox container is billed for container time.
+See [sandbox pricing](https://docs.perplexity.ai/docs/agent-api/tools/sandbox.md#pricing).
+* **Search and fetch options:** If your request does not list `web_search` or `fetch_url`, the `search_type`, `max_tokens`, `max_tokens_per_page`, and `max_urls` values of the earlier version do not apply.
+Each program sets the options for its own search and fetch calls.
+* **Tool calls:** The limit of 40 tool calls for each run is removed.
+The limit of 40 steps is unchanged.
+* **Time Machine:** A request that sets `snapshot_as_of` on `web_search` returns HTTP 400 when Code Mode is on.
+This applies to `high`, `xhigh`, and `ultra`.
+See [Time Machine](https://docs.perplexity.ai/docs/agent-api/tools/web-search.md#time-machine).
+* **Unchanged:** The model and medium reasoning effort.
+Pin `high@2026-11-11.0` to keep direct tool calls and the earlier limits.
+See [Effort](https://docs.perplexity.ai/docs/agent-api/effort.md#pinning-an-effort-level-version).
 **December 2026** **Gemini 4 Carbon on the Orchestrator API** `google/gemini-4-carbon` is now available on the Orchestrator API for organizations on usage tier 1 and higher.
 The rates are \$4.00 per million input tokens, \$20.00 per million output tokens, and \$0.20 per million cache-read tokens.
 The context window is 1,048,576 tokens, and the maximum output is 65,536 tokens.
