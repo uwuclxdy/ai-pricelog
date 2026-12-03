@@ -13450,6 +13450,15 @@
       },
       "vendor": null
     },
+    "together/step-5": {
+      "curated": false,
+      "sources": {
+        "together": [
+          "step-5"
+        ]
+      },
+      "vendor": "stepfun"
+    },
     "together/ternary-bonsai-27b": {
       "curated": false,
       "sources": {
