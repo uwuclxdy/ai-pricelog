@@ -2,6 +2,10 @@
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Gemini 4 Carbon on the Orchestrator API** `google/gemini-4-carbon` is now available on the Orchestrator API for organizations on usage tier 1 and higher.
+The rates are \$4.00 per million input tokens, \$20.00 per million output tokens, and \$0.20 per million cache-read tokens.
+The context window is 1,048,576 tokens, and the maximum output is 65,536 tokens.
+See [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
 **December 2026** **AI Content Marking & Detection documentation** Perplexity has published [AI Content Marking & Detection](https://www.perplexity.ai/hub/legal/ai-content-marking-detection) on the Legal Hub, explaining how AI-generated outputs are marked under Article 50 of the EU AI Act and how to check content using provider and Perplexity detection tools.
 Marking support varies by model.
 On the Orchestrator API, `amazon/ergo-1.0` does not currently support watermarking.

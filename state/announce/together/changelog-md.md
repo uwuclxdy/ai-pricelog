@@ -7,6 +7,10 @@ See [Vision fine-tuning](https://docs.together.ai/docs/fine-tuning/vision.md) fo
 A removed A/B variant's percent goes to the control.
 The CLI deletes the test when the deployment is its control or the test would have fewer than two members left, and deletes a shadow experiment when no targets are left.
 See [Remove a variant](https://docs.together.ai/docs/dedicated-endpoints/ab-tests.md#remove-a-variant) for details.
+## Multiple shadow deployments per console shadow test The console's **New shadow test** form takes one or more **Shadow deployments**, so one shadow test can mirror an endpoint's traffic to several deployments.
+Every target uses the same sample rate and gets the same requests.
+The create and edit forms now name every target in their summary.
+See [Run a shadow experiment](https://docs.together.ai/docs/dedicated-endpoints/shadow-experiments.md) for details.
 ## Model deprecations The following models have been deprecated and are no longer available on serverless: * `canopylabs/orpheus-3b-0.1-ft`.
 Use `hexgrad/Kokoro-82M` or `Qwen/Qwen3-TTS-12Hz-1.7B` instead.
 See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration options.
