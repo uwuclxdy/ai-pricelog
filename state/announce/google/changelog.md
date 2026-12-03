@@ -1,4 +1,8 @@
 > ## AI Agent Context > - Full documentation index: https://aistudio.google.com/llms.txt > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md # Release notes This page documents updates to the Gemini API.
+## December 3, 2026 {% id="12-03-2026" %} * **Mid-conversation system instructions (Public Preview)**: The Interactions API now supports `system_input` steps (`v1beta`).
+Send new system instructions or update function tools (`added_tools` and `removed_tools`) mid-conversation without invalidating the prompt cache.
+Mid-conversation system instructions work with Gemini 4 models (`gemini-4-carbon`, `gemini-4-neon`, and `gemini-4-hydrogen`) in the Interactions API.
+See the [Mid-conversation system instructions](/docs/mid-conversation-instructions) guide.
 ## December 2, 2026 {% id="12-02-2026" %} * **Gemini 4 Live (`gemini-4-live`)**: Released [Gemini 4 Live](/docs/models/gemini-4-live) (`gemini-4-live`) on the [Gemini Live API](/docs/live-api).
 It unifies fast default dialogue and deeper background reasoning on one endpoint.
 Omit `thinking_level` (or set `MINIMAL`) for over 3x faster Time to First Audio than Gemini 3.8 Live.
