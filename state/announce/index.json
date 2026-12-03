@@ -77,8 +77,8 @@
     },
     "https://mistral.ai/news/rss": {
       "file": "state/announce/mistral/rss.md",
-      "sha256": "9536eb4aa3e7cc4d95398d82885a6b7341406a9bdda4187290cf3a1262330853",
-      "fetched": "2026-12-02T17:00:19Z"
+      "sha256": "69ce45605d3bd63e9299c78438bf97670639846a387799ba0cfebf89b1247dfa",
+      "fetched": "2026-12-03T14:00:21Z"
     }
   },
   "perplexity": {
