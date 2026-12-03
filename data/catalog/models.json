@@ -5046,6 +5046,15 @@
       },
       "vendor": "minimax"
     },
+    "minimax/MiniMax-M4": {
+      "curated": false,
+      "sources": {
+        "minimax": [
+          "MiniMax-M4"
+        ]
+      },
+      "vendor": "minimax"
+    },
     "mistral-large-2407": {
       "curated": true,
       "sources": {
