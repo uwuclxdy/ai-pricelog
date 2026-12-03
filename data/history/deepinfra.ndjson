@@ -77,6 +77,7 @@
 {"schema":4,"source":"deepinfra","model_id":"nemotron-3-nano-30b-a3b","observed_at":"2026-08-29","rates":{"input":0.05,"output":0.2,"cache_read":0.025},"limits":{"context":262144},"provenance":{"url":"https://deepinfra.com/pricing"}}
 {"schema":4,"source":"deepinfra","model_id":"nemotron-3-nano-30b-a3b","observed_at":"2026-10-15","removed":true,"rates":{"input":0.05,"output":0.2,"cache_read":0.025},"limits":{"context":262144}}
 {"schema":4,"source":"deepinfra","model_id":"nemotron-content-safety-3.5","observed_at":"2026-08-29","rates":{"input":0.2,"output":0.2},"limits":{"context":131072},"provenance":{"url":"https://deepinfra.com/pricing"}}
+{"schema":4,"source":"deepinfra","model_id":"nemotron-content-safety-3.5","observed_at":"2026-12-03","removed":true,"rates":{"input":0.2,"output":0.2},"limits":{"context":131072}}
 {"schema":4,"source":"deepinfra","model_id":"nvidia-nemotron-3-super-120b-a12b","observed_at":"2026-08-29","rates":{"input":0.085,"output":0.4},"limits":{"context":262144},"provenance":{"url":"https://deepinfra.com/pricing"}}
 {"schema":4,"source":"deepinfra","model_id":"nvidia-nemotron-3-super-120b-a12b","observed_at":"2026-11-03","rates":{"input":0.075,"output":0.4},"limits":{"context":262144},"provenance":{"url":"https://deepinfra.com/pricing"}}
 {"schema":4,"source":"deepinfra","model_id":"nvidia-nemotron-3-ultra-550b-a55b","observed_at":"2026-08-29","rates":{"input":0.5,"output":2.2,"cache_read":0.1},"limits":{"context":262144},"provenance":{"url":"https://deepinfra.com/pricing"}}
@@ -86,6 +87,7 @@
 {"schema":4,"source":"deepinfra","model_id":"nvidia-nemotron-3.5-super-vl","observed_at":"2026-10-16","rates":{"input":0.1,"output":0.4,"cache_read":0.08},"limits":{"context":262144},"provenance":{"url":"https://deepinfra.com/pricing"}}
 {"schema":4,"source":"deepinfra","model_id":"nvidia-nemotron-3.5-super-vl","observed_at":"2026-10-20","rates":{"input":0.15,"output":0.5,"cache_read":0.02},"limits":{"context":262144},"provenance":{"url":"https://deepinfra.com/pricing"}}
 {"schema":4,"source":"deepinfra","model_id":"phi-4","observed_at":"2026-08-29","rates":{"input":0.07,"output":0.14},"limits":{"context":16384},"provenance":{"url":"https://deepinfra.com/pricing"}}
+{"schema":4,"source":"deepinfra","model_id":"phi-4","observed_at":"2026-12-03","removed":true,"rates":{"input":0.07,"output":0.14},"limits":{"context":16384}}
 {"schema":4,"source":"deepinfra","model_id":"qwen2.5-72b-instruct","observed_at":"2026-08-29","rates":{"input":0.36,"output":0.4},"limits":{"context":32768},"provenance":{"url":"https://deepinfra.com/pricing"}}
 {"schema":4,"source":"deepinfra","model_id":"qwen3-14b","observed_at":"2026-08-29","rates":{"input":0.12,"output":0.24},"limits":{"context":40960},"provenance":{"url":"https://deepinfra.com/pricing"}}
 {"schema":4,"source":"deepinfra","model_id":"qwen3-235b-a22b-instruct-2507","observed_at":"2026-08-29","rates":{"input":0.09,"output":0.55},"limits":{"context":262144},"provenance":{"url":"https://deepinfra.com/pricing"}}
