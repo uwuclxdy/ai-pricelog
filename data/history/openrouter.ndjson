@@ -679,6 +679,7 @@
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v4-pro-0813","observed_at":"2026-11-27","rates":{"input":0.0999,"output":5.0,"cache_read":0.0999},"limits":{"context":1048576},"provenance":{"name":"DeepSeek V4 Pro 0813"}}
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v4-pro-0813","observed_at":"2026-12-01","rates":{"input":0.111,"output":4.3,"cache_read":0.097},"limits":{"context":1048576},"provenance":{"name":"DeepSeek V4 Pro 0813"}}
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v4-pro-0813","observed_at":"2026-12-02","rates":{"input":0.275,"output":4.3,"cache_read":0.274},"limits":{"context":1048576},"provenance":{"name":"DeepSeek V4 Pro 0813"}}
+{"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v4-pro-0813","observed_at":"2026-12-03","rates":{"input":0.2475,"output":4.4,"cache_read":0.25},"limits":{"context":1048576},"provenance":{"name":"DeepSeek V4 Pro 0813"}}
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v4-pro-0813:batch","observed_at":"2026-08-29","rates":{"input":1.32,"output":3.96,"cache_read":0.13},"limits":{"context":1048576},"provenance":{"name":"DeepSeek V4 Pro 0813 (batch)"}}
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v4-pro-0813:batch","observed_at":"2026-09-08","rates":{"input":0.66,"output":1.98,"cache_read":0.022},"limits":{"context":1048576},"provenance":{"name":"DeepSeek V4 Pro 0813 (batch)"}}
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v4-pro-0813:batch","observed_at":"2026-09-22","removed":true,"rates":{"input":0.66,"output":1.98,"cache_read":0.022},"limits":{"context":1048576}}
@@ -2154,6 +2155,7 @@
 {"schema":4,"source":"openrouter","model_id":"particle-ai/particle-1","observed_at":"2026-11-22","rates":{"input":0.07,"output":0.5,"cache_read":0.03},"limits":{"context":1048576},"provenance":{"name":"Particle-1"}}
 {"schema":4,"source":"openrouter","model_id":"particle-ai/particle-1:free","observed_at":"2026-11-12","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Particle-1 (free)"}}
 {"schema":4,"source":"openrouter","model_id":"particle-ai/particle-1:free","observed_at":"2026-12-02","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":1048576}}
+{"schema":4,"source":"openrouter","model_id":"particle-ai/particle-1:free","observed_at":"2026-12-03","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Particle-1 (free)"}}
 {"schema":4,"source":"openrouter","model_id":"perceptron/perceptron-mk1","observed_at":"2026-08-26","rates":{"input":0.15,"output":1.5},"limits":{"context":32768},"provenance":{"name":"Perceptron Mk1"}}
 {"schema":4,"source":"openrouter","model_id":"perceptron/perceptron-mk1.5","observed_at":"2026-09-25","rates":{"input":0.15,"output":1.5},"limits":{"context":36864},"provenance":{"name":"Perceptron Mk1.5"}}
 {"schema":4,"source":"openrouter","model_id":"perplexity/pplx-decider-flash-v1.2","observed_at":"2026-10-26","modality":"decisions","rates":{"input":0.01,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Decider Flash V1.2"}}
