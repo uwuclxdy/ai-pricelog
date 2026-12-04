@@ -6228,6 +6228,15 @@
       },
       "vendor": "amazon"
     },
+    "openrouter/amazon/rerank-v1": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "amazon/rerank-v1"
+        ]
+      },
+      "vendor": "amazon"
+    },
     "openrouter/amazon/titan-embed-image-v1": {
       "curated": false,
       "sources": {
@@ -7052,6 +7061,33 @@
       "sources": {
         "openrouter": [
           "cohere/embed-5-pro"
+        ]
+      },
+      "vendor": "cohere"
+    },
+    "openrouter/cohere/embed-english-v3.0": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "cohere/embed-english-v3.0"
+        ]
+      },
+      "vendor": "cohere"
+    },
+    "openrouter/cohere/embed-multilingual-v3.0": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "cohere/embed-multilingual-v3.0"
+        ]
+      },
+      "vendor": "cohere"
+    },
+    "openrouter/cohere/embed-v4": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "cohere/embed-v4"
         ]
       },
       "vendor": "cohere"
