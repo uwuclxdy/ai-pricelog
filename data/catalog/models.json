@@ -6372,6 +6372,33 @@
       },
       "vendor": "anthropic"
     },
+    "openrouter/anthropic/claude-mythos-5": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "anthropic/claude-mythos-5"
+        ]
+      },
+      "vendor": "anthropic"
+    },
+    "openrouter/anthropic/claude-mythos-5.1": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "anthropic/claude-mythos-5.1"
+        ]
+      },
+      "vendor": "anthropic"
+    },
+    "openrouter/anthropic/claude-mythos-5.2": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "anthropic/claude-mythos-5.2"
+        ]
+      },
+      "vendor": "anthropic"
+    },
     "openrouter/anthropic/claude-opus-4.1": {
       "curated": false,
       "sources": {
@@ -9971,6 +9998,15 @@
       "sources": {
         "openrouter": [
           "openai/gpt-5.5:batch"
+        ]
+      },
+      "vendor": "openai"
+    },
+    "openrouter/openai/gpt-5.6-cyber": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "openai/gpt-5.6-cyber"
         ]
       },
       "vendor": "openai"
