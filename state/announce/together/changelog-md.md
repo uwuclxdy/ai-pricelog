@@ -1,5 +1,6 @@
 > ## Documentation Index > Fetch the complete documentation index at: https://docs.together.ai/llms.txt > Use this file to discover all available pages before exploring further.
-# Changelog **December 2, 2026** ## Spend alerts for organizations and projects [Spend alerts](https://docs.together.ai/docs/billing-spend-alerts.md) notify your admins by email when monthly spend reaches 50%, 85%, or 100% of an amount you set.
+# Changelog **December 4, 2026** ## Messages API and Responses API support Kimi K3.1 Pro The [Messages API](https://docs.together.ai/docs/inference/messages-api.md) and [Responses API](https://docs.together.ai/docs/inference/responses-api.md) now support `moonshotai/Kimi-K3.1-Pro` on serverless inference.
+**December 2, 2026** ## Spend alerts for organizations and projects [Spend alerts](https://docs.together.ai/docs/billing-spend-alerts.md) notify your admins by email when monthly spend reaches 50%, 85%, or 100% of an amount you set.
 Alerts never stop or slow your usage.
 **What's new:** * **Thresholds:** The 100% threshold is always on, 85% is on by default, and 50% is off by default.
 * **Organization and project scope:** An organization alert tracks all spend in your organization.
@@ -1174,7 +1175,6 @@ DCI lets you containerize, deploy, and scale custom models on Together AI.
 * `BAAI/bge-large-en-v1.5`.
 **February 4, 2026** ## Python SDK v2.0 general availability Together AI is releasing the **Python SDK v2.0**, a new, type-safe, OpenAPI-driven client designed to be faster, easier to maintain, and ready for everything Together AI is building next.
 * **Install:** `pip install together` or `uv add together`.
-* **Migration guide:** A detailed [Python SDK Migration Guide](https://docs.together.ai/docs/pythonv2-migration-guide.md) covers API-by-API changes, type updates, and troubleshooting tips.
 * **Code and docs:** Access the [Together Python v2 repo](https://github.com/togethercomputer/together-py) and [reference docs](https://docs.together.ai/reference/chat-completions-1.md) with code examples.
 * **Main goal:** Replace the legacy v1 Python SDK with a modern, strongly-typed, OpenAPI-generated client that matches the API surface more closely and stays in lock-step with new features.
 * **Net new:** All new features will be built in version 2 moving forward.
