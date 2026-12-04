@@ -1,4 +1,7 @@
 > ## AI Agent Context > - Full documentation index: https://aistudio.google.com/llms.txt > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md # Release notes This page documents updates to the Gemini API.
+## December 4, 2026 {% id="12-04-2026" %} * **Durable implicit caching (SSD) for Gemini 4 models**: Gemini 4 models can now store evicted implicit cache prefixes in encrypted durable storage (SSD) for up to 12 hours to increase cache hit rates, at no extra storage fee.
+Projects with an approved zero data retention (ZDR) exception remain on in-memory caching.
+See [Implicit caching](/docs/caching#implicit-caching) and [Zero data retention](/docs/zdr#customer-data-retention-and-achieving-zero-data-retention) for details.
 ## December 3, 2026 {% id="12-03-2026" %} * **Mid-conversation system instructions (Public Preview)**: The Interactions API now supports `system_input` steps (`v1beta`).
 Send new system instructions or update function tools (`added_tools` and `removed_tools`) mid-conversation without invalidating the prompt cache.
 Mid-conversation system instructions work with Gemini 4 models (`gemini-4-carbon`, `gemini-4-neon`, and `gemini-4-hydrogen`) in the Interactions API.
