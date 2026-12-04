@@ -41,13 +41,13 @@
   "moonshot": {
     "https://platform.kimi.ai/docs/platform-changelog.md": {
       "file": "state/announce/moonshot/platform-changelog-md.md",
-      "sha256": "e49b75da38270227c0c1c5633a06404a9e85d995a43df017139c8a07cd437be2",
-      "fetched": "2026-11-26T13:00:15Z"
+      "sha256": "4dc8d733ed14d37df9cb6e0a732c07dacefd2e892425fb206a8d8d389b71ab19",
+      "fetched": "2026-12-04T13:53:16Z"
     },
     "https://platform.kimi.ai/docs/llms.txt": {
       "file": "state/announce/moonshot/llms-txt.md",
-      "sha256": "459fedcbbe13e9b38610d27af7eb8d50c2db892fa632d1a7296a833711cae5e8",
-      "fetched": "2026-12-03T08:00:23Z"
+      "sha256": "756ab29730e74456193c4be77c4bf6720337e62ea7a82ea980246cab0fc322cb",
+      "fetched": "2026-12-04T13:53:16Z"
     }
   },
   "minimax": {
@@ -58,8 +58,8 @@
     },
     "https://www.minimax.io/blog": {
       "file": "state/announce/minimax/blog.md",
-      "sha256": "8fe1387fbc654312fa27b5ec7ace35c81c3ebaf11e44ae26990c721bddfe7a60",
-      "fetched": "2026-12-03T17:00:24Z"
+      "sha256": "b0a11ca1d06ce46787f60f1037510f02d481c8ff4f6cb84cabd6de9e0357f369",
+      "fetched": "2026-12-04T13:53:16Z"
     }
   },
   "xai": {
