@@ -2,6 +2,30 @@
 # Platform Changelog > Review historical Kimi Open Platform feature releases, model launches, product improvements, and issue fixes.
 This page is updated periodically with Kimi Open Platform product updates and related documentation changes.
 **November 2026** ### 🔒 Privacy Policy update Updated the [Privacy Policy](https://platform.kimi.ai/docs/agreement/userprivacy.md) with revised disclosures on how we collect, use, and share personal information, and the rights and choices available to users.
+### 🤖 GitHub repository resources for Hosted Agents When creating a session or trigger, you can now mount public or private GitHub repositories and specify a branch, full commit SHA, and mount path.
+Agents can read code, modify files, and run tests directly, making this suitable for code review, bug fixes, and code migration tasks.
+* **Repository bindings**: `SessionResource` adds the `github_repository` type, with up to 4 repositories per session by default.
+Repository bindings cannot be added, modified, or deleted after session creation, and responses include `created_at` and `updated_at`.
+* **Configuration validation**: Creating or updating a session or trigger synchronously rejects invalid URLs, `checkout` values, or mount paths, path conflicts, duplicate repository URLs, and self-hosted environments (which do not support automatic mounting).
+Duplicate URLs and path conflicts return field-level errors.
+* **Repo skills**: Once a repository is prepared for the first time, the platform discovers `SKILL.md` files inside it.
+A normal resume does not rescan; repo skills with the same name—whether across repositories or alongside an attached skill—coexist and are distinguished by their paths.
+* **Workspace recovery**: A normal checkpoint resume preserves uncommitted changes and local commits without re-cloning; a fresh sandbox rebuilds from the first successfully checked-out commit.
+Changes not saved to a persistent checkpoint cannot be recovered.
+* **Preparation errors**: `SessionErrorType` adds 5 error categories for repository authentication, checkout, permission, repository not found, and clone failures to report asynchronous repository preparation errors.
+See the [GitHub Repositories guide](https://platform.kimi.ai/docs/hosted-agents/github.md).
+### 🔔 Project Webhooks for Hosted Agents After changes to resources in your project are committed, Project Webhooks can send signed event notifications to your configured HTTPS endpoint so you can update business state, process follow-up work, or respond to failures.
+* **Event subscriptions**: Covers 35 event types across 7 resource groups—sessions and child threads, vaults and credentials, agents, triggers, trigger runs, execution environments, and memory stores.
+Each project can store up to 32 Webhooks, and new configurations are disabled by default.
+* **Configuration management**: Supports creating, listing, getting, updating, enabling/disabling, and deleting configurations, as well as rotating signing secrets.
+The full `signing_secret` is returned only when creating or rotating a secret.
+* **Security**: Follows the Standard Webhooks signature specification.
+Receivers should verify the signature and timestamp, deduplicate by event ID, and return a 2xx response once the event is reliably received.
+* **Delivery rules**: Events may arrive more than once or out of order.
+Each event-target combination is attempted at most 3 times with a 10-second timeout per request.
+If final failed tasks within a 24-hour window exceed 20, the platform automatically disables the configuration.
+* **State reconciliation**: Notifications do not include full resource snapshots or guarantee a complete change history; query the resource API after receiving a notification for details and the latest state.
+See the [Project Webhooks guide](https://platform.kimi.ai/docs/hosted-agents/webhooks.md).
 **October 2026** ### 📦 Batch API now supports Kimi K3.1 Pro and Kimi K3 The Batch API now supports the `kimi-k3.1-pro` and `kimi-k3` models (previously limited to `kimi-k2.7-code` and `kimi-k2.6`), available on both the CN and Global platforms.
 Batch inference is still priced at 60% of standard rates; batch jobs on `kimi-k3.1-pro` and `kimi-k3` are also charged Cache Write fees, and because batch requests are processed asynchronously and concurrently, cache hits are provided on a best-effort basis.
 See the [Batch API Guide](https://platform.kimi.ai/docs/guide/use-batch-api.md) and [BatchJob Pricing](https://platform.kimi.ai/docs/pricing/batch.md).
