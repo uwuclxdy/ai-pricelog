@@ -1415,6 +1415,15 @@
       },
       "vendor": "alibaba"
     },
+    "dashscope/qwen4-35b-a3b": {
+      "curated": false,
+      "sources": {
+        "dashscope": [
+          "qwen4-35b-a3b"
+        ]
+      },
+      "vendor": "alibaba"
+    },
     "dashscope/qwen4-max": {
       "curated": false,
       "sources": {
