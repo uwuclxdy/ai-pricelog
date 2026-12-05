@@ -111,6 +111,9 @@ Updating session settings is in public preview and is enabled per team.
 For more information, see How to Update the Settings of a Session .
 Released v2.6.0 of doctl , the official DigitalOcean CLI.
 This release adds a doctl compute microvm update command for changing a running or paused MicroVM’s name, tags, and auto-pause idle timeout .
+16 November PostgreSQL Advanced Edition clusters now fork faster.
+A fork from the latest transaction into the same region, with the same storage size as the source cluster, typically finishes in about 15 minutes, regardless of how much data the cluster stores.
+For more information, see How to Fork a PostgreSQL Database Cluster .
 13 November Released v2.5.0 of doctl , the official DigitalOcean CLI.
 This release adds a doctl harness-runtime regions list command, support for the MiniMax Code harness, and a --spec flag for doctl harness-runtime update that changes an existing session’s tools, environment variables, and secrets.
 12 November PostgreSQL 14 reached end of life on 12 November 2026.
