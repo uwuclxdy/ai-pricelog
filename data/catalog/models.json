@@ -11766,6 +11766,15 @@
       },
       "vendor": "stealth"
     },
+    "openrouter/stealth/tinsel-alpha": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "stealth/tinsel-alpha"
+        ]
+      },
+      "vendor": "stealth"
+    },
     "openrouter/stealth/union-alpha": {
       "curated": false,
       "sources": {
