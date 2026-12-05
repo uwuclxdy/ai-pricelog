@@ -2,6 +2,21 @@
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Context API: two new result statuses and a time budget for the whole request** * **New statuses:** `status.type` can be `transient_error` or `persistent_error`.
+`transient_error` means the page could not be read or checked against `snapshot_as_of`, or its highlights or criteria could not be produced.
+Retry later.
+`persistent_error` means the page cannot be returned, and a retry gives the same result.
+Both are failed results: they have only `url` and `status`, and they are not billed.
+* **`criteria_error` is removed:** A page whose scoring failed is no longer `ok` with `criteria_error`.
+It has `status.type` `transient_error`.
+If scoring fails and no page of the request is scored, the whole request fails with `502` or `504`.
+* **`no_text`:** A page without text has `status.type` `no_text` when the request asks for `markdown`, `highlights`, or `criteria`, not only `markdown`.
+* **`timeout_ms`:** It is the time budget for the whole request, including highlights and criteria.
+The default and the maximum are `120000`.
+A value too short for the requested `highlights`, `criteria`, or `snapshot_as_of` returns `400`.
+* **Highlights:** `highlights.max_tokens_per_url` accepts up to `32768`.
+* **Criteria billing:** `usage.criteria.input_tokens` counts only the scored pages whose `status.type` is `ok`.
+See [Formats & Freshness](https://docs.perplexity.ai/docs/context/formats-and-freshness.md#per-url-status) and [Score Pages with Criteria](https://docs.perplexity.ai/docs/context/criteria.md).
 **December 2026** **high now uses Code Mode** The `high` effort level now selects `high@2026-12-01.0`.
 This version turns on [Code Mode](https://docs.perplexity.ai/docs/agent-api/tools/code-mode.md), and the response can have `program` and `program_output` items.
 It is not necessary to add `programmatic_tool_calling` to your request.
