@@ -96,8 +96,8 @@
     },
     "https://www.together.ai/blog/rss.xml": {
       "file": "state/announce/together/rss-xml.md",
-      "sha256": "2933dd09d2cd1269406a45fb965df347aa8c2d284a2fac37f561a9a6223e8838",
-      "fetched": "2026-11-27T01:00:16Z"
+      "sha256": "b64bbfeab3f1b200c3cd097cb2ffdb2556e7621e7dc0eb7982c06dc974afebe6",
+      "fetched": "2026-12-05T21:00:24Z"
     }
   },
   "novita": {
