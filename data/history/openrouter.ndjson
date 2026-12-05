@@ -2855,6 +2855,7 @@
 {"schema":4,"source":"openrouter","model_id":"tencent/hy3-preview","observed_at":"2026-11-20","removed":true,"rates":{"input":0.18,"output":0.6,"cache_read":0.06},"limits":{"context":262144}}
 {"schema":4,"source":"openrouter","model_id":"tencent/hy4","observed_at":"2026-11-04","rates":{"input":0.417,"output":1.2505,"cache_read":0.021},"limits":{"context":1048576},"provenance":{"name":"Hy4"}}
 {"schema":4,"source":"openrouter","model_id":"tencent/hy4","observed_at":"2026-12-05","rates":{"input":0.834,"output":2.501,"cache_read":0.042},"limits":{"context":1048576},"provenance":{"name":"Hy4"}}
+{"schema":4,"source":"openrouter","model_id":"tencent/hy4","observed_at":"2026-12-05","rates":{"input":0.417,"output":1.2505,"cache_read":0.021},"limits":{"context":1048576},"provenance":{"name":"Hy4"}}
 {"schema":4,"source":"openrouter","model_id":"tencent/hy4-flash","observed_at":"2026-11-16","rates":{"input":0.04375,"output":0.175625,"cache_read":0.001875},"limits":{"context":1048576},"provenance":{"name":"Hy4 flash"}}
 {"schema":4,"source":"openrouter","model_id":"tencent/hy4-flash","observed_at":"2026-11-16","rates":{"input":0.035,"output":0.1405,"cache_read":0.0015},"limits":{"context":1048576},"provenance":{"name":"Hy4 flash"}}
 {"schema":4,"source":"openrouter","model_id":"tencent/hy4-flash","observed_at":"2026-11-30","rates":{"input":0.07,"output":0.281,"cache_read":0.003},"limits":{"context":1048576},"provenance":{"name":"Hy4 flash"}}

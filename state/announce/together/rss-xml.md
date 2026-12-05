@@ -1,4 +1,6 @@
-Together.ai https://www.together.ai The latest from Together 60 Webflow Distilling Kimi-K3.1-Pro into Qwen3.8-27B: Teaching a model a new language https://www.together.ai/blog/distilling-kimi-into-qwen https://www.together.ai/blog/distilling-kimi-into-qwen Qwen3.8-27B answered in Thai when asked for Lao.
+Together.ai https://www.together.ai The latest from Together 60 Webflow StepFun Step 5 API: pricing, context window and code https://www.together.ai/blog/step-5-api https://www.together.ai/blog/step-5-api StepFun Step 5 API on Together AI: $1.00 per 1M input tokens, $2.70 per 1M output and a 1M-token context window.
+Model string, job costs and tested code.
+Distilling Kimi-K3.1-Pro into Qwen3.8-27B: Teaching a model a new language https://www.together.ai/blog/distilling-kimi-into-qwen https://www.together.ai/blog/distilling-kimi-into-qwen Qwen3.8-27B answered in Thai when asked for Lao.
 We distilled Kimi-K3.1-Pro's Lao translation into it with Together Post-Training: 93% of the teacher's score, with Thai intact.
 Code and costs included.
 Introducing Hurdle: Run agent evals on your API, skills, and docs https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs Hurdle is an open-source npm library for agent evals.
@@ -159,5 +161,3 @@ Using self-supervised learning to train a lightweight classifier, it accepts up 
 quantization—ranking #1 in speed benchmarks on NVIDIA Blackwell architecture.
 FLUX.2: Multi-reference image generation now available on Together AI https://www.together.ai/blog/flux-2-multi-reference-image-generation-now-available-on-together-ai https://www.together.ai/blog/flux-2-multi-reference-image-generation-now-available-on-together-ai Production-grade image generation with multi-reference consistency, exact brand colors, and reliable text rendering.
 FLUX.2 from Black Forest Labs, now on Together AI's platform.
-Announcing the fastest inference for realtime voice AI agents https://www.together.ai/blog/the-fastest-inference-for-realtime-voice-ai-agents https://www.together.ai/blog/the-fastest-inference-for-realtime-voice-ai-agents Together AI launches the fastest voice AI stack: streaming Whisper STT, serverless open-source TTS (Orpheus & Kokoro), and Voxtral transcription.
-Sub-second latency for production voice agents.
