@@ -1,5 +1,10 @@
 > ## Documentation Index > Fetch the complete documentation index at: https://docs.together.ai/llms.txt > Use this file to discover all available pages before exploring further.
-# Changelog **December 4, 2026** ## Messages API and Responses API support Kimi K3.1 Pro The [Messages API](https://docs.together.ai/docs/inference/messages-api.md) and [Responses API](https://docs.together.ai/docs/inference/responses-api.md) now support `moonshotai/Kimi-K3.1-Pro` on serverless inference.
+# Changelog **December 4, 2026** ## Post-training: FP4 preparation for Nemotron 3.5 Lightning You can now run an [FP4 preparation job](https://docs.together.ai/docs/post-training/prepare-for-fp4-inference.md) on a low-rank adapter (LoRA) trained on `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B`.
+The job takes about one hour.
+It skips calibration, so it ignores any calibration file you pass.
+Adapters trained on this model can still deploy with `--merge`, so FP4 preparation is optional.
+See [Checkpoints and deployment](https://docs.together.ai/docs/post-training/supported-models.md#checkpoints-and-deployment) for details.
+## Messages API and Responses API support Kimi K3.1 Pro The [Messages API](https://docs.together.ai/docs/inference/messages-api.md) and [Responses API](https://docs.together.ai/docs/inference/responses-api.md) now support `moonshotai/Kimi-K3.1-Pro` on serverless inference.
 **December 2, 2026** ## Spend alerts for organizations and projects [Spend alerts](https://docs.together.ai/docs/billing-spend-alerts.md) notify your admins by email when monthly spend reaches 50%, 85%, or 100% of an amount you set.
 Alerts never stop or slow your usage.
 **What's new:** * **Thresholds:** The 100% threshold is always on, 85% is on by default, and 50% is off by default.
