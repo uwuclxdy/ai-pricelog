@@ -72,8 +72,8 @@
   "mistral": {
     "https://docs.mistral.ai/resources/changelogs": {
       "file": "state/announce/mistral/changelogs.md",
-      "sha256": "fde93e3765100d7843346054da24902394fa401b2cefc26a06c41345f0913154",
-      "fetched": "2026-12-03T15:00:27Z"
+      "sha256": "bd974fa37e08955c24d2d39c444b511b0106266c52066bd7104b3466520b8af7",
+      "fetched": "2026-12-07T11:00:22Z"
     },
     "https://mistral.ai/news/rss": {
       "file": "state/announce/mistral/rss.md",
