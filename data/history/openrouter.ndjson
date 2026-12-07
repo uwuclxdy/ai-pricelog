@@ -1090,6 +1090,7 @@
 {"schema":4,"source":"openrouter","model_id":"inclusionai/ling-3.2-flash:free","observed_at":"2026-11-13","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Ling 3.2 Flash (free)"}}
 {"schema":4,"source":"openrouter","model_id":"inclusionai/ling-3.2-flash:free","observed_at":"2026-11-27","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":1048576}}
 {"schema":4,"source":"openrouter","model_id":"inclusionai/lingsante-3.1-air-vl","observed_at":"2026-11-26","rates":{"input":0.06,"output":0.18,"cache_read":0.012},"limits":{"context":131072},"provenance":{"name":"LingSante 3.1 Air VL"}}
+{"schema":4,"source":"openrouter","model_id":"inclusionai/lingsante-3.1-air-vl","observed_at":"2026-12-07","rates":{"input":0.12,"output":0.36,"cache_read":0.024},"limits":{"context":131072},"provenance":{"name":"LingSante 3.1 Air VL"}}
 {"schema":4,"source":"openrouter","model_id":"inference-net/schematron-v2-small","observed_at":"2026-09-12","rates":{"input":0.05,"output":0.23},"limits":{"context":128000},"provenance":{"name":"Schematron V2 Small"}}
 {"schema":4,"source":"openrouter","model_id":"inference-net/schematron-v2-small","observed_at":"2026-09-13","rates":{"input":0.05,"output":0.23,"cache_read":0.05},"limits":{"context":128000},"provenance":{"name":"Schematron V2 Small"}}
 {"schema":4,"source":"openrouter","model_id":"inference-net/schematron-v2-turbo","observed_at":"2026-09-12","rates":{"input":0.03,"output":0.15},"limits":{"context":128000},"provenance":{"name":"Schematron V2 Turbo"}}

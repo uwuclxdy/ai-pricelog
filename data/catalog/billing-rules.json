@@ -509,6 +509,16 @@
       "citation": [
         "https://docs.perplexity.ai/docs/resources/changelog.md"
       ]
+    },
+    {
+      "id": "novita-ling-3.0-flash-vl-retirement-2026-12-22",
+      "provider": "novita",
+      "effective": "2026-12-22",
+      "timezone": "UTC",
+      "statement": "the changelog's December 22, 2026 Model Deprecation Notice retires inclusionai/ling-3.0-flash-vl at 16:00 UTC on Dec 22, 2026 with no replacement model: after that instant API requests to the model return an error, so the stored novita inclusionai/ling-3.0-flash-vl row's rates stop applying. the notice states the 16:00 UTC cutoff explicitly, so UTC is the recorded frame",
+      "citation": [
+        "https://novita.ai/docs/changelog"
+      ]
     }
   ]
 }
