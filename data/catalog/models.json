@@ -10893,6 +10893,15 @@
       },
       "vendor": "qwen"
     },
+    "openrouter/qwen/qwen-audio-3.1-asr-flash": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "qwen/qwen-audio-3.1-asr-flash"
+        ]
+      },
+      "vendor": "qwen"
+    },
     "openrouter/qwen/qwen-audio-3.1-tts-flash": {
       "curated": false,
       "sources": {
@@ -11204,6 +11213,15 @@
       "sources": {
         "openrouter": [
           "qwen/qwen4-35b-a3b"
+        ]
+      },
+      "vendor": "qwen"
+    },
+    "openrouter/qwen/qwen4-35b-a3b:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "qwen/qwen4-35b-a3b:tee"
         ]
       },
       "vendor": "qwen"
