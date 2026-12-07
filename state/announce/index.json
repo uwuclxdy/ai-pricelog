@@ -72,8 +72,8 @@
   "mistral": {
     "https://docs.mistral.ai/resources/changelogs": {
       "file": "state/announce/mistral/changelogs.md",
-      "sha256": "bd974fa37e08955c24d2d39c444b511b0106266c52066bd7104b3466520b8af7",
-      "fetched": "2026-12-07T11:00:22Z"
+      "sha256": "62e69b6fd7e1c9f92f7d40d966c5a455592bc7636ea9e2bd30e36424fa7ebe54",
+      "fetched": "2026-12-07T15:00:25Z"
     },
     "https://mistral.ai/news/rss": {
       "file": "state/announce/mistral/rss.md",
@@ -117,15 +117,15 @@
   "cohere": {
     "https://docs.cohere.com/changelog": {
       "file": "state/announce/cohere/changelog.md",
-      "sha256": "68b8103c086d9a8f1ef497c0b63bb629052357e3db665f04f4879a33f4d211b3",
-      "fetched": "2026-11-05T00:00:16Z"
+      "sha256": "8fb34009d9e4fdb3b5d64fa619bb2d4a70724abf2079866c99b662044a70afad",
+      "fetched": "2026-12-07T15:00:25Z"
     }
   },
   "google": {
     "https://ai.google.dev/gemini-api/docs/changelog?hl=en": {
       "file": "state/announce/google/changelog.md",
-      "sha256": "1538dea7a8d74cbb654a069b33ec94395cff8a60413f8718adcb23133e884ed4",
-      "fetched": "2026-12-04T15:00:19Z"
+      "sha256": "353b6d8a804ba4d861ae1e34836ed0245862da5ce98dd2587e2c8e3ab14584ed",
+      "fetched": "2026-12-07T15:00:25Z"
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",

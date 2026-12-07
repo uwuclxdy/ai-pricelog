@@ -1,8 +1,30 @@
 Release Notes | Cohere For AI agents: a documentation index is available at the root level at /llms.txt.
 Append /llms.txt to any URL for a page-level index, or .md for the markdown version of any page.
 docs v2 API v2 API Search / Ask AI DASHBOARD PLAYGROUND DOCS COMMUNITY LOG IN Guides and concepts API Reference Release Notes LLMU Cookbooks Search / Ask AI Skip to navigation This page is for version v2 API (default).
-For other versions, use one of these documentation indexes: - v2 API (default): https://docs.cohere.com/v2/llms.txt - v1 API: https://docs.cohere.com/v1/llms.txt On this page November 4, 2026 Available models Getting started November 3, 2026 Key features Calling open models Availability October 21, 2026 Key features Upgrading Example query with Context Focus Availability September 30, 2026 Key features Availability September 9, 2026 Key features Technical details Availability August 27, 2026 Availability July 7, 2026 Technical Details Availability June 9, 2026 Technical Details Availability
-May 20, 2026 Key Features Technical Details Availability April 4, 2026 Retirement notice Release Notes Subscribe via RSS November 4, 2026 November 4, 2026 Embed 5 and Rerank 5 Are Now Available on OpenRouter Cohere’s Embed 5 and Rerank 5 models are now available on OpenRouter .
+For other versions, use one of these documentation indexes: - v2 API (default): https://docs.cohere.com/v2/llms.txt - v1 API: https://docs.cohere.com/v1/llms.txt On this page December 7, 2026 What’s new Technical details Getting started Availability November 4, 2026 Available models Getting started November 3, 2026 Key features Calling open models Availability October 21, 2026 Key features Upgrading Example query with Context Focus Availability September 30, 2026 Key features Availability September 9, 2026 Key features Technical details Availability August 27, 2026 Availability July 7, 2026
+Technical Details Availability June 9, 2026 Technical Details Availability May 20, 2026 Key Features Technical Details Availability Release Notes Subscribe via RSS December 7, 2026 December 7, 2026 Announcing Cohere Transcribe 2 and Transcribe 2 Nano We’re pleased to announce the release of Cohere Transcribe 2 and Transcribe 2 Nano , two open-weight automatic speech recognition (ASR) models that set a new standard for transcription accuracy and throughput.
+Transcribe 2 has the lowest word error rate (WER) of any open-weight model we tested across English and multilingual benchmarks, including far-field audio, long-form recordings, accented English, and code-switching.
+Transcribe 2 Nano is a quarter of the size of the original Cohere Transcribe ( cohere-transcribe-03-2026 ), with lower English WER, making it a strong fit for laptops, phones, edge devices, and high-volume workloads.
+What’s new Better accuracy at the same size : Transcribe 2 has 30% fewer English errors than Cohere Transcribe ( cohere-transcribe-03-2026 ), with gains across all 14 supported languages.
+Word-level timestamps : Both models return the start and end time of each word, with no separate aligner.
+Automatic language detection : Set language to auto and the model identifies the spoken language from the audio.
+Verbatim or clean transcripts : Use transcript_mode to choose between an as-spoken transcript and a clean one that removes disfluencies such as filler words and repetitions.
+Higher throughput : A new, more efficient architecture lets Transcribe 2 run at more than 8,700× real time and Transcribe 2 Nano at more than 20,000× real time.
+Technical details Transcribe 2 Transcribe 2 Nano Model name cohere-transcribe-2.0 cohere-transcribe-2.0-nano Parameters 2B 450M Input Audio waveform Audio waveform Output Text, with optional word-level timestamps Text, with optional word-level timestamps Languages English, French, German, Italian, Spanish, Portuguese, Greek, Dutch, Polish, Chinese (Mandarin), Japanese, Korean, Vietnamese, Arabic Same 14 languages License Apache 2.0 Apache 2.0 API endpoint Audio Transcriptions Audio Transcriptions Getting started Both models are available through the Audio Transcriptions API .
+The following request transcribes an audio file, detects its language automatically, and returns word-level timestamps: cURL curl --request POST \ --url https://api.cohere.com/v2/audio/transcriptions \ --header " Authorization: Bearer $CO_API_KEY " \ --form model=cohere-transcribe-2.0 \ --form language=auto \ --form response_format=verbose_json \ --form " timestamp_granularities[]=word " \ --form file=@./sample.wav To upgrade from Cohere Transcribe ( cohere-transcribe-03-2026 ), change the model parameter to cohere-transcribe-2.0 or cohere-transcribe-2.0-nano .
+Existing requests keep working without other changes.
+See the Audio Transcription quickstart to get started.
+If you transcribe Arabic audio, Transcribe 2 and Transcribe 2 Nano both outperform Cohere Transcribe Arabic on the Open Universal Arabic ASR Leaderboard, so you no longer need a dedicated model for Arabic.
+Availability Cohere API : Free, rate-limited access for experimentation.
+See Different Types of API Keys and Rate Limits .
+OpenRouter : Pay-as-you-go access with per-minute pricing is coming soon.
+Model Vault : For production workloads without rate limits, deploy either model in a dedicated Standard Vault , on one NVIDIA H100 80GB GPU per replica.
+Contact our team to discuss your requirements.
+Open weights : Download the weights from Hugging Face: Transcribe 2 and Transcribe 2 Nano .
+Both models run with Hugging Face Transformers and vLLM.
+To try them without any setup, use the Hugging Face Space .
+For more details, see the Cohere Transcribe model documentation , the launch blog post , and the technical report .
+November 4, 2026 November 4, 2026 Embed 5 and Rerank 5 Are Now Available on OpenRouter Cohere’s Embed 5 and Rerank 5 models are now available on OpenRouter .
 If you build on OpenRouter, you can now add Cohere embeddings and reranking to your search and RAG pipelines with your existing OpenRouter API key.
 Available models Embed 5 Pro ( cohere/embed-5-pro ): Optimized for the highest retrieval quality, particularly for offline indexing and quality-critical retrieval.
 Embed 5 Fast ( cohere/embed-5-fast ): Optimized for low latency and high throughput, particularly for interactive search, agent loops, and high-volume query traffic.
@@ -104,8 +126,4 @@ Technical Details Model Name : command-a-plus-05-2026 Context Length : 128K inpu
 License : Apache 2.0 Availability Command A+ ( command-a-plus-05-2026 ) is now available for all Cohere users through our standard API endpoints.
 For enterprise customers, private deployment options are available to ensure maximum security and control over your translation workflows.
 For more detailed information about Command A+, including technical specifications and implementation examples, visit our model documentation .
-April 4, 2026 April 4, 2026 Retirement of Embed v2.0 and Aya Expanse / Vision 8B Retirement notice Effective April 4, 2026, the following models are no longer available.
-Requests using these model IDs will fail.
-Retired models: embed-english-v2.0 embed-english-light-v2.0 embed-multilingual-v2.0 c4ai-aya-expanse-8b c4ai-aya-vision-8b We recommend these replacements: Embedding tasks embed-english-v3.0 embed-multilingual-v3.0 embed-v4.0 Chat tasks command-r7b-12-2024 command-a-03-2025 command-a-reasoning-08-2025 For the full announcement and lifecycle context, see the Deprecations page.
-For questions or assistance, contact support@cohere.com .
 Older posts Next Built with Guides and concepts API Reference Release Notes LLMU Cookbooks v2 API v1 API
