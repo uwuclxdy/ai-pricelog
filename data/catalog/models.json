@@ -6138,6 +6138,15 @@
       },
       "vendor": "alibaba"
     },
+    "openrouter/alibaba/happywan": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "alibaba/happywan"
+        ]
+      },
+      "vendor": "alibaba"
+    },
     "openrouter/alibaba/happywan-prime": {
       "curated": false,
       "sources": {
@@ -10920,11 +10929,29 @@
       },
       "vendor": "qwen"
     },
+    "openrouter/qwen/qwen-audio-3.1-asr-flash-filetrans": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "qwen/qwen-audio-3.1-asr-flash-filetrans"
+        ]
+      },
+      "vendor": "qwen"
+    },
     "openrouter/qwen/qwen-audio-3.1-tts-flash": {
       "curated": false,
       "sources": {
         "openrouter": [
           "qwen/qwen-audio-3.1-tts-flash"
+        ]
+      },
+      "vendor": "qwen"
+    },
+    "openrouter/qwen/qwen-audio-3.1-tts-next": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "qwen/qwen-audio-3.1-tts-next"
         ]
       },
       "vendor": "qwen"

@@ -2,6 +2,10 @@
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Context API: subqueries for highlights** `highlights` accepts an optional `subqueries` list: up to 4 more things to find on each page, each 1 to 1024 characters.
+`query` still picks the parts of each page that highlights come from, and `subqueries` only help choose the passages kept inside those parts, within the same `max_tokens_per_url`.
+A blank subquery or more than 4 returns `400`.
+See [Formats & Freshness](https://docs.perplexity.ai/docs/context/formats-and-freshness.md#output-formats).
 **December 2026** **DeepSeek V4 Pro 0813 rejects structured output** `perplexity/deepseek-v4-pro-0813` does not support structured output.
 A request to this model that asks for structured output now fails.
 * **Agent API:** Without `stream` or `background`, a request that sets `response_format` returns HTTP 400 with the message `invalid request`.

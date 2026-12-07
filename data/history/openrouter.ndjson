@@ -14,6 +14,7 @@
 {"schema":4,"source":"openrouter","model_id":"aion-labs/aion-rp-llama-3.1-8b","observed_at":"2026-08-26","rates":{"input":0.8,"output":1.6},"limits":{"context":32768},"provenance":{"name":"Aion-RP 1.0 (8B)"}}
 {"schema":4,"source":"openrouter","model_id":"alibaba/happyhorse-1.0","observed_at":"2026-10-26","modality":"video","rates":{"input":0.0,"output":0.0},"provenance":{"name":"HappyHorse 1.0"}}
 {"schema":4,"source":"openrouter","model_id":"alibaba/happyhorse-1.1","observed_at":"2026-10-26","modality":"video","rates":{"input":0.0,"output":0.0},"provenance":{"name":"HappyHorse 1.1"}}
+{"schema":4,"source":"openrouter","model_id":"alibaba/happywan","observed_at":"2026-12-07","modality":"video","rates":{"input":0.0,"output":0.0},"provenance":{"name":"HappyWan"}}
 {"schema":4,"source":"openrouter","model_id":"alibaba/happywan-prime","observed_at":"2026-12-07","modality":"video","rates":{"input":0.0,"output":0.0},"provenance":{"name":"HappyWan Prime"}}
 {"schema":4,"source":"openrouter","model_id":"alibaba/wan-2.6","observed_at":"2026-10-26","modality":"video","rates":{"input":0.0,"output":0.0},"provenance":{"name":"Wan 2.6"}}
 {"schema":4,"source":"openrouter","model_id":"alibaba/wan-2.6","observed_at":"2026-11-21","removed":true,"rates":{"input":0.0,"output":0.0}}
@@ -2292,7 +2293,9 @@
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen-audio-3.0-tts-flash","observed_at":"2026-10-26","modality":"speech","rates":{"input":15.0,"output":0.0},"provenance":{"name":"Qwen-Audio-3.0-TTS Flash"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen-audio-3.0-tts-plus","observed_at":"2026-10-26","modality":"speech","rates":{"input":20.0,"output":0.0},"provenance":{"name":"Qwen-Audio-3.0-TTS Plus"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen-audio-3.1-asr-flash","observed_at":"2026-12-07","modality":"transcription","rates":{"input":0.15,"output":0.47},"provenance":{"name":"Qwen-Audio-3.1-ASR Flash"}}
+{"schema":4,"source":"openrouter","model_id":"qwen/qwen-audio-3.1-asr-flash-filetrans","observed_at":"2026-12-07","modality":"transcription","rates":{"input":0.15,"output":0.47},"provenance":{"name":"Qwen-Audio-3.1-ASR Flash Filetrans"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen-audio-3.1-tts-flash","observed_at":"2026-12-02","modality":"speech","rates":{"input":0.23,"output":1.87},"provenance":{"name":"Qwen-Audio-3.1-TTS Flash"}}
+{"schema":4,"source":"openrouter","model_id":"qwen/qwen-audio-3.1-tts-next","observed_at":"2026-12-07","modality":"speech","rates":{"input":0.93,"output":1.87},"provenance":{"name":"Qwen-Audio-3.1-TTS Next"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen-audio-3.1-tts-plus","observed_at":"2026-12-02","modality":"speech","rates":{"input":30.0,"output":0.0},"provenance":{"name":"Qwen-Audio-3.1-TTS Plus"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen-image-2.1-pro","observed_at":"2026-10-26","modality":"image","rates":{"input":0.0,"output":0.0,"image":0.0,"image_output":11.017964},"limits":{"context":65536},"unmapped":{"image_token":"0.0000110179640718563"},"provenance":{"name":"Qwen Image 2.1 Pro"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen-image-2.1-turbo","observed_at":"2026-10-26","modality":"image","rates":{"input":0.0,"output":0.0,"image":0.0,"image_output":4.407186},"limits":{"context":65536},"unmapped":{"image_token":"0.00000440718562874251"},"provenance":{"name":"Qwen Image 2.1 Turbo"}}
