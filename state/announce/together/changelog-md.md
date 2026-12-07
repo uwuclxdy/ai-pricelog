@@ -7,12 +7,7 @@ The resource is billed for the lower GPU count.
 The limit is now 32 instead of 64 on the two-node models, and 45 instead of 64 on the single-node variants.
 Shorter samples still run up to 64 at a time, so only rollouts with many long concurrent samples can take longer.
 See [Supported models](https://docs.together.ai/docs/post-training/supported-models.md) for details.
-**December 4, 2026** ## Post-training: FP4 preparation for Nemotron 3.5 Lightning You can now run an [FP4 preparation job](https://docs.together.ai/docs/post-training/prepare-for-fp4-inference.md) on a low-rank adapter (LoRA) trained on `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B`.
-The job takes about one hour.
-It skips calibration, so it ignores any calibration file you pass.
-Adapters trained on this model can still deploy with `--merge`, so FP4 preparation is optional.
-See [Checkpoints and deployment](https://docs.together.ai/docs/post-training/supported-models.md#checkpoints-and-deployment) for details.
-## Post-training: single-node DeepSeek V4.1 Flash variants DeepSeek V4.1 Flash and DeepSeek V4.1 Flash 1017 each have a new single-node variant in [post-training](https://docs.together.ai/docs/post-training/overview.md).
+**December 4, 2026** ## Post-training: single-node DeepSeek V4.1 Flash variants DeepSeek V4.1 Flash and DeepSeek V4.1 Flash 1017 each have a new single-node variant in [post-training](https://docs.together.ai/docs/post-training/overview.md).
 The variants train low-rank adapters (LoRAs) on one B200 node instead of two, with a maximum context of 114,688 tokens: * `deepseek-ai/DeepSeek-V4.1-Flash-8xb200` (DeepSeek V4.1 Flash).
 * `deepseek-ai/DeepSeek-V4.1-Flash-1017-8xb200` (DeepSeek V4.1 Flash 1017).
 See [Single-node variants](https://docs.together.ai/docs/post-training/supported-models.md#single-node-variants) for details.

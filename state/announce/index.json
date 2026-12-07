@@ -65,8 +65,8 @@
   "xai": {
     "https://docs.x.ai/developers/release-notes": {
       "file": "state/announce/xai/release-notes.md",
-      "sha256": "fcd0115da3632d0b1dcfb82fb8bf306c04816fc3d78fc4a5463cd0bed939412e",
-      "fetched": "2026-12-02T00:00:18Z"
+      "sha256": "6c0289caa05e14679885200424cc1450e8024c95d7ebdc9623c992819a8ef094",
+      "fetched": "2026-12-07T21:00:21Z"
     }
   },
   "mistral": {
@@ -91,8 +91,8 @@
   "together": {
     "https://docs.together.ai/docs/changelog.md": {
       "file": "state/announce/together/changelog-md.md",
-      "sha256": "d21310e6093573fe30a886b0f61462c1b15298835583903bb6212788cda70a39",
-      "fetched": "2026-12-07T18:00:19Z"
+      "sha256": "af073f24388bc0af7e08643fade0d2d6ec0286200d6edb59317f22ebfd7bfc6f",
+      "fetched": "2026-12-07T21:00:21Z"
     },
     "https://www.together.ai/blog/rss.xml": {
       "file": "state/announce/together/rss-xml.md",
