@@ -7848,6 +7848,15 @@
       },
       "vendor": "google"
     },
+    "openrouter/google/gemma-4-26b-a4b-it:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "google/gemma-4-26b-a4b-it:tee"
+        ]
+      },
+      "vendor": "google"
+    },
     "openrouter/google/gemma-4-31b-it:batch": {
       "curated": false,
       "sources": {
@@ -11982,6 +11991,15 @@
       },
       "vendor": "thinkingmachines"
     },
+    "openrouter/thinkingmachines/inkling-2-mini:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "thinkingmachines/inkling-2-mini:tee"
+        ]
+      },
+      "vendor": "thinkingmachines"
+    },
     "openrouter/thinkingmachines/inkling-2-small": {
       "curated": false,
       "sources": {
@@ -12396,6 +12414,15 @@
       },
       "vendor": "xingchen-agi"
     },
+    "openrouter/z-ai/glm-5.1:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "z-ai/glm-5.1:tee"
+        ]
+      },
+      "vendor": "z-ai"
+    },
     "openrouter/z-ai/glm-5.2:batch": {
       "curated": false,
       "sources": {
@@ -12410,6 +12437,15 @@
       "sources": {
         "openrouter": [
           "z-ai/glm-5.2:free"
+        ]
+      },
+      "vendor": "z-ai"
+    },
+    "openrouter/z-ai/glm-5.2:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "z-ai/glm-5.2:tee"
         ]
       },
       "vendor": "z-ai"

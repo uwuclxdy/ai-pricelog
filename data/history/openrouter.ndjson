@@ -996,6 +996,7 @@
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it","observed_at":"2026-11-23","rates":{"input":0.09,"output":0.3,"cache_read":0.05},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B "}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it","observed_at":"2026-11-23","rates":{"input":0.0765,"output":0.255,"cache_read":0.0425},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B "}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it:free","observed_at":"2026-08-26","rates":{"input":0.0,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B  (free)"}}
+{"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it:tee","observed_at":"2026-12-07","rates":{"input":0.045,"output":0.165,"cache_read":0.0045},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B  (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it","observed_at":"2026-08-26","rates":{"input":0.09,"output":0.34,"cache_read":0.05},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it","observed_at":"2026-10-14","rates":{"input":0.2,"output":0.4},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it","observed_at":"2026-10-26","rates":{"input":0.1,"output":0.34,"cache_read":0.1},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B"}}
@@ -1477,6 +1478,7 @@
 {"schema":4,"source":"openrouter","model_id":"mistralai/mistral-small-3.2-24b-instruct","observed_at":"2026-10-23","rates":{"input":0.075,"output":0.2},"limits":{"context":256000},"provenance":{"name":"Mistral Small 3.2 24B"}}
 {"schema":4,"source":"openrouter","model_id":"mistralai/mistral-small-3.2-24b-instruct","observed_at":"2026-11-09","rates":{"input":0.1,"output":0.3,"cache_read":0.01},"limits":{"context":256000},"provenance":{"name":"Mistral Small 3.2 24B"}}
 {"schema":4,"source":"openrouter","model_id":"mistralai/mistral-small-3.2-24b-instruct","observed_at":"2026-11-17","rates":{"input":0.075,"output":0.2},"limits":{"context":256000},"provenance":{"name":"Mistral Small 3.2 24B"}}
+{"schema":4,"source":"openrouter","model_id":"mistralai/mistral-small-3.2-24b-instruct","observed_at":"2026-12-07","rates":{"input":0.075,"output":0.2},"limits":{"context":131072},"provenance":{"name":"Mistral Small 3.2 24B"}}
 {"schema":4,"source":"openrouter","model_id":"mistralai/mixtral-8x22b-instruct","observed_at":"2024-08-27","rates":{"input":0.65,"output":0.65},"limits":{"context":65536},"provenance":{"url":"https://arquivo.pt/wayback/20240827221924id_/https://openrouter.ai/api/v1/models"}}
 {"schema":4,"source":"openrouter","model_id":"mistralai/mixtral-8x22b-instruct","observed_at":"2025-09-22","rates":{"input":0.9,"output":0.9},"limits":{"context":65536},"provenance":{"url":"https://arquivo.pt/wayback/20250922191342id_/https://openrouter.ai/api/v1/models"}}
 {"schema":4,"source":"openrouter","model_id":"mistralai/mixtral-8x22b-instruct","observed_at":"2025-12-28","rates":{"input":2.0,"output":6.0},"limits":{"context":65536},"provenance":{"url":"https://arquivo.pt/wayback/20251228042826id_/https://openrouter.ai/api/v1/models"}}
@@ -2999,6 +3001,7 @@
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini","observed_at":"2026-11-21","rates":{"input":0.1,"output":0.4,"cache_read":0.02},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Mini"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini","observed_at":"2026-11-21","rates":{"input":0.075,"output":0.3,"cache_read":0.015},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Mini"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini","observed_at":"2026-11-27","rates":{"input":0.06,"output":0.24,"cache_read":0.012},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Mini"}}
+{"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini:tee","observed_at":"2026-12-07","rates":{"input":0.025,"output":0.1,"cache_read":0.0025},"limits":{"context":262144},"provenance":{"name":"Inkling 2 Mini (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small","observed_at":"2026-11-12","rates":{"input":0.3,"output":1.0,"cache_read":0.03},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Small"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small","observed_at":"2026-11-27","rates":{"input":0.15,"output":0.5,"cache_read":0.03},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Small"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small:free","observed_at":"2026-11-09","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Small (free)"}}
@@ -3207,6 +3210,8 @@
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-11-23","rates":{"input":1.4,"output":4.4,"cache_read":0.26},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-11-23","rates":{"input":1.19,"output":3.74,"cache_read":0.6},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-11-24","rates":{"input":1.4,"output":4.4,"cache_read":0.26},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
+{"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-12-07","rates":{"input":0.8498,"output":2.6708,"cache_read":0.15782},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
+{"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1:tee","observed_at":"2026-12-07","rates":{"input":0.85,"output":2.75,"cache_read":0.085},"limits":{"context":202752},"provenance":{"name":"GLM 5.1 (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.2","observed_at":"2026-08-26","rates":{"input":1.19,"output":3.74,"cache_read":0.221},"limits":{"context":1048576},"provenance":{"name":"GLM 5.2"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.2","observed_at":"2026-09-02","rates":{"input":0.966,"output":3.036,"cache_read":0.1932},"limits":{"context":1048576},"provenance":{"name":"GLM 5.2"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.2","observed_at":"2026-09-09","rates":{"input":0.28,"output":0.88,"cache_read":0.052},"limits":{"context":1048576},"provenance":{"name":"GLM 5.2"}}
@@ -3284,6 +3289,7 @@
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.2:free","observed_at":"2026-09-18","rates":{"input":0.0,"output":0.0},"limits":{"context":32768},"provenance":{"name":"GLM 5.2 (free)"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.2:free","observed_at":"2026-09-25","rates":{"input":0.0,"output":0.0},"limits":{"context":131072},"provenance":{"name":"GLM 5.2 (free)"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.2:free","observed_at":"2026-10-15","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":131072}}
+{"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.2:tee","observed_at":"2026-12-07","rates":{"input":0.55,"output":1.75,"cache_read":0.055},"limits":{"context":1048576},"provenance":{"name":"GLM 5.2 (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.3","observed_at":"2026-08-26","rates":{"input":1.4,"output":4.4,"cache_read":0.26},"limits":{"context":1048576},"provenance":{"name":"GLM 5.3"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.3","observed_at":"2026-08-29","rates":{"input":1.4,"output":4.4,"cache_read":0.26},"limits":{"context":1310720},"provenance":{"name":"GLM 5.3"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.3","observed_at":"2026-09-03","rates":{"input":1.4,"output":4.4,"cache_read":0.14},"limits":{"context":1310720},"provenance":{"name":"GLM 5.3"}}
