@@ -85,7 +85,12 @@ The cleanup after a failed `create` forces the stop too, and raises the stop's e
 It no longer waits for the resource to finish stopping.
 * **Evaluations removed from the CLI:** Following the Evaluations shutdown, `tg evals` commands fail with `Service discontinued`, and [`tg files upload`](https://docs.together.ai/reference/cli/files#upload) no longer accepts `--purpose eval`.
 The `client.evals` methods are marked as deprecated.
-**November 16, 2026** ## Together Python SDK and CLI 3.2.0 **What's new:** * **Rollout capacity budgets:** [`tg endpoints rollout`](https://docs.together.ai/reference/cli/endpoints#rollout) takes two flags that set a rollout's [capacity budgets](https://docs.together.ai/docs/dedicated-endpoints/rollouts.md#set-capacity-budgets).
+**November 16, 2026** ## HIPAA-eligible deployments for dedicated model inference [Dedicated model inference](https://docs.together.ai/docs/dedicated-endpoints/overview.md) now supports HIPAA-eligible deployments.
+These deployments run only on HIPAA-eligible clusters, and Together applies zero data retention to every request they serve.
+HIPAA-eligible deployments are available only to organizations that have a signed Business Associate Agreement (BAA) with Together AI.
+To create a HIPAA-eligible deployment, pass `--placement.hipaa` to `tg endpoints deploy` or turn on **HIPAA enabled** in the console.
+See [Create a HIPAA-eligible deployment](https://docs.together.ai/docs/dedicated-endpoints/manage.md#create-a-hipaa-eligible-deployment) for details.
+## Together Python SDK and CLI 3.2.0 **What's new:** * **Rollout capacity budgets:** [`tg endpoints rollout`](https://docs.together.ai/reference/cli/endpoints#rollout) takes two flags that set a rollout's [capacity budgets](https://docs.together.ai/docs/dedicated-endpoints/rollouts.md#set-capacity-budgets).
 `--max-surge` caps how many replicas each canary step adds to the target.
 `--max-unavailable` lets a rollout start from a `DEGRADED` source, or shut down source replicas to make room for the target.
 * **Config revision lookup:** [`tg models configs get`](https://docs.together.ai/reference/cli/models#configs-get) returns a config revision by its ID (`cr_...`).

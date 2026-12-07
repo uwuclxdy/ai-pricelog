@@ -14,6 +14,7 @@
 {"schema":4,"source":"openrouter","model_id":"aion-labs/aion-rp-llama-3.1-8b","observed_at":"2026-08-26","rates":{"input":0.8,"output":1.6},"limits":{"context":32768},"provenance":{"name":"Aion-RP 1.0 (8B)"}}
 {"schema":4,"source":"openrouter","model_id":"alibaba/happyhorse-1.0","observed_at":"2026-10-26","modality":"video","rates":{"input":0.0,"output":0.0},"provenance":{"name":"HappyHorse 1.0"}}
 {"schema":4,"source":"openrouter","model_id":"alibaba/happyhorse-1.1","observed_at":"2026-10-26","modality":"video","rates":{"input":0.0,"output":0.0},"provenance":{"name":"HappyHorse 1.1"}}
+{"schema":4,"source":"openrouter","model_id":"alibaba/happywan-prime","observed_at":"2026-12-07","modality":"video","rates":{"input":0.0,"output":0.0},"provenance":{"name":"HappyWan Prime"}}
 {"schema":4,"source":"openrouter","model_id":"alibaba/wan-2.6","observed_at":"2026-10-26","modality":"video","rates":{"input":0.0,"output":0.0},"provenance":{"name":"Wan 2.6"}}
 {"schema":4,"source":"openrouter","model_id":"alibaba/wan-2.6","observed_at":"2026-11-21","removed":true,"rates":{"input":0.0,"output":0.0}}
 {"schema":4,"source":"openrouter","model_id":"alibaba/wan-2.7","observed_at":"2026-10-26","modality":"video","rates":{"input":0.0,"output":0.0},"provenance":{"name":"Wan 2.7"}}
@@ -180,6 +181,7 @@
 {"schema":4,"source":"openrouter","model_id":"arcee-ai/virtuoso-large","observed_at":"2026-08-26","rates":{"input":0.75,"output":1.2},"limits":{"context":131072},"provenance":{"name":"Virtuoso Large"}}
 {"schema":4,"source":"openrouter","model_id":"arcee-ai/virtuoso-large","observed_at":"2026-08-29","removed":true}
 {"schema":4,"source":"openrouter","model_id":"assemblyai/assemblyai-tts-1","observed_at":"2026-10-28","modality":"speech","rates":{"input":15.0,"output":0.0},"provenance":{"name":"TTS 1"}}
+{"schema":4,"source":"openrouter","model_id":"assemblyai/assemblyai-tts-1-1","observed_at":"2026-12-07","modality":"speech","rates":{"input":15.0,"output":0.0},"provenance":{"name":"TTS 1.1"}}
 {"schema":4,"source":"openrouter","model_id":"assemblyai/universal-3-5-pro","observed_at":"2026-10-26","modality":"transcription","rates":{"input":83.3333,"output":0.0},"provenance":{"name":"Universal-3.5 Pro"}}
 {"schema":4,"source":"openrouter","model_id":"assemblyai/universal-3-6-pro","observed_at":"2026-10-26","modality":"transcription","rates":{"input":83.3333,"output":0.0},"provenance":{"name":"Universal-3.6 Pro"}}
 {"schema":4,"source":"openrouter","model_id":"baai/bge-base-en-v1.5","observed_at":"2026-10-26","modality":"embeddings","rates":{"input":0.005,"output":0.0},"limits":{"context":512},"provenance":{"name":"bge-base-en-v1.5"}}

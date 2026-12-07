@@ -6138,6 +6138,15 @@
       },
       "vendor": "alibaba"
     },
+    "openrouter/alibaba/happywan-prime": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "alibaba/happywan-prime"
+        ]
+      },
+      "vendor": "alibaba"
+    },
     "openrouter/alibaba/wan-2.6": {
       "curated": false,
       "sources": {
@@ -6566,6 +6575,15 @@
       "sources": {
         "openrouter": [
           "assemblyai/assemblyai-tts-1"
+        ]
+      },
+      "vendor": "assemblyai"
+    },
+    "openrouter/assemblyai/assemblyai-tts-1-1": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "assemblyai/assemblyai-tts-1-1"
         ]
       },
       "vendor": "assemblyai"

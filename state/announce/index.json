@@ -91,13 +91,13 @@
   "together": {
     "https://docs.together.ai/docs/changelog.md": {
       "file": "state/announce/together/changelog-md.md",
-      "sha256": "af073f24388bc0af7e08643fade0d2d6ec0286200d6edb59317f22ebfd7bfc6f",
-      "fetched": "2026-12-07T21:00:21Z"
+      "sha256": "89d5c632a6880d016311fc0e8945b658fe174b67e5731fe1c5e3183883763548",
+      "fetched": "2026-12-07T22:00:21Z"
     },
     "https://www.together.ai/blog/rss.xml": {
       "file": "state/announce/together/rss-xml.md",
-      "sha256": "b64bbfeab3f1b200c3cd097cb2ffdb2556e7621e7dc0eb7982c06dc974afebe6",
-      "fetched": "2026-12-05T21:00:24Z"
+      "sha256": "5e2588ddbb7aa2dee3628e289bd2f42dbc98140faa8ee146c3894a26cf856b88",
+      "fetched": "2026-12-07T22:00:21Z"
     }
   },
   "novita": {
