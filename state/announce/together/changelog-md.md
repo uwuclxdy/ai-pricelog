@@ -1,9 +1,21 @@
 > ## Documentation Index > Fetch the complete documentation index at: https://docs.together.ai/llms.txt > Use this file to discover all available pages before exploring further.
-# Changelog **December 4, 2026** ## Post-training: FP4 preparation for Nemotron 3.5 Lightning You can now run an [FP4 preparation job](https://docs.together.ai/docs/post-training/prepare-for-fp4-inference.md) on a low-rank adapter (LoRA) trained on `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B`.
+# Changelog **December 7, 2026** ## Post-training: LoRA rank 64 and fewer GPUs for DeepSeek V4.1 Flash The following changes apply to `deepseek-ai/DeepSeek-V4.1-Flash`, `deepseek-ai/DeepSeek-V4.1-Flash-1017`, and their single-node variants in [post-training](https://docs.together.ai/docs/post-training/overview.md): * **Higher maximum rank:** Low-rank adapters (LoRAs) can now use a rank of up to 64, up from 32.
+* **Fewer GPUs per resource:** Each generator replica now runs on 4 GPUs instead of 8.
+A resource with one generator replica uses 20 B200 GPUs instead of 24, or 12 instead of 16 on a single-node variant.
+The resource is billed for the lower GPU count.
+* **Faster decoding, fewer long samples at once:** Each generator replica decodes faster but holds fewer full-length samples in memory at once.
+The limit is now 32 instead of 64 on the two-node models, and 45 instead of 64 on the single-node variants.
+Shorter samples still run up to 64 at a time, so only rollouts with many long concurrent samples can take longer.
+See [Supported models](https://docs.together.ai/docs/post-training/supported-models.md) for details.
+**December 4, 2026** ## Post-training: FP4 preparation for Nemotron 3.5 Lightning You can now run an [FP4 preparation job](https://docs.together.ai/docs/post-training/prepare-for-fp4-inference.md) on a low-rank adapter (LoRA) trained on `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B`.
 The job takes about one hour.
 It skips calibration, so it ignores any calibration file you pass.
 Adapters trained on this model can still deploy with `--merge`, so FP4 preparation is optional.
 See [Checkpoints and deployment](https://docs.together.ai/docs/post-training/supported-models.md#checkpoints-and-deployment) for details.
+## Post-training: single-node DeepSeek V4.1 Flash variants DeepSeek V4.1 Flash and DeepSeek V4.1 Flash 1017 each have a new single-node variant in [post-training](https://docs.together.ai/docs/post-training/overview.md).
+The variants train low-rank adapters (LoRAs) on one B200 node instead of two, with a maximum context of 114,688 tokens: * `deepseek-ai/DeepSeek-V4.1-Flash-8xb200` (DeepSeek V4.1 Flash).
+* `deepseek-ai/DeepSeek-V4.1-Flash-1017-8xb200` (DeepSeek V4.1 Flash 1017).
+See [Single-node variants](https://docs.together.ai/docs/post-training/supported-models.md#single-node-variants) for details.
 ## Messages API and Responses API support Kimi K3.1 Pro The [Messages API](https://docs.together.ai/docs/inference/messages-api.md) and [Responses API](https://docs.together.ai/docs/inference/responses-api.md) now support `moonshotai/Kimi-K3.1-Pro` on serverless inference.
 **December 2, 2026** ## Spend alerts for organizations and projects [Spend alerts](https://docs.together.ai/docs/billing-spend-alerts.md) notify your admins by email when monthly spend reaches 50%, 85%, or 100% of an amount you set.
 Alerts never stop or slow your usage.

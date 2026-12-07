@@ -2,6 +2,15 @@
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **DeepSeek V4 Pro 0813 rejects structured output** `perplexity/deepseek-v4-pro-0813` does not support structured output.
+A request to this model that asks for structured output now fails.
+* **Agent API:** Without `stream` or `background`, a request that sets `response_format` returns HTTP 400 with the message `invalid request`.
+With `stream: true`, the API returns HTTP 200 and the stream ends with a `response.failed` event that has the code `invalid_request`.
+With `background: true`, the response `status` changes to `failed`.
+If the model is first in a `models` list, the API does not try the next model.
+* **Orchestrator API:** A request returns HTTP 400 if it sets `response_format` to `json_schema` or `json_object` on `/chat/completions`, `text.format` to `json_schema` on `/responses`, or `output_config.format` on `/messages`.
+For structured output, use a different model.
+See [Structured Outputs](https://docs.perplexity.ai/docs/agent-api/output-control.md#structured-outputs) and [Orchestrator API models](https://docs.perplexity.ai/docs/orchestrator/models.md).
 **December 2026** **Context API: two new result statuses and a time budget for the whole request** * **New statuses:** `status.type` can be `transient_error` or `persistent_error`.
 `transient_error` means the page could not be read or checked against `snapshot_as_of`, or its highlights or criteria could not be produced.
 Retry later.
