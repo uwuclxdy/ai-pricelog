@@ -10,6 +10,16 @@ Key additions include: * **[Native alpha transparency](/docs/image-generation#na
 * **Up to `8K` output and configurable thinking**: Generate `1K` (default), `2K`, `4K`, or `8K` images with Google Web and Image Search grounding and [thinking levels](/docs/thinking#understanding-thinking-levels) (`minimal`, default `medium`, and `high`).
 See the [Image generation guide](/docs/image-generation), [pricing](/docs/pricing#gemini-nano-banana-3), and [rate limits](/docs/rate-limits#gemini-nano-banana-3).
 [`gemini-nano-banana-2.1`](/docs/models/gemini-nano-banana-2.1) remains available with no announced shutdown date.
+* **Lyria RealTime deprecation**: [`lyria-realtime-exp`](/docs/models/lyria-realtime-exp) is [deprecated](/docs/deprecations#lyria-preview-models) and will shut down on December 15, 2026.
+Starting on that date, Lyria RealTime will no longer be available in the Gemini API or Google AI Studio.
+API requests won't automatically reroute.
+Live Music sessions will fail with WebSocket close errors, and REST calls to `lyria-realtime-exp` will return HTTP `4xx` errors.
+`lyria-realtime-exp` is the only model on the [Live Music API](/api-reference/live-music) (`BidiGenerateMusic` endpoint).
+Real-time streaming music generation and the Google GenAI SDK `live.music.connect` methods will retire on the same date.
+Remove or disable Live Music API and `live.music.connect` calls before December 15, 2026.
+There is no drop-in real-time streaming replacement.
+For non-real-time music generation, use the [`lyria-3.5`](/docs/models/lyria-3.5) or [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview) models.
+See [Generate music with Lyria 3.5](/docs/music-generation).
 ## December 4, 2026 {% id="12-04-2026" %} * **Durable implicit caching (SSD) for Gemini 4 models**: Gemini 4 models can now store evicted implicit cache prefixes in encrypted durable storage (SSD) for up to 12 hours to increase cache hit rates, at no extra storage fee.
 Projects with an approved zero data retention (ZDR) exception remain on in-memory caching.
 See [Implicit caching](/docs/caching#implicit-caching) and [Zero data retention](/docs/zdr#customer-data-retention-and-achieving-zero-data-retention) for details.

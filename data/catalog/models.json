@@ -7893,6 +7893,15 @@
       },
       "vendor": "google"
     },
+    "openrouter/google/gemini-nano-banana-3": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "google/gemini-nano-banana-3"
+        ]
+      },
+      "vendor": "google"
+    },
     "openrouter/google/gemini-omni-1.1-flash": {
       "curated": false,
       "sources": {
