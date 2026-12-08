@@ -7209,6 +7209,24 @@
       },
       "vendor": "cohere"
     },
+    "openrouter/cohere/transcribe-2": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "cohere/transcribe-2"
+        ]
+      },
+      "vendor": "cohere"
+    },
+    "openrouter/cohere/transcribe-2-nano": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "cohere/transcribe-2-nano"
+        ]
+      },
+      "vendor": "cohere"
+    },
     "openrouter/deepgram/aura-2": {
       "curated": false,
       "sources": {
@@ -7844,6 +7862,15 @@
       "sources": {
         "openrouter": [
           "google/gemini-nano-banana-2.1"
+        ]
+      },
+      "vendor": "google"
+    },
+    "openrouter/google/gemini-nano-banana-2.1:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "google/gemini-nano-banana-2.1:batch"
         ]
       },
       "vendor": "google"
@@ -10488,6 +10515,15 @@
       },
       "vendor": "openai"
     },
+    "openrouter/openai/gpt-image-2.5-sunburst:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "openai/gpt-image-2.5-sunburst:batch"
+        ]
+      },
+      "vendor": "openai"
+    },
     "openrouter/openai/gpt-image-2.6-flare": {
       "curated": false,
       "sources": {
@@ -10497,11 +10533,29 @@
       },
       "vendor": "openai"
     },
+    "openrouter/openai/gpt-image-2.6-flare:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "openai/gpt-image-2.6-flare:batch"
+        ]
+      },
+      "vendor": "openai"
+    },
     "openrouter/openai/gpt-image-2.6-sunburst": {
       "curated": false,
       "sources": {
         "openrouter": [
           "openai/gpt-image-2.6-sunburst"
+        ]
+      },
+      "vendor": "openai"
+    },
+    "openrouter/openai/gpt-image-2.6-sunburst:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "openai/gpt-image-2.6-sunburst:batch"
         ]
       },
       "vendor": "openai"
@@ -12410,6 +12464,15 @@
       "sources": {
         "openrouter": [
           "x-ai/grok-imagine-image-2.0"
+        ]
+      },
+      "vendor": "x-ai"
+    },
+    "openrouter/x-ai/grok-imagine-image-2.0:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "x-ai/grok-imagine-image-2.0:batch"
         ]
       },
       "vendor": "x-ai"
