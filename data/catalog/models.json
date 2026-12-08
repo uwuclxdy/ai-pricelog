@@ -8607,6 +8607,15 @@
       },
       "vendor": "meta"
     },
+    "openrouter/meta/muse-ember-1.1:free": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "meta/muse-ember-1.1:free"
+        ]
+      },
+      "vendor": "meta"
+    },
     "openrouter/meta/muse-glimmer-30b:batch": {
       "curated": false,
       "sources": {
@@ -11321,6 +11330,15 @@
       "sources": {
         "openrouter": [
           "qwen/qwen3.8-27b:free"
+        ]
+      },
+      "vendor": "qwen"
+    },
+    "openrouter/qwen/qwen3.8-27b:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "qwen/qwen3.8-27b:tee"
         ]
       },
       "vendor": "qwen"
