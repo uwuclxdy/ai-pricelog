@@ -7614,6 +7614,15 @@
       },
       "vendor": "google"
     },
+    "openrouter/google/gemini-3.1-flash-lite-image:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "google/gemini-3.1-flash-lite-image:batch"
+        ]
+      },
+      "vendor": "google"
+    },
     "openrouter/google/gemini-3.1-flash-lite:batch": {
       "curated": false,
       "sources": {
@@ -10457,6 +10466,15 @@
       "sources": {
         "openrouter": [
           "openai/gpt-image-2.5-flare"
+        ]
+      },
+      "vendor": "openai"
+    },
+    "openrouter/openai/gpt-image-2.5-flare:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "openai/gpt-image-2.5-flare:batch"
         ]
       },
       "vendor": "openai"

@@ -361,10 +361,6 @@ For version support, see Kafka version support and end-of-life dates .
 DigitalOcean Insights now supports tracing in private preview .
 You can search, filter, and inspect traces and spans for supported resources and regions.
 For more information, see How to View Traces .
-9 September DigitalOcean Kubernetes (DOKS) now supports Spot GPU node pools in public preview .
-You can run worker nodes on interruptible Spot GPU capacity for AMD Instinct MI350X and MI355X and NVIDIA B300 GPUs, at a lower, variable rate than on-demand GPU nodes.
-Spot GPU node pools work with the cluster autoscaler, and you can pair them with an on-demand GPU node pool as a configurable fallback.
-For supported GPU shapes, regions, pricing, and behavior, see Spot GPU node pools .
 Release Notes Regional Availability Accounts Teams Organizations Billing AI Assistant public Support DDoS Protection Product Lifecycle Stages Resource Limits Service-Level Agreements Security on DigitalOcean DigitalOcean IP ranges (CSV) In this article...
 Release Notes Company About Careers Blog Docs Docs Home API Reference CLI Reference Release Notes llms.txt Trust Platform Community Tutorials Q&A Write for DOnations Currents Research Legal Code of Conduct Support Support Center Report Abuse © 2026 DigitalOcean, LLC.
 All rights reserved We can't find any results for your search.

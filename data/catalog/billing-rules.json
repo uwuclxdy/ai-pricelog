@@ -519,6 +519,16 @@
       "citation": [
         "https://novita.ai/docs/changelog"
       ]
+    },
+    {
+      "id": "novita-kimi-k2-series-retirement-2026-12-31",
+      "provider": "novita",
+      "effective": "2026-12-31",
+      "timezone": "UTC",
+      "statement": "the changelog's December 31, 2026 Model Deprecation Notice retires the Moonshot AI Kimi K2 series (moonshotai/kimi-k2-instruct, moonshotai/kimi-k2-0905, moonshotai/kimi-k2-thinking, moonshotai/kimi-k2.5, moonshotai/kimi-k2.6 and moonshotai/kimi-k2.7-code) from the Novita platform at 10:00 UTC on Dec 31, 2026, migrating them to moonshotai/kimi-k3.1-pro: after that instant API requests to the retired ids return an error, so their stored novita rows' rates stop applying. the notice states the 10:00 UTC cutoff explicitly, so UTC is the recorded frame",
+      "citation": [
+        "https://novita.ai/docs/changelog"
+      ]
     }
   ]
 }
