@@ -2,6 +2,9 @@
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Context API: inline links in Markdown** Set `markdown: {"inline_links": true}` to get links in `markdown` as `[text](absolute URL)` instead of only their text.
+The option requires the `"markdown"` format and can't be combined with `snapshot_as_of`.
+See [Formats & Freshness](https://docs.perplexity.ai/docs/context/formats-and-freshness.md#output-formats).
 **December 2026** **Context API: subqueries for highlights** `highlights` accepts an optional `subqueries` list: up to 4 more things to find on each page, each 1 to 1024 characters.
 `query` still picks the parts of each page that highlights come from, and `subqueries` only help choose the passages kept inside those parts, within the same `max_tokens_per_url`.
 A blank subquery or more than 4 returns `400`.
