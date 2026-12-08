@@ -58,8 +58,8 @@
     },
     "https://www.minimax.io/blog": {
       "file": "state/announce/minimax/blog.md",
-      "sha256": "9101b85952f46c2bdd24b40612d91679e22f6806c8e19c1f41c1a6cba40d7366",
-      "fetched": "2026-12-05T15:00:25Z"
+      "sha256": "a4e415eaaa6f030322bc81329a2fd26abdd0446d3e3710e652e89caebd6f13b8",
+      "fetched": "2026-12-08T09:00:19Z"
     }
   },
   "xai": {
@@ -84,8 +84,8 @@
   "perplexity": {
     "https://docs.perplexity.ai/docs/resources/changelog.md": {
       "file": "state/announce/perplexity/changelog-md.md",
-      "sha256": "179e879d03e824bb29a44989182d342365e70541027c16773d75c8b6e81e9f8d",
-      "fetched": "2026-12-07T22:55:40Z"
+      "sha256": "075ff85028bfd72751372e0faa8b6b4e4fafb7c2fff80c8abe9e710e070640aa",
+      "fetched": "2026-12-08T09:00:19Z"
     }
   },
   "together": {
