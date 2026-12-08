@@ -3894,6 +3894,15 @@
       },
       "vendor": "google"
     },
+    "google/gemini-nano-banana-3": {
+      "curated": false,
+      "sources": {
+        "google": [
+          "gemini-nano-banana-3"
+        ]
+      },
+      "vendor": "google"
+    },
     "google/gemini-omni-1.1-flash": {
       "curated": false,
       "sources": {

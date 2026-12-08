@@ -124,13 +124,13 @@
   "google": {
     "https://ai.google.dev/gemini-api/docs/changelog?hl=en": {
       "file": "state/announce/google/changelog.md",
-      "sha256": "353b6d8a804ba4d861ae1e34836ed0245862da5ce98dd2587e2c8e3ab14584ed",
-      "fetched": "2026-12-07T15:00:25Z"
+      "sha256": "e85b0c2084ac95149a9f4f8393957a1d424565b8ecd48b7b3187096c344a5ae9",
+      "fetched": "2026-12-08T17:00:23Z"
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",
-      "sha256": "12640702effa82c78f9399f654c9ef5457548459b5988fbddcff6798e655815a",
-      "fetched": "2026-12-07T20:00:23Z"
+      "sha256": "fc5a811653328d72101a7e46cc2648271171c3ba05209657e6491f9e00941d3c",
+      "fetched": "2026-12-08T17:00:23Z"
     }
   },
   "cloudflare": {
