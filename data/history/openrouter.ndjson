@@ -970,6 +970,7 @@
 {"schema":4,"source":"openrouter","model_id":"google/gemma-3-4b-it","observed_at":"2026-11-27","rates":{"input":0.05,"output":0.1},"limits":{"context":131072},"provenance":{"name":"Gemma 3 4B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-3-4b-it","observed_at":"2026-11-28","rates":{"input":0.04,"output":0.05,"cache_read":0.02},"limits":{"context":131072},"provenance":{"name":"Gemma 3 4B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-3-4b-it","observed_at":"2026-12-01","rates":{"input":0.05,"output":0.1},"limits":{"context":131072},"provenance":{"name":"Gemma 3 4B"}}
+{"schema":4,"source":"openrouter","model_id":"google/gemma-3-4b-it","observed_at":"2026-12-08","rates":{"input":0.04,"output":0.05,"cache_read":0.02},"limits":{"context":131072},"provenance":{"name":"Gemma 3 4B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it","observed_at":"2026-08-26","rates":{"input":0.07,"output":0.34},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B "}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it","observed_at":"2026-09-10","rates":{"input":0.042,"output":0.22},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B "}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it","observed_at":"2026-09-13","rates":{"input":0.09,"output":0.3,"cache_read":0.05},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B "}}
@@ -1268,6 +1269,7 @@
 {"schema":4,"source":"openrouter","model_id":"meta/muse-wonder","observed_at":"2026-12-05","rates":{"input":4.0,"output":20.0,"cache_read":0.2},"fees":{"web_search":0.0025},"limits":{"context":1048576},"provenance":{"name":"Muse Wonder"}}
 {"schema":4,"source":"openrouter","model_id":"meta/muse-wonder","observed_at":"2026-12-05","rates":{"input":4.0,"output":20.0,"cache_read":0.2},"limits":{"context":1048576},"provenance":{"name":"Muse Wonder"}}
 {"schema":4,"source":"openrouter","model_id":"meta/muse-wonder","observed_at":"2026-12-06","rates":{"input":4.0,"output":20.0,"cache_read":0.2},"fees":{"web_search":0.0025},"limits":{"context":1048576},"provenance":{"name":"Muse Wonder"}}
+{"schema":4,"source":"openrouter","model_id":"meta/muse-wonder","observed_at":"2026-12-08","rates":{"input":4.0,"output":20.0,"cache_read":0.2},"limits":{"context":1048576},"provenance":{"name":"Muse Wonder"}}
 {"schema":4,"source":"openrouter","model_id":"microsoft/azure-llm-speech","observed_at":"2026-12-02","modality":"transcription","rates":{"input":360000.0,"output":0.0},"provenance":{"name":"Azure LLM Speech"}}
 {"schema":4,"source":"openrouter","model_id":"microsoft/mai-image-2.5","observed_at":"2026-10-26","modality":"image","rates":{"input":5.0,"output":0.0,"image_output":47.0},"limits":{"context":4096},"unmapped":{"image_token":"0.000047"},"provenance":{"name":"MAI-Image-2.5"}}
 {"schema":4,"source":"openrouter","model_id":"microsoft/mai-image-2.5","observed_at":"2026-11-27","removed":true,"rates":{"input":5.0,"output":0.0,"image_output":47.0},"limits":{"context":4096},"unmapped":{"image_token":"0.000047"}}
