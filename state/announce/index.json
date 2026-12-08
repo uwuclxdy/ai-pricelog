@@ -129,8 +129,8 @@
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",
-      "sha256": "3a12a2151c9809d74939abb8a07fc4c5567de5205ed3e3432268b952e45bcc2a",
-      "fetched": "2026-12-08T18:00:27Z"
+      "sha256": "fa0077fb415b779915aaad290a223b4fd679a608decac8ca14b33ae391a90987",
+      "fetched": "2026-12-08T19:00:18Z"
     }
   },
   "cloudflare": {
