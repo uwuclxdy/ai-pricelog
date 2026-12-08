@@ -27,6 +27,7 @@
 {"schema":4,"source":"openrouter","model_id":"amazon/ergo-1.0","observed_at":"2026-12-01","rates":{"input":1.0,"output":3.0,"cache_read":0.03},"fees":{"web_search":0.01},"limits":{"context":1048568},"provenance":{"name":"Ergo 1.0"}}
 {"schema":4,"source":"openrouter","model_id":"amazon/ergo-1.0","observed_at":"2026-12-01","rates":{"input":1.0,"output":3.0,"cache_read":0.03},"fees":{"web_search":0.01},"limits":{"context":1048576},"provenance":{"name":"Amazon Ergo"}}
 {"schema":4,"source":"openrouter","model_id":"amazon/ergo-1.0","observed_at":"2026-12-03","rates":{"input":1.0,"output":3.0,"cache_read":0.03},"limits":{"context":1048576},"provenance":{"name":"Amazon Ergo"}}
+{"schema":4,"source":"openrouter","model_id":"amazon/ergo-1.0:tee","observed_at":"2026-12-08","rates":{"input":0.765,"output":2.385,"cache_read":0.027004},"limits":{"context":1048576},"provenance":{"name":"Amazon Ergo (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"amazon/nova-2-lite-v1","observed_at":"2025-12-28","rates":{"input":0.3,"output":2.5},"limits":{"context":1000000},"provenance":{"url":"https://arquivo.pt/wayback/20251228042826id_/https://openrouter.ai/api/v1/models"}}
 {"schema":4,"source":"openrouter","model_id":"amazon/nova-2-lite-v1","observed_at":"2026-08-26","rates":{"input":0.3,"output":2.5},"limits":{"context":1000000},"provenance":{"name":"Nova 2 Lite"}}
 {"schema":4,"source":"openrouter","model_id":"amazon/nova-2-lite-v1","observed_at":"2026-12-04","rates":{"input":0.33,"output":2.75},"limits":{"context":1000000},"provenance":{"name":"Nova 2 Lite"}}
@@ -1014,6 +1015,7 @@
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:batch","observed_at":"2026-08-29","rates":{"input":0.39,"output":0.97},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B (batch)"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:batch","observed_at":"2026-09-18","removed":true,"rates":{"input":0.39,"output":0.97},"limits":{"context":262144}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:free","observed_at":"2026-08-26","rates":{"input":0.0,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B (free)"}}
+{"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:tee","observed_at":"2026-12-08","rates":{"input":0.096,"output":0.296,"cache_read":0.0096},"limits":{"context":131072},"provenance":{"name":"Gemma 4 31B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"google/lyria-3-clip-preview","observed_at":"2026-08-26","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Lyria 3 Clip Preview"}}
 {"schema":4,"source":"openrouter","model_id":"google/lyria-3-pro-preview","observed_at":"2026-08-26","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Lyria 3 Pro Preview"}}
 {"schema":4,"source":"openrouter","model_id":"google/veo-3.1","observed_at":"2026-10-26","modality":"video","rates":{"input":0.0,"output":0.0},"provenance":{"name":"Veo 3.1"}}

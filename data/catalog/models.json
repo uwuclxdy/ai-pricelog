@@ -6210,6 +6210,15 @@
       },
       "vendor": "amazon"
     },
+    "openrouter/amazon/ergo-1.0:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "amazon/ergo-1.0:tee"
+        ]
+      },
+      "vendor": "amazon"
+    },
     "openrouter/amazon/nova-2-lite-v1": {
       "curated": false,
       "sources": {
@@ -7934,6 +7943,15 @@
       "sources": {
         "openrouter": [
           "google/gemma-4-31b-it:free"
+        ]
+      },
+      "vendor": "google"
+    },
+    "openrouter/google/gemma-4-31b-it:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "google/gemma-4-31b-it:tee"
         ]
       },
       "vendor": "google"
