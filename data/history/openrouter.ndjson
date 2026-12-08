@@ -2492,6 +2492,7 @@
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-27b","observed_at":"2026-11-20","rates":{"input":0.26,"output":2.6},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-27b","observed_at":"2026-11-20","rates":{"input":0.195,"output":1.56},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-27b","observed_at":"2026-11-22","rates":{"input":0.26,"output":2.6},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-27B"}}
+{"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-27b:tee","observed_at":"2026-12-08","rates":{"input":0.18,"output":1.5,"cache_read":0.018},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-27B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-35b-a3b","observed_at":"2026-08-26","rates":{"input":0.25,"output":1.25,"cache_read":0.25},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-35B-A3B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-35b-a3b","observed_at":"2026-09-04","rates":{"input":0.08,"output":0.75},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-35B-A3B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-35b-a3b","observed_at":"2026-09-07","rates":{"input":0.3125,"output":1.25,"cache_read":0.15625},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-35B-A3B"}}
@@ -2549,6 +2550,7 @@
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b","observed_at":"2026-12-02","rates":{"input":0.32,"output":3.2},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b","observed_at":"2026-12-03","rates":{"input":0.25,"output":2.0,"cache_read":0.025},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b","observed_at":"2026-12-07","rates":{"input":0.25,"output":2.43,"cache_read":0.025},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B"}}
+{"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b:tee","observed_at":"2026-12-08","rates":{"input":0.25,"output":2.43,"cache_read":0.025},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-35b-a3b","observed_at":"2026-08-26","rates":{"input":0.14,"output":1.0,"cache_read":0.05},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 35B A3B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-35b-a3b","observed_at":"2026-08-29","rates":{"input":0.1,"output":0.9,"cache_read":0.05},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 35B A3B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-35b-a3b","observed_at":"2026-09-10","rates":{"input":0.05,"output":0.7},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 35B A3B"}}
@@ -3243,6 +3245,7 @@
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-11-24","rates":{"input":1.4,"output":4.4,"cache_read":0.26},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-12-07","rates":{"input":0.8498,"output":2.6708,"cache_read":0.15782},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-12-08","rates":{"input":1.4,"output":4.4,"cache_read":0.26},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
+{"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-12-08","rates":{"input":0.8498,"output":2.6708,"cache_read":0.15782},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1:tee","observed_at":"2026-12-07","rates":{"input":0.85,"output":2.75,"cache_read":0.085},"limits":{"context":202752},"provenance":{"name":"GLM 5.1 (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.2","observed_at":"2026-08-26","rates":{"input":1.19,"output":3.74,"cache_read":0.221},"limits":{"context":1048576},"provenance":{"name":"GLM 5.2"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.2","observed_at":"2026-09-02","rates":{"input":0.966,"output":3.036,"cache_read":0.1932},"limits":{"context":1048576},"provenance":{"name":"GLM 5.2"}}

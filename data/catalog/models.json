@@ -11235,6 +11235,15 @@
       },
       "vendor": "qwen"
     },
+    "openrouter/qwen/qwen3.5-27b:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "qwen/qwen3.5-27b:tee"
+        ]
+      },
+      "vendor": "qwen"
+    },
     "openrouter/qwen/qwen3.5-9b:batch": {
       "curated": false,
       "sources": {
@@ -11267,6 +11276,15 @@
       "sources": {
         "openrouter": [
           "qwen/qwen3.5-plus-20260420"
+        ]
+      },
+      "vendor": "qwen"
+    },
+    "openrouter/qwen/qwen3.6-27b:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "qwen/qwen3.6-27b:tee"
         ]
       },
       "vendor": "qwen"
