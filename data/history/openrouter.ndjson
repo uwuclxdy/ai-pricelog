@@ -268,6 +268,7 @@
 {"schema":4,"source":"openrouter","model_id":"cloudflare/clef","observed_at":"2026-11-03","modality":"decisions","rates":{"input":0.192,"output":0.0},"limits":{"context":65537},"provenance":{"name":"Clef"}}
 {"schema":4,"source":"openrouter","model_id":"cloudflare/clef","observed_at":"2026-11-09","modality":"decisions","rates":{"input":0.24,"output":0.0},"limits":{"context":65537},"provenance":{"name":"Clef"}}
 {"schema":4,"source":"openrouter","model_id":"cloudflare/clef","observed_at":"2026-11-11","modality":"decisions","rates":{"input":0.192,"output":0.0},"limits":{"context":65537},"provenance":{"name":"Clef"}}
+{"schema":4,"source":"openrouter","model_id":"cloudflare/clef","observed_at":"2026-12-08","modality":"decisions","rates":{"input":0.24,"output":0.0},"limits":{"context":65537},"provenance":{"name":"Clef"}}
 {"schema":4,"source":"openrouter","model_id":"cloudflare/clef-flash","observed_at":"2026-10-26","modality":"decisions","rates":{"input":0.019,"output":0.0},"limits":{"context":24576},"provenance":{"name":"Clef Flash"}}
 {"schema":4,"source":"openrouter","model_id":"cloudflare/clef-flash","observed_at":"2026-10-28","modality":"decisions","rates":{"input":0.038,"output":0.0},"limits":{"context":24576},"provenance":{"name":"Clef Flash"}}
 {"schema":4,"source":"openrouter","model_id":"cloudflare/clef-flash","observed_at":"2026-11-12","modality":"decisions","rates":{"input":0.019,"output":0.0},"limits":{"context":24576},"provenance":{"name":"Clef Flash"}}
@@ -937,6 +938,7 @@
 {"schema":4,"source":"openrouter","model_id":"google/gemini-embedding-2-preview","observed_at":"2026-10-26","modality":"embeddings","rates":{"input":0.2,"output":0.0,"image":0.45,"audio":6.5},"limits":{"context":8192},"provenance":{"name":"Gemini Embedding 2 Preview"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemini-nano-banana-2.1","observed_at":"2026-10-15","rates":{"input":1.5,"output":7.5,"image_output":30.0},"fees":{"web_search":0.014},"limits":{"context":65536},"provenance":{"name":"Nano Banana 2.1"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemini-nano-banana-2.1:batch","observed_at":"2026-12-08","rates":{"input":0.75,"output":3.75,"cache_read":0.075,"cache_write":0.0,"image_output":15.0},"fees":{"web_search":0.014},"limits":{"context":65536},"provenance":{"name":"Nano Banana 2.1 (batch)"}}
+{"schema":4,"source":"openrouter","model_id":"google/gemini-nano-banana-3","observed_at":"2026-12-08","rates":{"input":1.5,"output":7.5,"image_output":30.0},"fees":{"web_search":0.014},"limits":{"context":131072},"provenance":{"name":"Nano Banana 3"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemini-omni-1.1-flash","observed_at":"2026-11-05","rates":{"input":1.5,"output":9.0},"fees":{"web_search":0.014},"limits":{"context":131072},"provenance":{"name":"Gemini Omni 1.1 Flash"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemini-omni-1.2-flash","observed_at":"2026-11-05","rates":{"input":1.5,"output":9.0},"fees":{"web_search":0.014},"limits":{"context":131072},"provenance":{"name":"Gemini Omni 1.2 Flash"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-2-27b-it","observed_at":"2024-08-27","rates":{"input":0.27,"output":0.27},"limits":{"context":8192},"provenance":{"url":"https://arquivo.pt/wayback/20240827221924id_/https://openrouter.ai/api/v1/models"}}
@@ -1009,6 +1011,7 @@
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it","observed_at":"2026-11-23","rates":{"input":0.0765,"output":0.255,"cache_read":0.0425},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B "}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it:free","observed_at":"2026-08-26","rates":{"input":0.0,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B  (free)"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it:tee","observed_at":"2026-12-07","rates":{"input":0.045,"output":0.165,"cache_read":0.0045},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B  (TEE)"}}
+{"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it:tee","observed_at":"2026-12-08","rates":{"input":0.0433,"output":0.159,"cache_read":0.00433},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B  (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it","observed_at":"2026-08-26","rates":{"input":0.09,"output":0.34,"cache_read":0.05},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it","observed_at":"2026-10-14","rates":{"input":0.2,"output":0.4},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it","observed_at":"2026-10-26","rates":{"input":0.1,"output":0.34,"cache_read":0.1},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B"}}
@@ -2552,7 +2555,9 @@
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b","observed_at":"2026-12-02","rates":{"input":0.32,"output":3.2},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b","observed_at":"2026-12-03","rates":{"input":0.25,"output":2.0,"cache_read":0.025},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b","observed_at":"2026-12-07","rates":{"input":0.25,"output":2.43,"cache_read":0.025},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B"}}
+{"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b","observed_at":"2026-12-08","rates":{"input":0.249,"output":2.43,"cache_read":0.0249},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b:tee","observed_at":"2026-12-08","rates":{"input":0.25,"output":2.43,"cache_read":0.025},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B (TEE)"}}
+{"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b:tee","observed_at":"2026-12-08","rates":{"input":0.249,"output":2.43,"cache_read":0.0249},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-35b-a3b","observed_at":"2026-08-26","rates":{"input":0.14,"output":1.0,"cache_read":0.05},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 35B A3B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-35b-a3b","observed_at":"2026-08-29","rates":{"input":0.1,"output":0.9,"cache_read":0.05},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 35B A3B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-35b-a3b","observed_at":"2026-09-10","rates":{"input":0.05,"output":0.7},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 35B A3B"}}
@@ -2775,6 +2780,7 @@
 {"schema":4,"source":"openrouter","model_id":"stealth/space-bunny-alpha","observed_at":"2026-09-24","rates":{"input":0.0,"output":0.0},"limits":{"context":1000000},"provenance":{"name":"Space Bunny Alpha"}}
 {"schema":4,"source":"openrouter","model_id":"stealth/space-bunny-alpha","observed_at":"2026-10-15","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":1000000}}
 {"schema":4,"source":"openrouter","model_id":"stealth/tinsel-alpha","observed_at":"2026-12-05","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Tinsel Alpha"}}
+{"schema":4,"source":"openrouter","model_id":"stealth/tinsel-alpha","observed_at":"2026-12-08","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":1048576}}
 {"schema":4,"source":"openrouter","model_id":"stealth/union-alpha","observed_at":"2026-09-16","rates":{"input":0.0,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Union Alpha"}}
 {"schema":4,"source":"openrouter","model_id":"stealth/union-alpha","observed_at":"2026-09-18","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":262144}}
 {"schema":4,"source":"openrouter","model_id":"stepfun/step-3.5-flash","observed_at":"2026-08-26","rates":{"input":0.1,"output":0.3},"limits":{"context":262144},"provenance":{"name":"Step 3.5 Flash"}}
@@ -3037,7 +3043,9 @@
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini","observed_at":"2026-11-21","rates":{"input":0.075,"output":0.3,"cache_read":0.015},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Mini"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini","observed_at":"2026-11-27","rates":{"input":0.06,"output":0.24,"cache_read":0.012},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Mini"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini","observed_at":"2026-12-07","rates":{"input":0.02475,"output":0.099,"cache_read":0.01176},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Mini"}}
+{"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini","observed_at":"2026-12-08","rates":{"input":0.06,"output":0.24,"cache_read":0.012},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Mini"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini:tee","observed_at":"2026-12-07","rates":{"input":0.025,"output":0.1,"cache_read":0.0025},"limits":{"context":262144},"provenance":{"name":"Inkling 2 Mini (TEE)"}}
+{"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini:tee","observed_at":"2026-12-08","rates":{"input":0.0241,"output":0.0965,"cache_read":0.00241},"limits":{"context":262144},"provenance":{"name":"Inkling 2 Mini (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small","observed_at":"2026-11-12","rates":{"input":0.3,"output":1.0,"cache_read":0.03},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Small"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small","observed_at":"2026-11-27","rates":{"input":0.15,"output":0.5,"cache_read":0.03},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Small"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small:free","observed_at":"2026-11-09","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Small (free)"}}
@@ -3250,7 +3258,9 @@
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-12-07","rates":{"input":0.8498,"output":2.6708,"cache_read":0.15782},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-12-08","rates":{"input":1.4,"output":4.4,"cache_read":0.26},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-12-08","rates":{"input":0.8498,"output":2.6708,"cache_read":0.15782},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
+{"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-12-08","rates":{"input":0.7644,"output":2.4024,"cache_read":0.14196},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1:tee","observed_at":"2026-12-07","rates":{"input":0.85,"output":2.75,"cache_read":0.085},"limits":{"context":202752},"provenance":{"name":"GLM 5.1 (TEE)"}}
+{"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1:tee","observed_at":"2026-12-08","rates":{"input":0.765,"output":2.475,"cache_read":0.0765},"limits":{"context":202752},"provenance":{"name":"GLM 5.1 (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.2","observed_at":"2026-08-26","rates":{"input":1.19,"output":3.74,"cache_read":0.221},"limits":{"context":1048576},"provenance":{"name":"GLM 5.2"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.2","observed_at":"2026-09-02","rates":{"input":0.966,"output":3.036,"cache_read":0.1932},"limits":{"context":1048576},"provenance":{"name":"GLM 5.2"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.2","observed_at":"2026-09-09","rates":{"input":0.28,"output":0.88,"cache_read":0.052},"limits":{"context":1048576},"provenance":{"name":"GLM 5.2"}}
