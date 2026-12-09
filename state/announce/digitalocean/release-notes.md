@@ -357,16 +357,6 @@ To create an Advanced Edition cluster, see How to Create PostgreSQL Database Clu
 You can explore, filter, compare, and save metrics to dashboards.
 For more information, see How to Explore and Query Metrics .
 14 September The following DeepSeek model is now available on DigitalOcean Inference for serverless inference , Agent Development Kit, and agents : DeepSeek V4.1 Flash For more information, see the Available Models page .
-10 September The DigitalOcean Control Panel now supports adding and removing allow and deny rules based on IP addresses and CIDR ranges when you create or manage regional load balancers that use HTTP or Network traffic management.
-See How to Create Regional Load Balancers and How to Manage Regional Load Balancers .
-Global load balancers do not support firewall rules, and DigitalOcean Kubernetes (DOKS)-managed load balancers continue to use Kubernetes service configuration.
-Kafka 4.2 is available for database clusters , and new clusters use Kafka 4.2 by default.
-Kafka 3.9 remains available for new clusters.
-You can no longer create Kafka 4.1 clusters, and existing Kafka 4.1 clusters reach end of life on 31 January 2027.
-For version support, see Kafka version support and end-of-life dates .
-DigitalOcean Insights now supports tracing in private preview .
-You can search, filter, and inspect traces and spans for supported resources and regions.
-For more information, see How to View Traces .
 Release Notes Regional Availability Accounts Teams Organizations Billing AI Assistant public Support DDoS Protection Product Lifecycle Stages Resource Limits Service-Level Agreements Security on DigitalOcean DigitalOcean IP ranges (CSV) In this article...
 Release Notes Company About Careers Blog Docs Docs Home API Reference CLI Reference Release Notes llms.txt Trust Platform Community Tutorials Q&A Write for DOnations Currents Research Legal Code of Conduct Support Support Center Report Abuse © 2026 DigitalOcean, LLC.
 All rights reserved We can't find any results for your search.
