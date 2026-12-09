@@ -529,6 +529,26 @@
       "citation": [
         "https://novita.ai/docs/changelog"
       ]
+    },
+    {
+      "id": "perplexity-anthropic-claude-4-5-sunset-2027-01-22",
+      "provider": "perplexity",
+      "effective": "2027-01-22",
+      "timezone": "UTC",
+      "statement": "the changelog's December 2026 entry deprecates anthropic/claude-opus-4-5 and anthropic/claude-sonnet-4-5, which sunset on 2027-01-22: from that date both ids are no longer available on the Perplexity Agent API or the Orchestrator API, and callers of either id must switch to a different model before then. the entry names no replacement model and no cutoff instant; UTC is the recorded frame. the perplexity detector keys only perplexity/-prefixed Agent API catalog rows and these ids are anthropic-prefixed, so no perplexity store row is keyed by this rule; the index stores the same ids as openrouter rows, whose listings are unaffected",
+      "citation": [
+        "https://docs.perplexity.ai/docs/resources/changelog.md"
+      ]
+    },
+    {
+      "id": "fireworks-serverless-deprecation-2026-11-20",
+      "provider": "fireworks",
+      "effective": "2026-11-20",
+      "timezone": "UTC",
+      "statement": "the 2026-10-19 Inference entry, updated December 7, 2026, moves the Serverless decommission date from 2026-11-07 to 2026-11-20 and withdraws the deprecation of GLM 5.3 Flash (US endpoint), NVIDIA Nemotron 3 Ultra and NVIDIA Nemotron 3.5 Lightning 30B A3B, which remain available on serverless. GPT OSS 120B, Inkling and MiniMax M3 (US endpoint only) still retire on 2026-11-20, serverless inference only, with the entry's named migrations (GPT OSS 120B to a dedicated deployment of GPT OSS 120B; Inkling to Muse Spark Open; MiniMax M3 US endpoint to DeepSeek V4.1 Flash 1017 US endpoint, the global MiniMax M3 endpoint remaining), after which those serverless endpoints stop serving; dedicated deployments and Reserved Throughput are unaffected, and GLM 5.3 and DeepSeek V4.1 Flash remain available. the page names no timezone; UTC is the recorded frame",
+      "citation": [
+        "https://docs.fireworks.ai/updates/changelog"
+      ]
     }
   ]
 }
