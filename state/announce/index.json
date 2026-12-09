@@ -34,8 +34,8 @@
     },
     "https://docs.z.ai/llms.txt": {
       "file": "state/announce/zai/llms-txt.md",
-      "sha256": "dde207bbc69ed6b5db79e75510f6ff969119c9989d4f3f348c6eaf52e4c6db25",
-      "fetched": "2026-12-02T04:00:20Z"
+      "sha256": "44014ff754fce289620dc4add80fcf45040f480ebf9242f6eef4e7bb1ad32b72",
+      "fetched": "2026-12-09T12:00:22Z"
     }
   },
   "moonshot": {
