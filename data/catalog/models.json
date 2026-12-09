@@ -6777,6 +6777,15 @@
       },
       "vendor": "black-forest-labs"
     },
+    "openrouter/black-forest-labs/flux-3-1-video": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "black-forest-labs/flux-3-1-video"
+        ]
+      },
+      "vendor": "black-forest-labs"
+    },
     "openrouter/black-forest-labs/flux-3-image": {
       "curated": false,
       "sources": {

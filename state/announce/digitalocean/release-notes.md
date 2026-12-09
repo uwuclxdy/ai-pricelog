@@ -13,7 +13,12 @@ Beginning 15 October 2026 for accounts that have never created a PostgreSQL or M
 On 15 October 2026, Advanced Edition adds Basic - Shared CPU plans with 8 GiB to 64 GiB of RAM.
 Existing clusters are not affected.
 Learn more on PostgreSQL and MySQL Plan Changes Beginning 15 October 2026 .
-December 2026 8 December You can now rename existing DigitalOcean Harness Runtime sessions and configure idle auto-pause exemptions using the DigitalOcean API or doctl .
+December 2026 9 December DigitalOcean Kubernetes (DOKS) clusters support setting the maximum pods per node to 110, 220, or 450 when you create a cluster using doctl or the API.
+The default remains 110.
+A higher value lets each worker node run more pods, so fewer nodes fit in the cluster subnet.
+You cannot change this setting after the cluster is created.
+For more information, see Set Maximum Pods per Node .
+8 December You can now rename existing DigitalOcean Harness Runtime sessions and configure idle auto-pause exemptions using the DigitalOcean API or doctl .
 Both capabilities require team-level enablement.
 For more information, see Manage Sessions .
 4 December The DigitalOcean Kubernetes (DOKS) CSI plugin for DigitalOcean Network File Storage (NFS) is now in general availability .
