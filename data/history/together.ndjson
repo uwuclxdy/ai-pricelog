@@ -28,6 +28,7 @@
 {"schema":4,"source":"together","model_id":"glm-5.2","observed_at":"2026-06-17","rates":{"input":1.4,"output":4.4,"cache_read":0.26},"limits":{"context":262144},"provenance":{"url":"https://docs.together.ai/docs/changelog"}}
 {"schema":4,"source":"together","model_id":"glm-5.2","observed_at":"2026-08-26","rates":{"input":1.4,"output":4.4,"cache_read":0.26},"provenance":{"url":"https://www.together.ai/pricing"}}
 {"schema":4,"source":"together","model_id":"glm-5.3","observed_at":"2026-08-29","rates":{"input":1.4,"output":4.4,"cache_read":0.26},"provenance":{"url":"https://www.together.ai/pricing"}}
+{"schema":4,"source":"together","model_id":"glm-5.3","observed_at":"2026-12-09","rates":{"input":1.26,"output":3.96,"cache_read":0.234},"provenance":{"url":"https://www.together.ai/pricing"}}
 {"schema":4,"source":"together","model_id":"glm-5.3-flash","observed_at":"2026-08-29","rates":{"input":0.15,"output":0.5,"cache_read":0.03},"provenance":{"url":"https://www.together.ai/pricing"}}
 {"schema":4,"source":"together","model_id":"gpt-oss-120b","observed_at":"2025-08-05","rates":{"input":0.5,"output":1.5},"provenance":{"url":"https://www.together.ai/blog/announcing-the-availability-of-openais-open-models-on-together-ai"}}
 {"schema":4,"source":"together","model_id":"gpt-oss-120b","observed_at":"2025-09-17","rates":{"input":0.15,"output":0.6},"provenance":{"url":"https://arquivo.pt/wayback/20250917033000id_/https://www.together.ai/pricing"}}
