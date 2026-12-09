@@ -549,6 +549,16 @@
       "citation": [
         "https://docs.fireworks.ai/updates/changelog"
       ]
+    },
+    {
+      "id": "together-serverless-deprecation-2026-12-09",
+      "provider": "together",
+      "effective": "2026-12-09",
+      "timezone": "UTC",
+      "statement": "the December 9, 2026 changelog entry (its Model deprecations section) deprecates deepseek-ai/DeepSeek-V4-Pro-0813, thinkingmachines/Inkling, openai/gpt-oss-120b and together/Tev1-4B-experimental and makes them no longer available on serverless, migrating them to deepseek-ai/DeepSeek-V4.1-Flash-1017, thinkingmachines/Inkling-2-Small and zai-org/GLM-5.3-Flash respectively; Tev1-4B-experimental has no direct replacement, and DeepSeek-V4-Pro-0813, Inkling and gpt-oss-120b remain available through on-demand dedicated endpoints. the page names no timezone; UTC is the recorded frame. the stored together rows already carry the removal rows (deepseek-v4-pro-0813, gpt-oss-120b and tev1-4b-experimental observed 2026-12-09; inkling observed 2026-11-07) through the absence machinery",
+      "citation": [
+        "https://docs.together.ai/docs/changelog.md"
+      ]
     }
   ]
 }
