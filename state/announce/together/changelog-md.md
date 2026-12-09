@@ -1,5 +1,15 @@
 > ## Documentation Index > Fetch the complete documentation index at: https://docs.together.ai/llms.txt > Use this file to discover all available pages before exploring further.
-# Changelog **December 7, 2026** ## Fine-tuning: multi-LoRA deployment You can now attach low-rank adapters (LoRAs) from fine-tuning jobs to a [multi-LoRA deployment](https://docs.together.ai/docs/fine-tuning/deployment.md#serve-several-adapters-on-one-deployment) and choose an adapter per request.
+# Changelog **December 9, 2026** ## Model deprecations The following models have been deprecated and are no longer available on serverless: * `deepseek-ai/DeepSeek-V4-Pro-0813`.
+Use `deepseek-ai/DeepSeek-V4.1-Flash-1017` instead.
+* `thinkingmachines/Inkling`.
+Use `thinkingmachines/Inkling-2-Small` instead.
+* `openai/gpt-oss-120b`.
+Use `zai-org/GLM-5.3-Flash` instead.
+* `together/Tev1-4B-experimental`.
+There's no direct replacement.
+`deepseek-ai/DeepSeek-V4-Pro-0813`, `thinkingmachines/Inkling`, and `openai/gpt-oss-120b` remain available through on-demand [dedicated endpoints](https://docs.together.ai/docs/dedicated-endpoints.md).
+See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration options.
+**December 7, 2026** ## Fine-tuning: multi-LoRA deployment You can now attach low-rank adapters (LoRAs) from fine-tuning jobs to a [multi-LoRA deployment](https://docs.together.ai/docs/fine-tuning/deployment.md#serve-several-adapters-on-one-deployment) and choose an adapter per request.
 The [supported base models](https://docs.together.ai/docs/fine-tuning/deployment.md#supported-base-models) table lists the models that qualify and the requirements each job must meet.
 Jobs created before November 26, 2026, don't qualify.
 ## Post-training: LoRA rank 64 and fewer GPUs for DeepSeek V4.1 Flash The following changes apply to `deepseek-ai/DeepSeek-V4.1-Flash`, `deepseek-ai/DeepSeek-V4.1-Flash-1017`, and their single-node variants in [post-training](https://docs.together.ai/docs/post-training/overview.md): * **Higher maximum rank:** Low-rank adapters (LoRAs) can now use a rank of up to 64, up from 32.
