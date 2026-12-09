@@ -235,6 +235,8 @@ doctl auth init still saves the token it validates.
 If you ran doctl auth switch or doctl auth remove with that variable set on an earlier version, check your config file and replace the token if it was saved there.
 doctl reports missing or invalid flags before calling the API, and mistyped nested commands exit with an error instead of succeeding silently.
 Commands that wait for long-running operations accept a --wait-timeout flag and write progress to stderr .
+We have updated the following buildpack for App Platform: Rust buildpack : Updated the paketo-community/rustup buildpack from 1.16.1 to 1.17.0 to resolve intermittent Rust build failures.
+Apps that hit these failures need a new deployment to pick up the fix.
 13 October Cloud Security Posture Management (CSPM) paid plans support DigitalOcean Kubernetes (DOKS) clusters as workloads.
 Each DOKS cluster with coverage enabled counts as one workload and is evaluated using workload rules.
 For more information, see Workloads and Billing .
