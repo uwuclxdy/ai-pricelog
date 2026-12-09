@@ -2,6 +2,11 @@
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Claude Opus 4.5 and Claude Sonnet 4.5 sunset on January 22, 2027** `anthropic/claude-opus-4-5` and `anthropic/claude-sonnet-4-5` are deprecated.
+They sunset on January 22, 2027.
+From that date, these models are not available on the Agent API or the Orchestrator API.
+If you call one of these model IDs, change to a different model before that date.
+For current models, see [Agent API Models](https://docs.perplexity.ai/docs/agent-api/models.md) and [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
 **December 2026** **Context API: inline links in Markdown** Set `markdown: {"inline_links": true}` to get links in `markdown` as `[text](absolute URL)` instead of only their text.
 The option requires the `"markdown"` format and can't be combined with `snapshot_as_of`.
 See [Formats & Freshness](https://docs.perplexity.ai/docs/context/formats-and-freshness.md#output-formats).
