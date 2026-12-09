@@ -1114,6 +1114,7 @@
 {"schema":4,"source":"openrouter","model_id":"inclusionai/ling-3.2-flash","observed_at":"2026-11-27","rates":{"input":0.3,"output":0.9,"cache_read":0.06},"limits":{"context":1048576},"provenance":{"name":"Ling 3.2 Flash"}}
 {"schema":4,"source":"openrouter","model_id":"inclusionai/ling-3.2-flash","observed_at":"2026-12-02","removed":true,"rates":{"input":0.3,"output":0.9,"cache_read":0.06},"limits":{"context":1048576}}
 {"schema":4,"source":"openrouter","model_id":"inclusionai/ling-3.2-flash","observed_at":"2026-12-07","rates":{"input":0.3,"output":0.9,"cache_read":0.06},"limits":{"context":262144},"provenance":{"name":"Ling 3.2 Flash"}}
+{"schema":4,"source":"openrouter","model_id":"inclusionai/ling-3.2-flash","observed_at":"2026-12-09","rates":{"input":0.3,"output":0.9,"cache_read":0.06},"limits":{"context":1048576},"provenance":{"name":"Ling 3.2 Flash"}}
 {"schema":4,"source":"openrouter","model_id":"inclusionai/ling-3.2-flash:free","observed_at":"2026-11-13","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Ling 3.2 Flash (free)"}}
 {"schema":4,"source":"openrouter","model_id":"inclusionai/ling-3.2-flash:free","observed_at":"2026-11-27","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":1048576}}
 {"schema":4,"source":"openrouter","model_id":"inclusionai/lingsante-3.1-air-vl","observed_at":"2026-11-26","rates":{"input":0.06,"output":0.18,"cache_read":0.012},"limits":{"context":131072},"provenance":{"name":"LingSante 3.1 Air VL"}}
