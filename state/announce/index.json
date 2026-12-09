@@ -103,8 +103,8 @@
   "novita": {
     "https://novita.ai/docs/changelog": {
       "file": "state/announce/novita/changelog.md",
-      "sha256": "61d15d940044cbc6f223af3200e3c234c3d6c0d037f56bbd019324b303552845",
-      "fetched": "2026-12-08T05:00:18Z"
+      "sha256": "54b2f8ef22653c7962a3b6d2e75b8cd52b36361eb64f9410d71d8f0a6b6f4c7f",
+      "fetched": "2026-12-09T07:00:26Z"
     }
   },
   "fireworks": {
@@ -143,8 +143,8 @@
   "digitalocean": {
     "https://docs.digitalocean.com/release-notes/": {
       "file": "state/announce/digitalocean/release-notes.md",
-      "sha256": "79eb5f001a49ed26e2b03b013e9dc5ff7200f0594090adb5fe3eb6041f7d93af",
-      "fetched": "2026-12-09T02:00:30Z"
+      "sha256": "ed4188095fa2ee1ae18d7e6362591f1db44f3a288e860bdc1707996b99143f24",
+      "fetched": "2026-12-09T07:00:26Z"
     }
   },
   "databricks": {

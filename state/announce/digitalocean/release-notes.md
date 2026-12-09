@@ -13,7 +13,10 @@ Beginning 15 October 2026 for accounts that have never created a PostgreSQL or M
 On 15 October 2026, Advanced Edition adds Basic - Shared CPU plans with 8 GiB to 64 GiB of RAM.
 Existing clusters are not affected.
 Learn more on PostgreSQL and MySQL Plan Changes Beginning 15 October 2026 .
-December 2026 4 December The DigitalOcean Kubernetes (DOKS) CSI plugin for DigitalOcean Network File Storage (NFS) is now in general availability .
+December 2026 8 December You can now rename existing DigitalOcean Harness Runtime sessions and configure idle auto-pause exemptions using the DigitalOcean API or doctl .
+Both capabilities require team-level enablement.
+For more information, see Manage Sessions .
+4 December The DigitalOcean Kubernetes (DOKS) CSI plugin for DigitalOcean Network File Storage (NFS) is now in general availability .
 When you enable the NFS CSI plugin, DOKS can create shares directly from PersistentVolumeClaims using built-in Standard and High Performance storage classes and expand shares without unmounting them.
 You can enable the plugin using doctl , the API, Godo, or Terraform, on clusters in regions where Network File Storage is available .
 For more information, see How to Dynamically Provision NFS Storage on Kubernetes Clusters .
