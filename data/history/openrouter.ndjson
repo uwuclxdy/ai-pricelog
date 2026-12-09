@@ -29,6 +29,7 @@
 {"schema":4,"source":"openrouter","model_id":"amazon/ergo-1.0","observed_at":"2026-12-03","rates":{"input":1.0,"output":3.0,"cache_read":0.03},"limits":{"context":1048576},"provenance":{"name":"Amazon Ergo"}}
 {"schema":4,"source":"openrouter","model_id":"amazon/ergo-1.0:tee","observed_at":"2026-12-08","rates":{"input":0.765,"output":2.385,"cache_read":0.027004},"limits":{"context":1048576},"provenance":{"name":"Amazon Ergo (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"amazon/ergo-1.0:tee","observed_at":"2026-12-08","rates":{"input":0.765,"output":2.385,"cache_read":0.025627},"limits":{"context":1048576},"provenance":{"name":"Amazon Ergo (TEE)"}}
+{"schema":4,"source":"openrouter","model_id":"amazon/ergo-1.0:tee","observed_at":"2026-12-09","rates":{"input":0.765,"output":2.385,"cache_read":0.029452},"limits":{"context":1048576},"provenance":{"name":"Amazon Ergo (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"amazon/nova-2-lite-v1","observed_at":"2025-12-28","rates":{"input":0.3,"output":2.5},"limits":{"context":1000000},"provenance":{"url":"https://arquivo.pt/wayback/20251228042826id_/https://openrouter.ai/api/v1/models"}}
 {"schema":4,"source":"openrouter","model_id":"amazon/nova-2-lite-v1","observed_at":"2026-08-26","rates":{"input":0.3,"output":2.5},"limits":{"context":1000000},"provenance":{"name":"Nova 2 Lite"}}
 {"schema":4,"source":"openrouter","model_id":"amazon/nova-2-lite-v1","observed_at":"2026-12-04","rates":{"input":0.33,"output":2.75},"limits":{"context":1000000},"provenance":{"name":"Nova 2 Lite"}}
@@ -1016,6 +1017,7 @@
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it:tee","observed_at":"2026-12-07","rates":{"input":0.045,"output":0.165,"cache_read":0.0045},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B  (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it:tee","observed_at":"2026-12-08","rates":{"input":0.0433,"output":0.159,"cache_read":0.00433},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B  (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it:tee","observed_at":"2026-12-09","rates":{"input":0.0433,"output":0.159,"cache_read":0.011691},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B  (TEE)"}}
+{"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it:tee","observed_at":"2026-12-09","rates":{"input":0.0498,"output":0.159,"cache_read":0.013446},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B  (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it","observed_at":"2026-08-26","rates":{"input":0.09,"output":0.34,"cache_read":0.05},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it","observed_at":"2026-10-14","rates":{"input":0.2,"output":0.4},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it","observed_at":"2026-10-26","rates":{"input":0.1,"output":0.34,"cache_read":0.1},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B"}}
@@ -1025,6 +1027,7 @@
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:free","observed_at":"2026-08-26","rates":{"input":0.0,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B (free)"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:tee","observed_at":"2026-12-08","rates":{"input":0.096,"output":0.296,"cache_read":0.0096},"limits":{"context":131072},"provenance":{"name":"Gemma 4 31B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:tee","observed_at":"2026-12-09","rates":{"input":0.096,"output":0.296,"cache_read":0.05664},"limits":{"context":131072},"provenance":{"name":"Gemma 4 31B (TEE)"}}
+{"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:tee","observed_at":"2026-12-09","rates":{"input":0.1104,"output":0.296,"cache_read":0.065136},"limits":{"context":131072},"provenance":{"name":"Gemma 4 31B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"google/lyria-3-clip-preview","observed_at":"2026-08-26","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Lyria 3 Clip Preview"}}
 {"schema":4,"source":"openrouter","model_id":"google/lyria-3-pro-preview","observed_at":"2026-08-26","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Lyria 3 Pro Preview"}}
 {"schema":4,"source":"openrouter","model_id":"google/veo-3.1","observed_at":"2026-10-26","modality":"video","rates":{"input":0.0,"output":0.0},"provenance":{"name":"Veo 3.1"}}
@@ -2510,6 +2513,7 @@
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-27b","observed_at":"2026-11-20","rates":{"input":0.195,"output":1.56},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-27b","observed_at":"2026-11-22","rates":{"input":0.26,"output":2.6},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-27b:tee","observed_at":"2026-12-08","rates":{"input":0.18,"output":1.5,"cache_read":0.018},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-27B (TEE)"}}
+{"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-27b:tee","observed_at":"2026-12-09","rates":{"input":0.18,"output":1.725,"cache_read":0.018},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-27B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-35b-a3b","observed_at":"2026-08-26","rates":{"input":0.25,"output":1.25,"cache_read":0.25},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-35B-A3B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-35b-a3b","observed_at":"2026-09-04","rates":{"input":0.08,"output":0.75},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-35B-A3B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-35b-a3b","observed_at":"2026-09-07","rates":{"input":0.3125,"output":1.25,"cache_read":0.15625},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-35B-A3B"}}
@@ -2673,6 +2677,7 @@
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:free","observed_at":"2026-10-15","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":262144}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:tee","observed_at":"2026-12-08","rates":{"input":0.034,"output":1.25,"cache_read":0.0034},"limits":{"context":262144},"provenance":{"name":"Qwen3.8 27B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:tee","observed_at":"2026-12-09","rates":{"input":0.034,"output":1.25,"cache_read":0.01632},"limits":{"context":262144},"provenance":{"name":"Qwen3.8 27B (TEE)"}}
+{"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:tee","observed_at":"2026-12-09","rates":{"input":0.034,"output":1.44,"cache_read":0.01632},"limits":{"context":262144},"provenance":{"name":"Qwen3.8 27B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-flash","observed_at":"2026-08-29","rates":{"input":0.15,"output":0.47,"cache_read":0.016,"cache_write":0.2},"limits":{"context":1000000},"provenance":{"name":"Qwen3.8 Flash"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-flash","observed_at":"2026-10-09","rates":{"input":0.15,"output":0.47,"cache_read":0.016},"limits":{"context":1000000},"provenance":{"name":"Qwen3.8 Flash"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-flash","observed_at":"2026-12-08","rates":{"input":0.113,"output":0.382,"cache_read":0.014,"cache_write":0.177},"limits":{"context":1000000},"provenance":{"name":"Qwen3.8 Flash"}}

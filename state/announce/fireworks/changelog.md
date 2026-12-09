@@ -3,7 +3,13 @@ Skip to main content Assistant Responses are generated using AI and may contain 
 Fireworks AI Docs home page Get started References Community Status Sign up Sign up Search...
 Navigation Changelog Search...
 ⌘ K Changelog Changelog Copy page Copy page Fireworks documentation changelog: recent additions, updates, and clarifications across serverless, fine-tuning, deployments, integrations, and API reference.
-Copy page Copy page 2026-12-02 Platform Custom model uploads: server-side validation and resumable uploads Uploaded models now move to VALIDATING while Fireworks checks the files, then to READY or FAILED .
+Copy page Copy page 2026-12-09 Inference Specialized Model Inference is generally available Specialized Model Inference is now generally available to every account, with no access request.
+Load your LoRA adapters onto shared serverless GPUs, call them like any serverless model, and pay per token at the base model’s price, with no charge for loading or idle time.
+Base models: GLM 5.3 Flash, Kimi K3, and Muse Glimmer 30B, with LoRA rank up to 64.
+Limit: each account can load up to 3 adapters per base model at a time.
+Any compatible adapter: load adapters trained on Fireworks or imported from elsewhere.
+See Supported models and limits and Pricing .
+2026-12-02 Platform Custom model uploads: server-side validation and resumable uploads Uploaded models now move to VALIDATING while Fireworks checks the files, then to READY or FAILED .
 A FAILED model keeps the reason in its status field.
 Validation runs on the server, so it finishes even if your connection drops.
 In firectl 1.8.29 and later, you can resume an interrupted upload, and a failed validation exits with a nonzero code and prints the command to run next.
@@ -97,16 +103,18 @@ A trace shows whether the model, tokenizer, or renderer caused a parse failure; 
 Image inputs for FiretitanSamplingClient.sample Since 1.2.27, sample and sample_async take a keyword-only images= list of base64 data URLs for token prompts with one placeholder per image.
 Prompts with unprojected image chunks are rejected so sampler-owned delimiters aren’t duplicated.
 See the cookbook’s TITO failure debugging reference for every error code and how to read a trace.
-2026-10-19 Inference Upcoming Serverless deprecation: GPT OSS 120B, Inkling, Nemotron, and US endpoints for MiniMax M3 and GLM 5.3 Flash Several Serverless models will be decommissioned on November 7, 2026 to better serve newer, higher-performance replacements.
+2026-10-19 Inference Upcoming Serverless deprecation: GPT OSS 120B, Inkling, Nemotron, and US endpoints for MiniMax M3 and GLM 5.3 Flash Updated December 7, 2026: The decommission date moved to November 20, 2026 .
+GLM 5.3 Flash (US endpoint), NVIDIA Nemotron 3 Ultra, and NVIDIA Nemotron 3.5 Lightning 30B A3B are no longer being deprecated and remain available on serverless.
+Several Serverless models will be decommissioned on November 7, 2026 to better serve newer, higher-performance replacements.
 This applies only to serverless inference .
 Dedicated deployments and Reserved Throughput are unaffected.
 Action required If you use any of the models below on serverless, migrate to a recommended replacement before November 7, 2026 .
 After that date, they will no longer be available via serverless endpoints.
-Recommended migrations GPT OSS 120B — move to a dedicated deployment of GPT OSS 120B Inkling — migrate to Muse Spark Open (US endpoint, 50% US regional premium waived) NVIDIA Nemotron 3 Ultra — move to a dedicated deployment of Nemotron Super VL NVIDIA Nemotron 3.5 Lightning 30B A3B — move to a dedicated deployment of Nemotron Super VL MiniMax M3 (US endpoint only) — migrate to DeepSeek V4.1 Flash 1017 (US endpoint) .
+Recommended migrations GPT OSS 120B — move to a dedicated deployment of GPT OSS 120B Inkling — migrate to Muse Spark Open (US endpoint, 50% US regional premium waived) NVIDIA Nemotron 3 Ultra — move to a dedicated deployment of Nemotron Super VL ( Update: no longer being deprecated; remains available on serverless.) NVIDIA Nemotron 3.5 Lightning 30B A3B — move to a dedicated deployment of Nemotron Super VL ( Update: no longer being deprecated; remains available on serverless.) MiniMax M3 (US endpoint only) — migrate to DeepSeek V4.1 Flash 1017 (US endpoint) .
 The global MiniMax M3 endpoint remains available.
 GLM 5.3 Flash (US endpoint only) — migrate to DeepSeek V4.1 Flash 1017 (US endpoint) .
 The global GLM 5.3 Flash endpoint remains available.
-GLM 5.3 and DeepSeek V4.1 Flash are not affected and remain available on serverless.
+( Update: no longer being deprecated; remains available on serverless.) GLM 5.3 and DeepSeek V4.1 Flash are not affected and remain available on serverless.
 New models on Serverless DeepSeek V4.1 Flash 1017: accounts/fireworks/models/deepseek-v4p1-flash-1017 DeepSeek V4.1 Flash 1017 (US endpoint): accounts/fireworks/routers/deepseek-v4p1-flash-1017-us ( US-only Serverless ) Muse Spark Open (US endpoint, 50% US regional premium waived): accounts/fireworks/models/muse-spark-open MiniMax M3.1: coming to serverless after its open-source release, expected Friday, October 23 If you want to switch to a dedicated deployment, see the Serverless model list and the on-demand deployment quickstart .
 2026-10-18 Training Upcoming Serverless Training deprecation: DeepSeek V4 Flash (0731) On November 2, 2026 , DeepSeek V4 Flash (0731) will be removed from the shared Serverless Training pool.
 This change applies only to Serverless Training.
@@ -351,5 +359,5 @@ For more information, see our deployment documentation .
 This change is for dedicated deployments with a single LoRA.
 You can still deploy multiple LoRAs on a deployment as described in the documentation.
 Was this page helpful?
-Yes No ⌘ I On this page Back to top 2026-12-02 2026-12-01 2026-11-25 2026-11-25 2026-11-25 2026-11-25 2026-11-24 2026-11-15 2026-11-04 2026-11-03 2026-11-02 2026-10-27 2026-10-21 2026-10-19 2026-10-18 2026-10-18 2026-10-18 2026-10-18 2026-10-15 2026-10-07 2026-10-02 2026-10-01 2026-10-01 2026-09-28 2026-09-26 2026-09-22 2026-09-16 2026-09-16 2026-09-13 2026-09-12 2026-09-09 2026-09-09 2026-09-08 2026-09-07 2026-09-01 2026-08-30 2026-08-27 2026-08-26 2026-08-25 2026-08-14 2026-07-16 2026-06-26 2026-06-17 2026-06-15 2026-06-12 2026-06-10 2026-05-14 2026-02-05 2026-01-20 2025-12-22 2025-12-15
-2025-12-08 2025-12-01 2025-11-24 2025-11-12 2025-08-22 2025-08-10 2025-07-29 2025-07-23 2025-07-16 2025-07-10 2025-07-02 2025-07-01 2025-06-30 2025-06-24 2025-06-13 2025-05-20 2025-05-19 Fireworks AI Docs home page x discord github youtube linkedin Legal Terms of Service Privacy Policy Licenses Trust Contact Us Inquiry Form Resources Blog Cookbook Pricing x discord github youtube linkedin
+Yes No ⌘ I On this page Back to top 2026-12-09 2026-12-02 2026-12-01 2026-11-25 2026-11-25 2026-11-25 2026-11-25 2026-11-24 2026-11-15 2026-11-04 2026-11-03 2026-11-02 2026-10-27 2026-10-21 2026-10-19 2026-10-18 2026-10-18 2026-10-18 2026-10-18 2026-10-15 2026-10-07 2026-10-02 2026-10-01 2026-10-01 2026-09-28 2026-09-26 2026-09-22 2026-09-16 2026-09-16 2026-09-13 2026-09-12 2026-09-09 2026-09-09 2026-09-08 2026-09-07 2026-09-01 2026-08-30 2026-08-27 2026-08-26 2026-08-25 2026-08-14 2026-07-16 2026-06-26 2026-06-17 2026-06-15 2026-06-12 2026-06-10 2026-05-14 2026-02-05 2026-01-20 2025-12-22
+2025-12-15 2025-12-08 2025-12-01 2025-11-24 2025-11-12 2025-08-22 2025-08-10 2025-07-29 2025-07-23 2025-07-16 2025-07-10 2025-07-02 2025-07-01 2025-06-30 2025-06-24 2025-06-13 2025-05-20 2025-05-19 Fireworks AI Docs home page x discord github youtube linkedin Legal Terms of Service Privacy Policy Licenses Trust Contact Us Inquiry Form Resources Blog Cookbook Pricing x discord github youtube linkedin
