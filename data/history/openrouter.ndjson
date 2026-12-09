@@ -981,6 +981,7 @@
 {"schema":4,"source":"openrouter","model_id":"google/gemma-3-4b-it","observed_at":"2026-12-01","rates":{"input":0.05,"output":0.1},"limits":{"context":131072},"provenance":{"name":"Gemma 3 4B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-3-4b-it","observed_at":"2026-12-08","rates":{"input":0.04,"output":0.05,"cache_read":0.02},"limits":{"context":131072},"provenance":{"name":"Gemma 3 4B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-3-4b-it","observed_at":"2026-12-08","rates":{"input":0.05,"output":0.1},"limits":{"context":131072},"provenance":{"name":"Gemma 3 4B"}}
+{"schema":4,"source":"openrouter","model_id":"google/gemma-3-4b-it","observed_at":"2026-12-09","rates":{"input":0.04,"output":0.05,"cache_read":0.02},"limits":{"context":131072},"provenance":{"name":"Gemma 3 4B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it","observed_at":"2026-08-26","rates":{"input":0.07,"output":0.34},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B "}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it","observed_at":"2026-09-10","rates":{"input":0.042,"output":0.22},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B "}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it","observed_at":"2026-09-13","rates":{"input":0.09,"output":0.3,"cache_read":0.05},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B "}}
@@ -3259,6 +3260,7 @@
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-12-08","rates":{"input":1.4,"output":4.4,"cache_read":0.26},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-12-08","rates":{"input":0.8498,"output":2.6708,"cache_read":0.15782},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-12-08","rates":{"input":0.7644,"output":2.4024,"cache_read":0.14196},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
+{"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-12-09","rates":{"input":1.4,"output":4.4,"cache_read":0.26},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1:tee","observed_at":"2026-12-07","rates":{"input":0.85,"output":2.75,"cache_read":0.085},"limits":{"context":202752},"provenance":{"name":"GLM 5.1 (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1:tee","observed_at":"2026-12-08","rates":{"input":0.765,"output":2.475,"cache_read":0.0765},"limits":{"context":202752},"provenance":{"name":"GLM 5.1 (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.2","observed_at":"2026-08-26","rates":{"input":1.19,"output":3.74,"cache_read":0.221},"limits":{"context":1048576},"provenance":{"name":"GLM 5.2"}}

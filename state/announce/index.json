@@ -91,8 +91,8 @@
   "together": {
     "https://docs.together.ai/docs/changelog.md": {
       "file": "state/announce/together/changelog-md.md",
-      "sha256": "89d5c632a6880d016311fc0e8945b658fe174b67e5731fe1c5e3183883763548",
-      "fetched": "2026-12-07T22:00:21Z"
+      "sha256": "0646e9e7709f70d9f8a2127958972f0fbfc54e3da9da3097d54e6f689708bd8b",
+      "fetched": "2026-12-09T00:00:20Z"
     },
     "https://www.together.ai/blog/rss.xml": {
       "file": "state/announce/together/rss-xml.md",
@@ -143,8 +143,8 @@
   "digitalocean": {
     "https://docs.digitalocean.com/release-notes/": {
       "file": "state/announce/digitalocean/release-notes.md",
-      "sha256": "b61624d770229813f4a5c6af1f823099975442c986100857bc8cd0da3ceb22c6",
-      "fetched": "2026-12-08T05:00:18Z"
+      "sha256": "46266089089a18c87d4636d09e3c1143efe4ab5bde243d44f77ed5fc586570f9",
+      "fetched": "2026-12-09T00:00:20Z"
     }
   },
   "databricks": {

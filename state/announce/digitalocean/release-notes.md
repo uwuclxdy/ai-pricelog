@@ -57,10 +57,16 @@ Ruby 3.2 is end of life and does not receive these security fixes.
 Upgrade to Ruby 3.3 or later.
 Node.js buildpack : We updated the buildpack from version 375 to 380 and added Node.js versions 22.23.5 , 24.22.2 , 24.22.3 , 26.13.0 , and 26.13.1 .
 Go buildpack : We updated the buildpack from version 238 to 240 and added Go versions 1.26.11 and 1.27.4 .
+25 November You can update the scoped secrets, egress allowlist, model, permission policy, and GitHub OAuth connection of an existing DigitalOcean Harness Runtime session without creating a new session.
+Session updates are enabled per team.
+Contact support to opt in.
+For more information, see How to Update the Settings of a Session .
 24 November In public preview, agents in DigitalOcean Harness Runtime sessions can deploy the apps they build to App Platform.
 When you add the App Builder pack to an environment, the agent proposes a deployment plan, then pushes the code to GitHub and creates or updates the app after you approve it.
 See How to Deploy Apps from Harness Runtime Sessions .
-23 November The following open-source models are deprecated from DigitalOcean Inference as of 23 November 2026: DeepSeek V4 Pro MiMo V2.5 Pro DeepSeek V3.2 Migrate DeepSeek V4 Pro to DeepSeek V4 Pro 0813 ( deepseek-v4-pro-0813 ), MiMo V2.5 Pro to GLM-5.3 ( glm-5.3 ), and DeepSeek V3.2 to DeepSeek V4.1 Flash 1017 ( deepseek-v4.1-flash-1017 ) to avoid service disruption.
+23 November DigitalOcean Harness Runtime sessions without an agent ( harness: none ) can attach Action Gateway tools and enforce allow and deny rules on them.
+For more information, see How to Run a Sandbox .
+The following open-source models are deprecated from DigitalOcean Inference as of 23 November 2026: DeepSeek V4 Pro MiMo V2.5 Pro DeepSeek V3.2 Migrate DeepSeek V4 Pro to DeepSeek V4 Pro 0813 ( deepseek-v4-pro-0813 ), MiMo V2.5 Pro to GLM-5.3 ( glm-5.3 ), and DeepSeek V3.2 to DeepSeek V4.1 Flash 1017 ( deepseek-v4.1-flash-1017 ) to avoid service disruption.
 The replacements for MiMo V2.5 Pro and DeepSeek V3.2 are not available on Dedicated Inference.
 For information on our model deprecation policy and recommended replacement models, see Model Support Policy .
 20 November Action Gateway now provides access to more than 36,000 tools.
