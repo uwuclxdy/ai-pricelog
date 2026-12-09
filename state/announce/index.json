@@ -77,8 +77,8 @@
     },
     "https://mistral.ai/news/rss": {
       "file": "state/announce/mistral/rss.md",
-      "sha256": "69ce45605d3bd63e9299c78438bf97670639846a387799ba0cfebf89b1247dfa",
-      "fetched": "2026-12-03T15:00:27Z"
+      "sha256": "f138feef826f180fa4b765e29d7371ed3ff2b20f24cd15af5500f260dabd05d2",
+      "fetched": "2026-12-09T17:00:24Z"
     }
   },
   "perplexity": {
@@ -143,8 +143,8 @@
   "digitalocean": {
     "https://docs.digitalocean.com/release-notes/": {
       "file": "state/announce/digitalocean/release-notes.md",
-      "sha256": "dbe15a529e6fb5488854b918bc236f873ad8b96849103c0f7b32b67c22841a52",
-      "fetched": "2026-12-09T16:00:29Z"
+      "sha256": "174efe58349e61a77a92920921da1a4c29369b2948155178773ab1ba8bbfe7e7",
+      "fetched": "2026-12-09T17:00:24Z"
     }
   },
   "databricks": {
