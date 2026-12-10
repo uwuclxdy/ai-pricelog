@@ -13,7 +13,11 @@ Beginning 15 October 2026 for accounts that have never created a PostgreSQL or M
 On 15 October 2026, Advanced Edition adds Basic - Shared CPU plans with 8 GiB to 64 GiB of RAM.
 Existing clusters are not affected.
 Learn more on PostgreSQL and MySQL Plan Changes Beginning 15 October 2026 .
-December 2026 9 December DigitalOcean Kubernetes (DOKS) clusters support setting the maximum pods per node to 110, 220, or 450 when you create a cluster using doctl or the API.
+December 2026 9 December DigitalOcean Harness Runtime webhook triggers that use the custom provider reject a request with a 401 response when its X-DigitalOcean-Signature timestamp is more than 3 minutes in the past, so senders must sign each request when they send it.
+The platform also identifies a custom delivery by its body: a request with the same body as an earlier request to the trigger returns the earlier execution’s ID and does not run the agent again.
+If you need two deliveries with the same content to each run, include a unique ID in the payload.
+For more information, see How to Run Agents With Triggers .
+DigitalOcean Kubernetes (DOKS) clusters support setting the maximum pods per node to 110, 220, or 450 when you create a cluster using doctl or the API.
 The default remains 110.
 A higher value lets each worker node run more pods, so fewer nodes fit in the cluster subnet.
 You cannot change this setting after the cluster is created.
