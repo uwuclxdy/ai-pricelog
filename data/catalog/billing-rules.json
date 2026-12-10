@@ -559,6 +559,16 @@
       "citation": [
         "https://docs.together.ai/docs/changelog.md"
       ]
+    },
+    {
+      "id": "google-gemini-omni-1.1-flash-deprecation-2026-12-10",
+      "provider": "google",
+      "effective": "2026-12-10",
+      "timezone": "UTC",
+      "statement": "the changelog's December 10, 2026 entry deprecates gemini-omni-1.1-flash: it is no longer available to select in Google AI Studio, and effective 2026-12-10 API requests to gemini-omni-1.1-flash route to gemini-omni-1.2-flash at Gemini Omni 1.2 Flash rates, so the stored gemini-omni-1.1-flash row's own rates (input $1.50 / output $9.00 per 1M tokens) stop applying from that instant. the same snapshot rewrote the 2026-11-05 automatic routing notice's effective date from 2026-12-03 to 2026-12-10, so this entry revises the date recorded in google-gemini-omni-1.1-flash-routing-2026-12-03; the current pricing page no longer lists gemini-omni-1.1-flash. the entry names no timezone; UTC is the recorded frame",
+      "citation": [
+        "https://ai.google.dev/gemini-api/docs/changelog?hl=en"
+      ]
     }
   ]
 }
