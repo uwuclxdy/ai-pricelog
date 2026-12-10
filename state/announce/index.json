@@ -143,8 +143,8 @@
   "digitalocean": {
     "https://docs.digitalocean.com/release-notes/": {
       "file": "state/announce/digitalocean/release-notes.md",
-      "sha256": "68e0971ff5c968efceadcc155d859a688d6eed65a069b2aab0bb3569e803cc31",
-      "fetched": "2026-12-10T19:00:22Z"
+      "sha256": "312950870a4587ce3b395d25706414434b1608317d69998d7a535df72ba45458",
+      "fetched": "2026-12-10T20:00:22Z"
     }
   },
   "databricks": {

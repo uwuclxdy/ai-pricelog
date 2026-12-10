@@ -13,7 +13,12 @@ Beginning 15 October 2026 for accounts that have never created a PostgreSQL or M
 On 15 October 2026, Advanced Edition adds Basic - Shared CPU plans with 8 GiB to 64 GiB of RAM.
 Existing clusters are not affected.
 Learn more on PostgreSQL and MySQL Plan Changes Beginning 15 October 2026 .
-December 2026 10 December Spot reclaim signals are available in public preview for Spot GPU Droplets and DigitalOcean Kubernetes (DOKS) Spot GPU node pools.
+December 2026 10 December The organization dashboard now opens on a new Overview tab that summarizes organization spend, teams, spend alerts, and team resource limits.
+The tab also provides quick actions to invite members, create teams, and download a month-to-date spend report.
+Your organization role determines which sections you can access.
+The Organization tab is now named Settings , where you can continue to manage organization settings, contact emails, and membership.
+For more information, see How to Use the Organization Overview .
+Spot reclaim signals are available in public preview for Spot GPU Droplets and DigitalOcean Kubernetes (DOKS) Spot GPU node pools.
 In addition to the reclaim email, a pending reclaim now appears in the DigitalOcean API, in the Control Panel, through the Droplet metadata endpoint /v1/maintenance_event , and as the doks.digitalocean.com/spot-reclaimed-at node label.
 The reclaim notice period changes from at least two hours to at least 10 minutes.
 To act within the shorter window, poll the API, poll the metadata endpoint from a Spot GPU Droplet, or watch the node label in a DOKS cluster, instead of relying on the email.
