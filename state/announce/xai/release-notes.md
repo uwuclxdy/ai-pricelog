@@ -1,4 +1,4 @@
-Release notes | SpaceXSI Docs API Grok Build Grok Bot Grok Search docs ⌘K API Console API Console Guides Get started Overview Quickstart Models Grok 4.7 Latest Pricing Release notes Image quality retirement (Nov 2) New Model retirement (May 15) Text and reasoning Images and video Voice Tools Files and collections Run in production SDKs and integrations Account and help API reference Inference API Collections API Management API Release notes Get Started Release notes Copy for LLM · View as Markdown Create API key Meet grok-4.7 November November 19 grok-build-0.1 end of life grok-build-0.
+Release notes | SpaceXSI Docs API Grok Build Grok Bot Grok Search docs ⌘K API Console API Console Guides Get started Overview Quickstart Models Grok 4.7 Latest Pricing Release notes Image quality retirement (Nov 2) New Model retirement (May 15) Text and reasoning Images and video Voice Tools Files and collections Run in production SDKs and integrations Account and help API reference Inference API Collections API Management API Release notes Get started Release notes Copy for LLM · View as Markdown Create API key Meet grok-4.7 November November 19 grok-build-0.1 end of life grok-build-0.
 1 reached end of life on November 19, 2026 and is no longer served on the API.
 November 2 grok-imagine-image-quality retired Requests to grok-imagine-image-quality and grok-imagine-image-pro are now served by grok-imagine-image-2.
 0-low : grok-imagine-image-2.
@@ -206,6 +206,6 @@ Python Docs: https://python.langchain.com/integrations/providers/xai/ Javascript
 Nov 4 API public beta We are happy to announce the immediate availability of our API, which gives developers programmatic access to our Grok series of foundation models.
 To get started, head to console.x.ai and sign up to create an account.
 We are excited to see what developers build using Grok.
-Previous Pricing Next · Text Text Generation Was this page helpful?
+Previous Pricing Next Image quality retirement (Nov 2) Was this page helpful?
 Yes No Last updated December 8, 2026 Copy for LLM View as Markdown Was this page helpful?
 Yes No

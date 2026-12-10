@@ -65,8 +65,8 @@
   "xai": {
     "https://docs.x.ai/developers/release-notes": {
       "file": "state/announce/xai/release-notes.md",
-      "sha256": "f660612f76494bf6fd91071ac88ed080d7d114a48b3da7ebd53554ba031c5500",
-      "fetched": "2026-12-10T00:00:24Z"
+      "sha256": "aebdde9c483550af29f32e3d01acbe1035cb781a3273c86a0051a3f164292968",
+      "fetched": "2026-12-10T01:00:19Z"
     }
   },
   "mistral": {
