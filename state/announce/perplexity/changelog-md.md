@@ -2,6 +2,13 @@
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Agent API: browser tool** Add `{"type": "browser"}` to `tools` to give the model a web browser.
+The model opens pages, reads them, clicks, types, takes screenshots, and downloads files.
+The response records each browser call as an `mcp_call` item.
+With Code Mode, programs make the browser calls.
+The browser has no fee for each call.
+You pay for the container time at the `sandbox` rate and for the model tokens.
+See [Browser](https://docs.perplexity.ai/docs/agent-api/tools/browser.md).
 **December 2026** **Claude Opus 4.5 and Claude Sonnet 4.5 sunset on January 22, 2027** `anthropic/claude-opus-4-5` and `anthropic/claude-sonnet-4-5` are deprecated.
 They sunset on January 22, 2027.
 From that date, these models are not available on the Agent API or the Orchestrator API.
