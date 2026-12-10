@@ -90,7 +90,7 @@ See [Code Mode](https://docs.perplexity.ai/docs/agent-api/tools/code-mode.md).
 **December 2026** **Amazon Ergo 1.0 on the Orchestrator API** The Orchestrator API now supports `amazon/ergo-1.0`.
 The model has a 1,000,000-token context window and returns up to 131,072 output tokens.
 It is available at every usage tier.
-It is not available to organizations with zero data retention enabled, and it does not currently support AI content watermarking (see [AI Content Marking & Detection](https://www.perplexity.ai/hub/legal/ai-content-marking-detection)).
+It does not currently support AI content watermarking (see [AI Content Marking & Detection](https://www.perplexity.ai/hub/legal/ai-content-marking-detection)).
 | Model | Input (\$/1M) | Cached input (\$/1M) | Output (\$/1M) | | - | - | - | - | | `amazon/ergo-1.0` | 1.00 | 0.03 | 3.00 | See [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
 **December 2026** **Pricing for GPT-5.6 Sol, Gemini 4 Argon, and Gemini 4 Carbon** | Model | API | Input (\$/1M) | Cached input (\$/1M) | Output (\$/1M) | | - | - | - | - | - | | `openai/gpt-5.6-sol` | Agent API, Orchestrator API | 5.00 | 0.50 | 30.00 | | `google/gemini-4-argon` | Agent API | 4.00 | 0.20 | 20.00 | | `google/gemini-4-carbon` | Agent API | 4.00 | 0.20 | 20.00 | The `openai/gpt-5.6-sol` rates apply to inputs up to 272k tokens.
 For all rates, see [Agent API Models](https://docs.perplexity.ai/docs/agent-api/models.md) and [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
