@@ -13,7 +13,13 @@ Beginning 15 October 2026 for accounts that have never created a PostgreSQL or M
 On 15 October 2026, Advanced Edition adds Basic - Shared CPU plans with 8 GiB to 64 GiB of RAM.
 Existing clusters are not affected.
 Learn more on PostgreSQL and MySQL Plan Changes Beginning 15 October 2026 .
-December 2026 9 December DigitalOcean Harness Runtime webhook triggers that use the custom provider reject a request with a 401 response when its X-DigitalOcean-Signature timestamp is more than 3 minutes in the past, so senders must sign each request when they send it.
+December 2026 10 December Spot reclaim signals are available in public preview for Spot GPU Droplets and DigitalOcean Kubernetes (DOKS) Spot GPU node pools.
+In addition to the reclaim email, a pending reclaim now appears in the DigitalOcean API, in the Control Panel, through the Droplet metadata endpoint /v1/maintenance_event , and as the doks.digitalocean.com/spot-reclaimed-at node label.
+The reclaim notice period changes from at least two hours to at least 10 minutes.
+To act within the shorter window, poll the API, poll the metadata endpoint from a Spot GPU Droplet, or watch the node label in a DOKS cluster, instead of relying on the email.
+For more information, see Spot Reclaim Notifications .
+The following Thinking Machines Lab model is now available on DigitalOcean Inference for serverless inference : Inkling 2 Small For more information, see the Available Models page .
+9 December DigitalOcean Harness Runtime webhook triggers that use the custom provider reject a request with a 401 response when its X-DigitalOcean-Signature timestamp is more than 3 minutes in the past, so senders must sign each request when they send it.
 The platform also identifies a custom delivery by its body: a request with the same body as an earlier request to the trigger returns the earlier execution’s ID and does not run the agent again.
 If you need two deliveries with the same content to each run, include a unique ID in the payload.
 For more information, see How to Run Agents With Triggers .
