@@ -1,4 +1,7 @@
 > ## AI Agent Context > - Full documentation index: https://aistudio.google.com/llms.txt > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md > - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md # Release notes This page documents updates to the Gemini API.
+## December 10, 2026 {% id="12-10-2026" %} * **Gemini Omni 1.1 Flash deprecation**: `gemini-omni-1.1-flash` is [deprecated](/docs/deprecations#gemini-omni-flash-deprecated-models) and is no longer available to select in Google AI Studio.
+Effective December 10, 2026, API requests to `gemini-omni-1.1-flash` route to [`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash) at [Gemini Omni 1.2 Flash rates](/docs/pricing#gemini-omni-1.2-flash).
+Update your model string to `gemini-omni-1.2-flash` and review the [Gemini Omni Flash guide](/docs/omni).
 ## December 8, 2026 {% id="12-08-2026" %} * **Managed Agents Dashboard in Google AI Studio**: Launched the [Managed Agents Dashboard](https://aistudio.google.com/agent-dashboard) (**Observe > Agents**) to observe, configure, trigger, and debug API-deployed Gemini Managed Agents per Google Cloud project.
 Inspect multi-turn **Interactions** (including tool calls and token usage), edit **Configuration** inline, manage Cron and Webhook **Triggers** (and run scheduled triggers on demand), browse `/workspace` files in **Files & environment**, and verify outbound allowlists and bound credentials in **Network & credentials**.
 See the [Agents in Google AI Studio guide](/docs/aistudio-agents#managed-agents-dashboard).
@@ -92,7 +95,7 @@ Update your model string to `gemini-embedding-2`.
 ## November 5, 2026 {% id="11-05-2026" %} * **Gemini Omni 1.2 Flash generally available (GA)**: Released [Gemini Omni 1.2 Flash](/docs/models/gemini-omni-flash) (`gemini-omni-1.2-flash`), featuring up to 15-second video generation and conversational editing (3 to 10 seconds for first and last frame interpolation, and 3 to 10 seconds per-turn video extension up to 30 seconds total length), improved character and subject consistency across up to 6 reference images, 30% lower video output [pricing](/docs/pricing#gemini-omni-1.2-flash) ($12.00 per 1M tokens), and doubled paid-tier [rate
 limits](/docs/rate-limits#gemini-omni-flash-rate-limits).
 See the [Gemini Omni Flash guide](/docs/omni) to get started.
-* **Gemini Omni 1.1 Flash automatic routing notice**: Effective **December 3, 2026**, API requests to `gemini-omni-1.1-flash` will automatically route to `gemini-omni-1.2-flash` at [Gemini Omni 1.2 Flash rates](/docs/pricing#gemini-omni-1.2-flash).
+* **Gemini Omni 1.1 Flash automatic routing notice**: Effective **December 10, 2026**, API requests to `gemini-omni-1.1-flash` route to `gemini-omni-1.2-flash` at [Gemini Omni 1.2 Flash rates](/docs/pricing#gemini-omni-1.2-flash).
 * **Expanded Office and OpenDocument file support**: The Gemini API now accepts PowerPoint 97-2003 (PPT), OpenDocument Presentation (ODP), and OpenDocument Spreadsheet (ODS) files as input, and adds page-image processing for Word 97-2003 (DOC) files.
 DOC, PPT, and ODP files are rendered as page images.
 For ODS files, the model receives the data and formulas from the first sheet.
