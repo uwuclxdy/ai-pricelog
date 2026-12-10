@@ -2571,6 +2571,15 @@
       },
       "vendor": "openai"
     },
+    "digitalocean/inkling-2-small": {
+      "curated": false,
+      "sources": {
+        "digitalocean": [
+          "inkling-2-small"
+        ]
+      },
+      "vendor": "thinkingmachines"
+    },
     "digitalocean/jev": {
       "curated": false,
       "sources": {
