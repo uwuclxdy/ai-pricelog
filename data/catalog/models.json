@@ -9273,6 +9273,15 @@
       },
       "vendor": "mistralai"
     },
+    "openrouter/mistralai/voxtral-mini-transcribe-3-0:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "mistralai/voxtral-mini-transcribe-3-0:batch"
+        ]
+      },
+      "vendor": "mistralai"
+    },
     "openrouter/mistralai/voxtral-mini-tts-2603": {
       "curated": false,
       "sources": {
@@ -9314,6 +9323,15 @@
       "sources": {
         "openrouter": [
           "mistralai/voxtral-small-transcribe-3-0"
+        ]
+      },
+      "vendor": "mistralai"
+    },
+    "openrouter/mistralai/voxtral-small-transcribe-3-0:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "mistralai/voxtral-small-transcribe-3-0:batch"
         ]
       },
       "vendor": "mistralai"

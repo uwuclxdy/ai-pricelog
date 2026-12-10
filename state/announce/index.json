@@ -84,8 +84,8 @@
   "perplexity": {
     "https://docs.perplexity.ai/docs/resources/changelog.md": {
       "file": "state/announce/perplexity/changelog-md.md",
-      "sha256": "4e8d69d86460618b3ca3e02d1dee24fc364e32b693645ef4fc447313ae594e7f",
-      "fetched": "2026-12-10T16:00:24Z"
+      "sha256": "0fdc7f01502f459a98cb99b1716fab2ff8ba76627a1458b7e2fba9672ae79bc1",
+      "fetched": "2026-12-10T21:00:23Z"
     }
   },
   "together": {
@@ -143,8 +143,8 @@
   "digitalocean": {
     "https://docs.digitalocean.com/release-notes/": {
       "file": "state/announce/digitalocean/release-notes.md",
-      "sha256": "312950870a4587ce3b395d25706414434b1608317d69998d7a535df72ba45458",
-      "fetched": "2026-12-10T20:00:22Z"
+      "sha256": "89007e3e5ea6974a10989476b23ef9d39323000c4edd50dd9d798895bcc992ef",
+      "fetched": "2026-12-10T21:00:23Z"
     }
   },
   "databricks": {
