@@ -3966,6 +3966,24 @@
       },
       "vendor": "google"
     },
+    "google/gemini-transcribe-1": {
+      "curated": false,
+      "sources": {
+        "google": [
+          "gemini-transcribe-1"
+        ]
+      },
+      "vendor": "google"
+    },
+    "google/gemini-transcribe-live-1": {
+      "curated": false,
+      "sources": {
+        "google": [
+          "gemini-transcribe-live-1"
+        ]
+      },
+      "vendor": "google"
+    },
     "google/genie-4": {
       "curated": false,
       "sources": {
