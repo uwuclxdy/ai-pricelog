@@ -13,7 +13,9 @@ Beginning 15 October 2026 for accounts that have never created a PostgreSQL or M
 On 15 October 2026, Advanced Edition adds Basic - Shared CPU plans with 8 GiB to 64 GiB of RAM.
 Existing clusters are not affected.
 Learn more on PostgreSQL and MySQL Plan Changes Beginning 15 October 2026 .
-December 2026 10 December The organization dashboard now opens on a new Overview tab that summarizes organization spend, teams, spend alerts, and team resource limits.
+December 2026 11 December The following OpenAI models are deprecated from DigitalOcean Inference as of 11 December 2026: GPT-5 GPT-5 mini GPT-5 nano o3 Migrate GPT-5 and o3 to GPT-6.1 Sol ( openai-gpt-6-1-sol ), GPT-5 mini to GPT-6.1 Terra ( openai-gpt-6.1-terra ), and GPT-5 nano to GPT-6 Luna ( openai-gpt-6-luna ) to avoid service disruption.
+For information on our model deprecation policy and recommended replacement models, see Model Support Policy .
+10 December The organization dashboard now opens on a new Overview tab that summarizes organization spend, teams, spend alerts, and team resource limits.
 The tab also provides quick actions to invite members, create teams, and download a month-to-date spend report.
 Your organization role determines which sections you can access.
 The Organization tab is now named Settings , where you can continue to manage organization settings, contact emails, and membership.
