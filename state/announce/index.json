@@ -41,8 +41,8 @@
   "moonshot": {
     "https://platform.kimi.ai/docs/platform-changelog.md": {
       "file": "state/announce/moonshot/platform-changelog-md.md",
-      "sha256": "4dc8d733ed14d37df9cb6e0a732c07dacefd2e892425fb206a8d8d389b71ab19",
-      "fetched": "2026-12-04T15:00:19Z"
+      "sha256": "19947049561a3c39c93a60ebd736d8d63f883be6baea59179a115d4f9021655a",
+      "fetched": "2026-12-11T03:00:22Z"
     },
     "https://platform.kimi.ai/docs/llms.txt": {
       "file": "state/announce/moonshot/llms-txt.md",
