@@ -4,12 +4,29 @@ endpoint: https://docs.perplexity.ai/.well-known/search?q={query} method: GET do
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Orchestrator API: Google Gemini `generateContent` format** Every model on the Orchestrator API accepts requests in Google's `generateContent` format.
+Set the base URL of a Google SDK to `https://api.perplexity.ai/orchestrator` and use your Perplexity API key.
+Name the model by its full ID, such as `openai/gpt-6.2-sol`.
+Google Gemini models also accept the short form, such as `gemini-4-neon`.
+* Generate: `POST /orchestrator/v1beta/models/{model}:generateContent` * Stream: `POST /orchestrator/v1beta/models/{model}:streamGenerateContent?alt=sse` * Count tokens: `POST /orchestrator/v1beta/models/{model}:countTokens` The format is stateless and returns text only.
+Every model accepts function calling, system instructions, and `thinkingConfig.thinkingLevel`.
+Structured output, media input, and `:countTokens` depend on the model.
+Requests that use `cachedContent`, Google-hosted tools, `thinkingConfig.thinkingBudget`, or `safetySettings` return HTTP 400.
+See [Google Gemini `generateContent`](https://docs.perplexity.ai/docs/orchestrator/quickstart#google-gemini-generatecontent).
+**December 2026** **GPT-5 mini and GPT-5 nano removed from the Orchestrator API** The Orchestrator API catalog does not include `openai/gpt-5-mini` and `openai/gpt-5-nano`.
+A request for one of these model IDs returns HTTP 404.
+OpenAI sunsets GPT-5 mini and GPT-5 nano on December 11, 2026.
+See [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations).
+If you call one of these model IDs on the Orchestrator API, change to a different model.
+For current models, see [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
 **December 2026** **Agent API: browser tool** Add `{"type": "browser"}` to `tools` to give the model a web browser.
 The model opens pages, reads them, clicks, types, takes screenshots, and downloads files.
 The response records each browser call as an `mcp_call` item.
 With Code Mode, programs make the browser calls.
 The browser has no fee for each call.
 You pay for the container time at the `sandbox` rate and for the model tokens.
+To watch the browser while a request runs, get a link to a viewer page.
+See [Watch the Browser](https://docs.perplexity.ai/docs/agent-api/tools/browser.md#watch-the-browser).
 See [Browser](https://docs.perplexity.ai/docs/agent-api/tools/browser.md).
 **December 2026** **Claude Opus 4.5 and Claude Sonnet 4.5 sunset on January 22, 2027** `anthropic/claude-opus-4-5` and `anthropic/claude-sonnet-4-5` are deprecated.
 They sunset on January 22, 2027.
