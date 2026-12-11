@@ -569,6 +569,16 @@
       "citation": [
         "https://ai.google.dev/gemini-api/docs/changelog?hl=en"
       ]
+    },
+    {
+      "id": "digitalocean-openai-model-deprecation-2026-12-11",
+      "provider": "digitalocean",
+      "effective": "2026-12-11",
+      "timezone": "UTC",
+      "statement": "the release notes' 11 December 2026 entry deprecates GPT-5 (gpt-5), GPT-5 mini (gpt-5-mini), GPT-5 nano (gpt-5-nano) and o3 (o3) from DigitalOcean Inference as of 11 December 2026, migrating GPT-5 and o3 to GPT-6.1 Sol (openai-gpt-6-1-sol), GPT-5 mini to GPT-6.1 Terra (openai-gpt-6.1-terra) and GPT-5 nano to GPT-6 Luna (openai-gpt-6-luna) to avoid service disruption, so the four stored models' rates stop applying from that instant. the entry names no timezone; UTC is the recorded frame",
+      "citation": [
+        "https://docs.digitalocean.com/release-notes/"
+      ]
     }
   ]
 }
