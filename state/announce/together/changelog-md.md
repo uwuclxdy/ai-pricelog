@@ -1,5 +1,7 @@
 > ## Documentation Index > Fetch the complete documentation index at: https://docs.together.ai/llms.txt > Use this file to discover all available pages before exploring further.
-# Changelog **December 9, 2026** ## Model deprecations The following models have been deprecated and are no longer available on serverless: * `deepseek-ai/DeepSeek-V4-Pro-0813`.
+# Changelog **December 10, 2026** ## New serverless models The following models are now available on [serverless](https://docs.together.ai/docs/serverless/models.md): * `deepseek-ai/DeepSeek-V4.1-Flash-1017-spot`: 1,000,000 context length, NVFP4 quantization, function calling, and structured outputs.
+Pricing: \$0.20 input / \$0.80 output / \$0.004 cached input (per 1M tokens).
+**December 9, 2026** ## Model deprecations The following models have been deprecated and are no longer available on serverless: * `deepseek-ai/DeepSeek-V4-Pro-0813`.
 Use `deepseek-ai/DeepSeek-V4.1-Flash-1017` instead.
 * `thinkingmachines/Inkling`.
 Use `thinkingmachines/Inkling-2-Small` instead.
