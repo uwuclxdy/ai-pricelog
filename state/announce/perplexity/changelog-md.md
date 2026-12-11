@@ -4,12 +4,45 @@ endpoint: https://docs.perplexity.ai/.well-known/search?q={query} method: GET do
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **GPT-6.3 Astra on the Agent API and Orchestrator API** The Agent API and the Orchestrator API now support `openai/gpt-6.3-astra`.
+On the Orchestrator API, it has a 1,000,000-token context window and returns up to 128,000 output tokens.
+Pricing matches GPT-6.2 Astra.
+For requests with up to 272,000 input tokens, GPT-6.3 Astra costs \$8.00 per million input tokens, \$0.40 per million cached input tokens, and \$40.00 per million output tokens.
+Above that input threshold, it costs \$16.00, \$0.80, and \$60.00.
+Cache creation costs \$10.00 per million cache-write tokens up to 272,000 input tokens and \$20.00 above that threshold.
+These are the rates for default processing.
+A request that sets `service_tier` to `flex` returns HTTP 400, and requests in a batch fail; omit `service_tier` or set it to `auto`, `default`, or `priority`.
+On the Orchestrator API, it requires usage Tier 1 and is not available to organizations with zero data retention enabled.
+GPT-6.2 Astra remains available.
+See [Agent API Models](https://docs.perplexity.ai/docs/agent-api/models.md) and [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
+**December 2026** **GPT-5 removed from the model lists** OpenAI sunsets GPT-5 on December 11, 2026.
+See [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations).
+The Orchestrator API model list and the pricing calculator do not include `openai/gpt-5`.
+If you call `openai/gpt-5` on the Orchestrator API or the Agent API, change to a different model.
+For current models, see [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md) and [Agent API Models](https://docs.perplexity.ai/docs/agent-api/models.md).
+**December 2026** **Orchestrator API: Google Gemini `generateContent` format** Every model on the Orchestrator API accepts requests in Google's `generateContent` format.
+Set the base URL of a Google SDK to `https://api.perplexity.ai/orchestrator` and use your Perplexity API key.
+Name the model by its full ID, such as `openai/gpt-6.2-sol`.
+Google Gemini models also accept the short form, such as `gemini-4-neon`.
+* Generate: `POST /orchestrator/v1beta/models/{model}:generateContent` * Stream: `POST /orchestrator/v1beta/models/{model}:streamGenerateContent?alt=sse` * Count tokens: `POST /orchestrator/v1beta/models/{model}:countTokens` The format is stateless and returns text only.
+Every model accepts function calling, system instructions, and `thinkingConfig.thinkingLevel`.
+Structured output, media input, and `:countTokens` depend on the model.
+Requests that use `cachedContent`, Google-hosted tools, `thinkingConfig.thinkingBudget`, or `safetySettings` return HTTP 400.
+See [Google Gemini `generateContent`](https://docs.perplexity.ai/docs/orchestrator/quickstart#google-gemini-generatecontent).
+**December 2026** **GPT-5 mini and GPT-5 nano removed from the Orchestrator API** The Orchestrator API catalog does not include `openai/gpt-5-mini` and `openai/gpt-5-nano`.
+A request for one of these model IDs returns HTTP 404.
+OpenAI sunsets GPT-5 mini and GPT-5 nano on December 11, 2026.
+See [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations).
+If you call one of these model IDs on the Orchestrator API, change to a different model.
+For current models, see [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
 **December 2026** **Agent API: browser tool** Add `{"type": "browser"}` to `tools` to give the model a web browser.
 The model opens pages, reads them, clicks, types, takes screenshots, and downloads files.
 The response records each browser call as an `mcp_call` item.
 With Code Mode, programs make the browser calls.
 The browser has no fee for each call.
 You pay for the container time at the `sandbox` rate and for the model tokens.
+To watch the browser while a request runs, get a link to a viewer page.
+See [Watch the Browser](https://docs.perplexity.ai/docs/agent-api/tools/browser.md#watch-the-browser).
 See [Browser](https://docs.perplexity.ai/docs/agent-api/tools/browser.md).
 **December 2026** **Claude Opus 4.5 and Claude Sonnet 4.5 sunset on January 22, 2027** `anthropic/claude-opus-4-5` and `anthropic/claude-sonnet-4-5` are deprecated.
 They sunset on January 22, 2027.
