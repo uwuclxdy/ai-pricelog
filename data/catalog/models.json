@@ -7119,6 +7119,15 @@
       },
       "vendor": "cloudflare"
     },
+    "openrouter/cloudflare/clef-2": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "cloudflare/clef-2"
+        ]
+      },
+      "vendor": "cloudflare"
+    },
     "openrouter/cloudflare/clef-flash": {
       "curated": false,
       "sources": {

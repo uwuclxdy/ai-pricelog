@@ -273,6 +273,7 @@
 {"schema":4,"source":"openrouter","model_id":"cloudflare/clef","observed_at":"2026-11-09","modality":"decisions","rates":{"input":0.24,"output":0.0},"limits":{"context":65537},"provenance":{"name":"Clef"}}
 {"schema":4,"source":"openrouter","model_id":"cloudflare/clef","observed_at":"2026-11-11","modality":"decisions","rates":{"input":0.192,"output":0.0},"limits":{"context":65537},"provenance":{"name":"Clef"}}
 {"schema":4,"source":"openrouter","model_id":"cloudflare/clef","observed_at":"2026-12-08","modality":"decisions","rates":{"input":0.24,"output":0.0},"limits":{"context":65537},"provenance":{"name":"Clef"}}
+{"schema":4,"source":"openrouter","model_id":"cloudflare/clef-2","observed_at":"2026-12-11","modality":"decisions","rates":{"input":0.24,"output":0.0},"limits":{"context":65536},"provenance":{"name":"Clef 2"}}
 {"schema":4,"source":"openrouter","model_id":"cloudflare/clef-flash","observed_at":"2026-10-26","modality":"decisions","rates":{"input":0.019,"output":0.0},"limits":{"context":24576},"provenance":{"name":"Clef Flash"}}
 {"schema":4,"source":"openrouter","model_id":"cloudflare/clef-flash","observed_at":"2026-10-28","modality":"decisions","rates":{"input":0.038,"output":0.0},"limits":{"context":24576},"provenance":{"name":"Clef Flash"}}
 {"schema":4,"source":"openrouter","model_id":"cloudflare/clef-flash","observed_at":"2026-11-12","modality":"decisions","rates":{"input":0.019,"output":0.0},"limits":{"context":24576},"provenance":{"name":"Clef Flash"}}
