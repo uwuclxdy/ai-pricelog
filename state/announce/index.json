@@ -19,18 +19,18 @@
   "zai": {
     "https://docs.z.ai/release-notes/new-released.md": {
       "file": "state/announce/zai/new-released-md.md",
-      "sha256": "2f0f0ff3cd6efe9d417f758cf016175f82e2fa74d4eeecca3c0e20c2c98dd29d",
-      "fetched": "2026-10-23T19:00:14Z"
+      "sha256": "3ddc05895fbf21e93d735eff8459c78c0977c22d7f59370affc8bad3eb5492a6",
+      "fetched": "2026-12-11T02:00:21Z"
     },
     "https://docs.z.ai/devpack/notice/usage-revision.md": {
       "file": "state/announce/zai/usage-revision-md.md",
-      "sha256": "d22d7a1c3ef473a68db371c80fc2a8430d2cd2d4f281b8318a74875e69a48ee4",
-      "fetched": "2026-11-24T13:00:18Z"
+      "sha256": "23af10091f86dc02d3056ac445c88885cbb73603e612226d7d59b196379930a3",
+      "fetched": "2026-12-11T02:00:21Z"
     },
     "https://docs.z.ai/devpack/transition.md": {
       "file": "state/announce/zai/transition-md.md",
-      "sha256": "d4f846ad64eaf36c274fce82bc0ae05c48f5ab3b9a395dee4616ac61824c3197",
-      "fetched": "2026-10-14"
+      "sha256": "f47d7049752424d3091e3aeb73b33b75edbd73a9a615cb8f83c0ad4ba4be46ec",
+      "fetched": "2026-12-11T02:00:21Z"
     },
     "https://docs.z.ai/llms.txt": {
       "file": "state/announce/zai/llms-txt.md",
@@ -84,15 +84,15 @@
   "perplexity": {
     "https://docs.perplexity.ai/docs/resources/changelog.md": {
       "file": "state/announce/perplexity/changelog-md.md",
-      "sha256": "0fdc7f01502f459a98cb99b1716fab2ff8ba76627a1458b7e2fba9672ae79bc1",
-      "fetched": "2026-12-10T21:00:23Z"
+      "sha256": "0d0c172cf74aa9cc9538024c9bdbe32324eee099fbf149bd4d96a4723cb7c4a0",
+      "fetched": "2026-12-11T02:00:21Z"
     }
   },
   "together": {
     "https://docs.together.ai/docs/changelog.md": {
       "file": "state/announce/together/changelog-md.md",
-      "sha256": "27be5401fef57a99251b59b7fb51b6420c3e2b270d95a29c2f972c0f539249a0",
-      "fetched": "2026-12-11T01:00:22Z"
+      "sha256": "e2cb85080c627d56d0362d089c87f96fe2cade5d4f09124c1e75e8d1e1e76125",
+      "fetched": "2026-12-11T02:00:21Z"
     },
     "https://www.together.ai/blog/rss.xml": {
       "file": "state/announce/together/rss-xml.md",

@@ -1,4 +1,6 @@
-> ## Documentation Index > Fetch the complete documentation index at: https://docs.z.ai/llms.txt > Use this file to discover all available pages before exploring further.
+--- agent: instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages.
+Results are returned in Markdown.
+endpoint: https://docs.z.ai/.well-known/search?q={query} method: GET documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/ --- > ## Documentation Index > Fetch the complete documentation index at: https://docs.z.ai/llms.txt > Use this file to discover all available pages before exploring further.
 # Legacy Plan Migration Notice * Publication date: April 21, 2026 Thank you for your continued support of GLM Coding Plan.
 To provide a more consistent subscription structure and better support future product upgrades, GLM Coding Plan will gradually migrate remaining legacy subscribers to the current plan system.
 The details of this update are as follows.
