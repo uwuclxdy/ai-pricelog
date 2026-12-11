@@ -1,4 +1,6 @@
-> ## Documentation Index > Fetch the complete documentation index at: https://docs.z.ai/llms.txt > Use this file to discover all available pages before exploring further.
+--- agent: instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages.
+Results are returned in Markdown.
+endpoint: https://docs.z.ai/.well-known/search?q={query} method: GET documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/ --- > ## Documentation Index > Fetch the complete documentation index at: https://docs.z.ai/llms.txt > Use this file to discover all available pages before exploring further.
 # New Released > Follow along with updates across Z.AI’s models ## Models **2026-08-26** GLM-5.3-Flash * Native visual capabilities enable the model to observe interfaces, rendering results, and interaction feedback—creating a closed loop across code, browsers, and GUIs.
 * Efficient hybrid architecture: Combines linear and sparse attention with 320B total parameters and 18B activated, significantly reducing compute and KV-cache requirements.
 * Beyond coding: Supports office document and financial research workflows, autonomously breaking down goals, using tools, and refining outputs.

@@ -1,4 +1,6 @@
-> ## Documentation Index > Fetch the complete documentation index at: https://docs.z.ai/llms.txt > Use this file to discover all available pages before exploring further.
+--- agent: instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages.
+Results are returned in Markdown.
+endpoint: https://docs.z.ai/.well-known/search?q={query} method: GET documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/ --- > ## Documentation Index > Fetch the complete documentation index at: https://docs.z.ai/llms.txt > Use this file to discover all available pages before exploring further.
 # Plan Update Announcement > This notice explains the plan update, how your current benefits are protected, and what happens to future subscriptions.
 * Publication date: July 30, 2026 * All dates and times mentioned in this notice are in Singapore Standard Time (UTC+8).
 To make usage clearer and easier to predict, GLM Coding Plan is moving to a credits-based system.
