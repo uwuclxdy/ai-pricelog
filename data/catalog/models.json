@@ -1820,6 +1820,15 @@
       },
       "vendor": null
     },
+    "deepinfra/qwen4-35b-a3b": {
+      "curated": false,
+      "sources": {
+        "deepinfra": [
+          "qwen4-35b-a3b"
+        ]
+      },
+      "vendor": null
+    },
     "deepinfra/qwen4-max": {
       "curated": false,
       "sources": {
