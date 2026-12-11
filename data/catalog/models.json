@@ -297,6 +297,15 @@
       },
       "vendor": "minimax"
     },
+    "cerebras/inkling-2-small": {
+      "curated": false,
+      "sources": {
+        "cerebras": [
+          "inkling-2-small"
+        ]
+      },
+      "vendor": "thinkingmachines"
+    },
     "cerebras/moonshotai-kimi-k3": {
       "curated": false,
       "sources": {
