@@ -2707,6 +2707,7 @@
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b","observed_at":"2026-11-26","rates":{"input":0.06,"output":1.96,"cache_read":0.059},"limits":{"context":1024000},"provenance":{"name":"Qwen3.8 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b","observed_at":"2026-12-01","rates":{"input":0.06,"output":1.96,"cache_read":0.059},"limits":{"context":1048576},"provenance":{"name":"Qwen3.8 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b","observed_at":"2026-12-01","rates":{"input":0.06,"output":1.96,"cache_read":0.059},"limits":{"context":1024000},"provenance":{"name":"Qwen3.8 27B"}}
+{"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b","observed_at":"2026-12-11","rates":{"input":0.04,"output":1.35,"cache_read":0.018},"limits":{"context":1024000},"provenance":{"name":"Qwen3.8 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:batch","observed_at":"2026-11-06","rates":{"input":0.16,"output":2.0,"cache_read":0.04},"limits":{"context":262144},"provenance":{"name":"Qwen3.8 27B (batch)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:free","observed_at":"2026-09-17","rates":{"input":0.0,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Qwen3.8 27B (free)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:free","observed_at":"2026-10-15","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":262144}}
@@ -2714,6 +2715,7 @@
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:tee","observed_at":"2026-12-09","rates":{"input":0.034,"output":1.25,"cache_read":0.01632},"limits":{"context":262144},"provenance":{"name":"Qwen3.8 27B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:tee","observed_at":"2026-12-09","rates":{"input":0.034,"output":1.44,"cache_read":0.01632},"limits":{"context":262144},"provenance":{"name":"Qwen3.8 27B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:tee","observed_at":"2026-12-10","rates":{"input":0.034,"output":1.25,"cache_read":0.01632},"limits":{"context":262144},"provenance":{"name":"Qwen3.8 27B (TEE)"}}
+{"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:tee","observed_at":"2026-12-11","rates":{"input":0.06,"output":1.25,"cache_read":0.01632},"limits":{"context":262144},"provenance":{"name":"Qwen3.8 27B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-flash","observed_at":"2026-08-29","rates":{"input":0.15,"output":0.47,"cache_read":0.016,"cache_write":0.2},"limits":{"context":1000000},"provenance":{"name":"Qwen3.8 Flash"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-flash","observed_at":"2026-10-09","rates":{"input":0.15,"output":0.47,"cache_read":0.016},"limits":{"context":1000000},"provenance":{"name":"Qwen3.8 Flash"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-flash","observed_at":"2026-12-08","rates":{"input":0.113,"output":0.382,"cache_read":0.014,"cache_write":0.177},"limits":{"context":1000000},"provenance":{"name":"Qwen3.8 Flash"}}
