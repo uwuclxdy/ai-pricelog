@@ -1021,6 +1021,7 @@
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it:tee","observed_at":"2026-12-09","rates":{"input":0.0433,"output":0.159,"cache_read":0.011691},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B  (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it:tee","observed_at":"2026-12-09","rates":{"input":0.0498,"output":0.159,"cache_read":0.013446},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B  (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it:tee","observed_at":"2026-12-10","rates":{"input":0.0433,"output":0.159,"cache_read":0.011691},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B  (TEE)"}}
+{"schema":4,"source":"openrouter","model_id":"google/gemma-4-26b-a4b-it:tee","observed_at":"2026-12-11","rates":{"input":0.032,"output":0.117,"cache_read":0.00864},"limits":{"context":262144},"provenance":{"name":"Gemma 4 26B A4B  (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it","observed_at":"2026-08-26","rates":{"input":0.09,"output":0.34,"cache_read":0.05},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it","observed_at":"2026-10-14","rates":{"input":0.2,"output":0.4},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it","observed_at":"2026-10-26","rates":{"input":0.1,"output":0.34,"cache_read":0.1},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B"}}
@@ -2540,6 +2541,7 @@
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-27b:tee","observed_at":"2026-12-08","rates":{"input":0.18,"output":1.5,"cache_read":0.018},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-27B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-27b:tee","observed_at":"2026-12-09","rates":{"input":0.18,"output":1.725,"cache_read":0.018},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-27B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-27b:tee","observed_at":"2026-12-10","rates":{"input":0.18,"output":1.5,"cache_read":0.018},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-27B (TEE)"}}
+{"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-27b:tee","observed_at":"2026-12-11","rates":{"input":0.18,"output":1.5,"cache_read":0.045},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-27B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-35b-a3b","observed_at":"2026-08-26","rates":{"input":0.25,"output":1.25,"cache_read":0.25},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-35B-A3B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-35b-a3b","observed_at":"2026-09-04","rates":{"input":0.08,"output":0.75},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-35B-A3B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.5-35b-a3b","observed_at":"2026-09-07","rates":{"input":0.3125,"output":1.25,"cache_read":0.15625},"limits":{"context":262144},"provenance":{"name":"Qwen3.5-35B-A3B"}}
@@ -3106,6 +3108,7 @@
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini:tee","observed_at":"2026-12-07","rates":{"input":0.025,"output":0.1,"cache_read":0.0025},"limits":{"context":262144},"provenance":{"name":"Inkling 2 Mini (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini:tee","observed_at":"2026-12-08","rates":{"input":0.0241,"output":0.0965,"cache_read":0.00241},"limits":{"context":262144},"provenance":{"name":"Inkling 2 Mini (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini:tee","observed_at":"2026-12-09","rates":{"input":0.0241,"output":0.0965,"cache_read":0.006989},"limits":{"context":262144},"provenance":{"name":"Inkling 2 Mini (TEE)"}}
+{"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini:tee","observed_at":"2026-12-11","rates":{"input":0.0241,"output":0.0965,"cache_read":0.011399},"limits":{"context":262144},"provenance":{"name":"Inkling 2 Mini (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small","observed_at":"2026-11-12","rates":{"input":0.3,"output":1.0,"cache_read":0.03},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Small"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small","observed_at":"2026-11-27","rates":{"input":0.15,"output":0.5,"cache_read":0.03},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Small"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small:free","observed_at":"2026-11-09","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Small (free)"}}
@@ -3327,6 +3330,7 @@
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1:tee","observed_at":"2026-12-08","rates":{"input":0.765,"output":2.475,"cache_read":0.0765},"limits":{"context":202752},"provenance":{"name":"GLM 5.1 (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1:tee","observed_at":"2026-12-09","rates":{"input":0.85,"output":2.75,"cache_read":0.085},"limits":{"context":202752},"provenance":{"name":"GLM 5.1 (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1:tee","observed_at":"2026-12-09","rates":{"input":0.94,"output":2.95,"cache_read":0.141},"limits":{"context":202752},"provenance":{"name":"GLM 5.1 (TEE)"}}
+{"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1:tee","observed_at":"2026-12-11","rates":{"input":0.94,"output":2.95,"cache_read":0.17014},"limits":{"context":202752},"provenance":{"name":"GLM 5.1 (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.2","observed_at":"2026-08-26","rates":{"input":1.19,"output":3.74,"cache_read":0.221},"limits":{"context":1048576},"provenance":{"name":"GLM 5.2"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.2","observed_at":"2026-09-02","rates":{"input":0.966,"output":3.036,"cache_read":0.1932},"limits":{"context":1048576},"provenance":{"name":"GLM 5.2"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.2","observed_at":"2026-09-09","rates":{"input":0.28,"output":0.88,"cache_read":0.052},"limits":{"context":1048576},"provenance":{"name":"GLM 5.2"}}
