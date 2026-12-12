@@ -6048,6 +6048,15 @@
       },
       "vendor": "openai"
     },
+    "openai/gpt-6.3-astra": {
+      "curated": false,
+      "sources": {
+        "openai": [
+          "gpt-6.3-astra"
+        ]
+      },
+      "vendor": "openai"
+    },
     "openai/gpt-image-1": {
       "curated": false,
       "sources": {
