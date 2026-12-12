@@ -9840,6 +9840,15 @@
       },
       "vendor": "nvidia"
     },
+    "openrouter/nvidia/nemotron-3.5-rerank-8b": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "nvidia/nemotron-3.5-rerank-8b"
+        ]
+      },
+      "vendor": "nvidia"
+    },
     "openrouter/nvidia/nemotron-3.5-rerank-8b:free": {
       "curated": false,
       "sources": {
@@ -10565,6 +10574,24 @@
       "sources": {
         "openrouter": [
           "openai/gpt-6.2-sol:batch"
+        ]
+      },
+      "vendor": "openai"
+    },
+    "openrouter/openai/gpt-6.3-astra": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "openai/gpt-6.3-astra"
+        ]
+      },
+      "vendor": "openai"
+    },
+    "openrouter/openai/gpt-6.3-astra:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "openai/gpt-6.3-astra:batch"
         ]
       },
       "vendor": "openai"
