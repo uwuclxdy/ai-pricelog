@@ -20,14 +20,13 @@ See [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations).
 The Orchestrator API model list and the pricing calculator do not include `openai/gpt-5`.
 If you call `openai/gpt-5` on the Orchestrator API or the Agent API, change to a different model.
 For current models, see [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md) and [Agent API Models](https://docs.perplexity.ai/docs/agent-api/models.md).
-**December 2026** **Orchestrator API: Google Gemini `generateContent` format** Every model on the Orchestrator API accepts requests in Google's `generateContent` format.
+**December 2026** **Orchestrator API: Google Gemini `generateContent` format** Google Gemini models on the Orchestrator API accept requests in Google's `generateContent` format.
 Set the base URL of a Google SDK to `https://api.perplexity.ai/orchestrator` and use your Perplexity API key.
-Name the model by its full ID, such as `openai/gpt-6.2-sol`.
-Google Gemini models also accept the short form, such as `gemini-4-neon`.
+Name the model by its full ID, such as `google/gemini-4-neon`, or by the short form, such as `gemini-4-neon`.
+Models from other providers return HTTP 400 in this format; call them in the Chat Completions, Responses, or Messages format.
 * Generate: `POST /orchestrator/v1beta/models/{model}:generateContent` * Stream: `POST /orchestrator/v1beta/models/{model}:streamGenerateContent?alt=sse` * Count tokens: `POST /orchestrator/v1beta/models/{model}:countTokens` The format is stateless and returns text only.
-Every model accepts function calling, system instructions, and `thinkingConfig.thinkingLevel`.
-Structured output, media input, and `:countTokens` depend on the model.
-Requests that use `cachedContent`, Google-hosted tools, `thinkingConfig.thinkingBudget`, or `safetySettings` return HTTP 400.
+It accepts function calling, system instructions, `thinkingConfig.thinkingLevel`, and structured output.
+Requests that use `cachedContent`, Google-hosted tools, a `thinkingConfig.thinkingBudget` of `0` or more, or a non-empty `safetySettings` return HTTP 400.
 See [Google Gemini `generateContent`](https://docs.perplexity.ai/docs/orchestrator/quickstart#google-gemini-generatecontent).
 **December 2026** **GPT-5 mini and GPT-5 nano removed from the Orchestrator API** The Orchestrator API catalog does not include `openai/gpt-5-mini` and `openai/gpt-5-nano`.
 A request for one of these model IDs returns HTTP 404.
