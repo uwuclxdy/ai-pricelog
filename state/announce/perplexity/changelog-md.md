@@ -24,9 +24,11 @@ For current models, see [Orchestrator Models & Pricing](https://docs.perplexity.
 Set the base URL of a Google SDK to `https://api.perplexity.ai/orchestrator` and use your Perplexity API key.
 Name the model by its full ID, such as `google/gemini-4-neon`, or by the short form, such as `gemini-4-neon`.
 Models from other providers return HTTP 400 in this format; call them in the Chat Completions, Responses, or Messages format.
-* Generate: `POST /orchestrator/v1beta/models/{model}:generateContent` * Stream: `POST /orchestrator/v1beta/models/{model}:streamGenerateContent?alt=sse` * Count tokens: `POST /orchestrator/v1beta/models/{model}:countTokens` The format is stateless and returns text only.
+* Generate: `POST /orchestrator/v1beta/models/{model}:generateContent` * Stream: `POST /orchestrator/v1beta/models/{model}:streamGenerateContent?alt=sse` * Count tokens: `POST /orchestrator/v1beta/models/{model}:countTokens` * List models: `GET /orchestrator/v1beta/models` * Get a model: `GET /orchestrator/v1beta/models/{model}` The format is stateless and returns text only.
 It accepts function calling, system instructions, `thinkingConfig.thinkingLevel`, and structured output.
 Requests that use `cachedContent`, Google-hosted tools, a `thinkingConfig.thinkingBudget` of `0` or more, or a non-empty `safetySettings` return HTTP 400.
+List models and get a model return the Google Gemini text models in Google's format.
+On `/v1beta` paths, a missing or wrong API key returns HTTP 401 in Google's error envelope with `status` `UNAUTHENTICATED`.
 See [Google Gemini `generateContent`](https://docs.perplexity.ai/docs/orchestrator/quickstart#google-gemini-generatecontent).
 **December 2026** **GPT-5 mini and GPT-5 nano removed from the Orchestrator API** The Orchestrator API catalog does not include `openai/gpt-5-mini` and `openai/gpt-5-nano`.
 A request for one of these model IDs returns HTTP 404.
