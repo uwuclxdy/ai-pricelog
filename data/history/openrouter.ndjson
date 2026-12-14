@@ -1725,6 +1725,7 @@
 {"schema":4,"source":"openrouter","model_id":"moonshotai/kimi-k3.1-pro","observed_at":"2026-12-05","rates":{"input":0.253,"output":8.1,"cache_read":0.18},"limits":{"context":1048576},"provenance":{"name":"Kimi K3.1 Pro"}}
 {"schema":4,"source":"openrouter","model_id":"moonshotai/kimi-k3.1-pro","observed_at":"2026-12-14","rates":{"input":0.23,"output":8.1,"cache_read":0.18},"limits":{"context":1048576},"provenance":{"name":"Kimi K3.1 Pro"}}
 {"schema":4,"source":"openrouter","model_id":"moonshotai/kimi-k3.1-pro","observed_at":"2026-12-14","rates":{"input":0.21,"output":8.1,"cache_read":0.18},"limits":{"context":1048576},"provenance":{"name":"Kimi K3.1 Pro"}}
+{"schema":4,"source":"openrouter","model_id":"moonshotai/kimi-k3.1-pro","observed_at":"2026-12-14","rates":{"input":0.199,"output":8.1,"cache_read":0.18},"limits":{"context":1048576},"provenance":{"name":"Kimi K3.1 Pro"}}
 {"schema":4,"source":"openrouter","model_id":"moonshotai/kimi-k3.1-pro:batch","observed_at":"2026-11-12","rates":{"input":0.7,"output":6.0,"cache_read":0.1},"limits":{"context":1048576},"provenance":{"name":"Kimi K3.1 Pro (batch)"}}
 {"schema":4,"source":"openrouter","model_id":"moonshotai/kimi-k3.1-pro:batch","observed_at":"2026-11-15","rates":{"input":0.346,"output":4.41,"cache_read":0.111},"limits":{"context":1048576},"provenance":{"name":"Kimi K3.1 Pro (batch)"}}
 {"schema":4,"source":"openrouter","model_id":"moonshotai/kimi-k3.1-pro:batch","observed_at":"2026-11-15","rates":{"input":0.275,"output":4.125,"cache_read":0.088},"limits":{"context":1048576},"provenance":{"name":"Kimi K3.1 Pro (batch)"}}
@@ -1873,6 +1874,7 @@
 {"schema":4,"source":"openrouter","model_id":"nvidia/nemotron-3.5-lightning","observed_at":"2026-12-11","rates":{"input":0.025,"output":0.1,"cache_read":0.005},"limits":{"context":1048576},"provenance":{"name":"Nemotron 3.5 Lightning"}}
 {"schema":4,"source":"openrouter","model_id":"nvidia/nemotron-3.5-lightning","observed_at":"2026-12-12","rates":{"input":0.05,"output":0.16,"cache_read":0.01},"limits":{"context":1048576},"provenance":{"name":"Nemotron 3.5 Lightning"}}
 {"schema":4,"source":"openrouter","model_id":"nvidia/nemotron-3.5-lightning","observed_at":"2026-12-13","rates":{"input":0.02,"output":0.09,"cache_read":0.005},"limits":{"context":1048576},"provenance":{"name":"Nemotron 3.5 Lightning"}}
+{"schema":4,"source":"openrouter","model_id":"nvidia/nemotron-3.5-lightning","observed_at":"2026-12-14","rates":{"input":0.03,"output":0.15,"cache_read":0.006},"limits":{"context":1048576},"provenance":{"name":"Nemotron 3.5 Lightning"}}
 {"schema":4,"source":"openrouter","model_id":"nvidia/nemotron-3.5-lightning:free","observed_at":"2026-08-26","rates":{"input":0.0,"output":0.0},"limits":{"context":1000000},"provenance":{"name":"Nemotron 3.5 Lightning (free)"}}
 {"schema":4,"source":"openrouter","model_id":"nvidia/nemotron-3.5-rerank-8b","observed_at":"2026-12-11","modality":"rerank","rates":{"input":0.05,"output":0.0},"limits":{"context":32768},"provenance":{"name":"Nemotron 3.5 Rerank 8B"}}
 {"schema":4,"source":"openrouter","model_id":"nvidia/nemotron-3.5-rerank-8b:free","observed_at":"2026-10-26","modality":"rerank","rates":{"input":0.0,"output":0.0},"limits":{"context":32768},"provenance":{"name":"Nemotron 3.5 Rerank 8B (free)"}}
@@ -2756,6 +2758,7 @@
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b","observed_at":"2026-12-13","rates":{"input":0.06,"output":1.96,"cache_read":0.059},"limits":{"context":1024000},"provenance":{"name":"Qwen3.8 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b","observed_at":"2026-12-13","rates":{"input":0.04,"output":1.35,"cache_read":0.018},"limits":{"context":1024000},"provenance":{"name":"Qwen3.8 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b","observed_at":"2026-12-14","rates":{"input":0.45,"output":3.0,"cache_read":0.1},"limits":{"context":1024000},"provenance":{"name":"Qwen3.8 27B"}}
+{"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b","observed_at":"2026-12-14","rates":{"input":0.035,"output":1.5,"cache_read":0.0175},"limits":{"context":1024000},"provenance":{"name":"Qwen3.8 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:batch","observed_at":"2026-11-06","rates":{"input":0.16,"output":2.0,"cache_read":0.04},"limits":{"context":262144},"provenance":{"name":"Qwen3.8 27B (batch)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:free","observed_at":"2026-09-17","rates":{"input":0.0,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Qwen3.8 27B (free)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:free","observed_at":"2026-10-15","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":262144}}
