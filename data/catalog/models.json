@@ -9588,6 +9588,15 @@
       },
       "vendor": "morph"
     },
+    "openrouter/morph/prism": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "morph/prism"
+        ]
+      },
+      "vendor": "morph"
+    },
     "openrouter/morph/reflex": {
       "curated": false,
       "sources": {
