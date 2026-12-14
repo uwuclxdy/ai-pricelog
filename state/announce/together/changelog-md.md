@@ -1,7 +1,20 @@
 --- agent: instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages.
 Results are returned in Markdown.
 endpoint: https://docs.together.ai/.well-known/search?q={query} method: GET documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/ --- > ## Documentation Index > Fetch the complete documentation index at: https://docs.together.ai/llms.txt > Use this file to discover all available pages before exploring further.
-# Changelog **December 10, 2026** ## New serverless models The following models are now available on [serverless](https://docs.together.ai/docs/serverless/models.md): * `deepseek-ai/DeepSeek-V4.1-Flash-1017-spot`: 1,000,000 context length, NVFP4 quantization, function calling, and structured outputs.
+# Changelog **December 11, 2026** ## Organization billing usage API now generally available `GET /v1/org/billing/usage` returns your organization's usage and cost line items by day or hour.
+It's available to every organization and replaces the beta `GET /v1/billing/usage`.
+**What's new:** * **Usage and fixed line items:** Each line item has a `type`.
+`usage` is metered spend, such as tokens or GPU-hours.
+`fixed` is a commitment charge, such as a reservation.
+* **Prorated fixed spend:** Set `prorate_fixed_spend=true` to spread each fixed charge evenly across its billing period instead of showing it in full in the window it was billed in.
+* **SDK support:** Call `client.organization.billing.list_usage()` in Python SDK 3.7.0 or later, or `client.organization.billing.listUsage()` in TypeScript SDK 1.4.0 or later.
+**What changes for existing callers:** * **New path:** Send requests to `/v1/org/billing/usage`.
+In the SDKs, switch from `client.organization.usage.costs.list()` to the new method.
+* **Organization keys only:** Authenticate with an [organization API key](https://docs.together.ai/docs/api-keys-authentication.md#organization-api-keys) or an organization admin's CLI session.
+Project API keys get a 403.
+* **No `organization_id` parameter:** The key identifies the organization.
+See [Get organization billing usage](https://docs.together.ai/reference/org-billing-usage.md) for details.
+**December 10, 2026** ## New serverless models The following models are now available on [serverless](https://docs.together.ai/docs/serverless/models.md): * `deepseek-ai/DeepSeek-V4.1-Flash-1017-spot`: 1,000,000 context length, NVFP4 quantization, function calling, and structured outputs.
 Pricing: \$0.20 input / \$0.80 output / \$0.004 cached input (per 1M tokens).
 **December 9, 2026** ## Model deprecations The following models have been deprecated and are no longer available on serverless: * `deepseek-ai/DeepSeek-V4-Pro-0813`.
 Use `deepseek-ai/DeepSeek-V4.1-Flash-1017` instead.

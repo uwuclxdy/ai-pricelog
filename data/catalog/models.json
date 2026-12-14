@@ -9633,6 +9633,15 @@
       },
       "vendor": "nace-ai"
     },
+    "openrouter/nace-ai/drex-max-v2": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "nace-ai/drex-max-v2"
+        ]
+      },
+      "vendor": "nace-ai"
+    },
     "openrouter/nace-ai/drex-v1.5": {
       "curated": false,
       "sources": {
