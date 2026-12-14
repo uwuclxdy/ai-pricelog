@@ -39,6 +39,10 @@ For more information, see Set Maximum Pods per Node .
 8 December You can now rename existing DigitalOcean Harness Runtime sessions and configure idle auto-pause exemptions using the DigitalOcean API or doctl .
 Both capabilities require team-level enablement.
 For more information, see Manage Sessions .
+Cloud Security Posture Management (CSPM) scans your resources automatically.
+When you change a supported resource, CSPM scans it again and updates your findings.
+You can still start scans manually.
+For more information, see How to Run Scans .
 4 December The DigitalOcean Kubernetes (DOKS) CSI plugin for DigitalOcean Network File Storage (NFS) is now in general availability .
 When you enable the NFS CSI plugin, DOKS can create shares directly from PersistentVolumeClaims using built-in Standard and High Performance storage classes and expand shares without unmounting them.
 You can enable the plugin using doctl , the API, Godo, or Terraform, on clusters in regions where Network File Storage is available .
