@@ -2,13 +2,13 @@
   "deepseek": {
     "https://api-docs.deepseek.com/updates/": {
       "file": "state/announce/deepseek/updates.md",
-      "sha256": "eb0cef18d9e646e83274a731c59f58c3fd18eb4b4725c79708b217a542a803db",
-      "fetched": "2026-12-14T13:00:22Z"
+      "sha256": "bd69810e4dd39736bbc1bafea3dcbfc3fc3e222882c620c5837453cd33a4abf6",
+      "fetched": "2026-12-14T17:00:19Z"
     },
     "https://api-docs.deepseek.com/sitemap.xml": {
       "file": "state/announce/deepseek/sitemap-xml.md",
-      "sha256": "20e256be4563d0f65c7602250172bf2afe97bd9b07ab65f3ea5b66d7364c11f8",
-      "fetched": "2026-12-14T13:00:22Z"
+      "sha256": "5d94fcceda11e60d76ca9a0e619f984e09dc0fd424bb9c98481b1b7a2b1a30ef",
+      "fetched": "2026-12-14T17:00:19Z"
     },
     "https://api-docs.deepseek.com/guides/search": {
       "file": "state/announce/deepseek/search.md",
@@ -129,8 +129,8 @@
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",
-      "sha256": "0f63225ef95f9dd891fd5d9178bc4ac3a9f25ed9e2e2c172bcb2237ccb329e33",
-      "fetched": "2026-12-10T18:00:24Z"
+      "sha256": "283e9a256fe83a5a9f686f7ec2531f5b311a28882efa5e6491a8641a47813bfe",
+      "fetched": "2026-12-14T17:00:19Z"
     }
   },
   "cloudflare": {
