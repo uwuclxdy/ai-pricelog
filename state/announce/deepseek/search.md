@@ -1,6 +1,7 @@
-Search & Fetch | DeepSeek API Docs Skip to main content The full suite of DeepSeek application APIs is now available: web search, file input, URL reading, model safety, ASR, TTS and more.
-Click here to view the guide DeepSeek API Docs Resources Integrations API Status FAQ English English 中文（中国） DeepSeek Platform 中 Quick Start API Guides API Reference News Change Log Model Capabilities Thinking Mode Multi-round Conversation Chat Prefix Completion (Beta) FIM Completion (Beta) JSON Output Tool Calls Context Caching Vision Files API Tool APIs Search & Fetch OCR Text to Speech Speech to Text Build a Chatbot Overview Web Tools File Parsing Conversation Title User Metadata Marker Model Content Safety Protocols Using the Responses API Using the Anthropic API Tool APIs Search & Fetch On
-this page Copy Markdown Copy Markdown Open Markdown Search & Fetch The Search API and the Fetch API give agents and RAG applications access to live web content: Search API finds web pages for a query and returns structured results.
+Search & Fetch | DeepSeek API Docs Skip to main content DeepSeek V4.1 Flash has been updated to version V4.1-Flash-1214, with comprehensive enhancement of agent capabilities, focusing on long-horizon complex tasks.
+Click for details .
+DeepSeek API Docs Resources Integrations API Status FAQ English English 中文（中国） DeepSeek Platform 中 Quick Start API Guides API Reference News Change Log Model Capabilities Thinking Mode Multi-round Conversation Chat Prefix Completion (Beta) FIM Completion (Beta) JSON Output Tool Calls Context Caching Vision Files API Computer Use Tool APIs Search & Fetch OCR Text to Speech Speech to Text Build a Chatbot Overview Web Tools File Parsing Conversation Title User Metadata Marker Model Content Safety Protocols Using the Responses API Using the Anthropic API Tool APIs Search & Fetch On this page Copy
+Markdown Copy Markdown Open Markdown Search & Fetch The Search API and the Fetch API give agents and RAG applications access to live web content: Search API finds web pages for a query and returns structured results.
 It is powered by DeepSeek's in-house search engine.
 Fetch API retrieves a single web page and returns its content as Markdown.
 Both are raw JSON APIs.
@@ -74,4 +75,4 @@ Searches that call the Search and Fetch APIs directly from the client are billed
 Rate Limits ​ For each account, Search and Fetch are limited independently, and traffic to one does not consume the other's quota: API QPS Limit Search 100 Fetch 25 The QPS (requests per second) limits are calculated at the account level, regardless of which API key is used, and are separate from the model concurrency limits.
 Requests above the account-level QPS limit receive HTTP 429.
 In addition to the account-level limit, Fetch is also subject to a per-domain QPS limit, and requests above that limit also receive HTTP 429.
-Previous Files API Next OCR Authentication Search API Request Query Operators Response Fetch API Request Response Errors Billing Rate Limits WeChat Official Account Community Email Discord Twitter More GitHub Copyright © 2026 DeepSeek, Inc.
+Previous Computer Use Next OCR Authentication Search API Request Query Operators Response Fetch API Request Response Errors Billing Rate Limits WeChat Official Account Community Email Discord Twitter More GitHub Copyright © 2026 DeepSeek, Inc.
