@@ -2,18 +2,18 @@
   "deepseek": {
     "https://api-docs.deepseek.com/updates/": {
       "file": "state/announce/deepseek/updates.md",
-      "sha256": "20d439f34ce633e0407cb5e323b0b16b53a861d345f7830c997446a464fe4d4d",
-      "fetched": "2026-11-13T17:00:19Z"
+      "sha256": "eb0cef18d9e646e83274a731c59f58c3fd18eb4b4725c79708b217a542a803db",
+      "fetched": "2026-12-14T13:00:22Z"
     },
     "https://api-docs.deepseek.com/sitemap.xml": {
       "file": "state/announce/deepseek/sitemap-xml.md",
-      "sha256": "7e8169f4c01a11f664fee384cb2d7e41a6ceb5f7823deb87246063ed186255ed",
-      "fetched": "2026-11-23T09:00:16Z"
+      "sha256": "20e256be4563d0f65c7602250172bf2afe97bd9b07ab65f3ea5b66d7364c11f8",
+      "fetched": "2026-12-14T13:00:22Z"
     },
     "https://api-docs.deepseek.com/guides/search": {
       "file": "state/announce/deepseek/search.md",
-      "sha256": "98d9f2afb0db35a28d94180a5797604811b989c9e23ddabefc00c69567cd87b9",
-      "fetched": "2026-11-18T17:00:17Z"
+      "sha256": "5092c580a48cc4e0d5e5299e5a0c10cccf604fa08dbbbda578aae5e6acb2560e",
+      "fetched": "2026-12-14T13:00:22Z"
     }
   },
   "zai": {
