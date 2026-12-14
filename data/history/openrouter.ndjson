@@ -2643,6 +2643,7 @@
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b","observed_at":"2026-12-07","rates":{"input":0.25,"output":2.43,"cache_read":0.025},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b","observed_at":"2026-12-08","rates":{"input":0.249,"output":2.43,"cache_read":0.0249},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b","observed_at":"2026-12-09","rates":{"input":0.249,"output":2.43,"cache_read":0.09462},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B"}}
+{"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b","observed_at":"2026-12-14","rates":{"input":0.32,"output":3.2},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b:tee","observed_at":"2026-12-08","rates":{"input":0.25,"output":2.43,"cache_read":0.025},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b:tee","observed_at":"2026-12-08","rates":{"input":0.249,"output":2.43,"cache_read":0.0249},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b:tee","observed_at":"2026-12-09","rates":{"input":0.249,"output":2.43,"cache_read":0.09462},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B (TEE)"}}
@@ -2747,6 +2748,7 @@
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b","observed_at":"2026-12-12","rates":{"input":0.04,"output":1.35,"cache_read":0.018},"limits":{"context":1024000},"provenance":{"name":"Qwen3.8 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b","observed_at":"2026-12-13","rates":{"input":0.06,"output":1.96,"cache_read":0.059},"limits":{"context":1024000},"provenance":{"name":"Qwen3.8 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b","observed_at":"2026-12-13","rates":{"input":0.04,"output":1.35,"cache_read":0.018},"limits":{"context":1024000},"provenance":{"name":"Qwen3.8 27B"}}
+{"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b","observed_at":"2026-12-14","rates":{"input":0.45,"output":3.0,"cache_read":0.1},"limits":{"context":1024000},"provenance":{"name":"Qwen3.8 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:batch","observed_at":"2026-11-06","rates":{"input":0.16,"output":2.0,"cache_read":0.04},"limits":{"context":262144},"provenance":{"name":"Qwen3.8 27B (batch)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:free","observed_at":"2026-09-17","rates":{"input":0.0,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Qwen3.8 27B (free)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.8-27b:free","observed_at":"2026-10-15","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":262144}}
@@ -2815,6 +2817,7 @@
 {"schema":4,"source":"openrouter","model_id":"reflection/beam-1.0-501b-a23b","observed_at":"2026-11-28","rates":{"input":0.3,"output":1.0,"cache_read":0.04},"limits":{"context":1048576},"provenance":{"name":"Beam 1.0 501B A23B"}}
 {"schema":4,"source":"openrouter","model_id":"reflection/beam-1.0-501b-a23b","observed_at":"2026-11-30","rates":{"input":0.25,"output":1.0,"cache_read":0.05},"limits":{"context":1048576},"provenance":{"name":"Beam 1.0 501B A23B"}}
 {"schema":4,"source":"openrouter","model_id":"reflection/beam-1.0-501b-a23b","observed_at":"2026-12-03","rates":{"input":0.3,"output":1.0,"cache_read":0.04},"limits":{"context":1048576},"provenance":{"name":"Beam 1.0 501B A23B"}}
+{"schema":4,"source":"openrouter","model_id":"reflection/beam-1.0-501b-a23b","observed_at":"2026-12-14","rates":{"input":0.25,"output":1.0,"cache_read":0.05},"limits":{"context":1048576},"provenance":{"name":"Beam 1.0 501B A23B"}}
 {"schema":4,"source":"openrouter","model_id":"rekaai/reka-edge","observed_at":"2026-08-26","rates":{"input":0.1,"output":0.1},"limits":{"context":16384},"provenance":{"name":"Reka Edge"}}
 {"schema":4,"source":"openrouter","model_id":"rekaai/reka-flash-3","observed_at":"2026-08-26","rates":{"input":0.1,"output":0.2},"limits":{"context":65536},"provenance":{"name":"Reka Flash 3"}}
 {"schema":4,"source":"openrouter","model_id":"relace/relace-apply-3","observed_at":"2025-12-28","rates":{"input":0.85,"output":1.25},"limits":{"context":256000},"provenance":{"url":"https://arquivo.pt/wayback/20251228042826/https://openrouter.ai/api/v1/models"}}
@@ -3157,6 +3160,7 @@
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini","observed_at":"2026-11-27","rates":{"input":0.06,"output":0.24,"cache_read":0.012},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Mini"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini","observed_at":"2026-12-07","rates":{"input":0.02475,"output":0.099,"cache_read":0.01176},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Mini"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini","observed_at":"2026-12-08","rates":{"input":0.06,"output":0.24,"cache_read":0.012},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Mini"}}
+{"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini","observed_at":"2026-12-14","rates":{"input":0.075,"output":0.3,"cache_read":0.015},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Mini"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini:tee","observed_at":"2026-12-07","rates":{"input":0.025,"output":0.1,"cache_read":0.0025},"limits":{"context":262144},"provenance":{"name":"Inkling 2 Mini (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini:tee","observed_at":"2026-12-08","rates":{"input":0.0241,"output":0.0965,"cache_read":0.00241},"limits":{"context":262144},"provenance":{"name":"Inkling 2 Mini (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-mini:tee","observed_at":"2026-12-09","rates":{"input":0.0241,"output":0.0965,"cache_read":0.006989},"limits":{"context":262144},"provenance":{"name":"Inkling 2 Mini (TEE)"}}
