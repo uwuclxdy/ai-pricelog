@@ -12864,6 +12864,15 @@
       },
       "vendor": "z-ai"
     },
+    "openrouter/z-ai/glm-5.3:free": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "z-ai/glm-5.3:free"
+        ]
+      },
+      "vendor": "z-ai"
+    },
     "openrouter/z-ai/glm-5.4": {
       "curated": false,
       "sources": {
