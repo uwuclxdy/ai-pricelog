@@ -8688,6 +8688,15 @@
       },
       "vendor": "liquid"
     },
+    "openrouter/liquid/d1.3": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "liquid/d1.3"
+        ]
+      },
+      "vendor": "liquid"
+    },
     "openrouter/liquid/d1.3-ultra": {
       "curated": false,
       "sources": {
