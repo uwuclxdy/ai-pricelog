@@ -8037,6 +8037,15 @@
       },
       "vendor": "google"
     },
+    "openrouter/google/gemini-decision-2": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "google/gemini-decision-2"
+        ]
+      },
+      "vendor": "google"
+    },
     "openrouter/google/gemini-embedding-001": {
       "curated": false,
       "sources": {

@@ -20,6 +20,10 @@ You or your coding agent can run stripe projects add digitalocean/<service> from
 The same command provisions the resource on that team: an App Platform app, a Droplet, a Managed PostgreSQL database, a Serverless Inference model access key, or a Managed Agents access token.
 Stripe Projects writes the credentials directly to your project.
 For more information, see DigitalOcean on Stripe Projects .
+The Product Catalog API is now available in public preview .
+It lists current DigitalOcean products and prices, and lets you search products by specification and maximum monthly price.
+The API doesn’t require authentication.
+For endpoints and examples, see the Product Catalog API reference .
 12 December The following OpenAI model is now available on DigitalOcean Inference: GPT-6.3 Astra For more information, see the Available Models page .
 11 December The following OpenAI models are deprecated from DigitalOcean Inference as of 11 December 2026: GPT-5 GPT-5 mini GPT-5 nano o3 Migrate GPT-5 and o3 to GPT-6.1 Sol ( openai-gpt-6-1-sol ), GPT-5 mini to GPT-6.1 Terra ( openai-gpt-6.1-terra ), and GPT-5 nano to GPT-6 Luna ( openai-gpt-6-luna ) to avoid service disruption.
 For information on our model deprecation policy and recommended replacement models, see Model Support Policy .
