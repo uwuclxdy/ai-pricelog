@@ -4,6 +4,13 @@ endpoint: https://docs.perplexity.ai/.well-known/search?q={query} method: GET do
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **DeepSeek V4.1 Flash 1214 on the Orchestrator API** As of December 14, 2026, the Orchestrator API supports `perplexity/deepseek-v4.1-flash-1214`, the DeepSeek V4.1 Flash checkpoint that DeepSeek released that day.
+The model has a 262,144-token context window and returns up to 65,536 output tokens.
+It works at every usage tier.
+It costs \$0.30 per million input tokens, \$1.20 per million output tokens, and \$0.006 per million cached input tokens.
+`perplexity/deepseek-v4.1-flash` stays on the earlier checkpoint.
+The new model is not available on the Agent API.
+See [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
 **December 2026** **Decisions API: pplx-decider-flash-v1.2 sunset** `pplx-decider-flash-v1.2` is deprecated.
 It sunsets on December 28, 2026.
 If you call this model, change to `pplx-decider-flash-v1.3` before that date.
