@@ -11820,6 +11820,15 @@
       },
       "vendor": "recraft"
     },
+    "openrouter/recraft/remove-background": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "recraft/remove-background"
+        ]
+      },
+      "vendor": "recraft"
+    },
     "openrouter/recursive/flint-v1.0:free": {
       "curated": false,
       "sources": {
