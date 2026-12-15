@@ -1802,6 +1802,15 @@
       },
       "vendor": "nvidia"
     },
+    "deepinfra/nvidia-nemotron-3.5-decision-8b-nvfp4": {
+      "curated": false,
+      "sources": {
+        "deepinfra": [
+          "nvidia-nemotron-3.5-decision-8b-nvfp4"
+        ]
+      },
+      "vendor": "nvidia"
+    },
     "deepinfra/nvidia-nemotron-3.5-lightning": {
       "curated": false,
       "sources": {
