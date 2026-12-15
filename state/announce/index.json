@@ -84,15 +84,15 @@
   "perplexity": {
     "https://docs.perplexity.ai/docs/resources/changelog.md": {
       "file": "state/announce/perplexity/changelog-md.md",
-      "sha256": "e515ec5a31620311f0dc22059094451ce43f1f78f16a60bbfb5165d7b0a41600",
-      "fetched": "2026-12-13T21:00:27Z"
+      "sha256": "2ef1768073a43c20fc899bdfbb7679c1eecc23388eca407b14626e347d41cfbc",
+      "fetched": "2026-12-15T00:00:19Z"
     }
   },
   "together": {
     "https://docs.together.ai/docs/changelog.md": {
       "file": "state/announce/together/changelog-md.md",
-      "sha256": "c7a20b4555353dec04751aa9ff1dca404b8e1e72a3d7dbd58011f90047f482b4",
-      "fetched": "2026-12-14T21:00:20Z"
+      "sha256": "2272fd978702a2d7081d1bdfb0d47f73ec994ed4a0fba72120d6968f3f220466",
+      "fetched": "2026-12-15T00:00:19Z"
     },
     "https://www.together.ai/blog/rss.xml": {
       "file": "state/announce/together/rss-xml.md",

@@ -42,7 +42,7 @@ The variants train low-rank adapters (LoRAs) on one B200 node instead of two, wi
 * `deepseek-ai/DeepSeek-V4.1-Flash-1017-8xb200` (DeepSeek V4.1 Flash 1017).
 See [Single-node variants](https://docs.together.ai/docs/post-training/supported-models.md#single-node-variants) for details.
 ## Messages API and Responses API support Kimi K3.1 Pro The [Messages API](https://docs.together.ai/docs/inference/messages-api.md) and [Responses API](https://docs.together.ai/docs/inference/responses-api.md) now support `moonshotai/Kimi-K3.1-Pro` on serverless inference.
-**December 2, 2026** ## Spend alerts for organizations and projects [Spend alerts](https://docs.together.ai/docs/billing-spend-alerts.md) notify your admins by email when monthly spend reaches 50%, 85%, or 100% of an amount you set.
+**December 2, 2026** ## Spend alerts for organizations and projects [Spend alerts](https://docs.together.ai/docs/administration/spend-alerts.md) notify your admins by email when monthly spend reaches 50%, 85%, or 100% of an amount you set.
 Alerts never stop or slow your usage.
 **What's new:** * **Thresholds:** The 100% threshold is always on, 85% is on by default, and 50% is off by default.
 * **Organization and project scope:** An organization alert tracks all spend in your organization.
@@ -50,7 +50,7 @@ A project alert tracks only that project's spend.
 * **Role-based management:** Organization admins manage the organization alert and every project alert.
 Project admins manage their own project's alert.
 Organization and project budgets that stop usage are coming soon.
-See [Spend controls](https://docs.together.ai/docs/billing-spend-controls.md) for details.
+See [Spend controls](https://docs.together.ai/docs/administration/spend-controls.md) for details.
 ## New serverless models The following models are now available on [serverless](https://docs.together.ai/docs/serverless/models.md): * `stepfun-ai/Step-5`: 1,048,576 context length, NVFP4 quantization, text and image input, and function calling.
 Pricing: \$1.00 input / \$2.70 output / \$0.10 cached input (per 1M tokens).
 ## Post-training: multi-LoRA deployment for Nemotron 3.5 Super VL Low-rank adapters (LoRAs) trained on `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B` in [post-training](https://docs.together.ai/docs/post-training/overview.md) now register against `nvidia/NVIDIA-Nemotron-3.5-Super-VL-NVFP4`.
@@ -342,7 +342,7 @@ In Claude Code, the Sonnet tier now runs `deepseek-ai/DeepSeek-V4.1-Flash`.
 Run `togetherlink models` to see the live model list with per-token pricing.
 ## Higher minimum for the first credit purchase An organization's first credit purchase now has a \$15 minimum, up from \$5.
 Later purchases keep the \$5 minimum.
-See [Credits](https://docs.together.ai/docs/billing-credits.md).
+See [Buy credits](https://docs.together.ai/docs/administration/credits.md#buy-credits).
 **October 2, 2026** ## New provisioned throughput models The following models are now available on [provisioned throughput](https://docs.together.ai/docs/inference/provisioned-throughput.md): * `zai-org/GLM-5.3`.
 * `zai-org/GLM-5.3-Flash`.
 * `deepseek-ai/DeepSeek-V4.1-Flash`.
@@ -407,7 +407,7 @@ See [Deploy a fine-tuned model](https://docs.together.ai/docs/fine-tuning/deploy
 Pricing: \$0.042 input / free output (per 1M tokens).
 ## Bulk API key revocation You can now revoke up to 100 project API keys at once from the project's API keys settings.
 A **Last used** column shows how recently each key was used, and the confirmation dialog warns you if a key was used in the past 24 hours.
-See [Revoke API keys](https://docs.together.ai/docs/api-keys-authentication.md#revoke-api-keys).
+See [Revoke keys](https://docs.together.ai/docs/administration/api-keys.md#revoke-keys).
 **September 22, 2026** ## Pricing update The following models have lower pricing, effective September 22, 2026.
 All usage from that date forward is billed at the new rates (per 1M tokens): * `Qwen/Qwen3.7-Max`: \$2.50 → \$1.50 (input), \$7.50 → \$4.50 (output).
 * `Qwen/Qwen3.8-Flash`: \$0.15 → \$0.09 (input), \$0.47 → \$0.282 (output).
@@ -421,7 +421,7 @@ Start a rollout with the `tg beta endpoints rollout` CLI command or from the end
 ## Together CLI v2.34.0 Version 2.34.0 of the Together CLI and Python SDK carries the rollouts release above (the SDK surface is `client.beta.endpoints.rollouts`) and also adds: * `tg files check` now rejects Parquet files larger than the maximum supported file size instead of passing them through format validation.
 See the [CLI reference](https://docs.together.ai/reference/cli/getting-started.md).
 ## Legacy API keys can no longer be regenerated To replace a legacy API key, create a project-scoped key, move your applications to it, then revoke the legacy key.
-See [Legacy API keys](https://docs.together.ai/docs/api-keys-authentication.md#legacy-api-keys).
+See [Replace a legacy key](https://docs.together.ai/docs/administration/api-keys.md#replace-a-legacy-key).
 ## Model deprecations The following models have been deprecated and are no longer available on serverless: * `openai/gpt-oss-20b`.
 Recommended replacement: `Qwen/Qwen3.5-9B`.
 Supported by on-demand dedicated endpoints.
@@ -507,7 +507,7 @@ See the [files CLI reference](https://docs.together.ai/reference/cli/files.md) a
 See [Download cluster kubeconfig](https://docs.together.ai/docs/gpu-clusters-management.md#download-cluster-kubeconfig).
 ## Legacy API key regeneration Legacy API keys can now be regenerated by any admin or editor of the default project.
 Legacy keys appear in the project's API keys table with a **Deprecated** badge.
-See [Legacy API keys](https://docs.together.ai/docs/api-keys-authentication.md#legacy-api-keys).
+See [Replace a legacy key](https://docs.together.ai/docs/administration/api-keys.md#replace-a-legacy-key).
 ## Model deprecations The following models have been deprecated and are no longer available on serverless: * `nvidia/Nemotron-3-ultra-550b-a55b`.
 * `pearl-ai/gemma-4-31b-it`.
 * `deepseek-ai/DeepSeek-V4-Pro`.
@@ -573,7 +573,7 @@ Link a U.S.
 bank account with instant verification from your [billing settings](https://api.together.ai/settings/organization/~current/billing), set it as your default payment method, and purchase credits directly from your bank account.
 Credits are deposited after the ACH payment clears (usually 1–3 business days).
 Auto-recharge still requires a card as the default payment method.
-See [Payment methods & invoices](https://docs.together.ai/docs/billing-payment-methods.md#ach-bank-transfers).
+See [Add a US bank account (ACH)](https://docs.together.ai/docs/administration/payment-methods.md#add-a-us-bank-account-ach).
 ## GPU cluster size picker follows live capacity When you create or edit a GPU cluster in the [console](https://api.together.ai/clusters), the GPU size picker lists every full-node multiple of 8 GPUs, up to the capacity currently available for that GPU type and region.
 It no longer stops at a fixed ceiling of 1,024 GPUs.
 See [Scale a cluster](https://docs.together.ai/docs/gpu-clusters-management.md#scale-a-cluster).
@@ -596,13 +596,13 @@ An **open** project lets any organization member discover and join it.
 A **closed** project is discoverable, but joining requires an admin to grant access.
 A **private** project is visible only to existing collaborators and organization admins.
 Choose a level when you create a project, or change it at any time from [**Project Settings**](https://api.together.ai/settings/projects/~current).
-See [Project visibility](https://docs.together.ai/docs/projects.md#project-visibility).
+See [Projects](https://docs.together.ai/docs/administration/concepts.md#projects).
 ## New serverless models The following models are now available on [serverless](https://docs.together.ai/docs/serverless/models.md): * `deepseek-ai/DeepSeek-V4-Pro-0813`: 1,048,576 context length, NVFP4 quantization.
 Pricing: \$1.32 input / \$3.96 output / \$0.13 cached input (per 1M tokens).
 ## Multi-project resource scoping Multi-project is now enabled for every organization.
 Clusters, fine-tuned models, endpoints, evaluations, files, and API keys are fully scoped to projects.
 The early-access limitations on project isolation no longer apply.
-See [Projects](https://docs.together.ai/docs/projects.md).
+See [Manage projects](https://docs.together.ai/docs/administration/projects.md).
 **August 13, 2026** ## New models available for fine-tuning You can now fine-tune the following models: * `zai-org/GLM-5.2`.
 See [Supported models](https://docs.together.ai/docs/fine-tuning/supported-models.md) for the full list.
 ## Fine-tuning model limits in the CLI `tg fine-tuning model-limits` (alias `tg ft model-limits`) queries [`GET /fine-tunes/models/limits`](https://docs.together.ai/reference/get-fine-tunes-models-limits) for a base model's capability flags and hyperparameter bounds.
@@ -619,9 +619,9 @@ See [Monitoring endpoint events](https://docs.together.ai/docs/dedicated-endpoin
 See the [fine-tuning CLI reference](https://docs.together.ai/reference/cli/finetune.md).
 **August 12, 2026** ## Leave a project from the console Project collaborators can now leave a project themselves, from their own row in [**Settings > Project > Collaborators**](https://api.together.ai/settings/projects/~current/collaborators) or from the Projects list in [**Organization Settings**](https://api.together.ai/settings/organization/~current).
 Organization members cannot leave the organization's default project, and the last project admin must promote another collaborator before leaving.
-See [Leaving a project](https://docs.together.ai/docs/projects.md#leaving-a-project).
+See [Leave a project](https://docs.together.ai/docs/administration/projects.md#leave-a-project).
 ## Dedicated API keys for Vercel projects Connecting a Vercel project from [Integrations settings](https://api.together.ai/settings/integrations) now creates a dedicated API key for each linked Vercel project, set as the `TOGETHER_API_KEY` environment variable in that Vercel project.
-See [Vercel integration](https://docs.together.ai/docs/api-keys-authentication.md#vercel-integration).
+See [Connect Vercel](https://docs.together.ai/docs/administration/integrations.md#connect-vercel).
 ## Non-interactive cluster deletes in the Together CLI `tg beta clusters delete` and `tg beta clusters storage delete` no longer hang waiting for confirmation when run in scripts or CI.
 Both commands now honor the global `--non-interactive` and `--json` flags.
 In interactive sessions, pass the new `--force` flag to skip the confirmation prompt.
@@ -653,7 +653,7 @@ Pricing: Free.
 See [Target MoE expert layers](https://docs.together.ai/docs/fine-tuning/lora-vs-full.md#target-moe-expert-layers) for how to enable it.
 ## API key expiration at creation When you create a project API key in the console, you can optionally set an expiration date.
 Select **Set an expiration date**, then choose **1 hour**, **1 day**, **7 days**, **30 days**, or a custom date.
-See [Authentication](https://docs.together.ai/docs/api-keys-authentication.md#create-an-api-key).
+See [Create a key](https://docs.together.ai/docs/administration/api-keys.md#create-a-key).
 **August 6, 2026** ## Fine-tune tokenized dataset download You can download the tokenized dataset archive generated for a fine-tuning job.
 Call [`GET /fine-tunes/{id}/download-tokenized-dataset`](https://docs.together.ai/reference/get-fine-tunes-id-download-tokenized-dataset) for a presigned URL, or use the CLI: ```bash theme={null} tg fine-tuning download-tokenized-dataset [FT_ID] --output-dir ./tokenized ``` See [Download tokenized dataset](https://docs.together.ai/reference/cli/finetune.md#download-tokenized-dataset) for flags and output formats.
 **August 3, 2026** ## New serverless models The following models are now available on [serverless](https://docs.together.ai/docs/serverless/models.md): * `deepseek-ai/DeepSeek-V4-Flash-0731`: 1,000,000 context length, FP4 quantization.
@@ -675,7 +675,7 @@ A **Visibility** filter lets you show **Internal** models, **Private** models, o
 See [Upload a fine-tuned model](https://docs.together.ai/docs/dedicated-endpoints/custom-models.md#create-the-model).
 ## Project scoping in the console Fine-tuning, Files, and Evaluations are now available in the Projects UI.
 Create and manage fine-tuning jobs, uploaded files, and evaluations within a project from the console, not just with project-scoped API keys.
-See [Projects](https://docs.together.ai/docs/projects.md).
+See [Manage projects](https://docs.together.ai/docs/administration/projects.md).
 ## Model deprecations The following models have been deprecated and are no longer available for [fine-tuning](https://docs.together.ai/docs/fine-tuning/supported-models.md): * `nvidia/NVIDIA-Nemotron-Nano-9B-v2`.
 * `Qwen/Qwen3-Next-80B-A3B-Instruct`.
 * `Qwen/Qwen3-Next-80B-A3B-Thinking`.
@@ -825,7 +825,7 @@ See [View metrics in the dashboard](https://docs.together.ai/docs/fine-tuning/mo
 ## Cancel API key expiration You can remove a scheduled expiration from a project API key in the console.
 Open the three-dot menu next to a key that has a future expiration date, select **Cancel expiration**, and confirm.
 The key stays active and no longer expires automatically.
-See [Authentication](https://docs.together.ai/docs/api-keys-authentication.md#best-practices).
+See [Best practices](https://docs.together.ai/docs/administration/api-keys.md#best-practices).
 **July 23, 2026** ## Dedicated containers OpenAI-compatible endpoints [Dedicated container inference](https://docs.together.ai/docs/dedicated-container-inference.md) now supports HTTP server mode for synchronous, OpenAI-compatible endpoints.
 Run your worker without the `--queue` flag, wire an OpenAI route with Sprocket, and call it with the OpenAI SDK or plain HTTP, with no Together-specific request shapes.
 See [Serve an OpenAI-compatible endpoint](https://docs.together.ai/docs/dedicated-containers-openai.md).
@@ -888,7 +888,7 @@ Set `num_reserved_gpus` when you update the cluster.
 See [Manage GPU clusters](https://docs.together.ai/docs/gpu-clusters-management.md#update-cluster-gpu-counts).
 **July 17, 2026** ## Privacy and training opt-in settings Training opt-in and other privacy toggles now live under **Privacy** in [Organization Settings](https://api.together.ai/settings/organization/~current).
 Organization admins control data-sharing settings for all traffic sent under the organization's API keys.
-See [Privacy and security](https://docs.together.ai/docs/privacy-and-security.md).
+See [Data privacy](https://docs.together.ai/docs/administration/privacy.md).
 ## Dedicated endpoint deployment listing Endpoint get and list responses now include at most the 10 newest deployment summaries per endpoint.
 Use the deployments list API to retrieve every deployment on an endpoint.
 See [Manage endpoints and deployments](https://docs.together.ai/docs/dedicated-endpoints/manage.md).
@@ -969,7 +969,7 @@ The new slug takes effect immediately.
 You can also copy any project's slug from the projects list in Organization Settings.
 Changing a slug can break API requests, scripts, and integrations that reference resources by their slug-qualified path.
 Update any references that rely on the old slug.
-See [Projects](https://docs.together.ai/docs/projects.md#changing-a-project-slug) for details.
+See [Change the project slug](https://docs.together.ai/docs/administration/projects.md#change-the-project-slug) for details.
 ## GPU cluster creation region selection The create cluster flow now defaults the **Region** field to **Any region**.
 Together picks the region with the most available capacity for your GPU type at create time.
 Changing the GPU type resets the region to **Any region** and clears any selected shared volume.
@@ -978,7 +978,7 @@ See the [GPU Clusters quickstart](https://docs.together.ai/docs/gpu-clusters-qui
 See [Supported models](https://docs.together.ai/docs/fine-tuning/supported-models.md) for the full list.
 ## Cost analytics units view Organization and project cost analytics now include a **Measure** control to switch between **Cost (\$)** and **Units**.
 Choose **Units** to chart daily billable quantities (for example, tokens) by product, line item, project, or API key instead of dollar spend.
-See [Cost analytics](https://docs.together.ai/docs/billing-cost-analytics.md) for details.
+See [Track costs](https://docs.together.ai/docs/administration/cost-tracking.md) for details.
 **July 2, 2026** ## Bring your own model: Transformers v5 [BYOM fine-tuning](https://docs.together.ai/docs/fine-tuning/byom.md) now supports Hugging Face models built with Transformers v5 or earlier.
 **July 1, 2026** ## New serverless models The following models are now available on [serverless](https://docs.together.ai/docs/serverless/models.md): * `google/flash-image-3.1-lite` (Gemini 3.1 Flash-Lite Image).
 * `Qwen/Qwen3.6-35B-A3B-Lora`: 262,144 context length.
@@ -1037,7 +1037,7 @@ Pricing: \$1.40 input / \$4.40 output / \$0.26 cached input (per 1M tokens).
 Supports function calling and structured outputs.
 ## Organization and project role labels Organization members now use the Admin and Developer labels, and project collaborators now use the Admin and Editor labels.
 Permissions are unchanged, but the labels make organization-wide access and project-scoped editing clearer.
-See [Roles & permissions](https://docs.together.ai/docs/roles-permissions.md) for details.
+See [Roles and permissions](https://docs.together.ai/docs/administration/roles-permissions.md) for details.
 **June 15, 2026** ## Model deprecations The following models are scheduled for deprecation and will no longer be available on serverless after June 29, 2026: * `Qwen/Qwen3.5-397B-A17B`.
 Recommended replacement: `MiniMaxAI/MiniMax-M3`, available as an on-demand dedicated endpoint.
 See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration options.
@@ -1071,7 +1071,7 @@ See [Slurm startup scripts](https://docs.together.ai/docs/slurm-startup-scripts.
 By default, the judge runs each comparison twice (A→B then B→A) and reconciles verdicts to cancel position bias.
 Setting `disable_position_bias_correction` to `true` runs a single pass, cutting judge cost and latency in half.
 ## Billing documentation updates Updated billing docs for multiple payment methods, separate invoice addresses, ACH payment behavior, auto-recharge limits with bank transfers, and prepaid-only access (no negative balance limits).
-See [Payment methods & invoices](https://docs.together.ai/docs/billing-payment-methods.md), [Credits](https://docs.together.ai/docs/billing-credits.md), and [Billing troubleshooting](https://docs.together.ai/docs/billing-troubleshooting.md).
+See [Manage payment methods](https://docs.together.ai/docs/administration/payment-methods.md), [Add credits](https://docs.together.ai/docs/administration/credits.md), and [How billing works](https://docs.together.ai/docs/administration/billing.md).
 **May 29, 2026** ## Pricing update The following models have updated pricing, effective May 29, 2026.
 All usage from that date forward will be billed at the new rates (per 1M tokens): * `Qwen/Qwen3.5-9B`: \$0.10 → \$0.17 (input), \$0.15 → \$0.25 (output).
 * `meta-llama/Meta-Llama-3-8B-Instruct-Lite`: \$0.10 → \$0.14 (input), \$0.10 → \$0.14 (output).
@@ -1123,7 +1123,7 @@ All usage from that date forward will be billed at the new rate.
 **May 8, 2026** ## External collaborators for projects You can now invite users from outside your organization to collaborate on a project.
 Enable **Allow external collaborators** on the project's settings page, then add them like any other collaborator.
 The feature is currently in beta.
-See [roles & permissions](https://docs.together.ai/docs/roles-permissions.md#external-collaborators-beta) for more details.
+See [Roles and permissions](https://docs.together.ai/docs/administration/roles-permissions.md#external-collaborators) for more details.
 ## New serverless models The following models are now available on [serverless](https://docs.together.ai/docs/serverless/models.md): * `alibaba/happyhorse-1.0-t2v`: \$0.24/sec at 1080p.
 * `ByteDance/Seedance-2.0`: \$0.16/sec at 720p.
 **May 7, 2026** ## Together CLI v2.10 The Together CLI has been updated with `tg` as the canonical command name and a refreshed command tree.
@@ -1170,7 +1170,7 @@ When the no-packing option is chosen, the number of training dataset tokens is n
 Dynamic rate limits are now live for all users.
 * Billing has moved to a fully prepaid model.
 * Model-specific tier gates have been removed, so the platform-wide \$5 credit purchase is the only gate.
-Since October 2026, an organization's [first credit purchase](https://docs.together.ai/docs/billing-credits.md#buy-credits) must be at least \$15.
+Since October 2026, an organization's [first credit purchase](https://docs.together.ai/docs/administration/credits.md#buy-credits) must be at least \$15.
 ## New serverless models The following models are now available on [serverless](https://docs.together.ai/docs/serverless/models.md): * `moonshotai/Kimi-K2.6`.
 **April 15, 2026** ## Pricing update The following model has updated pricing, effective April 15, 2026: * **`google/gemma-3n-E4B-it`:** \$0.02 → \$0.06 (input), \$0.04 → \$0.12 (output) per 1M tokens.
 **April 14, 2026** ## Model deprecations The following models have been deprecated and are no longer available: * `Qwen/Qwen3-VL-8B-Instruct`.
