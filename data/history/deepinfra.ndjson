@@ -25,6 +25,7 @@
 {"schema":4,"source":"deepinfra","model_id":"deepseek-v4-pro-0813","observed_at":"2026-11-06","rates":{"input":1.3,"output":2.6,"cache_read":0.1},"limits":{"context":1048576},"provenance":{"url":"https://deepinfra.com/pricing"}}
 {"schema":4,"source":"deepinfra","model_id":"deepseek-v4.1-flash","observed_at":"2026-11-19","rates":{"input":0.14,"output":0.42,"cache_read":0.0042},"limits":{"context":1048576},"provenance":{"url":"https://deepinfra.com/pricing"}}
 {"schema":4,"source":"deepinfra","model_id":"deepseek-v4.1-flash-1017","observed_at":"2026-11-19","rates":{"input":0.098,"output":0.294,"cache_read":0.0029},"limits":{"context":1048576},"provenance":{"url":"https://deepinfra.com/pricing"}}
+{"schema":4,"source":"deepinfra","model_id":"deepseek-v4.1-flash-1214","observed_at":"2026-12-15","rates":{"input":0.098,"output":0.294,"cache_read":0.0029},"limits":{"context":1048576},"provenance":{"url":"https://deepinfra.com/pricing"}}
 {"schema":4,"source":"deepinfra","model_id":"gemini-2.5-flash","observed_at":"2026-08-29","rates":{"input":0.3,"output":2.5},"limits":{"context":999424},"provenance":{"url":"https://deepinfra.com/pricing"}}
 {"schema":4,"source":"deepinfra","model_id":"gemini-2.5-pro","observed_at":"2026-08-29","rates":{"input":1.25,"output":10.0},"limits":{"context":999424},"provenance":{"url":"https://deepinfra.com/pricing"}}
 {"schema":4,"source":"deepinfra","model_id":"gemini-3.1-flash-lite","observed_at":"2026-08-29","rates":{"input":0.25,"output":1.5},"limits":{"context":999424},"provenance":{"url":"https://deepinfra.com/pricing"}}

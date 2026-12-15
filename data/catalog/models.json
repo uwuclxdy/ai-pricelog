@@ -1622,6 +1622,15 @@
       },
       "vendor": "deepseek"
     },
+    "deepinfra/deepseek-v4.1-flash-1214": {
+      "curated": false,
+      "sources": {
+        "deepinfra": [
+          "deepseek-v4.1-flash-1214"
+        ]
+      },
+      "vendor": "deepseek"
+    },
     "deepinfra/gemini-3.1-pro": {
       "curated": false,
       "sources": {
