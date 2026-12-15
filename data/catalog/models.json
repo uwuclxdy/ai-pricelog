@@ -8544,6 +8544,15 @@
       },
       "vendor": "jaredpalmer"
     },
+    "openrouter/juice/juice-1": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "juice/juice-1"
+        ]
+      },
+      "vendor": "juice"
+    },
     "openrouter/krea/k3-edit": {
       "curated": false,
       "sources": {
@@ -11627,6 +11636,15 @@
       "sources": {
         "openrouter": [
           "qwen/qwen3.8-27b:tee"
+        ]
+      },
+      "vendor": "qwen"
+    },
+    "openrouter/qwen/qwen3.8-flash-next": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "qwen/qwen3.8-flash-next"
         ]
       },
       "vendor": "qwen"

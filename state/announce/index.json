@@ -129,8 +129,8 @@
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",
-      "sha256": "67d40fa9f0b27a8d90b57c99ee72a3cde9c0d1de6f0c21c69e40985d3d313af4",
-      "fetched": "2026-12-14T18:00:26Z"
+      "sha256": "91215548a6752dd3864a682c919aa2ff1f3202591018db51d0bc30616fd7a416",
+      "fetched": "2026-12-15T21:00:28Z"
     }
   },
   "cloudflare": {
@@ -143,8 +143,8 @@
   "digitalocean": {
     "https://docs.digitalocean.com/release-notes/": {
       "file": "state/announce/digitalocean/release-notes.md",
-      "sha256": "9f5bdf246fcbe54cd69005aedbabba423aa4cb933288cc947f6fcee7af858645",
-      "fetched": "2026-12-15T20:00:31Z"
+      "sha256": "8dc3d0d04deb631f80e53af09ca45af7882aaf56288ebd193ed58ad0558b6664",
+      "fetched": "2026-12-15T21:00:28Z"
     }
   },
   "databricks": {

@@ -15,7 +15,12 @@ As of 11 December 2026, the Standard Edition restrictions apply only to a small 
 The original timeline has shifted, and the restrictions apply to all accounts when the rollout finishes.
 Basic - Shared CPU plans for Advanced Edition, originally announced for 15 October 2026, aren’t available yet.
 Learn more on PostgreSQL and MySQL Plan Changes Beginning 15 October 2026 .
-December 2026 12 December The following OpenAI model is now available on DigitalOcean Inference: GPT-6.3 Astra For more information, see the Available Models page .
+December 2026 15 December DigitalOcean is available as a provider in Stripe Projects .
+You or your coding agent can run stripe projects add digitalocean/<service> from the Stripe CLI to create a DigitalOcean team that you own.
+The same command provisions the resource on that team: an App Platform app, a Droplet, a Managed PostgreSQL database, a Serverless Inference model access key, or a Managed Agents access token.
+Stripe Projects writes the credentials directly to your project.
+For more information, see DigitalOcean on Stripe Projects .
+12 December The following OpenAI model is now available on DigitalOcean Inference: GPT-6.3 Astra For more information, see the Available Models page .
 11 December The following OpenAI models are deprecated from DigitalOcean Inference as of 11 December 2026: GPT-5 GPT-5 mini GPT-5 nano o3 Migrate GPT-5 and o3 to GPT-6.1 Sol ( openai-gpt-6-1-sol ), GPT-5 mini to GPT-6.1 Terra ( openai-gpt-6.1-terra ), and GPT-5 nano to GPT-6 Luna ( openai-gpt-6-luna ) to avoid service disruption.
 For information on our model deprecation policy and recommended replacement models, see Model Support Policy .
 10 December The organization dashboard now opens on a new Overview tab that summarizes organization spend, teams, spend alerts, and team resource limits.
@@ -389,7 +394,7 @@ This includes DigitalOcean-maintained tools such as Web Search, Web Fetch, Brows
 Teams can also extend the catalog with their own MCP servers and internal tools.
 17 September PostgreSQL Advanced Edition and MySQL Advanced Edition managed database clusters are now generally available .
 To create an Advanced Edition cluster, see How to Create PostgreSQL Database Clusters or How to Create MySQL Database Clusters .
-Release Notes Regional Availability Accounts Teams Organizations Pricing Billing AI Assistant public Support DDoS Protection Product Lifecycle Stages Resource Limits Service-Level Agreements Security on DigitalOcean DigitalOcean IP ranges (CSV) In this article...
+Release Notes Regional Availability Accounts Teams Organizations Pricing Stripe Projects Billing AI Assistant public Support DDoS Protection Product Lifecycle Stages Resource Limits Service-Level Agreements Security on DigitalOcean DigitalOcean IP ranges (CSV) In this article...
 Release Notes Company About Careers Blog Legal Privacy Policy Trust Platform Docs Docs Home API Reference CLI Reference Release Notes llms.txt Trust Platform Community Tutorials Q&A Write for DOnations Currents Research Legal Code of Conduct Support Support Center Report Abuse © 2026 DigitalOcean, LLC.
 All rights reserved We can't find any results for your search.
 Try using different keywords or simplifying your search terms.
