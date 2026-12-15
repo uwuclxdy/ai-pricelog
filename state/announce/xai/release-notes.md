@@ -210,5 +210,5 @@ Nov 4 API public beta We are happy to announce the immediate availability of our
 To get started, head to console.x.ai and sign up to create an account.
 We are excited to see what developers build using Grok.
 Previous Pricing Next Image quality retirement (Nov 2) Was this page helpful?
-Yes No Last updated December 14, 2026 Copy for LLM View as Markdown Was this page helpful?
+Yes No Last updated December 15, 2026 Copy for LLM View as Markdown Was this page helpful?
 Yes No
