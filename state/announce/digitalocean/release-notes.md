@@ -10,8 +10,10 @@ Until then, there is no additional charge for making a Droplet snapshot availabl
 See Snapshots pricing .
 Learn more on Droplet Snapshot Regional Copy Pricing Beginning 1 January 2027 .
 Beginning 15 October 2026 for accounts that have never created a PostgreSQL or MySQL database cluster and 30 November 2026 for all accounts, PostgreSQL and MySQL Standard Edition no longer offer plans with more than 4 GiB of RAM or support standby and read-only nodes.
-On 15 October 2026, Advanced Edition adds Basic - Shared CPU plans with 8 GiB to 64 GiB of RAM.
 Existing clusters are not affected.
+As of 11 December 2026, the Standard Edition restrictions apply only to a small subset of accounts.
+The original timeline has shifted, and the restrictions apply to all accounts when the rollout finishes.
+Basic - Shared CPU plans for Advanced Edition, originally announced for 15 October 2026, aren’t available yet.
 Learn more on PostgreSQL and MySQL Plan Changes Beginning 15 October 2026 .
 December 2026 12 December The following OpenAI model is now available on DigitalOcean Inference: GPT-6.3 Astra For more information, see the Available Models page .
 11 December The following OpenAI models are deprecated from DigitalOcean Inference as of 11 December 2026: GPT-5 GPT-5 mini GPT-5 nano o3 Migrate GPT-5 and o3 to GPT-6.1 Sol ( openai-gpt-6-1-sol ), GPT-5 mini to GPT-6.1 Terra ( openai-gpt-6.1-terra ), and GPT-5 nano to GPT-6 Luna ( openai-gpt-6-luna ) to avoid service disruption.
