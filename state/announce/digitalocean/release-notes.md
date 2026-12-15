@@ -385,9 +385,6 @@ This includes DigitalOcean-maintained tools such as Web Search, Web Fetch, Brows
 Teams can also extend the catalog with their own MCP servers and internal tools.
 17 September PostgreSQL Advanced Edition and MySQL Advanced Edition managed database clusters are now generally available .
 To create an Advanced Edition cluster, see How to Create PostgreSQL Database Clusters or How to Create MySQL Database Clusters .
-16 September DigitalOcean Insights now supports exploring and querying metrics in private preview .
-You can explore, filter, compare, and save metrics to dashboards.
-For more information, see How to Explore and Query Metrics .
 Release Notes Regional Availability Accounts Teams Organizations Pricing Billing AI Assistant public Support DDoS Protection Product Lifecycle Stages Resource Limits Service-Level Agreements Security on DigitalOcean DigitalOcean IP ranges (CSV) In this article...
 Release Notes Company About Careers Blog Legal Privacy Policy Trust Platform Docs Docs Home API Reference CLI Reference Release Notes llms.txt Trust Platform Community Tutorials Q&A Write for DOnations Currents Research Legal Code of Conduct Support Support Center Report Abuse © 2026 DigitalOcean, LLC.
 All rights reserved We can't find any results for your search.
