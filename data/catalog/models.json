@@ -12225,6 +12225,24 @@
       },
       "vendor": "stepfun"
     },
+    "openrouter/stepfun/stepaudio-3-asr-max": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "stepfun/stepaudio-3-asr-max"
+        ]
+      },
+      "vendor": "stepfun"
+    },
+    "openrouter/stepfun/stepaudio-3-tts": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "stepfun/stepaudio-3-tts"
+        ]
+      },
+      "vendor": "stepfun"
+    },
     "openrouter/tbc/mischief-1": {
       "curated": false,
       "sources": {
