@@ -1,7 +1,12 @@
 --- agent: instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages.
 Results are returned in Markdown.
 endpoint: https://docs.together.ai/.well-known/search?q={query} method: GET documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/ --- > ## Documentation Index > Fetch the complete documentation index at: https://docs.together.ai/llms.txt > Use this file to discover all available pages before exploring further.
-# Changelog **December 11, 2026** ## Organization billing usage API now generally available `GET /v1/org/billing/usage` returns your organization's usage and cost line items by day or hour.
+# Changelog **December 14, 2026** ## Post-training: prefixed model resource and session IDs New [post-training](https://docs.together.ai/docs/post-training/overview.md) model resource IDs start with `mr_`, and new training session IDs start with `ts_`, so you can tell the two apart.
+Each prefix is followed by 32 hexadecimal digits, as in `mr_3f2b8c1e7a4d4e599b0a6c1d2e3f4a5b`.
+Existing model resources and sessions keep their current IDs, which are universally unique identifiers (UUIDs).
+The API and CLI accept both forms.
+If your code checks that these IDs are UUIDs, update it to accept the prefixed form too.
+**December 11, 2026** ## Organization billing usage API now generally available `GET /v1/org/billing/usage` returns your organization's usage and cost line items by day or hour.
 It's available to every organization and replaces the beta `GET /v1/billing/usage`.
 **What's new:** * **Usage and fixed line items:** Each line item has a `type`.
 `usage` is metered spend, such as tokens or GPU-hours.

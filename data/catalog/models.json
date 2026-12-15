@@ -2845,6 +2845,33 @@
       },
       "vendor": "deepseek"
     },
+    "fireworks/deepseek-v4.1-flash-1214": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "deepseek-v4.1-flash-1214"
+        ]
+      },
+      "vendor": "deepseek"
+    },
+    "fireworks/deepseek-v4.1-flash-1214-ultra-fast-preview": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "deepseek-v4.1-flash-1214-ultra-fast-preview"
+        ]
+      },
+      "vendor": "deepseek"
+    },
+    "fireworks/deepseek-v4.1-flash-1214-us": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "deepseek-v4.1-flash-1214-us"
+        ]
+      },
+      "vendor": "deepseek"
+    },
     "fireworks/deepseek-v4.1-flash-spot": {
       "curated": false,
       "sources": {
