@@ -579,6 +579,16 @@
       "citation": [
         "https://docs.digitalocean.com/release-notes/"
       ]
+    },
+    {
+      "id": "perplexity-decider-flash-v1-2-sunset-2026-12-28",
+      "provider": "perplexity",
+      "effective": "2026-12-28",
+      "timezone": "UTC",
+      "statement": "the changelog's December 2026 entry (Decisions API: pplx-decider-flash-v1.2 sunset) deprecates pplx-decider-flash-v1.2, which sunsets on 2026-12-28: callers must change to pplx-decider-flash-v1.3 before that date, after which pplx-decider-flash-v1.2 is no longer served and its stored rates stop applying. the pplx-decider-flash-latest alias selects pplx-decider-flash-v1.3; both models cost $0.01 per million input tokens, and the change does not affect pplx-decider-v1.2. the entry names no timezone; UTC is the recorded frame. the perplexity detector keys only perplexity/-prefixed Agent API catalog rows and no perplexity store row is keyed by this rule; the index stores perplexity/pplx-decider-flash-v1.2 as an openrouter row, whose listing is unaffected",
+      "citation": [
+        "https://docs.perplexity.ai/docs/resources/changelog.md"
+      ]
     }
   ]
 }

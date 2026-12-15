@@ -4,6 +4,14 @@ endpoint: https://docs.perplexity.ai/.well-known/search?q={query} method: GET do
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Decisions API: pplx-decider-flash-v1.2 sunset** `pplx-decider-flash-v1.2` is deprecated.
+It sunsets on December 28, 2026.
+If you call this model, change to `pplx-decider-flash-v1.3` before that date.
+The `pplx-decider-flash-latest` alias selects `pplx-decider-flash-v1.3`.
+Both models cost \$0.01 per million input tokens.
+Probabilities can change with the model, so recalibrate your thresholds.
+See [Previous Versions](https://docs.perplexity.ai/docs/decisions/decisions.md#previous-versions).
+This change does not affect `pplx-decider-v1.2`.
 **December 2026** **GPT-6.3 Astra on the Agent API and Orchestrator API** The Agent API and the Orchestrator API now support `openai/gpt-6.3-astra`.
 On the Orchestrator API, it has a 1,000,000-token context window and returns up to 128,000 output tokens.
 Pricing matches GPT-6.2 Astra.

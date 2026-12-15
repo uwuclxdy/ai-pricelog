@@ -15,9 +15,9 @@ detectors scrape provider pricing pages and the openrouter api hourly. every obs
 |---|---|
 | models tracked | **1,866** |
 | sources | 30 |
-| dated rows | 5,256 |
+| dated rows | 5,262 |
 | canonical models | 202 |
-| history | since 2023-03-01 (1,385 days) |
+| history | since 2023-03-01 (1,386 days) |
 <!-- stats:end -->
 
 ## What it is
