@@ -1091,6 +1091,15 @@
       },
       "vendor": "deepseek"
     },
+    "dashscope/deepseek-v4.1-flash-1214": {
+      "curated": false,
+      "sources": {
+        "dashscope": [
+          "deepseek-v4.1-flash-1214"
+        ]
+      },
+      "vendor": "deepseek"
+    },
     "dashscope/glm-5.2-fast-preview": {
       "curated": false,
       "sources": {
