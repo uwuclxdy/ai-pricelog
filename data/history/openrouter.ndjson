@@ -391,6 +391,7 @@
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v3.2","observed_at":"2026-12-06","rates":{"input":0.259,"output":0.8,"cache_read":0.14},"limits":{"context":163840},"provenance":{"name":"DeepSeek V3.2"}}
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v3.2","observed_at":"2026-12-07","rates":{"input":0.28,"output":0.42,"cache_read":0.028},"limits":{"context":163840},"provenance":{"name":"DeepSeek V3.2"}}
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v3.2","observed_at":"2026-12-15","rates":{"input":0.26,"output":0.38,"cache_read":0.13},"limits":{"context":163840},"provenance":{"name":"DeepSeek V3.2"}}
+{"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v3.2","observed_at":"2026-12-15","rates":{"input":0.28,"output":0.42,"cache_read":0.028},"limits":{"context":163840},"provenance":{"name":"DeepSeek V3.2"}}
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v3.2-exp","observed_at":"2025-12-28","rates":{"input":0.21,"output":0.32},"limits":{"context":163840},"provenance":{"url":"https://arquivo.pt/wayback/20251228042826id_/https://openrouter.ai/api/v1/models"}}
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v3.2-exp","observed_at":"2026-01-25","rates":{"input":0.27,"output":0.41},"provenance":{"url":"https://openrouter.ai/api/frontend/v1/stats/listed-pricing?permaslug=deepseek/deepseek-v3.2-exp&shape=v4&range=all"}}
 {"schema":4,"source":"openrouter","model_id":"deepseek/deepseek-v3.2-exp","observed_at":"2026-08-26","rates":{"input":0.27,"output":0.41},"limits":{"context":163840},"provenance":{"name":"DeepSeek V3.2 Exp"}}
@@ -836,6 +837,7 @@
 {"schema":4,"source":"openrouter","model_id":"fish-audio/s2-pro","observed_at":"2026-10-26","modality":"speech","rates":{"input":15.0,"output":0.0},"provenance":{"name":"S2 Pro"}}
 {"schema":4,"source":"openrouter","model_id":"fish-audio/s2.1-pro","observed_at":"2026-10-26","modality":"speech","rates":{"input":15.0,"output":0.0},"provenance":{"name":"S2.1 Pro"}}
 {"schema":4,"source":"openrouter","model_id":"fish-audio/s2.1-pro-free:free","observed_at":"2026-10-26","modality":"speech","rates":{"input":0.0,"output":0.0},"provenance":{"name":"S2.1 Pro Free (free)"}}
+{"schema":4,"source":"openrouter","model_id":"fish-audio/s3-pro","observed_at":"2026-12-15","modality":"speech","rates":{"input":15.0,"output":0.0},"provenance":{"name":"S3 Pro"}}
 {"schema":4,"source":"openrouter","model_id":"fish-audio/s3-pro:free","observed_at":"2026-12-02","modality":"speech","rates":{"input":0.0,"output":0.0},"provenance":{"name":"S3 Pro (free)"}}
 {"schema":4,"source":"openrouter","model_id":"fish-audio/transcribe-1","observed_at":"2026-10-26","modality":"transcription","rates":{"input":100.0,"output":0.0},"provenance":{"name":"Transcribe 1"}}
 {"schema":4,"source":"openrouter","model_id":"fish-audio/transcribe-1-pro","observed_at":"2026-10-26","modality":"transcription","rates":{"input":100.0,"output":0.0},"provenance":{"name":"Transcribe 1 Pro"}}
@@ -2898,6 +2900,7 @@
 {"schema":4,"source":"openrouter","model_id":"scaledown/classify-1","observed_at":"2026-10-26","modality":"decisions","rates":{"input":0.04,"output":0.0},"limits":{"context":1000000},"provenance":{"name":"Classify-1"}}
 {"schema":4,"source":"openrouter","model_id":"scaledown/extract","observed_at":"2026-10-13","rates":{"input":0.04,"output":0.0},"limits":{"context":1000000},"provenance":{"name":"Extract"}}
 {"schema":4,"source":"openrouter","model_id":"scaledown/summarize","observed_at":"2026-10-13","rates":{"input":0.04,"output":0.0},"limits":{"context":1000000},"provenance":{"name":"Summarize"}}
+{"schema":4,"source":"openrouter","model_id":"scaledown/toolcall-fast:free","observed_at":"2026-12-15","rates":{"input":0.0,"output":0.0},"limits":{"context":100000},"provenance":{"name":"Toolcall Fast (free)"}}
 {"schema":4,"source":"openrouter","model_id":"scaledown/toolcall:free","observed_at":"2026-12-01","rates":{"input":0.0,"output":0.0},"limits":{"context":1000000},"provenance":{"name":"Toolcall (free)"}}
 {"schema":4,"source":"openrouter","model_id":"sentence-transformers/all-minilm-l12-v2","observed_at":"2026-10-26","modality":"embeddings","rates":{"input":0.005,"output":0.0},"limits":{"context":512},"provenance":{"name":"all-MiniLM-L12-v2"}}
 {"schema":4,"source":"openrouter","model_id":"sentence-transformers/all-minilm-l6-v2","observed_at":"2026-10-26","modality":"embeddings","rates":{"input":0.005,"output":0.0},"limits":{"context":512},"provenance":{"name":"all-MiniLM-L6-v2"}}
@@ -3427,6 +3430,7 @@
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-12-10","rates":{"input":1.4,"output":4.4,"cache_read":0.26},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-12-10","rates":{"input":0.9394,"output":2.9524,"cache_read":0.17446},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-12-14","rates":{"input":1.4,"output":4.4,"cache_read":0.26},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
+{"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-12-15","rates":{"input":0.9394,"output":2.9524,"cache_read":0.17446},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1:tee","observed_at":"2026-12-07","rates":{"input":0.85,"output":2.75,"cache_read":0.085},"limits":{"context":202752},"provenance":{"name":"GLM 5.1 (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1:tee","observed_at":"2026-12-08","rates":{"input":0.765,"output":2.475,"cache_read":0.0765},"limits":{"context":202752},"provenance":{"name":"GLM 5.1 (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1:tee","observed_at":"2026-12-09","rates":{"input":0.85,"output":2.75,"cache_read":0.085},"limits":{"context":202752},"provenance":{"name":"GLM 5.1 (TEE)"}}

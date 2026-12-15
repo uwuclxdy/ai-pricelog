@@ -7722,6 +7722,15 @@
       },
       "vendor": "fish-audio"
     },
+    "openrouter/fish-audio/s3-pro": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "fish-audio/s3-pro"
+        ]
+      },
+      "vendor": "fish-audio"
+    },
     "openrouter/fish-audio/s3-pro:free": {
       "curated": false,
       "sources": {
@@ -12095,6 +12104,15 @@
       "sources": {
         "openrouter": [
           "scaledown/summarize"
+        ]
+      },
+      "vendor": "scaledown"
+    },
+    "openrouter/scaledown/toolcall-fast:free": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "scaledown/toolcall-fast:free"
         ]
       },
       "vendor": "scaledown"

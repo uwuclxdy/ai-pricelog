@@ -124,8 +124,8 @@
   "google": {
     "https://ai.google.dev/gemini-api/docs/changelog?hl=en": {
       "file": "state/announce/google/changelog.md",
-      "sha256": "7f07fd0661c25d45eadc34000c16fc9e24b2f8f292bd8b208af8070a105a2e10",
-      "fetched": "2026-12-15T07:00:21Z"
+      "sha256": "99a0f40c6811c5ac8a6fa8af676ca65339ca8fe7019368be2b1ee9fb43e675cc",
+      "fetched": "2026-12-15T19:00:21Z"
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",
@@ -143,8 +143,8 @@
   "digitalocean": {
     "https://docs.digitalocean.com/release-notes/": {
       "file": "state/announce/digitalocean/release-notes.md",
-      "sha256": "1db74f201d80a91ddeb1de1ec741e1fb4a90f564c1b6f7f241263cd78cd7202a",
-      "fetched": "2026-12-15T02:00:18Z"
+      "sha256": "425a87a3b1a953ba327740cc2af2e15fb4c4716faf03b70401bf68b292e98a90",
+      "fetched": "2026-12-15T19:00:21Z"
     }
   },
   "databricks": {
