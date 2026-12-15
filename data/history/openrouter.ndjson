@@ -217,6 +217,7 @@
 {"schema":4,"source":"openrouter","model_id":"baseten/elephant-1:free","observed_at":"2026-10-26","modality":"decisions","rates":{"input":0.0,"output":0.0},"limits":{"context":16384},"provenance":{"name":"Elephant 1 (free)"}}
 {"schema":4,"source":"openrouter","model_id":"baseten/elephant-1:free","observed_at":"2026-10-28","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":16384}}
 {"schema":4,"source":"openrouter","model_id":"baseten/groundhog-1","observed_at":"2026-11-20","modality":"decisions","rates":{"input":0.035,"output":0.0},"limits":{"context":16384},"provenance":{"name":"Groundhog 1"}}
+{"schema":4,"source":"openrouter","model_id":"baseten/groundhog-1","observed_at":"2026-12-15","modality":"decisions","rates":{"input":0.035,"output":0.0},"limits":{"context":131072},"provenance":{"name":"Groundhog 1"}}
 {"schema":4,"source":"openrouter","model_id":"baseten/joey-1","observed_at":"2026-10-29","modality":"decisions","rates":{"input":0.01,"output":0.0},"limits":{"context":16384},"provenance":{"name":"Joey 1"}}
 {"schema":4,"source":"openrouter","model_id":"baseten/mammoth-1","observed_at":"2026-10-28","modality":"decisions","rates":{"input":0.1,"output":0.0},"limits":{"context":16384},"provenance":{"name":"Mammoth 1"}}
 {"schema":4,"source":"openrouter","model_id":"baseten/mammoth-1:free","observed_at":"2026-10-26","modality":"decisions","rates":{"input":0.0,"output":0.0},"limits":{"context":16384},"provenance":{"name":"Mammoth 1 (free)"}}
@@ -1041,7 +1042,9 @@
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:tee","observed_at":"2026-12-09","rates":{"input":0.1104,"output":0.296,"cache_read":0.065136},"limits":{"context":131072},"provenance":{"name":"Gemma 4 31B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:tee","observed_at":"2026-12-10","rates":{"input":0.096,"output":0.296,"cache_read":0.05664},"limits":{"context":131072},"provenance":{"name":"Gemma 4 31B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"google/lyria-3-clip-preview","observed_at":"2026-08-26","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Lyria 3 Clip Preview"}}
+{"schema":4,"source":"openrouter","model_id":"google/lyria-3-clip-preview","observed_at":"2026-12-15","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"unmapped":{"request":"0.04"},"provenance":{"name":"Lyria 3 Clip Preview"}}
 {"schema":4,"source":"openrouter","model_id":"google/lyria-3-pro-preview","observed_at":"2026-08-26","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Lyria 3 Pro Preview"}}
+{"schema":4,"source":"openrouter","model_id":"google/lyria-3-pro-preview","observed_at":"2026-12-15","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"unmapped":{"request":"0.08"},"provenance":{"name":"Lyria 3 Pro Preview"}}
 {"schema":4,"source":"openrouter","model_id":"google/veo-3.1","observed_at":"2026-10-26","modality":"video","rates":{"input":0.0,"output":0.0},"provenance":{"name":"Veo 3.1"}}
 {"schema":4,"source":"openrouter","model_id":"google/veo-3.1-fast","observed_at":"2026-10-26","modality":"video","rates":{"input":0.0,"output":0.0},"provenance":{"name":"Veo 3.1 Fast"}}
 {"schema":4,"source":"openrouter","model_id":"google/veo-3.1-lite","observed_at":"2026-10-26","modality":"video","rates":{"input":0.0,"output":0.0},"provenance":{"name":"Veo 3.1 Lite"}}
