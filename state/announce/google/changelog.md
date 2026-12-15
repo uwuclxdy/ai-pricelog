@@ -1,4 +1,16 @@
 > ## AI Agent Context > - Full documentation index: https://aistudio.google.com/llms.txt > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md > - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md # Release notes This page documents updates to the Gemini API.
+## December 15, 2026 {#12-15-2026} * **Lyria 4 (`lyria-4`) generally available (GA)**: Released [Lyria 4](/docs/models/lyria-4) (`lyria-4`) on the [paid tier](/docs/billing) (no free tier) at $0.10 per request, including each edit turn.
+Lyria 4 generates 48 kHz stereo full-length songs (roughly 45 seconds to 5 minutes) with default MP3 output and opt-in uncompressed 48 kHz WAV output, and adds: * **[Instrumental audio references](/docs/music-generation#audio-reference)**: Condition new songs on a purely instrumental WAV or MP3 clip (3 seconds minimum, up to ~5 minutes uploaded, ~30-second style window), or edit an uploaded instrumental track directly.
+* **[Iterative song and stem editing](/docs/music-generation#edit-a-song)**: Extend tracks, inpaint specific time windows, restyle or cover songs, edit or translate lyrics, and isolate, add, remove, or swap single stems across turns by using `previous_interaction_id` on the Interactions API or `Part.thought_signature` on `generateContent`.
+* **Automatic provenance**: Every output embeds SynthID audio watermarking and C2PA provenance metadata.
+`lyria-3.5` and `lyria-3-clip-preview` remain available (including for image-to-music and 30-second clips).
+See the [Music generation guide](/docs/music-generation), [Lyria prompt guide](/docs/lyria-prompt-guide), [Pricing](/docs/pricing#lyria-4), and [Rate limits](/docs/rate-limits#lyria-4).
+* **Lyria RealTime shutdown**: As announced on [December 8, 2026](/docs/changelog#12-08-2026), [`lyria-realtime-exp`](/docs/models/lyria-realtime-exp) and the [Live Music API](/api-reference/live-music) (`BidiGenerateMusic` endpoint) were [shut down](/docs/deprecations#lyria-deprecated-models).
+The `lyria-realtime-exp` model is no longer available in the Gemini API or Google AI Studio, and the API doesn't automatically reroute requests.
+Live Music API sessions fail with WebSocket close errors, REST calls to `lyria-realtime-exp` return HTTP `4xx` errors, and the Google GenAI SDK `live.music.connect` methods no longer work.
+Remove or disable calls to `lyria-realtime-exp`, the Live Music API, and `live.music.connect`.
+For non-real-time music generation, use [`lyria-4`](/docs/models/lyria-4), [`lyria-3.5`](/docs/models/lyria-3.5), or [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview).
+See [Generate and edit music with Lyria](/docs/music-generation).
 ## December 11, 2026 {#12-11-2026} * **Upcoming Gemini 4 prompt caching updates and pricing changes (effective January 12, 2027)**: Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rate.
 In exchange, prompt caching becomes more predictable with a default minimum 5-minute TTL for the 95% read discount (0.05x).
 See [Upcoming Gemini 4 caching and pricing changes](/docs/caching#gemini-4-caching-pricing-changes) for details and how to opt out ahead of time.
@@ -26,7 +38,7 @@ Key additions include: * **[Native alpha transparency](/docs/image-generation#na
 * **Up to `8K` output and configurable thinking**: Generate `1K` (default), `2K`, `4K`, or `8K` images with Google Web and Image Search grounding and [thinking levels](/docs/thinking#understanding-thinking-levels) (`minimal`, default `medium`, and `high`).
 See the [Image generation guide](/docs/image-generation), [pricing](/docs/pricing#gemini-nano-banana-3), and [rate limits](/docs/rate-limits#gemini-nano-banana-3).
 [`gemini-nano-banana-2.1`](/docs/models/gemini-nano-banana-2.1) remains available with no announced shutdown date.
-* **Lyria RealTime deprecation**: [`lyria-realtime-exp`](/docs/models/lyria-realtime-exp) is [deprecated](/docs/deprecations#lyria-preview-models) and will shut down on December 15, 2026.
+* **Lyria RealTime deprecation**: [`lyria-realtime-exp`](/docs/models/lyria-realtime-exp) is [deprecated](/docs/deprecations#lyria-deprecated-models) and will shut down on December 15, 2026.
 Starting on that date, Lyria RealTime will no longer be available in the Gemini API or Google AI Studio.
 API requests won't automatically reroute.
 Live Music sessions will fail with WebSocket close errors, and REST calls to `lyria-realtime-exp` will return HTTP `4xx` errors.
