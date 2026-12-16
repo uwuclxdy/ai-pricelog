@@ -8190,6 +8190,15 @@
       },
       "vendor": "google"
     },
+    "openrouter/google/lyria-4": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "google/lyria-4"
+        ]
+      },
+      "vendor": "google"
+    },
     "openrouter/google/veo-3.1": {
       "curated": false,
       "sources": {
