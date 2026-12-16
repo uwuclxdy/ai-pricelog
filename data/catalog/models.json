@@ -8850,6 +8850,15 @@
       },
       "vendor": "meta"
     },
+    "openrouter/meta/muse-ember-1.1": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "meta/muse-ember-1.1"
+        ]
+      },
+      "vendor": "meta"
+    },
     "openrouter/meta/muse-ember-1.1:free": {
       "curated": false,
       "sources": {
