@@ -8679,6 +8679,15 @@
       },
       "vendor": "langchain"
     },
+    "openrouter/langchain/raven-1:free": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "langchain/raven-1:free"
+        ]
+      },
+      "vendor": "langchain"
+    },
     "openrouter/liquid/d1": {
       "curated": false,
       "sources": {
