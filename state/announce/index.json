@@ -84,8 +84,8 @@
   "perplexity": {
     "https://docs.perplexity.ai/docs/resources/changelog.md": {
       "file": "state/announce/perplexity/changelog-md.md",
-      "sha256": "4c488f75b65c30b9b4acc539623c51e218c12ce7ccb102d3fbc88e6d04688144",
-      "fetched": "2026-12-16T19:00:18Z"
+      "sha256": "39fddf02e44f944090ace07e759e11e0d09be4148bfe73465571f91576b82bee",
+      "fetched": "2026-12-16T23:00:30Z"
     }
   },
   "together": {
@@ -110,8 +110,8 @@
   "fireworks": {
     "https://docs.fireworks.ai/updates/changelog": {
       "file": "state/announce/fireworks/changelog.md",
-      "sha256": "99714f7dcd6ec3eff69caaecd2988a0354bc8318583aa34c4a45a3825a0740cd",
-      "fetched": "2026-12-10T07:00:20Z"
+      "sha256": "1016f5992d5372af6dd2f2e0f19a513b37b23934ffee56a9f445c4d0437e8492",
+      "fetched": "2026-12-16T23:00:30Z"
     }
   },
   "cohere": {
@@ -124,13 +124,13 @@
   "google": {
     "https://ai.google.dev/gemini-api/docs/changelog?hl=en": {
       "file": "state/announce/google/changelog.md",
-      "sha256": "deb038d7db997114bed7f1d772034a9c7620b81cfb6fc5ef0d25796f80bc46f0",
-      "fetched": "2026-12-16T20:00:23Z"
+      "sha256": "b43c05bae0f3077b8a1ec80409f62500a62d20c8525ca95f21fbbc6018264dfa",
+      "fetched": "2026-12-16T23:00:30Z"
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",
-      "sha256": "f107a507d36d663fc6ebc8fb657bcd7f1b4b43efe784d5cf1d82b1ee71076859",
-      "fetched": "2026-12-16T18:00:29Z"
+      "sha256": "37d6a750a68762b15f35c1511c59dc4c5f69332e2126162106fcf293a337a61b",
+      "fetched": "2026-12-16T23:00:30Z"
     }
   },
   "cloudflare": {
