@@ -2401,6 +2401,7 @@
 {"schema":4,"source":"openrouter","model_id":"particle-ai/particle-1:free","observed_at":"2026-12-02","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":1048576}}
 {"schema":4,"source":"openrouter","model_id":"perceptron/perceptron-mk1","observed_at":"2026-08-26","rates":{"input":0.15,"output":1.5},"limits":{"context":32768},"provenance":{"name":"Perceptron Mk1"}}
 {"schema":4,"source":"openrouter","model_id":"perceptron/perceptron-mk1.5","observed_at":"2026-09-25","rates":{"input":0.15,"output":1.5},"limits":{"context":36864},"provenance":{"name":"Perceptron Mk1.5"}}
+{"schema":4,"source":"openrouter","model_id":"perplexity/guardian-1-decider","observed_at":"2026-12-16","modality":"decisions","rates":{"input":0.02,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Guardian 1 Decider"}}
 {"schema":4,"source":"openrouter","model_id":"perplexity/pplx-decider-flash-v1.2","observed_at":"2026-10-26","modality":"decisions","rates":{"input":0.01,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Decider Flash V1.2"}}
 {"schema":4,"source":"openrouter","model_id":"perplexity/pplx-decider-flash-v1.3:free","observed_at":"2026-11-12","modality":"decisions","rates":{"input":0.0,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Decider Flash V1.3 (free)"}}
 {"schema":4,"source":"openrouter","model_id":"perplexity/pplx-decider-v1.2","observed_at":"2026-10-26","modality":"decisions","rates":{"input":0.02,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Decider V1.2"}}
