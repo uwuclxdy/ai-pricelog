@@ -91,8 +91,8 @@
   "together": {
     "https://docs.together.ai/docs/changelog.md": {
       "file": "state/announce/together/changelog-md.md",
-      "sha256": "e78e51f2fc8a840394eab54b0a0a22cfb574d15db447dd985df7ab8a9a63a23f",
-      "fetched": "2026-12-15T15:00:24Z"
+      "sha256": "fad80ec62a778c9890a342364d5e71b0c4e84be68e9f508231879f17630a3bbf",
+      "fetched": "2026-12-16T00:00:23Z"
     },
     "https://www.together.ai/blog/rss.xml": {
       "file": "state/announce/together/rss-xml.md",
