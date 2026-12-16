@@ -53,13 +53,13 @@
   "minimax": {
     "https://platform.minimax.io/docs/release-notes/models": {
       "file": "state/announce/minimax/models.md",
-      "sha256": "ed40a3ef2e41a4ef5f957579e6b74c7fb995c71de8c72f38cf3d31ad5f9d0913",
-      "fetched": "2026-12-03T16:00:28Z"
+      "sha256": "b6fa3f4180e8209de3babab80e7be3aa5a72aace433006b07453d1976ad9bf22",
+      "fetched": "2026-12-16T08:00:25Z"
     },
     "https://www.minimax.io/blog": {
       "file": "state/announce/minimax/blog.md",
-      "sha256": "a4e415eaaa6f030322bc81329a2fd26abdd0446d3e3710e652e89caebd6f13b8",
-      "fetched": "2026-12-08T09:00:19Z"
+      "sha256": "34f0a2b605b0130ab72a120c259c4d7a903b4a948c7ab7ce06deb5a64300588b",
+      "fetched": "2026-12-16T08:00:25Z"
     }
   },
   "xai": {
