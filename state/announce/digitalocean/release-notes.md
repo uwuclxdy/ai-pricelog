@@ -15,7 +15,10 @@ As of 11 December 2026, the Standard Edition restrictions apply only to a small 
 The original timeline has shifted, and the restrictions apply to all accounts when the rollout finishes.
 Basic - Shared CPU plans for Advanced Edition, originally announced for 15 October 2026, aren’t available yet.
 Learn more on PostgreSQL and MySQL Plan Changes Beginning 15 October 2026 .
-December 2026 15 December DigitalOcean is available as a provider in Stripe Projects .
+December 2026 16 December You can now use TLS 1.3 to encrypt traffic between Droplets and Network File Storage shares.
+You don’t need to change the share, and Droplets that mount it without TLS keep working.
+For more information, see How to Mount a Network File Storage Share with TLS .
+15 December DigitalOcean is available as a provider in Stripe Projects .
 You or your coding agent can run stripe projects add digitalocean/<service> from the Stripe CLI to create a DigitalOcean team that you own.
 The same command provisions the resource on that team: an App Platform app, a Droplet, a Managed PostgreSQL database, a Serverless Inference model access key, or a Managed Agents access token.
 Stripe Projects writes the credentials directly to your project.
