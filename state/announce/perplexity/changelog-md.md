@@ -4,6 +4,16 @@ endpoint: https://docs.perplexity.ai/.well-known/search?q={query} method: GET do
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Orchestrator API: default output limit for `perplexity/` models is 32,000 tokens** As of December 16, 2026, the Orchestrator API applies a default output limit of 32,000 tokens to `perplexity/` models.
+The default applies when a `/chat/completions` or `/responses` request sets no limit.
+The default for `anthropic/` models is 64,000 tokens.
+To change the limit, set `max_completion_tokens` on `/chat/completions` or `max_output_tokens` on `/responses`.
+See [the default output limit](https://docs.perplexity.ai/docs/orchestrator/faq.md#reasoning).
+**December 2026** **Decisions API image limits by model** As of December 16, 2026, `pplx-decider-v1.3`, `pplx-decider-v1.2`, and `guardian-1-decider` accept up to 7 images in a request.
+The documented limit was 8.
+On those three models, a request with more than 7 images returns HTTP 400 with the message `Request contains 8 images, which exceeds the maximum of 7`, where the first number is the count of images in your request.
+The Flash models accept more than 7 images.
+See [Request Limits](https://docs.perplexity.ai/docs/decisions/decisions.md#request-limits).
 **December 2026** **Perplexity Hydra 1 Flash on the Agent API and Orchestrator API** As of December 16, 2026, the Agent API and the Orchestrator API support `perplexity/hydra-1-flash`, Perplexity Hydra 1 Flash.
 The model has a 1,048,576-token context window and returns up to 32,768 output tokens.
 On the Orchestrator API, it works at every usage tier.

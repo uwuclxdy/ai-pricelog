@@ -12684,6 +12684,15 @@
       },
       "vendor": "typesafe"
     },
+    "openrouter/typesafe/jev-1.16": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "typesafe/jev-1.16"
+        ]
+      },
+      "vendor": "typesafe"
+    },
     "openrouter/typesafe/jev-router": {
       "curated": false,
       "sources": {
