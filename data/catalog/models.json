@@ -11199,6 +11199,15 @@
       },
       "vendor": "perceptron"
     },
+    "openrouter/perplexity/guardian-1-decider": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "perplexity/guardian-1-decider"
+        ]
+      },
+      "vendor": "perplexity"
+    },
     "openrouter/perplexity/pplx-decider-flash-v1.2": {
       "curated": false,
       "sources": {
