@@ -4,6 +4,13 @@ endpoint: https://docs.perplexity.ai/.well-known/search?q={query} method: GET do
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Guardian 1 Decider on the Decisions API** As of December 15, 2026, the Decisions API supports `guardian-1-decider`, the model ID of Guardian 1 Decider, a decision model for cybersecurity.
+Use it to check logs, agent sessions, and untrusted content against your security policies.
+The `guardian-decider-latest` alias follows the newest Guardian Decider version.
+Guardian 1 Decider costs \$0.02 per million input tokens, and output tokens are free.
+It has a 262,144-token context window.
+It answers `noul`, `choice`, and `score` questions and does not answer `locate` questions.
+See [Guardian](https://docs.perplexity.ai/docs/decisions/guardian.md).
 **December 2026** **DeepSeek V4.1 Flash 1214 on the Orchestrator API** As of December 14, 2026, the Orchestrator API supports `perplexity/deepseek-v4.1-flash-1214`, the DeepSeek V4.1 Flash checkpoint that DeepSeek released that day.
 The model has a 262,144-token context window and returns up to 65,536 output tokens.
 It works at every usage tier.
