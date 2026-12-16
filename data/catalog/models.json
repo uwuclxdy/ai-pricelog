@@ -13107,6 +13107,15 @@
       },
       "vendor": "z-ai"
     },
+    "perplexity/hydra-1-flash": {
+      "curated": false,
+      "sources": {
+        "perplexity": [
+          "hydra-1-flash"
+        ]
+      },
+      "vendor": "perplexity"
+    },
     "perplexity/llama-3.1-sonar-huge-128k-online": {
       "curated": false,
       "sources": {
