@@ -396,8 +396,6 @@ The product also offers rich lifecycle APIs that persist conversational history 
 Action Gateway gives agents governed access to 16,000+ tools through a single managed MCP endpoint.
 This includes DigitalOcean-maintained tools such as Web Search, Web Fetch, Browser Automation, and DigitalOcean infrastructure management APIs, along with connectors for platforms like GitHub, HubSpot, Stripe, Snowflake, and more.
 Teams can also extend the catalog with their own MCP servers and internal tools.
-17 September PostgreSQL Advanced Edition and MySQL Advanced Edition managed database clusters are now generally available .
-To create an Advanced Edition cluster, see How to Create PostgreSQL Database Clusters or How to Create MySQL Database Clusters .
 Release Notes Regional Availability Accounts Teams Organizations Pricing Stripe Projects Billing AI Assistant public Support DDoS Protection Product Lifecycle Stages Resource Limits Service-Level Agreements Security on DigitalOcean DigitalOcean IP ranges (CSV) In this article...
 Release Notes Company About Careers Blog Legal Privacy Policy Trust Platform Docs Docs Home API Reference CLI Reference Release Notes llms.txt Trust Platform Community Tutorials Q&A Write for DOnations Currents Research Legal Code of Conduct Support Support Center Report Abuse © 2026 DigitalOcean, LLC.
 All rights reserved We can't find any results for your search.
