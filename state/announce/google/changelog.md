@@ -1,4 +1,14 @@
 > ## AI Agent Context > - Full documentation index: https://aistudio.google.com/llms.txt > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md > - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md # Release notes This page documents updates to the Gemini API.
+## December 16, 2026 {#12-16-2026} * **Gemini Live 1 (`gemini-live-1`) generally available (GA)**: Released [Gemini Live 1](/docs/models/gemini-live-1), our production real-time conversational audio and video model on both the Free and Paid tiers.
+Serves on both the [Live Interactions API](/docs/live-api/live-interactions) (WebRTC and WebSocket) and `BidiGenerateContent` (WebSocket).
+Delivers stronger multi-step tool completion, smoother spoken narration during background reasoning, consistent voice stability across long multi-turn sessions, 70+ languages, and over 2,000 preset voices.
+See [Choosing a Live model](/docs/live-api#choose-a-model), [Pricing](/docs/pricing#gemini-live-1), and [Rate limits](/docs/rate-limits#gemini-live-1).
+[`gemini-4-live`](/docs/models/gemini-4-live) remains active with no announced shutdown date for existing `BidiGenerateContent` integrations.
+* **Gemini Live Duplex 1 (`gemini-live-duplex-1`)**: Released [Gemini Live Duplex 1](/docs/models/gemini-live-duplex-1) on `v1beta` via the [Live Interactions API](/docs/live-api/live-interactions) (WebRTC and WebSocket only; limited Free Tier trial quotas on the Gemini API, paid API key required in Google AI Studio, tiered concurrent-session caps, not for always-on applications).
+Listens, sees live 1 FPS camera or screen video, thinks asynchronously, and speaks on one continuous full-duplex timeline with natural backchannels and smooth barge-in.
+Read the [Full-duplex guide](/docs/live-api/duplex), [Pricing](/docs/pricing#gemini-live-duplex-1), and [Rate limits](/docs/rate-limits#gemini-live-duplex-1).
+* **Live Interactions API (WebRTC and WebSocket)**: Added real-time WebRTC (`/v1beta/interactions/{id}:webrtc`) and WebSocket (`wss://generativelanguage.googleapis.com/v1beta/interactions/live`) streaming with interaction-scoped ephemeral [`auth_tokens`](/docs/live-api/live-interactions#auth-tokens) and `InteractionWebRTCTransport` in `@google/genai`.
+See the [Live Interactions API guide](/docs/live-api/live-interactions).
 ## December 15, 2026 {#12-15-2026} * **Gemini 4 Argon deprecation**: `gemini-4-argon` is [deprecated](/docs/deprecations#gemini-4-models) and is no longer available to select in Google AI Studio.
 Effective December 15, 2026, API requests to `gemini-4-argon` from existing projects automatically route to [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon).
 New projects cannot call `gemini-4-argon`.
