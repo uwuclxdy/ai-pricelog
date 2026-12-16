@@ -4,6 +4,11 @@ endpoint: https://docs.perplexity.ai/.well-known/search?q={query} method: GET do
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Perplexity Hydra 1 Flash on the Agent API and Orchestrator API** As of December 16, 2026, the Agent API and the Orchestrator API support `perplexity/hydra-1-flash`, Perplexity Hydra 1 Flash.
+The model has a 1,048,576-token context window and returns up to 32,768 output tokens.
+On the Orchestrator API, it works at every usage tier.
+It costs \$0.15 per million input tokens, \$0.50 per million output tokens, and \$0.03 per million cached input tokens.
+See [Agent API Models](https://docs.perplexity.ai/docs/agent-api/models.md) and [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
 **December 2026** **Decisions requests in the Batch API** As of December 16, 2026, the Batch API runs Decisions requests.
 Upload a JSONL file of up to 50,000 requests with `url` set to `/v1/decisions`, create a batch with `endpoint` set to `/v1/decisions`, and download the results when the batch finishes.
 Batches target completion within 24 hours.
