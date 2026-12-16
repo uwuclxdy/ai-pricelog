@@ -1,8 +1,26 @@
 Release Notes | Cohere For AI agents: a documentation index is available at the root level at /llms.txt.
 Append /llms.txt to any URL for a page-level index, or .md for the markdown version of any page.
 docs v2 API v2 API Search / Ask AI DASHBOARD PLAYGROUND DOCS COMMUNITY LOG IN Guides and concepts API Reference Release Notes LLMU Cookbooks Search / Ask AI Skip to navigation This page is for version v2 API (default).
-For other versions, use one of these documentation indexes: - v2 API (default): https://docs.cohere.com/v2/llms.txt - v1 API: https://docs.cohere.com/v1/llms.txt On this page December 7, 2026 What’s new Technical details Getting started Availability November 4, 2026 Available models Getting started November 3, 2026 Key features Calling open models Availability October 21, 2026 Key features Upgrading Example query with Context Focus Availability September 30, 2026 Key features Availability September 9, 2026 Key features Technical details Availability August 27, 2026 Availability July 7, 2026
-Technical Details Availability June 9, 2026 Technical Details Availability May 20, 2026 Key Features Technical Details Availability Release Notes Subscribe via RSS December 7, 2026 December 7, 2026 Announcing Cohere Transcribe 2 and Transcribe 2 Nano We’re pleased to announce the release of Cohere Transcribe 2 and Transcribe 2 Nano , two open-weight automatic speech recognition (ASR) models that set a new standard for transcription accuracy and throughput.
+For other versions, use one of these documentation indexes: - v2 API (default): https://docs.cohere.com/v2/llms.txt - v1 API: https://docs.cohere.com/v1/llms.txt On this page December 16, 2026 What’s new Technical details Upgrading Availability December 7, 2026 What’s new Technical details Getting started Availability November 4, 2026 Available models Getting started November 3, 2026 Key features Calling open models Availability October 21, 2026 Key features Upgrading Example query with Context Focus Availability September 30, 2026 Key features Availability September 9, 2026 Key features
+Technical details Availability August 27, 2026 Availability July 7, 2026 Technical Details Availability June 9, 2026 Technical Details Availability Release Notes Subscribe via RSS December 16, 2026 December 16, 2026 Announcing Cohere Parse 5.1 We’re pleased to announce the release of Parse 5.1 , the latest version of Cohere’s document parsing model.
+Parse 5.1 is a drop-in upgrade to Parse 5.0: it reads page images, from contracts and filings to scans and smartphone photos, and turns them into clean Markdown for search, RAG, and AI agents.
+What’s new Higher accuracy : Parse 5.1 averages 78.5 across 12 document parsing benchmarks, more than nine points higher than Parse 5.0, and is the highest-scoring dedicated document parser we evaluated.
+80 supported languages : Coverage expands from 9 to 80 languages across Latin, CJK, Cyrillic, Indic, Arabic, Hebrew, and other scripts.
+Newly supported languages include Chinese, Hindi, Russian, Dutch, Polish, Turkish, Indonesian, Vietnamese, Hebrew, Persian, Thai, and Greek.
+Better results on challenging documents : Improved parsing of tables, scans, and photographed pages.
+Higher throughput : Parse 5.1 processes 8.7 pages per second on a single NVIDIA H100 GPU, nearly four times as many as Parse 5.0.
+Lower price : Parse 5.1 costs $1.00 per 1,000 pages on the Cohere API, down from $1.50.
+Technical details Parse 5.1 Model name parse-v5.1 Parameters 2.3B Context length 8192 Input Images (Base64-encoded data URI or image URL) Output Markdown, with bounding boxes for visual elements Languages 80 (see supported languages ) API endpoint Parse Upgrading Parse 5.1 doesn’t change API inputs or outputs.
+To upgrade, change the model parameter to parse-v5.1 : cURL curl --request POST \ --url https://api.cohere.com/v2/parse \ --header ' accept: application/json ' \ --header ' content-type: application/json ' \ --header " Authorization: bearer $CO_API_KEY " \ --data ' { "model": "parse-v5.1", "document": { "type": "image_url", "image_url": "https://cohere.com/favicon-32x32.png" }, "output_format": "markdown" } ' Requests to parse-v5.0 continue to work with a deprecation notice until Parse 5.0 is deprecated on February 15, 2027.
+If you run Parse in a private deployment, move to the Parse 5.1 container, as Parse 5.0 containers no longer receive updates.
+See Deprecations for details.
+Availability Cohere API : $1.00 per 1,000 pages, subject to rate limits .
+You can also try Parse 5.1 for free with a trial API key.
+Model Vault : For production workloads, deploy Parse 5.1 in a dedicated Model Vault .
+New Model Vault deployments use Parse 5.1.
+Microsoft Foundry : Cohere-parse-v5.1 Amazon SageMaker : Cohere Parse 5.1 Private deployments in your own VPC or on-premises: contact our team .
+For more details, see the Parse model documentation and the launch blog post .
+December 7, 2026 December 7, 2026 Announcing Cohere Transcribe 2 and Transcribe 2 Nano We’re pleased to announce the release of Cohere Transcribe 2 and Transcribe 2 Nano , two open-weight automatic speech recognition (ASR) models that set a new standard for transcription accuracy and throughput.
 Transcribe 2 has the lowest word error rate (WER) of any open-weight model we tested across English and multilingual benchmarks, including far-field audio, long-form recordings, accented English, and code-switching.
 Transcribe 2 Nano is a quarter of the size of the original Cohere Transcribe ( cohere-transcribe-03-2026 ), with lower English WER, making it a strong fit for laptops, phones, edge devices, and high-volume workloads.
 What’s new Better accuracy at the same size : Transcribe 2 has 30% fewer English errors than Cohere Transcribe ( cohere-transcribe-03-2026 ), with gains across all 14 supported languages.
@@ -117,13 +135,4 @@ It is a 30 billion total / 3 billion active parameter Mixture of Experts model t
 Technical Details Model Name : north-mini-code-1.0 Context Length : 256K input, 64K output License : Apache 2.0 Availability North Mini Code is available through the Chat V2 API and as open weights on Hugging Face.
 For production use, Model Vault deployment is also supported.
 For more details, see the model documentation .
-May 20, 2026 May 20, 2026 Announcing Cohere's Command A+ We’re pleased to announce the release of Command A+ , the last model in the Command A family of models, combining support for vision inputs, reasoning capabilities, translation capabilities, and agentic tasks all within the same model.
-It is also notably our first Mixture of Experts (MoE) model with 25 billion active parameters ands 218 billion total parameters.
-Key Features Agentic Applications : With notable performance increases in tool use and agentic tasks, Command A+ is the strongest agentic model in the Command family.
-Expanded Multilingual Support : With 48 languages supported, including all official EU languages, this more than doubles the support of languages from our prior models.
-Efficient & Fast : With as few as 1 x B200 or 2 x H100s required to deploy the model, and up to 110% throughput increase and 30% decrease in latency over Command A Reasoning, the model is designed for production-grade deployments.
-Technical Details Model Name : command-a-plus-05-2026 Context Length : 128K input, 64K output Languages covered : English, Arabic, Bulgarian, Bengali, Catalan, Czech, Danish, German, Greek, Spanish, Estonian, Persian, Finnish, Filipino, French, Irish, Hebrew, Hindi, Croatian, Hungarian, Indonesian, Icelandic, Italian, Japanese, Korean, Lithuanian, Latvian, Malay, Maltese, Dutch, Norwegian, Punjabi, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Serbian, Swedish, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Vietnamese, Chinese.
-License : Apache 2.0 Availability Command A+ ( command-a-plus-05-2026 ) is now available for all Cohere users through our standard API endpoints.
-For enterprise customers, private deployment options are available to ensure maximum security and control over your translation workflows.
-For more detailed information about Command A+, including technical specifications and implementation examples, visit our model documentation .
 Older posts Next Built with Guides and concepts API Reference Release Notes LLMU Cookbooks v2 API v1 API

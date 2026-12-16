@@ -8670,6 +8670,15 @@
       },
       "vendor": "kwaivgi"
     },
+    "openrouter/langchain/raven-1": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "langchain/raven-1"
+        ]
+      },
+      "vendor": "langchain"
+    },
     "openrouter/liquid/d1": {
       "curated": false,
       "sources": {
