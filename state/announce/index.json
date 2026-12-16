@@ -12,8 +12,8 @@
     },
     "https://api-docs.deepseek.com/guides/search": {
       "file": "state/announce/deepseek/search.md",
-      "sha256": "5092c580a48cc4e0d5e5299e5a0c10cccf604fa08dbbbda578aae5e6acb2560e",
-      "fetched": "2026-12-14T13:00:22Z"
+      "sha256": "fd68b3cc0c86a2e48f1d695ea5bb851cd89f813467a542f21ec1df2bf855a882",
+      "fetched": "2026-12-16T11:00:29Z"
     }
   },
   "zai": {

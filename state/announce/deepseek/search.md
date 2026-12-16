@@ -13,7 +13,7 @@ The base URL is https://api.deepseek.com : API Endpoint Search POST https://api.
 Authentication ​ Send your API key and the JSON content type in the request headers: Header Required Value Authorization Yes Bearer <DeepSeek API Key> Content-Type Yes application/json Search API ​ Request ​ curl https://api.deepseek.com/v1/tools/search \ -H "Authorization: Bearer <DeepSeek API Key>" \ -H "Content-Type: application/json" \ -d '{ "query": "DeepSeek V4 release", "count": 5, "need_content": true }' import requests response = requests .
 post ( "https://api.deepseek.com/v1/tools/search" , headers = { "Authorization" : "Bearer <DeepSeek API Key>" , } , json = { "query" : "DeepSeek V4 release" , "count" : 5 , "need_content" : True , } , ) response .
 raise_for_status ( ) for result in response .
-json ( ) [ "results" ] : print ( result [ "title" ] , result [ "url" ] ) print ( result [ "summary" ] ) Request fields: Field Type Required Default Description query string Yes - The search query must contain 1 to 128 Unicode characters, cannot be all whitespace, and supports the query operators listed below.
+json ( ) [ "results" ] : print ( result [ "title" ] , result [ "url" ] ) print ( result [ "summary" ] ) Request fields: Field Type Required Default Description query string Yes - The search query must contain 1 to 10000 Unicode characters, cannot be all whitespace, and supports the query operators listed below.
 count integer No 10 The number of results to return, between 1 and 50.
 ori_question string No - The user's original question that triggered the search, between 1 and 128 characters, to improve query understanding, with null treated as not provided.
 localization string No "" An optional IP address used to localize search results.
