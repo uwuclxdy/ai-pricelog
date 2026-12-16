@@ -323,8 +323,9 @@ Existing events continue to use the old secret, so the receiver must accept both
 - [Send a webhook event](https://platform.kimi.ai/docs/api-reference/webhooks/send-a-webhook-event.md): Sends an event notification to the configured HTTPS URL.
 Before parsing the body, verify its original bytes using HMAC-SHA256 according to the [Standard Webhooks specification](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md).
 Accept timestamps within five… - [Admin API overview](https://platform.kimi.ai/docs/admin-api/overview.md): Manage organization members, invitations, and projects; look up, rename, and revoke inference API keys; and query billing, usage, and audit logs.
-- [List daily bills](https://platform.kimi.ai/docs/admin-api/billing-daily-bills.md): Daily bills (one row per calendar day; project_id/key are filter dimensions; see nested model_details for model × token-type × key breakdown) with cursor pagination (`has_more`/`next`).
-Amounts are in milli-cent; billing data for day T becomes available at 07:00 (UTC+8) on day T+1; earlier returns `… - [List product bills](https://platform.kimi.ai/docs/admin-api/billing-product-bills.md): Product-dimension bills (fees aggregated by model/business type) with cursor pagination (`has_more`/`next`).
+- [List daily bills](https://platform.kimi.ai/docs/admin-api/billing-daily-bills.md): Query organization daily bills by calendar day, with project/API key filters and cursor pagination.
+See `model_details` for model-level fee details.
+- [List product bills](https://platform.kimi.ai/docs/admin-api/billing-product-bills.md): Product-dimension bills (fees aggregated by model/business type) with cursor pagination (`has_more`/`next`).
 Amounts are in milli-cent; data for day T becomes available at 07:00 (UTC+8) on day T+1.
 - [List request details](https://platform.kimi.ai/docs/admin-api/billing-request-details.md): Per-request details for an organization over a time window (data for day T becomes available at 07:00 (UTC+8) on day T+1) with cursor pagination.
 Amounts are in milli-cent; supports project_id/key filters.
