@@ -1,7 +1,9 @@
 --- agent: instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages.
 Results are returned in Markdown.
 endpoint: https://docs.together.ai/.well-known/search?q={query} method: GET documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/ --- > ## Documentation Index > Fetch the complete documentation index at: https://docs.together.ai/llms.txt > Use this file to discover all available pages before exploring further.
-# Changelog **December 14, 2026** ## Post-training: prefixed model resource and session IDs New [post-training](https://docs.together.ai/docs/post-training/overview.md) model resource IDs start with `mr_`, and new training session IDs start with `ts_`, so you can tell the two apart.
+# Changelog **December 15, 2026** ## New serverless models The following models are now available on [serverless](https://docs.together.ai/docs/serverless/models.md): * `deepseek-ai/DeepSeek-V4.1-Flash-1214`: 1,000,000 context length, FP4 quantization, function calling, and structured outputs.
+Pricing: \$0.24 input / \$0.96 output / \$0.0048 cached input (per 1M tokens).
+**December 14, 2026** ## Post-training: prefixed model resource and session IDs New [post-training](https://docs.together.ai/docs/post-training/overview.md) model resource IDs start with `mr_`, and new training session IDs start with `ts_`, so you can tell the two apart.
 Each prefix is followed by 32 hexadecimal digits, as in `mr_3f2b8c1e7a4d4e599b0a6c1d2e3f4a5b`.
 Existing model resources and sessions keep their current IDs, which are universally unique identifiers (UUIDs).
 The API and CLI accept both forms.
