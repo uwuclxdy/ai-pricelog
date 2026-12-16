@@ -9975,6 +9975,24 @@
       },
       "vendor": "nvidia"
     },
+    "openrouter/nvidia/nemotron-3.5-decision-8b": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "nvidia/nemotron-3.5-decision-8b"
+        ]
+      },
+      "vendor": "nvidia"
+    },
+    "openrouter/nvidia/nemotron-3.5-decision-8b:free": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "nvidia/nemotron-3.5-decision-8b:free"
+        ]
+      },
+      "vendor": "nvidia"
+    },
     "openrouter/nvidia/nemotron-3.5-embed-1b": {
       "curated": false,
       "sources": {
