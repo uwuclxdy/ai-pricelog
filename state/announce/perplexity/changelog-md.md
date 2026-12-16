@@ -4,6 +4,14 @@ endpoint: https://docs.perplexity.ai/.well-known/search?q={query} method: GET do
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Decisions requests in the Batch API** As of December 16, 2026, the Batch API runs Decisions requests.
+Upload a JSONL file of up to 50,000 requests with `url` set to `/v1/decisions`, create a batch with `endpoint` set to `/v1/decisions`, and download the results when the batch finishes.
+Batches target completion within 24 hours.
+Batch accepts `pplx-decider-v1.3`, `guardian-1-decider`, and their aliases.
+Requests in a batch do not count toward the Decisions API limit of 10 requests per second.
+There is no separate batch price.
+Each request bills its input tokens at the model's price, and output tokens are free.
+See [Batch API](https://docs.perplexity.ai/docs/agent-api/batch.md#decisions-requests).
 **December 2026** **Guardian 1 Decider on the Decisions API** As of December 15, 2026, the Decisions API supports `guardian-1-decider`, the model ID of Guardian 1 Decider, a decision model for cybersecurity.
 Use it to check logs, agent sessions, and untrusted content against your security policies.
 The `guardian-decider-latest` alias follows the newest Guardian Decider version.

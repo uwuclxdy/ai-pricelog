@@ -84,8 +84,8 @@
   "perplexity": {
     "https://docs.perplexity.ai/docs/resources/changelog.md": {
       "file": "state/announce/perplexity/changelog-md.md",
-      "sha256": "7c67fd8378210d7f500616ace2e5051bb2100b00a96bd4900eafc4037f02de11",
-      "fetched": "2026-12-16T17:00:30Z"
+      "sha256": "19f18cd5c4aa228299cead4abd3a1f14a71f73c36aaa43240ab89b8d7776b854",
+      "fetched": "2026-12-16T18:00:29Z"
     }
   },
   "together": {
@@ -96,8 +96,8 @@
     },
     "https://www.together.ai/blog/rss.xml": {
       "file": "state/announce/together/rss-xml.md",
-      "sha256": "5e2588ddbb7aa2dee3628e289bd2f42dbc98140faa8ee146c3894a26cf856b88",
-      "fetched": "2026-12-07T22:00:21Z"
+      "sha256": "1d02fd2c31f0fb821983f6cd7ceeffaca79112c35af4ff3ba17ea6b02280cfbd",
+      "fetched": "2026-12-16T18:00:29Z"
     }
   },
   "novita": {
@@ -117,8 +117,8 @@
   "cohere": {
     "https://docs.cohere.com/changelog": {
       "file": "state/announce/cohere/changelog.md",
-      "sha256": "8fb34009d9e4fdb3b5d64fa619bb2d4a70724abf2079866c99b662044a70afad",
-      "fetched": "2026-12-07T15:00:25Z"
+      "sha256": "ef9a126e7de5510c6443be7c9861ec04ab595ef1060e9c6d367fdd51194ceb23",
+      "fetched": "2026-12-16T18:00:29Z"
     }
   },
   "google": {
@@ -129,8 +129,8 @@
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",
-      "sha256": "91215548a6752dd3864a682c919aa2ff1f3202591018db51d0bc30616fd7a416",
-      "fetched": "2026-12-15T21:00:28Z"
+      "sha256": "f107a507d36d663fc6ebc8fb657bcd7f1b4b43efe784d5cf1d82b1ee71076859",
+      "fetched": "2026-12-16T18:00:29Z"
     }
   },
   "cloudflare": {
