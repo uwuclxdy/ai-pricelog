@@ -14017,6 +14017,15 @@
       },
       "vendor": "deepseek"
     },
+    "together/deepseek-v4.1-flash-1214": {
+      "curated": false,
+      "sources": {
+        "together": [
+          "deepseek-v4.1-flash-1214"
+        ]
+      },
+      "vendor": "deepseek"
+    },
     "together/elorian-glimpse-1.0": {
       "curated": false,
       "sources": {
