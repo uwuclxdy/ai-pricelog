@@ -1,5 +1,10 @@
 > ## AI Agent Context > - Full documentation index: https://aistudio.google.com/llms.txt > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md > - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md # Release notes This page documents updates to the Gemini API.
-## December 15, 2026 {#12-15-2026} * **Gemini Decision 2 (`gemini-decision-2`)**: Released [Gemini Decision 2](/docs/models/gemini-decision-2) alongside [Gemini Decision 1](/docs/models/gemini-decision-1) on the [Decisions API](/docs/decisions-api) (`v1beta`).
+## December 15, 2026 {#12-15-2026} * **Gemini 4 Argon deprecation**: `gemini-4-argon` is [deprecated](/docs/deprecations#gemini-4-models) and is no longer available to select in Google AI Studio.
+Effective December 15, 2026, API requests to `gemini-4-argon` from existing projects automatically route to [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon).
+New projects cannot call `gemini-4-argon`.
+Update your model string to `gemini-4-carbon`, or use [`gemini-4-neon`](/docs/models/gemini-4-neon) for faster responses.
+Review the [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon).
+* **Gemini Decision 2 (`gemini-decision-2`)**: Released [Gemini Decision 2](/docs/models/gemini-decision-2) alongside [Gemini Decision 1](/docs/models/gemini-decision-1) on the [Decisions API](/docs/decisions-api) (`v1beta`).
 Gemini Decision 2 evaluates text, images, video, audio, and PDFs with zero output tokens, returning yes/no (`noul`) probabilities across [0, 1] and `score` confidence that reflects how tightly predictions cluster around `score`.
 See [Model calibration and migration](/docs/decisions-api#calibration-migration), [Pricing](/docs/pricing#gemini-decision-2), and [Rate limits](/docs/rate-limits#gemini-decision-2).
 * **Lyria 4 (`lyria-4`) generally available (GA)**: Released [Lyria 4](/docs/models/lyria-4) (`lyria-4`) on the [paid tier](/docs/billing) (no free tier) at $0.10 per request, including each edit turn.
@@ -89,7 +94,7 @@ Update your model string to `gemini-3.5-flash-lite` and review the [Gemini 3.5 F
 [`gemini-2.5-flash-lite`](/docs/models/gemini-2.5-flash-lite) is not deprecated and remains available through the API.
 * **Gemini 4 Carbon and Gemini 4 Argon standard pricing**: The introductory pricing period for [Gemini 4 Carbon](/docs/models/gemini-4-carbon) (`gemini-4-carbon`) and [Gemini 4 Argon](/docs/models/gemini-4-argon) (`gemini-4-argon`) ended on November 30, 2026.
 Standard paid-tier rates are now $4.00 per 1M input tokens, $20.00 per 1M output tokens (including thinking tokens), and $0.20 per 1M cached input tokens, with corresponding Batch, Flex, and Priority rates.
-See [Gemini 4 Carbon pricing](/docs/pricing#gemini-4-carbon) and [Gemini 4 Argon pricing](/docs/pricing#gemini-4-argon).
+See [Gemini 4 Carbon pricing](/docs/pricing#gemini-4-carbon) and [Gemini 4 Argon](/docs/models/gemini-4-argon).
 ## November 19, 2026 {#11-19-2026} * **Genie 4 (`genie-4`) generally available (GA)**: Released [Genie 4](/docs/models/genie-4) (`genie-4`) on the [Interactions API](/docs/genie) (`v1beta`) for real-time interactive world generation, streaming steerable 24 fps 16:9 video with synchronized 48 kHz stereo audio over WebRTC and WebSockets.
 Seed worlds from text, a 16:9 reference image, or both, and steer live with WASD/arrow keys and mid-session text events.
 Available on the paid tier at [pricing](/docs/pricing#genie-4) of $1.50 per 1M input tokens, $9.00 per 1M text output tokens, and $17.50 per 1M video output tokens (~$0.10/sec, stereo audio included); see [Interactive world generation with Genie 4](/docs/genie), the [Genie 4 prompt and controls guide](/docs/genie-prompting), and [rate limits](/docs/rate-limits#genie-4).
