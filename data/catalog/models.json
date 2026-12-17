@@ -9327,6 +9327,24 @@
       },
       "vendor": "mistralai"
     },
+    "openrouter/mistralai/mistral-5-flash": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "mistralai/mistral-5-flash"
+        ]
+      },
+      "vendor": "mistralai"
+    },
+    "openrouter/mistralai/mistral-5-nano": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "mistralai/mistral-5-nano"
+        ]
+      },
+      "vendor": "mistralai"
+    },
     "openrouter/mistralai/mistral-embed-2312": {
       "curated": false,
       "sources": {
