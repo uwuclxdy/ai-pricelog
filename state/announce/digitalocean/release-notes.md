@@ -1,6 +1,6 @@
 Release Notes | DigitalOcean Documentation Docs Platform Products Reference Support Sign Up Release Notes Give Feedback For AI agents: The documentation index is at https://docs.digitalocean.com/llms.txt .
 Markdown versions of pages use the same URL with index.html.md in place of the HTML page (for example, append index.html.md to the directory path instead of opening the HTML document).
-Release Notes Last verified 30 Jul 2026 Ask about this page Open in Claude Open in ChatGPT Copy page as Markdown View page as Markdown Set up agent Release notes track incremental improvements and major releases for the DigitalOcean cloud platform.
+Release Notes Generated on 17 Dec 2026 Ask about this page Open in Claude Open in ChatGPT Copy page as Markdown View page as Markdown Set up agent Release notes track incremental improvements and major releases for the DigitalOcean cloud platform.
 This page lists notes from the last 90 days .
 For AI tools, prefer Recent Release Notes ( /release-notes/recent/ or JSON ).
 For the full history, see the release notes archive .
@@ -15,7 +15,10 @@ As of 11 December 2026, the Standard Edition restrictions apply only to a small 
 The original timeline has shifted, and the restrictions apply to all accounts when the rollout finishes.
 Basic - Shared CPU plans for Advanced Edition, originally announced for 15 October 2026, aren’t available yet.
 Learn more on PostgreSQL and MySQL Plan Changes Beginning 15 October 2026 .
-December 2026 16 December You can now use TLS 1.3 to encrypt traffic between Droplets and Network File Storage shares.
+December 2026 17 December In public preview , you can now add users to DigitalOcean Managed Valkey database clusters using the API, each with its own password and access control list (ACL) rules.
+Additional users let you rotate credentials without downtime.
+For details, see How to Manage Valkey Users .
+16 December You can now use TLS 1.3 to encrypt traffic between Droplets and Network File Storage shares.
 You don’t need to change the share, and Droplets that mount it without TLS keep working.
 For more information, see How to Mount a Network File Storage Share with TLS .
 15 December DigitalOcean is available as a provider in Stripe Projects .
