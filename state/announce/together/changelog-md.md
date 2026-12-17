@@ -87,7 +87,7 @@ You can add preemptible nodes to a cluster with standard nodes, or create a pree
 `traffic_weight` sets the deployment's share of that model's traffic, relative to the model's other deployments.
 The returned `Deployment` reports them as `api_model_name` and `traffic_weight`.
 * **Video completion estimates:** When you create a video, the returned job can include `estimated_done_at`, a Unix timestamp in seconds for when the job is expected to finish.
-It's only an estimate, so keep [polling the job](https://docs.together.ai/docs/inference/videos/overview.md) for its status.
+It's only an estimate, so keep polling the job for its status.
 **Bug fixes:** * **Stable Jig image digests:** A new Git commit no longer changes the digest of the image that [Jig](https://docs.together.ai/docs/deployments-jig.md) builds from its managed Dockerfile, so a deploy that changes only configuration no longer rolls your replicas.
 Your first deploy after you upgrade still rolls them once.
 Jig now runs `git describe --tags --exact-match` on your machine instead of inside the image build.
@@ -1008,7 +1008,6 @@ See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration 
 Pass `resolution: "4k"` to generate at the new tier.
 Pricing for the higher tiers (per second of output): * 1080p: \$0.40 (text/image-to-video), from \$0.48 (video-to-video).
 * 4K: \$0.836 (text/image-to-video), from \$1.050 (video-to-video).
-See [Seedance 2.0](https://docs.together.ai/docs/seedance2.5-quickstart.md) for details.
 **June 24, 2026** ## Automatic node repair for GPU clusters GPU clusters now support passive health checks and automatic node repair.
 Passive checks monitor your nodes continuously in the background, and when they (or active checks) detect a node-level issue, the system generates a repair recommendation for you to review and accept from the new **Repairs** tab.
 Together then handles the cordon, drain, remediation, and node rejoin.
@@ -1108,7 +1107,7 @@ See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration 
 * `minimax/speech-2.8-turbo`.
 * `rime-labs/rime-mist-v3`.
 * `rime-labs/rime-mist-v3-omni`.
-## Seedance 2.0 quickstart A quickstart is now available for [Seedance 2.0](https://docs.together.ai/docs/seedance2.5-quickstart.md), ByteDance's unified multimodal audio-video generation model.
+## Seedance 2.0 quickstart A quickstart is now available for Seedance 2.0, ByteDance's unified multimodal audio-video generation model.
 The guide covers text-to-video, image-to-video, video extension, and instruction-based editing.
 **May 22, 2026** ## GPU clusters: external OIDC authentication and RBAC GPU clusters now support external OpenID Connect (OIDC) authentication, allowing each team member to access the cluster's Kubernetes API using their organization's identity provider: Google, Okta, Auth0, Microsoft Entra ID, and others.
 With OIDC enabled, access is managed through standard Kubernetes RBAC: admins bind permissions to individual user identities, and each user authenticates via their browser using SSO.
