@@ -3091,6 +3091,15 @@
       },
       "vendor": "moonshot"
     },
+    "fireworks/minimax-m4": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "minimax-m4"
+        ]
+      },
+      "vendor": "minimax"
+    },
     "fireworks/muse-spark-open": {
       "curated": false,
       "sources": {
