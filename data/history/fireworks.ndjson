@@ -19,6 +19,7 @@
 {"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-1017-ultra-fast-preview","observed_at":"2026-11-25","removed":true,"rates":{"input":1.2,"output":4.8,"cache_read":0.024}}
 {"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-1017-us","observed_at":"2026-10-22","rates":{"input":0.45,"output":1.8,"cache_read":0.009},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-1214","observed_at":"2026-12-15","rates":{"input":0.15,"output":0.6,"cache_read":0.003},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
+{"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-1214-flex","observed_at":"2026-12-17","rates":{"input":0.075,"output":0.6,"cache_read":0.0},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-1214-ultra-fast-preview","observed_at":"2026-12-15","rates":{"input":0.375,"output":1.5,"cache_read":0.0075},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-1214-us","observed_at":"2026-12-15","rates":{"input":0.1875,"output":0.75,"cache_read":0.00375},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"deepseek-v4.1-flash-spot","observed_at":"2026-12-01","rates":{"input":0.15,"output":0.6,"cache_read":0.003},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
