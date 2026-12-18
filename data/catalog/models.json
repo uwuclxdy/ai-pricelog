@@ -7191,6 +7191,15 @@
       },
       "vendor": "bytedance"
     },
+    "openrouter/bytedance/seedance-2.6": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "bytedance/seedance-2.6"
+        ]
+      },
+      "vendor": "bytedance"
+    },
     "openrouter/bytedance/ui-tars-1.5-7b": {
       "curated": false,
       "sources": {
@@ -8069,6 +8078,15 @@
       "sources": {
         "openrouter": [
           "google/gemini-embedding-2-preview"
+        ]
+      },
+      "vendor": "google"
+    },
+    "openrouter/google/gemini-helium": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "google/gemini-helium"
         ]
       },
       "vendor": "google"
