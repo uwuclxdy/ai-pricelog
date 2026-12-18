@@ -1800,6 +1800,7 @@
 {"schema":4,"source":"openrouter","model_id":"nace-ai/drex-v1.5","observed_at":"2026-12-15","removed":true,"rates":{"input":0.04,"output":0.0},"limits":{"context":131072}}
 {"schema":4,"source":"openrouter","model_id":"nace-ai/drex-v2.0","observed_at":"2026-10-26","modality":"decisions","rates":{"input":0.06,"output":0.0},"limits":{"context":131072},"provenance":{"name":"Drex v2.0"}}
 {"schema":4,"source":"openrouter","model_id":"nace-ai/drex-v2.0","observed_at":"2026-12-15","removed":true,"rates":{"input":0.06,"output":0.0},"limits":{"context":131072}}
+{"schema":4,"source":"openrouter","model_id":"nex-agi/nex-ic","observed_at":"2026-12-18","rates":{"input":0.6,"output":2.4,"cache_read":0.012},"limits":{"context":262144},"provenance":{"name":"Nex-IC"}}
 {"schema":4,"source":"openrouter","model_id":"nex-agi/nex-n2-mini","observed_at":"2026-08-26","rates":{"input":0.025,"output":0.1,"cache_read":0.0025},"limits":{"context":262144},"provenance":{"name":"Nex-N2-Mini"}}
 {"schema":4,"source":"openrouter","model_id":"nex-agi/nex-n2-mini","observed_at":"2026-09-09","removed":true,"rates":{"input":0.025,"output":0.1,"cache_read":0.0025},"limits":{"context":262144}}
 {"schema":4,"source":"openrouter","model_id":"nex-agi/nex-n2-pro","observed_at":"2026-08-26","rates":{"input":0.25,"output":1.0,"cache_read":0.025},"limits":{"context":262144},"provenance":{"name":"Nex-N2-Pro"}}

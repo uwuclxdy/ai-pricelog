@@ -9786,6 +9786,15 @@
       },
       "vendor": "nace-ai"
     },
+    "openrouter/nex-agi/nex-ic": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "nex-agi/nex-ic"
+        ]
+      },
+      "vendor": "nex-agi"
+    },
     "openrouter/nex-agi/nex-n2-mini": {
       "curated": false,
       "sources": {
