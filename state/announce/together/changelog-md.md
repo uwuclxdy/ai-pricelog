@@ -1,7 +1,21 @@
 --- agent: instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages.
 Results are returned in Markdown.
 endpoint: https://docs.together.ai/.well-known/search?q={query} method: GET documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/ --- > ## Documentation Index > Fetch the complete documentation index at: https://docs.together.ai/llms.txt > Use this file to discover all available pages before exploring further.
-# Changelog **December 15, 2026** ## New serverless models The following models are now available on [serverless](https://docs.together.ai/docs/serverless/models.md): * `deepseek-ai/DeepSeek-V4.1-Flash-1214`: 1,000,000 context length, FP4 quantization, function calling, and structured outputs.
+# Changelog **December 17, 2026** ## Post-training: DeepSeek V4.1 Flash 1214 `deepseek-ai/DeepSeek-V4.1-Flash-1214` is now available for [post-training](https://docs.together.ai/docs/post-training/overview.md).
+It trains low-rank adapters (LoRAs) with the same limits as DeepSeek V4.1 Flash 1017, under two model IDs: * `deepseek-ai/DeepSeek-V4.1-Flash-1214`: trains on two B200 nodes, with a maximum context of 163,840 tokens.
+* `deepseek-ai/DeepSeek-V4.1-Flash-1214-8xb200`: the [single-node variant](https://docs.together.ai/docs/post-training/supported-models.md#single-node-variants), which trains on one B200 node, with a maximum context of 114,688 tokens.
+You can't deploy adapters trained on DeepSeek V4.1 Flash 1214 on Together AI yet.
+To serve them elsewhere, [download the weights](https://docs.together.ai/docs/post-training/checkpoints.md#download-the-weights).
+DeepSeek V4.1 Flash 1214 makes more parallel tool calls than DeepSeek V4.1 Flash 1017.
+If your environment expects one tool call per turn, check that it handles several.
+## New serverless models The following models are now available on [serverless](https://docs.together.ai/docs/serverless/models.md): * `deepseek-ai/DeepSeek-V4.1-Flash-1214-fast`: a faster serving tier of `deepseek-ai/DeepSeek-V4.1-Flash-1214`.
+1,000,000 context length, NVFP4 quantization, function calling, and structured outputs.
+Pricing: \$0.48 input / \$1.92 output / \$0.0096 cached input (per 1M tokens).
+**December 16, 2026** ## Post-training: Qwen4 35B A3B `Qwen/Qwen4-35B-A3B` is available for [post-training](https://docs.together.ai/docs/post-training/overview.md): low-rank adapter (LoRA) training on `B200-SXM`, 262,144-token training and generator contexts, rank up to 64, and up to three adapter sessions per resource.
+It trains and samples on text only.
+The [cookbook](https://docs.together.ai/docs/post-training/cookbook.md) renders it with `Qwen4Codec`, which accepts `thinking_effort` values of `low`, `high` (the default), and `xhigh`.
+See [Supported models](https://docs.together.ai/docs/post-training/supported-models.md) for details.
+**December 15, 2026** ## New serverless models The following models are now available on [serverless](https://docs.together.ai/docs/serverless/models.md): * `deepseek-ai/DeepSeek-V4.1-Flash-1214`: 1,000,000 context length, FP4 quantization, function calling, and structured outputs.
 Pricing: \$0.24 input / \$0.96 output / \$0.0048 cached input (per 1M tokens).
 **December 14, 2026** ## Post-training: prefixed model resource and session IDs New [post-training](https://docs.together.ai/docs/post-training/overview.md) model resource IDs start with `mr_`, and new training session IDs start with `ts_`, so you can tell the two apart.
 Each prefix is followed by 32 hexadecimal digits, as in `mr_3f2b8c1e7a4d4e599b0a6c1d2e3f4a5b`.
@@ -87,7 +101,7 @@ You can add preemptible nodes to a cluster with standard nodes, or create a pree
 `traffic_weight` sets the deployment's share of that model's traffic, relative to the model's other deployments.
 The returned `Deployment` reports them as `api_model_name` and `traffic_weight`.
 * **Video completion estimates:** When you create a video, the returned job can include `estimated_done_at`, a Unix timestamp in seconds for when the job is expected to finish.
-It's only an estimate, so keep [polling the job](https://docs.together.ai/docs/inference/videos/overview.md) for its status.
+It's only an estimate, so keep polling the job for its status.
 **Bug fixes:** * **Stable Jig image digests:** A new Git commit no longer changes the digest of the image that [Jig](https://docs.together.ai/docs/deployments-jig.md) builds from its managed Dockerfile, so a deploy that changes only configuration no longer rolls your replicas.
 Your first deploy after you upgrade still rolls them once.
 Jig now runs `git describe --tags --exact-match` on your machine instead of inside the image build.
@@ -1008,7 +1022,6 @@ See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration 
 Pass `resolution: "4k"` to generate at the new tier.
 Pricing for the higher tiers (per second of output): * 1080p: \$0.40 (text/image-to-video), from \$0.48 (video-to-video).
 * 4K: \$0.836 (text/image-to-video), from \$1.050 (video-to-video).
-See [Seedance 2.0](https://docs.together.ai/docs/seedance2.5-quickstart.md) for details.
 **June 24, 2026** ## Automatic node repair for GPU clusters GPU clusters now support passive health checks and automatic node repair.
 Passive checks monitor your nodes continuously in the background, and when they (or active checks) detect a node-level issue, the system generates a repair recommendation for you to review and accept from the new **Repairs** tab.
 Together then handles the cordon, drain, remediation, and node rejoin.
@@ -1108,7 +1121,7 @@ See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration 
 * `minimax/speech-2.8-turbo`.
 * `rime-labs/rime-mist-v3`.
 * `rime-labs/rime-mist-v3-omni`.
-## Seedance 2.0 quickstart A quickstart is now available for [Seedance 2.0](https://docs.together.ai/docs/seedance2.5-quickstart.md), ByteDance's unified multimodal audio-video generation model.
+## Seedance 2.0 quickstart A quickstart is now available for Seedance 2.0, ByteDance's unified multimodal audio-video generation model.
 The guide covers text-to-video, image-to-video, video extension, and instruction-based editing.
 **May 22, 2026** ## GPU clusters: external OIDC authentication and RBAC GPU clusters now support external OpenID Connect (OIDC) authentication, allowing each team member to access the cluster's Kubernetes API using their organization's identity provider: Google, Okta, Auth0, Microsoft Entra ID, and others.
 With OIDC enabled, access is managed through standard Kubernetes RBAC: admins bind permissions to individual user identities, and each user authenticates via their browser using SSO.
