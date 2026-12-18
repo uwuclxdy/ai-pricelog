@@ -7209,6 +7209,15 @@
       },
       "vendor": "canopylabs"
     },
+    "openrouter/celeris/celeris-1.1-decision": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "celeris/celeris-1.1-decision"
+        ]
+      },
+      "vendor": "celeris"
+    },
     "openrouter/cloudflare/clairic": {
       "curated": false,
       "sources": {
