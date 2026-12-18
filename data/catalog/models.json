@@ -9696,6 +9696,15 @@
       },
       "vendor": "moonshotai"
     },
+    "openrouter/moonshotai/kimi-k3:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "moonshotai/kimi-k3:tee"
+        ]
+      },
+      "vendor": "moonshotai"
+    },
     "openrouter/morph/morph-v3-fast": {
       "curated": false,
       "sources": {
