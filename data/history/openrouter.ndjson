@@ -2433,6 +2433,8 @@
 {"schema":4,"source":"openrouter","model_id":"poolside/laguna-xs-2.1","observed_at":"2026-10-31","removed":true,"rates":{"input":0.06,"output":0.12,"cache_read":0.03},"limits":{"context":262144}}
 {"schema":4,"source":"openrouter","model_id":"poolside/laguna-xs-2.1:free","observed_at":"2026-08-26","rates":{"input":0.0,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Laguna XS 2.1 (free)"}}
 {"schema":4,"source":"openrouter","model_id":"poolside/laguna-xs-2.1:free","observed_at":"2026-10-31","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":262144}}
+{"schema":4,"source":"openrouter","model_id":"prime-intellect/intellect-4","observed_at":"2026-12-19","rates":{"input":0.1,"output":0.4,"cache_read":0.01},"limits":{"context":1048576},"provenance":{"name":"INTELLECT-4"}}
+{"schema":4,"source":"openrouter","model_id":"prime-intellect/intellect-4:free","observed_at":"2026-12-19","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"INTELLECT-4 (free)"}}
 {"schema":4,"source":"openrouter","model_id":"prism-ml/ternary-bonsai-2-27b","observed_at":"2026-09-18","rates":{"input":0.075,"output":0.5},"limits":{"context":262144},"provenance":{"name":"Ternary Bonsai 2 27B"}}
 {"schema":4,"source":"openrouter","model_id":"prism-ml/ternary-bonsai-2-27b","observed_at":"2026-09-28","rates":{"input":0.075,"output":0.5,"cache_read":0.0375},"limits":{"context":262144},"provenance":{"name":"Ternary Bonsai 2 27B"}}
 {"schema":4,"source":"openrouter","model_id":"prism-ml/ternary-bonsai-2-9b","observed_at":"2026-10-27","rates":{"input":0.08,"output":0.13,"cache_read":0.04},"limits":{"context":262144},"provenance":{"name":"Ternary Bonsai 2 9B"}}
