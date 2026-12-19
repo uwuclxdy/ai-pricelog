@@ -11757,6 +11757,15 @@
       },
       "vendor": "qwen"
     },
+    "openrouter/qwen/qwen4-35b-a3b:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "qwen/qwen4-35b-a3b:batch"
+        ]
+      },
+      "vendor": "qwen"
+    },
     "openrouter/qwen/qwen4-35b-a3b:tee": {
       "curated": false,
       "sources": {

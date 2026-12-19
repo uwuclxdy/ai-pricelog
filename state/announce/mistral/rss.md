@@ -1,4 +1,5 @@
-Mistral Blog Latest news and updates from Mistral https://mistral.ai/ Introducing Mistral Crash Dynamics.
+Mistral Blog Latest news and updates from Mistral https://mistral.ai/ Mistral 5.
+Nano and Flash https://mistral.ai/news/mistral-5/ https://mistral.ai/news/mistral-5/ Introducing Mistral Crash Dynamics.
 https://mistral.ai/news/mistral-crash-dynamics/ https://mistral.ai/news/mistral-crash-dynamics/ Mistral Crash Dynamics, aka Crashtral, predicts full-vehicle crash trajectories in seconds with millimeter-scale accuracy.
 Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding https://mistral.ai/news/keyrings-textorca-watermark/ https://mistral.ai/news/keyrings-textorca-watermark/ Content authenticity and detection tools for generative AI transparency https://mistral.ai/news/content-authenticity/ https://mistral.ai/news/content-authenticity/ GLM-5.4 is now available on Mistral Cloud, on day zero.
 https://mistral.ai/news/glm-5-4/ https://mistral.ai/news/glm-5-4/ Mistral Cloud now offers GLM-5.4 featuring advanced reasoning, image input support, and a 1M-token context window.
