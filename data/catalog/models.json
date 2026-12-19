@@ -6363,6 +6363,15 @@
       },
       "vendor": "amazon"
     },
+    "openrouter/amazon/ergo-1.0:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "amazon/ergo-1.0:batch"
+        ]
+      },
+      "vendor": "amazon"
+    },
     "openrouter/amazon/ergo-1.0:tee": {
       "curated": false,
       "sources": {
