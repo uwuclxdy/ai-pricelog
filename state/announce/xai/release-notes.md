@@ -186,7 +186,7 @@ For more info, see models .
 March 2025 Mar 19 Image generation model available on API The image generation model is available on API.
 Visit Image Generations for more details on using the model.
 February 2025 Feb 7 Audit logs Team admins can now view audit logs on console.x.ai .
-January 2025 Jan 24 Docs dark mode Released dark mode support on docs.x.ai Jan 6 Status page Check service statuses across all SpaceXSI products at status.x.ai .
+January 2025 Jan 24 Docs dark mode Released dark mode support on docs.grok.com Jan 6 Status page Check service statuses across all SpaceXSI products at status.x.ai .
 December 2024 Dec 31 Replit & SpaceXSI Replit Agents can now integrate with SpaceXSI!
 Start empowering your agents with Grok.
 Check out the announcement for more information.
@@ -210,5 +210,5 @@ Nov 4 API public beta We are happy to announce the immediate availability of our
 To get started, head to console.x.ai and sign up to create an account.
 We are excited to see what developers build using Grok.
 Previous Pricing Next Image quality retirement (Nov 2) Was this page helpful?
-Yes No Last updated December 15, 2026 Copy for LLM View as Markdown Was this page helpful?
+Yes No Last updated December 16, 2026 Copy for LLM View as Markdown Was this page helpful?
 Yes No
