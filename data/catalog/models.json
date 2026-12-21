@@ -7659,6 +7659,15 @@
       },
       "vendor": "elevenlabs"
     },
+    "openrouter/elevenlabs/scribe-v3": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "elevenlabs/scribe-v3"
+        ]
+      },
+      "vendor": "elevenlabs"
+    },
     "openrouter/elorian/glimpse": {
       "curated": false,
       "sources": {
@@ -12608,6 +12617,15 @@
       "sources": {
         "openrouter": [
           "thinkingmachines/inkling-2-small:free"
+        ]
+      },
+      "vendor": "thinkingmachines"
+    },
+    "openrouter/thinkingmachines/inkling-2-small:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "thinkingmachines/inkling-2-small:tee"
         ]
       },
       "vendor": "thinkingmachines"
