@@ -207,11 +207,29 @@
       },
       "vendor": "anthropic"
     },
+    "anthropic/claude-opus-5-6": {
+      "curated": false,
+      "sources": {
+        "anthropic": [
+          "claude-opus-5-6"
+        ]
+      },
+      "vendor": "anthropic"
+    },
     "anthropic/claude-sonnet-4-5": {
       "curated": false,
       "sources": {
         "anthropic": [
           "claude-sonnet-4-5"
+        ]
+      },
+      "vendor": "anthropic"
+    },
+    "anthropic/claude-sonnet-5-6": {
+      "curated": false,
+      "sources": {
+        "anthropic": [
+          "claude-sonnet-5-6"
         ]
       },
       "vendor": "anthropic"

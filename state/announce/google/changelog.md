@@ -1,19 +1,26 @@
 > ## AI Agent Context > - Full documentation index: https://aistudio.google.com/llms.txt > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md > - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md # Release notes This page documents updates to the Gemini API.
+## December 18, 2026 {#12-18-2026} * **Gemini Helium (`gemini-helium`) generally available (GA)**: Released [Gemini Helium](/docs/models/gemini-helium) (`gemini-helium`) on both the free and paid tiers in Google AI Studio and the Gemini API (across both the Interactions API and `generateContent`).
+Succeeding `gemini-4-hydrogen`, Helium delivers best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, computer use, coding, and complex everyday tasks.
+It provides a unified 1M-token context window (with a 64K-token per-request default), five configurable [thinking levels](/docs/thinking) (`minimal` for near-off thinking, `low`, `medium`, `high` default, and `xhigh`), default `"auto"` video processing, and streamlined default PDF page-image extraction (`page_image` only by default; set `content_layers` to `["page_image", "page_text"]` to include extracted text alongside page images—passing `["page_text"]` alone omits rendered page images, and explicitly requesting `page_text` bills extracted text tokens).
+See [What's new in Gemini Helium](/docs/whats-new-gemini-helium), [Pricing](/docs/pricing#gemini-helium), and [Batch API rate limits](/docs/rate-limits#batch-api).
+* **Automatic (`AUTO`) video processing mode**: Added `"auto"` (`media_processing="AUTO"` on `generateContent`) video processing so the server routes short clips through static processing and long videos through agentic processing without client-side duration checks.
+Supported Google GenAI SDK versions default to `"auto"` on `gemini-helium`, and you can opt in explicitly on earlier agentic-capable models.
+See [Agentic video understanding](/docs/video-understanding#agentic-video-understanding) and [Tokens](/docs/tokens#video).
 ## December 16, 2026 {#12-16-2026} * **Gemini Live 1 (`gemini-live-1`) generally available (GA)**: Released [Gemini Live 1](/docs/models/gemini-live-1), our production real-time conversational audio and video model on both the Free and Paid tiers.
 Serves on both the [Live Interactions API](/docs/live-api/live-interactions) (WebRTC and WebSocket) and `BidiGenerateContent` (WebSocket).
 Delivers stronger multi-step tool completion, smoother spoken narration during background reasoning, consistent voice stability across long multi-turn sessions, 70+ languages, and over 2,000 preset voices.
 See [Choosing a Live model](/docs/live-api#choose-a-model), [Pricing](/docs/pricing#gemini-live-1), and [Rate limits](/docs/rate-limits#gemini-live-1).
 [`gemini-4-live`](/docs/models/gemini-4-live) remains active with no announced shutdown date for existing `BidiGenerateContent` integrations.
-* **Gemini Live Duplex 1 (`gemini-live-duplex-1`)**: Released [Gemini Live Duplex 1](/docs/models/gemini-live-duplex-1) on `v1beta` via the [Live Interactions API](/docs/live-api/live-interactions) (WebRTC and WebSocket only; limited Free Tier trial quotas on the Gemini API, paid API key required in Google AI Studio, tiered concurrent-session caps, not for always-on applications).
+* **Gemini Live Duplex 1 (`gemini-live-duplex-1`)**: Released [Gemini Live Duplex 1](/docs/models/gemini-live-duplex-1) on `v1beta` via the [Live Interactions API](/docs/live-api/live-interactions) (WebRTC and WebSocket only; available on both the Free and Paid tiers with tiered concurrent-session caps, not for always-on applications).
 Listens, sees live 1 FPS camera or screen video, thinks asynchronously, and speaks on one continuous full-duplex timeline with natural backchannels and smooth barge-in.
 Read the [Full-duplex guide](/docs/live-api/duplex), [Pricing](/docs/pricing#gemini-live-duplex-1), and [Rate limits](/docs/rate-limits#gemini-live-duplex-1).
 * **Live Interactions API (WebRTC and WebSocket)**: Added real-time WebRTC (`/v1beta/interactions/{id}:webrtc`) and WebSocket (`wss://generativelanguage.googleapis.com/v1beta/interactions/live`) streaming with interaction-scoped ephemeral [`auth_tokens`](/docs/live-api/live-interactions#auth-tokens) and `InteractionWebRTCTransport` in `@google/genai`.
 See the [Live Interactions API guide](/docs/live-api/live-interactions).
 ## December 15, 2026 {#12-15-2026} * **Gemini 4 Argon deprecation**: `gemini-4-argon` is [deprecated](/docs/deprecations#gemini-4-models) and is no longer available to select in Google AI Studio.
-Effective December 15, 2026, API requests to `gemini-4-argon` from existing projects automatically route to [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon).
+Effective December 15, 2026, API requests to `gemini-4-argon` from existing projects automatically route to [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at [Gemini Carbon rates](/docs/pricing#gemini-4-carbon).
 New projects cannot call `gemini-4-argon`.
 Update your model string to `gemini-4-carbon`, or use [`gemini-4-neon`](/docs/models/gemini-4-neon) for faster responses.
-Review the [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon).
+Review the [Gemini Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon).
 * **Gemini Decision 2 (`gemini-decision-2`)**: Released [Gemini Decision 2](/docs/models/gemini-decision-2) alongside [Gemini Decision 1](/docs/models/gemini-decision-1) on the [Decisions API](/docs/decisions-api) (`v1beta`).
 Gemini Decision 2 evaluates text, images, video, audio, and PDFs with zero output tokens, returning yes/no (`noul`) probabilities across [0, 1] and `score` confidence that reflects how tightly predictions cluster around `score`.
 See [Model calibration and migration](/docs/decisions-api#calibration-migration), [Pricing](/docs/pricing#gemini-decision-2), and [Rate limits](/docs/rate-limits#gemini-decision-2).
@@ -88,13 +95,13 @@ Token [pricing](/docs/pricing#gemini-4-live-translate) matches Gemini 3.5 Live T
 See the [Live translation guide](/docs/live-api/live-translate).
 ## December 1, 2026 {#12-01-2026} * **Gemini 4 Argon deprecation**: [`gemini-4-argon`](/docs/models/gemini-4-argon) is [deprecated](/docs/deprecations#gemini-4-models).
 Effective December 15, 2026, Gemini 4 Argon will no longer be available to select in Google AI Studio.
-All API requests to `gemini-4-argon` will automatically route to [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon).
+All API requests to `gemini-4-argon` will automatically route to [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at [Gemini Carbon rates](/docs/pricing#gemini-4-carbon).
 Both models share the same API schema and rate limits, so existing integrations keep working.
 Standard, Batch, Flex, and Priority rates also match ($4.00 per 1M input tokens and $20.00 per 1M output tokens on Standard).
 `gemini-4-carbon` can spend more thinking tokens on complex tasks, which can raise your output token spend and latency per request.
 Review your `thinking_level`, `max_output_tokens`, and client timeouts before December 15, 2026.
-See the [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon).
-For faster responses and lower per-turn token spend, see the [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4) (`gemini-4-neon`).
+See the [Gemini Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon).
+For faster responses and lower per-turn token spend, see the [Gemini Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4) (`gemini-4-neon`).
 * **Gemini 2.5 Pro deprecation and automatic routing**: [`gemini-2.5-pro`](/docs/models/gemini-2.5-pro) is [deprecated](/docs/deprecations#gemini-2.5-pro-models).
 Effective December 1, 2026, API requests to `gemini-2.5-pro` automatically route to [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash) at [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash).
 Update your model string to `gemini-3.8-flash` and review the [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash) for breaking API changes.
@@ -102,9 +109,9 @@ Update your model string to `gemini-3.8-flash` and review the [Gemini 3.8 Flash 
 Effective December 1, 2026, API requests to `gemini-2.5-flash` automatically route to [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite) at [Gemini 3.5 Flash-Lite rates](/docs/pricing#gemini-3.5-flash-lite).
 Update your model string to `gemini-3.5-flash-lite` and review the [Gemini 3.5 Flash-Lite migration guide](/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite) for breaking API changes.
 [`gemini-2.5-flash-lite`](/docs/models/gemini-2.5-flash-lite) is not deprecated and remains available through the API.
-* **Gemini 4 Carbon and Gemini 4 Argon standard pricing**: The introductory pricing period for [Gemini 4 Carbon](/docs/models/gemini-4-carbon) (`gemini-4-carbon`) and [Gemini 4 Argon](/docs/models/gemini-4-argon) (`gemini-4-argon`) ended on November 30, 2026.
+* **Gemini Carbon and Gemini 4 Argon standard pricing**: The introductory pricing period for [Gemini Carbon](/docs/models/gemini-4-carbon) (`gemini-4-carbon`) and [Gemini 4 Argon](/docs/models/gemini-4-argon) (`gemini-4-argon`) ended on November 30, 2026.
 Standard paid-tier rates are now $4.00 per 1M input tokens, $20.00 per 1M output tokens (including thinking tokens), and $0.20 per 1M cached input tokens, with corresponding Batch, Flex, and Priority rates.
-See [Gemini 4 Carbon pricing](/docs/pricing#gemini-4-carbon) and [Gemini 4 Argon](/docs/models/gemini-4-argon).
+See [Gemini Carbon pricing](/docs/pricing#gemini-4-carbon) and [Gemini 4 Argon](/docs/models/gemini-4-argon).
 ## November 19, 2026 {#11-19-2026} * **Genie 4 (`genie-4`) generally available (GA)**: Released [Genie 4](/docs/models/genie-4) (`genie-4`) on the [Interactions API](/docs/genie) (`v1beta`) for real-time interactive world generation, streaming steerable 24 fps 16:9 video with synchronized 48 kHz stereo audio over WebRTC and WebSockets.
 Seed worlds from text, a 16:9 reference image, or both, and steer live with WASD/arrow keys and mid-session text events.
 Available on the paid tier at [pricing](/docs/pricing#genie-4) of $1.50 per 1M input tokens, $9.00 per 1M text output tokens, and $17.50 per 1M video output tokens (~$0.10/sec, stereo audio included); see [Interactive world generation with Genie 4](/docs/genie), the [Genie 4 prompt and controls guide](/docs/genie-prompting), and [rate limits](/docs/rate-limits#genie-4).
@@ -113,21 +120,21 @@ Mark tools with `defer_loading: true` and add a `{"type": "tool_search"}` tool t
 Remote MCP servers support `defer_loading` as well.
 Tool Retrieval works with Gemini 3.6 and later models, including all Gemini 4 models, in the Interactions API.
 See the [Tool retrieval](/docs/tool-retrieval) guide.
-## November 18, 2026 {#11-18-2026} * **Gemini 4 Neon (`gemini-4-neon`) generally available (GA)**: Released [Gemini 4 Neon](/docs/models/gemini-4-neon) (`gemini-4-neon`), bringing frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.
+## November 18, 2026 {#11-18-2026} * **Gemini Neon (`gemini-4-neon`) generally available (GA)**: Released [Gemini Neon](/docs/models/gemini-4-neon) (`gemini-4-neon`), bringing frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.
 Available on the paid tier at [pricing](/docs/pricing#gemini-4-neon) of $3.00 per 1M input tokens and $15.00 per 1M output tokens, `gemini-4-neon` supports four [thinking levels](/docs/thinking#understanding-thinking-levels) (`low`, `medium`, default `high`, and `xhigh`), a unified 1M-token context window, and long decode up to 1M tokens.
-See [What's new in Gemini 4 Neon](/docs/whats-new-gemini-4-neon) to get started.
+See [What's new in Gemini Neon](/docs/whats-new-gemini-4-neon) to get started.
 * **Multimodal file processing and slicing**: You can now pass Microsoft Office and OpenDocument files (Word, PowerPoint, and Excel) directly to the Gemini API, and slice documents, spreadsheets, videos, and audio in user prompts and [function responses](/docs/function-calling#file-inspection-options).
 Select specific page ranges, worksheet tabs, cell ranges, time intervals, or content layers (such as page images, extracted text, formulas, or video transcripts) so you only process and pay for the content you need.
 To get started, see [Document understanding](/docs/document-processing#customize-document-processing), [Video understanding](/docs/video-understanding#customize-video-processing), and [Audio understanding](/docs/audio#clipping-intervals).
 ## November 17, 2026 {#11-17-2026} * **Voice editing in Gemini 3.5 Transcribe**: [`gemini-3.5-transcribe`](/docs/models/gemini-3.5-transcribe) and `gemini-3.5-transcribe-live` now support voice-driven editing, rewriting, and formatting of dictated speech or pre-existing text (`source_text`).
 See the [Audio transcription](/docs/transcribe#voice-editing) and [Live transcription](/docs/live-api/live-transcribe#voice-editing) guides.
-## November 12, 2026 {#11-12-2026} * **Gemini 4 Hydrogen (`gemini-4-hydrogen`) generally available (GA)**: Released [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) (`gemini-4-hydrogen`), bringing cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows.
+## November 12, 2026 {#11-12-2026} * **Gemini Hydrogen (`gemini-4-hydrogen`) generally available (GA)**: Released [Gemini Hydrogen](/docs/models/gemini-4-hydrogen) (`gemini-4-hydrogen`), bringing cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows.
 Available on the free tier and at paid-tier [pricing](/docs/pricing#gemini-4-hydrogen) of $1.50 per 1M input tokens and $7.50 per 1M output tokens, `gemini-4-hydrogen` introduces a fourth [`xhigh`](/docs/thinking#understanding-thinking-levels) thinking level alongside `low`, `medium`, and default `high`, and is now the default model for the [Antigravity agent](/docs/antigravity-agent) in Gemini Managed Agents.
-See [What's new in Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen) for API changes and migration guidance from Gemini 3.8 Flash.
+See [What's new in Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen) for API changes and migration guidance from Gemini 3.8 Flash.
 ## November 11, 2026 {#11-11-2026} * **Gemini Decision 1 and the Decisions API**: Released [Gemini Decision 1](/docs/models/gemini-decision-1) (`gemini-decision-1`) and the [Decisions API](/docs/decisions-api) for fast, calibrated binary, categorical, and rubric decisions across text, images, audio, video, and PDFs with zero output tokens.
 View [pricing](/docs/pricing#gemini-decision) and [rate limits](/docs/rate-limits#gemini-decision), or see the [Decisions API guide](/docs/decisions-api) to get started.
-## November 10, 2026 {#11-10-2026} * **Gemini 4 Carbon (`gemini-4-carbon`) generally available (GA)**: Released [Gemini 4 Carbon](/docs/models/gemini-4-carbon) (`gemini-4-carbon`), our most capable reasoning model built for sustained agentic coding, multimodal knowledge work, scientific reasoning, and cybersecurity defense, available at introductory [pricing](/docs/pricing#gemini-4-carbon) of $2.00 per 1M input tokens and $10.00 per 1M output tokens through November 30, 2026.
-See [What's new in Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) to get started.
+## November 10, 2026 {#11-10-2026} * **Gemini Carbon (`gemini-4-carbon`) generally available (GA)**: Released [Gemini Carbon](/docs/models/gemini-4-carbon) (`gemini-4-carbon`), our most capable reasoning model built for sustained agentic coding, multimodal knowledge work, scientific reasoning, and cybersecurity defense, available at introductory [pricing](/docs/pricing#gemini-4-carbon) of $2.00 per 1M input tokens and $10.00 per 1M output tokens through November 30, 2026.
+See [What's new in Gemini Carbon](/docs/whats-new-gemini-4-carbon) to get started.
 ## November 6, 2026 {#11-06-2026} * **Gemini Embedding 2 Preview deprecation**: [`gemini-embedding-2-preview`](/docs/models/gemini-embedding-2-preview) is [deprecated](/docs/deprecations#embedding-deprecated-models).
 Effective November 6, 2026, API requests to `gemini-embedding-2-preview` route to [`gemini-embedding-2`](/docs/models/gemini-embedding-2) at [Gemini Embedding 2 rates](/docs/pricing#gemini-embedding-2).
 Update your model string to `gemini-embedding-2`.
