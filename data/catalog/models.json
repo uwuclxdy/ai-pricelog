@@ -2265,6 +2265,24 @@
       },
       "vendor": "deepseek"
     },
+    "digitalocean/deepseek-v4.1-flash-1214-standard-discounted-price": {
+      "curated": false,
+      "sources": {
+        "digitalocean": [
+          "deepseek-v4.1-flash-1214-standard-discounted-price"
+        ]
+      },
+      "vendor": "deepseek"
+    },
+    "digitalocean/deepseek-v4.1-flash-1214-standard-list-price": {
+      "curated": false,
+      "sources": {
+        "digitalocean": [
+          "deepseek-v4.1-flash-1214-standard-list-price"
+        ]
+      },
+      "vendor": "deepseek"
+    },
     "digitalocean/gemma-4": {
       "curated": false,
       "sources": {
