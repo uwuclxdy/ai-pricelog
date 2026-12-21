@@ -9687,6 +9687,15 @@
       },
       "vendor": "moonshotai"
     },
+    "openrouter/moonshotai/kimi-k3.1-pro:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "moonshotai/kimi-k3.1-pro:tee"
+        ]
+      },
+      "vendor": "moonshotai"
+    },
     "openrouter/moonshotai/kimi-k3:batch": {
       "curated": false,
       "sources": {
