@@ -4,6 +4,54 @@ endpoint: https://docs.perplexity.ai/.well-known/search?q={query} method: GET do
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Agent API: `medium` effort now uses Hydra 1 Flash** The `medium` effort level now resolves to `medium@2026-12-17.0`, powered by `perplexity/hydra-1-flash` (`reasoning.effort: "low"`, `temperature: 0.3`, `top_p: 0.9`, `max_steps: 8`, `max_output_tokens: 524288`, `web_search` with `max_results: 12`, `max_tokens: 2500`, `max_tokens_per_page: 500`, and `fetch_url` with `max_urls: 1`).
+Call `effort: "medium"` to pick up the update automatically, or pin `effort: "medium@2026-11-11.0"` to stay on the previous `openai/gpt-6-luna` configuration.
+See [Effort](https://docs.perplexity.ai/docs/agent-api/effort.md).
+**December 2026** **Gemini Helium on the Agent API and Orchestrator API** As of December 18, 2026, the Agent API and the Orchestrator API support `google/gemini-helium`, Google's Gemini Helium.
+The model has a 1,048,576-token context window and returns up to 65,536 output tokens.
+On the Orchestrator API, it requires usage Tier 1.
+On both APIs, it costs \$1.50 per million input tokens, \$0.075 per million cached input tokens, and \$7.50 per million output tokens, including thinking tokens.
+The same rates apply across the full context window.
+See [Agent API Models](https://docs.perplexity.ai/docs/agent-api/models.md) and [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
+**December 2026** **Orchestrator API: image and video generation** As of December 14, 2026, the Orchestrator API generates images and videos.
+Both endpoints are stateless and return each image or video inline as base64.
+* Images: `POST /orchestrator/v1/images/generations`, in the OpenAI Images API format, so the OpenAI SDK's `images.generate()` works with the Orchestrator base URL.
+Models: `openai/gpt-image-2`, `openai/gpt-image-2.5-flare`, `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.6-flare`, `openai/gpt-image-2.6-sunburst`, `bytedance/seedream-5`, `google/nano-banana-2.1`, and `google/nano-banana-3`, at every usage tier.
+* Videos: `POST /orchestrator/v1/videos/generations`, as one JSON response or, with `stream: true`, as server-sent events.
+Pass a base64 data URI in `image` to start from an image.
+Model: `bytedance/seedance-2-5`, from 4 to 30 seconds at 720p or 1080p.
+Requires Tier 1 or higher.
+Your credit balance must cover the full cost of a video before it starts, and video requests have their own per-minute request limit.
+GPT Image models cost \$5.00 per million input tokens, \$30.00 per million output tokens, and \$1.25 per million cached input tokens.
+Nano Banana models cost \$1.50 per million input tokens, \$30.00 per million output tokens, \$7.50 per million reasoning tokens, and \$0.15 per million cached input tokens.
+`bytedance/seedream-5` costs \$0.09 per image.
+`bytedance/seedance-2-5` costs \$0.2312 per second at 720p and \$0.5686 per second at 1080p.
+Image and video models work only on their own endpoints and are not available on the Agent API.
+See [Image Generation](https://docs.perplexity.ai/docs/orchestrator/image-generation.md), [Video Generation](https://docs.perplexity.ai/docs/orchestrator/video-generation.md), and [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md#image-models).
+**December 2026** **Orchestrator API: `none` turns off reasoning on DeepSeek V4.1 Flash** As of December 18, 2026, `perplexity/deepseek-v4.1-flash` and `perplexity/deepseek-v4.1-flash-1214` stop reasoning when a request sets the effort to `none`.
+Before this change, the Orchestrator API served `none` as `low` on these two models, so the response still included reasoning text and reasoning tokens.
+The other effort values do not change.
+`minimal` is served as `low`, `medium` is served as `high`, and a request that sets no effort still reasons.
+See [Reasoning Effort](https://docs.perplexity.ai/docs/orchestrator/reasoning-and-caching.md#reasoning-effort).
+**December 2026** **GPT-6.1 Terra on the Agent API models page** The [models table](https://docs.perplexity.ai/docs/agent-api/models.md) now lists token prices and service tiers for `openai/gpt-6.1-terra`.
+**December 2026** **List prices for DeepSeek V4.1 Flash and GLM 5.3 Flash on the Orchestrator API** As of December 16, 2026, the \$0.00 rates for `perplexity/deepseek-v4.1-flash` and `perplexity/glm-5.3-flash` on the Orchestrator API have ended.
+The Orchestrator API now bills the two models at their list prices.
+`perplexity/deepseek-v4.1-flash` costs \$0.30 per million input tokens, \$1.20 per million output tokens, and \$0.006 per million cached input tokens.
+`perplexity/glm-5.3-flash` costs \$0.15 per million input tokens, \$0.50 per million output tokens, and \$0.03 per million cached input tokens.
+The token limits do not change.
+For each of the two models, the default limits for each API organization are 1,000,000 tokens per minute and 5,000,000 tokens per hour.
+See [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md) and [Orchestrator API Rate Limits](https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md#orchestrator-api-rate-limits).
+**December 2026** **Orchestrator API: default output limit for `perplexity/` models is 32,000 tokens** As of December 16, 2026, the Orchestrator API applies a default output limit of 32,000 tokens to `perplexity/` models.
+The default applies when a `/chat/completions` or `/responses` request sets no limit.
+The default for `anthropic/` models is 64,000 tokens.
+To change the limit, set `max_completion_tokens` on `/chat/completions` or `max_output_tokens` on `/responses`.
+See [the default output limit](https://docs.perplexity.ai/docs/orchestrator/faq.md#reasoning).
+**December 2026** **Decisions API image limit is 8 on three models** `pplx-decider-v1.3`, `pplx-decider-v1.2`, and `guardian-1-decider` accept up to 8 images in a request.
+A request with more than 8 images returns HTTP 400 with the message `Request contains 9 images, which exceeds the maximum of 8`, where the first number is the count of images in your request.
+The Flash models accept more than 8 images.
+Earlier on December 16, 2026, these three models accepted up to 7 images per request and returned HTTP 400 for 8 images.
+They now accept 8 images per request.
+See [Request Limits](https://docs.perplexity.ai/docs/decisions/decisions.md#request-limits).
 **December 2026** **Perplexity Hydra 1 Flash on the Agent API and Orchestrator API** As of December 16, 2026, the Agent API and the Orchestrator API support `perplexity/hydra-1-flash`, Perplexity Hydra 1 Flash.
 The model has a 1,048,576-token context window and returns up to 32,768 output tokens.
 On the Orchestrator API, it works at every usage tier.
@@ -39,6 +87,15 @@ Both models cost \$0.01 per million input tokens.
 Probabilities can change with the model, so recalibrate your thresholds.
 See [Previous Versions](https://docs.perplexity.ai/docs/decisions/decisions.md#previous-versions).
 This change does not affect `pplx-decider-v1.2`.
+**December 2026** **Monitor API: backfill on the first run and up to 100 results for each run** A Search monitor now accepts `allow_backfill` when you create it.
+Set it to `true`, and the first run searches without a time window and reports the best matches of any age.
+Later runs use the normal window.
+The default is `false`.
+Only Search monitors accept this field, and you cannot change it after you create the monitor.
+`targets[0].max_results` on a Search target now accepts values from `1` to `100`.
+The maximum was `20`.
+The default stays `20`.
+See [Search monitoring](https://docs.perplexity.ai/docs/monitors/search-monitoring.md#configure-your-search).
 **December 2026** **GPT-6.3 Astra on the Agent API and Orchestrator API** The Agent API and the Orchestrator API now support `openai/gpt-6.3-astra`.
 On the Orchestrator API, it has a 1,000,000-token context window and returns up to 128,000 output tokens.
 Pricing matches GPT-6.2 Astra.
@@ -88,6 +145,12 @@ For current models, see [Agent API Models](https://docs.perplexity.ai/docs/agent
 **December 2026** **Context API: inline links in Markdown** Set `markdown: {"inline_links": true}` to get links in `markdown` as `[text](absolute URL)` instead of only their text.
 The option requires the `"markdown"` format and can't be combined with `snapshot_as_of`.
 See [Formats & Freshness](https://docs.perplexity.ai/docs/context/formats-and-freshness.md#output-formats).
+**December 2026** **Google models: one more reasoning item before tool calls** On `/responses` and `/messages`, a Google model response that has tool calls now has one more item: * **`/responses`:** A `reasoning` item that has `encrypted_content` comes immediately before the first `function_call` item.
+You get it with or without `include: ["reasoning.encrypted_content"]`.
+* **`/messages`:** A `thinking` block that has an empty `thinking` string and a `signature` comes immediately before the first `tool_use` block.
+Send the item back unchanged, immediately before the tool call, when you send the tool result.
+Do not read the tool call from a fixed position in `output` or `content`.
+See [Carry Reasoning Across Turns](https://docs.perplexity.ai/docs/orchestrator/reasoning-and-caching.md#carry-reasoning-across-turns).
 **December 2026** **Context API: subqueries for highlights** `highlights` accepts an optional `subqueries` list: up to 4 more things to find on each page, each 1 to 1024 characters.
 `query` still picks the parts of each page that highlights come from, and `subqueries` only help choose the passages kept inside those parts, within the same `max_tokens_per_url`.
 A blank subquery or more than 4 returns `400`.
@@ -323,6 +386,16 @@ Introductory pricing through November 30, 2026 is \$2.00 per million input token
 See the [Agent API Models reference](https://docs.perplexity.ai/docs/agent-api/models.md).
 **November 2026** **Claude Fable 5.2** The Agent API now supports `anthropic/claude-fable-5-2`.
 See the [Agent API Models reference](https://docs.perplexity.ai/docs/agent-api/models.md).
+**November 2026** ### Agent API: multi-agent runs Set `multi_agent.enabled` to `true` with a model or effort level to let the agent delegate.
+Its `spawn_agent` tool starts children with their own model, tools, and budgets.
+Children run in parallel and report back to the parent.
+Configure them with `multi_agent` or define named roles with `predefined_agents`.
+Streams emit `response.agent.spawned` with each child's `agent_id`.
+Read a child with [`GET /v1/agent/{id}/agents/{agent}`](https://docs.perplexity.ai/api-reference/agent-agent-get), resume its stream with `?stream=true&starting_after=N`, or stop it with [`POST /v1/agent/{id}/agents/{agent}/cancel`](https://docs.perplexity.ai/api-reference/agent-agent-cancel-post).
+Child cost rolls up into the parent's `usage.cost.tool_calls_cost_details.agents`.
+`ultra` runs with built-in children: three researcher child agents that each solve the whole task.
+The Perplexity Python library and the TypeScript SDK have no `multi_agent` field yet, so send it in the request body.
+See [Multi-Agent Runs](https://docs.perplexity.ai/docs/agent-api/multi-agent.md).
 **November 2026** ### Agent API: the `ultra` effort level **New: `ultra` (`ultra@2026-11-05.0`).** The Agent API accepts `effort="ultra"` for broad research and data-gathering tasks where coverage matters most.
 Runs can take a long time, so you can also run it in [background mode](https://docs.perplexity.ai/docs/agent-api/background-mode.md).
 `ultra` runs on `anthropic/claude-opus-5-5` and has no frozen configuration; call it by name or pin the returned version.
@@ -584,7 +657,7 @@ Configure your API key once and get structured search results (`title`, `url`, `
 Start here: [OpenClaw Integration Guide](https://docs.perplexity.ai/docs/getting-started/integrations/openclaw.md) **API Credits now available through the AWS Marketplace** The Perplexity API Platform is now available as a SaaS listing on AWS Marketplace.
 Purchase API credits through your AWS account for consolidated billing, simplified procurement, and no separate vendor relationship.
 Start here: [AWS Marketplace](https://docs.perplexity.ai/docs/resources/aws-marketplace.md) **`/v1/models` Endpoint** A new `GET /v1/models` endpoint lists all available Agent API models in OpenAI-compatible format.
-No authentication required, useful for dynamic model selection in your integrations.
+Send your API key to list models.
 **March 2026** **Agent API: New Third-Party Models** The Agent API now supports additional third-party models including GPT-5.4, NVIDIA Nemotron, Claude Sonnet 4.6, and Gemini 3.1 Pro Preview — giving you more flexibility for tool-calling, structured outputs, and model fallback chains.
 **Model Deprecations: Gemini 2.5 Flash & Gemini 2.5 Pro** As of March 20, 2026, `google/gemini-2.5-flash` has been deprecated and removed from the API.
 `google/gemini-2.5-pro` followed on April 1, along with `google/gemini-3-pro-preview`.
@@ -642,22 +715,22 @@ directly from each API response, giving you complete transparency into the costs
 **July 2025** **New: SEC Filings Filter for Financial Research** We're excited to announce the release of our new SEC filings filter feature, allowing you to search specifically within SEC regulatory documents and filings.
 By setting `search_domain: "sec"` in your API requests, you can now focus your searches on official SEC documents, including 10-K reports, 10-Q quarterly reports, 8-K current reports, and other regulatory filings.
 This feature is particularly valuable for: * Financial analysts researching company fundamentals * Investment professionals conducting due diligence * Compliance officers tracking regulatory changes * Anyone requiring authoritative financial information directly from official sources The SEC filter works seamlessly with other search parameters like date filters and search context size, giving you precise control over your financial research queries.
-**Example:** ```bash theme={null} curl --request POST \ --url https://api.perplexity.ai/v1/sonar \ --header 'accept: application/json' \ --header 'authorization: Bearer $PERPLEXITY_API_KEY' \ --header 'content-type: application/json' \ --data '{ "model": "sonar-pro", "messages": [{"role": "user", "content": "What was Apple's revenue growth in their latest quarterly report?"}], "stream": false, "search_domain": "sec", "web_search_options": {"search_context_size": "medium"} }' | jq ``` For detailed documentation and implementation examples, please see our [SEC
+**Example:** ```bash theme={null} curl --request POST \ --url https://api.perplexity.ai/v1/sonar \ --header 'accept: application/json' \ --header "authorization: Bearer $PERPLEXITY_API_KEY" \ --header 'content-type: application/json' \ --data '{ "model": "sonar-pro", "messages": [{"role": "user", "content": "What was Apple'\''s revenue growth in their latest quarterly report?"}], "stream": false, "search_domain": "sec", "web_search_options": {"search_context_size": "medium"} }' | jq ``` For detailed documentation and implementation examples, please see our [SEC
 Guide](https://docs.perplexity.ai/guides/sec-guide.md).
 **June 2025** **Enhanced: Date Range Filtering with Latest Updated Field** We've enhanced our date range filtering capabilities with new fields that give you even more control over search results based on content freshness and updates.
 **New fields available:** * `latest_updated`: Filter results based on when the webpage was last modified or updated * `published_after`: Filter by original publication date (existing) * `published_before`: Filter by original publication date (existing) The `latest_updated` field is particularly useful for: * Finding the most current version of frequently updated content * Ensuring you're working with the latest data from news sites, blogs, and documentation * Tracking changes and updates to specific web resources over time **Example:** ```bash theme={null} curl --request POST \ --url
-https://api.perplexity.ai/v1/sonar \ --header 'accept: application/json' \ --header 'authorization: Bearer $PERPLEXITY_API_KEY' \ --header 'content-type: application/json' \ --data '{ "model": "sonar-pro", "messages": [{"role": "user", "content": "What are the latest developments in AI research?"}], "stream": false, "web_search_options": { "latest_updated": "2025-06-01", "search_context_size": "medium" } }' ``` For comprehensive documentation and more examples, please see our [Date Range Filter Guide](https://docs.perplexity.ai/guides/date-range-filter-guide.md).
+https://api.perplexity.ai/v1/sonar \ --header 'accept: application/json' \ --header "authorization: Bearer $PERPLEXITY_API_KEY" \ --header 'content-type: application/json' \ --data '{ "model": "sonar-pro", "messages": [{"role": "user", "content": "What are the latest developments in AI research?"}], "stream": false, "web_search_options": { "latest_updated": "2025-06-01", "search_context_size": "medium" } }' ``` For comprehensive documentation and more examples, please see our [Date Range Filter Guide](https://docs.perplexity.ai/guides/date-range-filter-guide.md).
 **June 2025** **New: Academic Filter for Scholarly Research** We're excited to announce the release of our new academic filter feature, allowing you to tailor your searches specifically to academic and scholarly sources.
 By setting `search_mode: "academic"` in your API requests, you can now prioritize results from peer-reviewed papers, journal articles, and research publications.
 This feature is particularly valuable for: * Students and researchers working on academic papers * Professionals requiring scientifically accurate information * Anyone seeking research-based answers instead of general web content The academic filter works seamlessly with other search parameters like `search_context_size` and date filters, giving you precise control over your research queries.
-**Example:** ```bash theme={null} curl --request POST \ --url https://api.perplexity.ai/v1/sonar \ --header 'accept: application/json' \ --header 'authorization: Bearer $PERPLEXITY_API_KEY' \ --header 'content-type: application/json' \ --data '{ "model": "sonar-pro", "messages": [{"role": "user", "content": "What is the scientific name of the lions mane mushroom?"}], "stream": false, "search_mode": "academic", "web_search_options": {"search_context_size": "low"} }' ``` For detailed documentation and implementation examples, please see our [Academic Filter
+**Example:** ```bash theme={null} curl --request POST \ --url https://api.perplexity.ai/v1/sonar \ --header 'accept: application/json' \ --header "authorization: Bearer $PERPLEXITY_API_KEY" \ --header 'content-type: application/json' \ --data '{ "model": "sonar-pro", "messages": [{"role": "user", "content": "What is the scientific name of the lions mane mushroom?"}], "stream": false, "search_mode": "academic", "web_search_options": {"search_context_size": "low"} }' ``` For detailed documentation and implementation examples, please see our [Academic Filter
 Guide](https://docs.perplexity.ai/guides/academic-filter-guide.md).
 **May 2025** **New: Reasoning Effort Parameter for Sonar Deep Research** We're excited to announce our new reasoning effort feature for sonar-deep-research.
 This lets you control how much computational effort the AI dedicates to each query.
 You can choose from "low", "medium", or "high" to get faster, simpler answers or deeper, more thorough responses.
 This feature has a direct impact on the amount of reasoning tokens consumed for each query, giving you the ability to control costs while balancing between speed and thoroughness.
-**Options:** * `"low"`: Faster, simpler answers with reduced token usage * `"medium"`: Balanced approach (default) * `"high"`: Deeper, more thorough responses with increased token usage **Example:** ```bash theme={null} curl --request POST \ --url https://api.perplexity.ai/v1/sonar \ --header 'accept: application/json' \ --header 'authorization: Bearer ${PPLX_KEY}' \ --header 'content-type: application/json' \ --data '{ "model": "sonar-deep-research", "messages": [{"role": "user", "content": "What should I know before markets open today?"}], "stream": true, "reasoning_effort": "low" }' ```
-**May 2025** **New: Asynchronous API for Sonar Deep Research** We're excited to announce the addition of an asynchronous API for Sonar Deep Research, designed specifically for research-intensive tasks that may take longer to process.
+**Options:** * `"low"`: Faster, simpler answers with reduced token usage * `"medium"`: Balanced approach (default) * `"high"`: Deeper, more thorough responses with increased token usage **Example:** ```bash theme={null} curl --request POST \ --url https://api.perplexity.ai/v1/sonar \ --header 'accept: application/json' \ --header "authorization: Bearer $PERPLEXITY_API_KEY" \ --header 'content-type: application/json' \ --data '{ "model": "sonar-deep-research", "messages": [{"role": "user", "content": "What should I know before markets open today?"}], "stream": true, "reasoning_effort": "low" }'
+``` **May 2025** **New: Asynchronous API for Sonar Deep Research** We're excited to announce the addition of an asynchronous API for Sonar Deep Research, designed specifically for research-intensive tasks that may take longer to process.
 This new API allows you to submit requests and retrieve results later, making it ideal for complex research queries that require extensive processing time.
 The asynchronous API endpoints include: 1.
 `GET https://api.perplexity.ai/v1/async/sonar` - Lists all asynchronous chat completion requests for the authenticated user 2.

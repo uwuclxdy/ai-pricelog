@@ -9489,6 +9489,24 @@
       },
       "vendor": "mistralai"
     },
+    "openrouter/mistralai/voxtral-mini-transcribe-3-1": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "mistralai/voxtral-mini-transcribe-3-1"
+        ]
+      },
+      "vendor": "mistralai"
+    },
+    "openrouter/mistralai/voxtral-mini-transcribe-3-1:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "mistralai/voxtral-mini-transcribe-3-1:batch"
+        ]
+      },
+      "vendor": "mistralai"
+    },
     "openrouter/mistralai/voxtral-mini-tts-2603": {
       "curated": false,
       "sources": {
@@ -9539,6 +9557,24 @@
       "sources": {
         "openrouter": [
           "mistralai/voxtral-small-transcribe-3-0:batch"
+        ]
+      },
+      "vendor": "mistralai"
+    },
+    "openrouter/mistralai/voxtral-small-transcribe-3-1": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "mistralai/voxtral-small-transcribe-3-1"
+        ]
+      },
+      "vendor": "mistralai"
+    },
+    "openrouter/mistralai/voxtral-small-transcribe-3-1:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "mistralai/voxtral-small-transcribe-3-1:batch"
         ]
       },
       "vendor": "mistralai"
@@ -10754,6 +10790,15 @@
       "sources": {
         "openrouter": [
           "openai/gpt-6.2-astra:batch"
+        ]
+      },
+      "vendor": "openai"
+    },
+    "openrouter/openai/gpt-6.2-cyber": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "openai/gpt-6.2-cyber"
         ]
       },
       "vendor": "openai"
