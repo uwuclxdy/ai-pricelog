@@ -9507,6 +9507,15 @@
       },
       "vendor": "mistralai"
     },
+    "openrouter/mistralai/voxtral-mini-tts-3-1": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "mistralai/voxtral-mini-tts-3-1"
+        ]
+      },
+      "vendor": "mistralai"
+    },
     "openrouter/mistralai/voxtral-small-24b-2507": {
       "curated": false,
       "sources": {
