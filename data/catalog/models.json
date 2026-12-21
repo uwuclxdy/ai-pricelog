@@ -12423,6 +12423,15 @@
       },
       "vendor": "tbc"
     },
+    "openrouter/tbc/mischief-2": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "tbc/mischief-2"
+        ]
+      },
+      "vendor": "tbc"
+    },
     "openrouter/tencent/hunyuan-a13b-instruct": {
       "curated": false,
       "sources": {
