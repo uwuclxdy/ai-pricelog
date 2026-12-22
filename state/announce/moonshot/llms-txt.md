@@ -2,6 +2,7 @@
 The Kimi API Platform provides a range of large language model APIs with long context, multimodal understanding, and Tool Calling.
 - [Quickstart](https://platform.kimi.ai/docs/get-your-api-key.md): Create an API Key and complete your first Kimi API call.
 - [Features overview](https://platform.kimi.ai/docs/features.md): Explore Kimi Open Platform capabilities across model inference, tool calling, integrations, and Hosted Agents, with links to the relevant guides.
+- [Kimi K3.2 Flash](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md): Get started with the Kimi K3.2 Flash API: a fast, cost-efficient model for everyday work with reasoning effort, streaming, vision input, tool calling, and a 1M-token context window.
 - [Kimi K3.1 Pro](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md): Get started with the Kimi K3.1 Pro API: reasoning effort, streaming, vision input, tool calling, and a 1M-token context window.
 - [Kimi K3](https://platform.kimi.ai/docs/guide/kimi-k3-quickstart.md): Explore Kimi K3 for long-horizon coding, knowledge work, deep reasoning, visual understanding, and a 1M-token context window.
 - [Model List](https://platform.kimi.ai/docs/models.md): Review currently available Kimi multimodal and coding models, plus migration guidance for discontinued models.
@@ -65,7 +66,7 @@ Install OpenClaw and configure your Kimi API key.
 - [FAQ](https://platform.kimi.ai/docs/hosted-agents/faq.md): Frequently asked questions about Kimi Hosted Agents: resource concepts, versioning and concurrency, session execution and recovery, files and memory stores, and console operations.
 - [Changelog](https://platform.kimi.ai/docs/hosted-agents/changelog.md): Caller-visible changes to the Kimi Hosted Agents API, including new capabilities, behavior changes, and contract updates.
 - [API Overview](https://platform.kimi.ai/docs/api/overview.md): Review Kimi API base URLs, authentication, request conventions, compatibility, and links to the main API endpoints.
-- [Model Parameter Reference](https://platform.kimi.ai/docs/api/models-overview.md): Compare Chat Completions API parameter defaults and constraints for the K3 series, Kimi K2.7 Code, and Kimi K2.6.
+- [Model Parameter Reference](https://platform.kimi.ai/docs/api/models-overview.md): Compare Chat Completions API parameter defaults and constraints for `kimi-k3`, `kimi-k3.1-pro`, `kimi-k3.2-flash`, and K2 series models.
 - [Common Error Codes](https://platform.kimi.ai/docs/api/errors.md): Look up Kimi API HTTP status codes, error types, common causes, and recommended troubleshooting steps.
 - [Chat Completions API](https://platform.kimi.ai/docs/api/chat.md): Create a chat completion: send messages to Kimi models and get replies, with streaming, tool calling, and vision input.
 - [Responses API](https://platform.kimi.ai/docs/api/responses.md): Creates a model response.
