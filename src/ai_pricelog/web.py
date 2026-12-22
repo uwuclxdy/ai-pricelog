@@ -79,9 +79,8 @@ def fetch_soup(url: str, headers: dict[str, str] | None = None) -> BeautifulSoup
 
 
 # the one amount grammar every dollar-amount reader routes through
-# amount_scan, two readers excepted (digitalocean's bare "$X" cell keeps a
-# private fullmatch; novita reads its span-title attribute numbers with a
-# bare float):
+# amount_scan, one reader excepted (digitalocean's bare "$X" cell keeps a
+# private fullmatch):
 # ASCII digits, commas only in thousands groups that never open with a
 # zero, an optional decimal part, and nothing numeric glued after it (a
 # digit, or a comma/dot that continues the number). a comma-decimal
