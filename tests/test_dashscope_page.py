@@ -18,6 +18,10 @@ EN_URL = "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
 # the 2026-08-19 capture: `Input price` / `Output price` headers, every cell
 # in its grid position
 OLD_EN_FIXTURE = "model-pricing-intl-2026-08-19.html"
+# the 2026-12-22 live capture with its `<script>` elements and the `<html>`
+# `traceid` attribute dropped and no other byte changed: the only watched
+# promo cells print the `NN% discount` marker
+LIVE_EN_FIXTURE = "model-pricing-intl-2026-12-22.html"
 VERSION = 4
 
 # the 14 ids PR #839 proposed as delisted, at their removal-snapshot rates
@@ -325,6 +329,23 @@ def test_scrape_old_list_price_promo_records_the_discounted_rate(dashscope_cfg, 
     assert rates(dashscope_cfg, "qwen3.7-plus") == (0.32, 1.28)
 
 
+def test_scrape_discount_marker_records_the_discounted_rate(dashscope_cfg, monkeypatch):
+    # the 2026-12-22 live capture: `Original $0.4 (limited-time 20% discount)`
+    # and `Original $1.6 (limited-time 20% discount)`
+    serve_pages(monkeypatch, en=LIVE_EN_FIXTURE)
+    assert rates(dashscope_cfg, "qwen3.7-plus") == (0.32, 1.28)
+
+
+def test_scrape_discount_marker_prices_both_cells(dashscope_cfg, monkeypatch):
+    rows = (
+        "<tr><td>qwen-x</td><td>International</td><td>0&lt;Token≤1M</td>"
+        "<td>Original $0.4 (limited-time 20% discount)</td>"
+        "<td>Original $1.6 (limited-time 20% discount)</td><td>None</td></tr>"
+    )
+    serve_html(monkeypatch, pricing_table(rows))
+    assert rates(dashscope_cfg, "qwen-x") == (0.32, 1.28)
+
+
 # --- peak and off-peak cells: the off-peak base and a peak override ----------
 
 # the 2026-11-18 EN capture's four scheduled ids: (off-peak base, peak
@@ -495,6 +516,10 @@ def test_scrape_two_stated_schedules_raise(dashscope_cfg, monkeypatch):
     [
         # a discount marker beside the pair
         ("Peak $0.3 Off-peak $0.15 (limited-time 50% off)", "Peak $0.9 Off-peak $0.5 (50% off)"),
+        (
+            "Peak $0.3 Off-peak $0.15 (limited-time 50% discount)",
+            "Peak $0.9 Off-peak $0.5 (50% discount)",
+        ),
         # a list label that places no amount
         ("Peak $0.3 Off-peak $0.15 Original", "Peak $0.9 Off-peak $0.5 Original"),
     ],
@@ -786,15 +811,189 @@ def test_every_listed_id_keeps_its_scraped_row(dashscope_cfg, monkeypatch):
     assert rows == FROZEN_SCRAPE
 
 
+# every id of the 2026-12-22 live capture with an International-scope row,
+# at its outcome at 04098aa7 except qwen3.7-plus, which now reads its
+# `20% discount` cells; rows built with the row version and the capture date
+LIVE_ROWS = {
+    "qwen4-max": ({"input": 1.5, "output": 4.5}, []),
+    "qwen3.8-max": ({"input": 2.0, "output": 6.0}, []),
+    "qwen3.8-max-0902": ({"input": 2.0, "output": 6.0}, []),
+    "qwen3.7-max": ({"input": 2.5, "output": 7.5}, []),
+    "qwen3.7-max-2026-06-08": ({"input": 2.5, "output": 7.5}, []),
+    "qwen3.7-max-2026-05-20": ({"input": 2.5, "output": 7.5}, []),
+    "qwen3.7-max-preview": ({"input": 2.5, "output": 7.5}, []),
+    "qwen3.7-max-2026-05-17": ({"input": 2.5, "output": 7.5}, []),
+    "qwen-max": ({"input": 1.6, "output": 6.4}, []),
+    "qwen3.7-plus": ({"input": 0.32, "output": 1.28}, []),
+    "qwen3.7-plus-2026-05-26": ({"input": 0.4, "output": 1.6}, []),
+    "qwen3.6-plus": ({"input": 0.5, "output": 3.0}, []),
+    "qwen3.6-plus-2026-04-02": ({"input": 0.5, "output": 3.0}, []),
+    "qwen3.5-plus": ({"input": 0.4, "output": 2.4}, []),
+    "qwen3.5-plus-2026-04-20": ({"input": 0.4, "output": 2.4}, []),
+    "qwen3.5-plus-2026-02-15": ({"input": 0.4, "output": 2.4}, []),
+    "qwen-plus": ({"input": 0.4, "output": 1.2}, []),
+    "qwen-plus-latest": ({"input": 0.4, "output": 1.2}, []),
+    "qwen-plus-2025-12-01": ({"input": 0.4, "output": 1.2}, []),
+    "qwen-plus-2025-07-14": ({"input": 0.4, "output": 1.2}, []),
+    "qwen-plus-2025-04-28": ({"input": 0.4, "output": 1.2}, []),
+    "qwen-plus-2025-01-25": ({"input": 0.4, "output": 1.2}, []),
+    "qwen3.8-flash": ({"input": 0.15, "output": 0.47}, []),
+    "qwen3.7-flash": ({"input": 0.03, "output": 0.13}, []),
+    "qwen3.7-flash-2026-07-15": ({"input": 0.03, "output": 0.13}, []),
+    "qwen3.6-flash": ({"input": 0.25, "output": 1.5}, []),
+    "qwen3.6-flash-2026-04-16": ({"input": 0.25, "output": 1.5}, []),
+    "qwen3.5-flash": ({"input": 0.1, "output": 0.4}, []),
+    "qwen3.5-flash-2026-02-23": ({"input": 0.1, "output": 0.4}, []),
+    "qwen-flash": ({"input": 0.05, "output": 0.4}, []),
+    "qwen-flash-2025-07-28": ({"input": 0.05, "output": 0.4}, []),
+    "qwen3.8-omni-flash": ({"input": 0.15, "output": 0.47}, []),
+    "qwen3.5-omni-plus": ({"input": 1.4, "output": 8.3}, []),
+    "qwen3.5-omni-plus-2026-03-15": ({"input": 1.4, "output": 8.3}, []),
+    "qwen3.5-omni-flash": ({"input": 0.4, "output": 2.2}, []),
+    "qwen3.5-omni-flash-2026-03-15": ({"input": 0.4, "output": 2.2}, []),
+    "qwen3-omni-flash": ({"input": 0.43, "output": 1.66}, []),
+    "qwen3.5-omni-plus-realtime": ({"input": 2.1, "output": 12.4}, []),
+    "qwen3.5-omni-plus-realtime-2026-03-15": ({"input": 2.1, "output": 12.4}, []),
+    "qwen3.5-omni-flash-realtime": ({"input": 0.55, "output": 3.3}, []),
+    "qwen3.5-omni-flash-realtime-2026-03-15": ({"input": 0.55, "output": 3.3}, []),
+    "qwen3-omni-flash-realtime-2025-09-15": ({"input": 0.52, "output": 1.99}, []),
+    "qwen3-vl-plus": ({"input": 0.2, "output": 1.6}, []),
+    "qwen-vl-ocr": ({"input": 0.07, "output": 0.16}, []),
+    "qwen-vl-ocr-2025-11-20": ({"input": 0.07, "output": 0.16}, []),
+    "qwen3-coder-flash": ({"input": 0.3, "output": 1.5}, []),
+    "qwen3-coder-flash-2025-07-28": ({"input": 0.3, "output": 1.5}, []),
+    "qwen-mt-plus": ({"input": 2.46, "output": 7.37}, []),
+    "qwen-mt-flash": ({"input": 0.16, "output": 0.49}, []),
+    "qwen-mt-lite": ({"input": 0.12, "output": 0.36}, []),
+    "qwen4-35b-a3b": ({"input": 0.06, "output": 0.36}, []),
+    "qwen3.8-2.4t-a95b": ({"input": 2.0, "output": 6.0}, []),
+    "qwen3.8-27b": ({"input": 0.5, "output": 3.0}, []),
+    "qwen3.6-35b-a3b": ({"input": 0.375, "output": 2.25}, []),
+    "qwen3.6-27b": ({"input": 0.6, "output": 3.6}, []),
+    "qwen3.5-397b-a17b": ({"input": 0.6, "output": 3.6}, []),
+    "qwen3.5-122b-a10b": ({"input": 0.4, "output": 3.2}, []),
+    "qwen3.5-27b": ({"input": 0.3, "output": 2.4}, []),
+    "qwen3.5-35b-a3b": ({"input": 0.25, "output": 2.0}, []),
+    "deepseek-v4.1-flash-1017": (
+        {"input": 0.15, "output": 0.6},
+        [
+            {
+                "rates": {"input": 0.3, "output": 1.2},
+                "when": {"window": [0, 1400], "timezone": "UTC"},
+            }
+        ],
+    ),
+    "deepseek-v4.1-flash-1214": (
+        {"input": 0.15, "output": 0.6},
+        [
+            {
+                "rates": {"input": 0.3, "output": 1.2},
+                "when": {"window": [0, 1400], "timezone": "UTC"},
+            }
+        ],
+    ),
+    "deepseek-v4.1-flash": (
+        {"input": 0.15, "output": 0.6},
+        [
+            {
+                "rates": {"input": 0.3, "output": 1.2},
+                "when": {"window": [0, 1400], "timezone": "UTC"},
+            }
+        ],
+    ),
+    "deepseek-v4-pro": ({"input": 2.4, "output": 4.8}, []),
+    "deepseek-v4-pro-0813": (
+        {"input": 0.66, "output": 1.98},
+        [
+            {
+                "rates": {"input": 1.32, "output": 3.96},
+                "when": {"window": [0, 1400], "timezone": "UTC"},
+            }
+        ],
+    ),
+    "deepseek-v4-flash-0731": (
+        {"input": 0.22, "output": 0.66},
+        [
+            {
+                "rates": {"input": 0.44, "output": 1.32},
+                "when": {"window": [0, 1400], "timezone": "UTC"},
+            }
+        ],
+    ),
+    "kimi-k3.1-pro": ({"input": 2.0, "output": 10.0}, []),
+    "kimi-k3.1-pro-prime": ({"input": 4.0, "output": 20.0}, []),
+    "kimi-k3": ({"input": 3.0, "output": 15.0}, []),
+    "kimi-k2.7-code": ({"input": 0.95, "output": 4.0}, []),
+    "glm-5.4": ({"input": 1.4, "output": 4.4}, []),
+    "glm-5.3": ({"input": 1.4, "output": 4.4}, []),
+    "glm-5.2": ({"input": 1.4, "output": 4.4}, []),
+    "glm-5.2-fast-preview": ({"input": 2.8, "output": 8.8}, []),
+    "glm-5.3-prime": ({"input": 2.8, "output": 8.8}, []),
+    "glm-5.1": ({"input": 1.4, "output": 4.4}, []),
+    "ZHIPU/GLM-5.3": ({"input": 1.4, "output": 4.4}, []),
+    "ZHIPU/GLM-5.2": ({"input": 1.4, "output": 4.4}, []),
+    "mindlab/macaron-v1-tall": ({"input": 0.45, "output": 2.6}, []),
+    "mindlab/macaron-v1.1-venti": ({"input": 1.19, "output": 3.74}, []),
+    "mindlab/macaron-v1.1-coding-venti": ({"input": 1.19, "output": 3.74}, []),
+    "mindlab/macaron-v1.1-venti-pro": ({"input": 2.0, "output": 10.0}, []),
+    "qwen-image-3.0-pro": ({"input": 0.003, "output": 0.04}, []),
+    "qwen-image-3.0": ({"input": 0.003, "output": 0.03}, []),
+    "happywan-prime": ({"input": 0.0408, "output": 0.068}, []),
+    "happywan": ({"input": 0.05, "output": 0.05}, []),
+    "qwen-audio-3.1-asr-flash": ({"input": 0.15, "output": 0.47}, []),
+    "qwen-audio-3.0-asr-flash": None,
+    "qwen-audio-3.1-asr-flash-streaming": ({"input": 0.93, "output": 0.7}, []),
+    "qwen-audio-3.0-asr-flash-streaming": None,
+    "qwen-audio-3.1-asr-flash-filetrans": ({"input": 0.15, "output": 0.47}, []),
+    "qwen-audio-3.0-asr-flash-filetrans": None,
+    "qwen-audio-3.1-asr-flash-message": None,
+    "qwen-audio-3.1-realtime-plus": ({"input": 0.8, "output": 6.4}, []),
+    "qwen-audio-3.1-realtime-flash": ({"input": 0.23, "output": 0.7}, []),
+    "qwen-audio-3.0-realtime-plus": ({"input": 0.8, "output": 6.4}, []),
+    "qwen-audio-3.0-realtime-flash": ({"input": 0.23, "output": 0.7}, []),
+    "qwen3.8-livetranslate-flash-realtime": ({"input": 7.5, "output": 20.0}, []),
+    "qwen3.5-livetranslate-flash-realtime": ({"input": 7.5, "output": 20.0}, []),
+    "qwen3.5-livetranslate-flash-realtime-2026-05-19": ({"input": 7.5, "output": 20.0}, []),
+    "qwen3-livetranslate-flash": ({"input": 1.577, "output": 1.577}, []),
+    "qwen3-livetranslate-flash-2025-12-01": ({"input": 1.577, "output": 1.577}, []),
+    "qwen-plus-character": ({"input": 0.5, "output": 1.4}, []),
+    "qwen-flash-character": ({"input": 0.05, "output": 0.4}, []),
+    "qwen-plus-character-ja": ({"input": 0.5, "output": 1.4}, []),
+}
+
+
+def test_live_capture_rows_keep_their_base_outcome_except_qwen37_plus(dashscope_cfg, monkeypatch):
+    serve_pages(monkeypatch, en=LIVE_EN_FIXTURE)
+    soup = BeautifulSoup((FIXTURES / LIVE_EN_FIXTURE).read_text(), "html.parser")
+    rows = {}
+    for model_id in dict.fromkeys(
+        row.model_id for row in dashscope_detect.international_rows(soup, EN_URL)
+    ):
+        pricing = dashscope_scrape.scrape(dashscope_cfg, model_id)
+        if pricing is None:
+            rows[model_id] = None
+            continue
+        row = store.build_row("dashscope", model_id, pricing, "2026-12-22", EN_URL, VERSION)
+        rows[model_id] = (row["rates"], row.get("overrides", []))
+    assert rows == LIVE_ROWS
+
+
 @pytest.mark.parametrize(
     ("cell", "expected"),
     [
         # cells the reader prices; no cell holds a discount marker beside a
         # `cach` word, so the promo forms, the plain forms (the `cached`
         # spelling without a marker included) and the audio rows' suffix all
-        # keep a rate
+        # keep a rate; an `NN% discount` cell reads only the page shape
         ("Original$0.4 (20% off for a limited time)", 0.32),
         ("List price $1.65 Limited-time 15% off", 1.4025),
+        ("Original $0.4 (limited-time 20% discount)", 0.32),
+        ("List price $1.6 Limited-time 20% discount", 1.28),
+        ("Original$0.4 (20%discount)", 0.32),
+        ("Original $0.4 (20% discount)", 0.32),
+        ("Original $0.4 (20% discount for a limited time)", 0.32),
+        ("Original$0.4 (100% discount for a limited time)", 0.0),
+        ("Original $0.4 (20% offer)", 0.32),
         ("Original$0.4 (20%off)", 0.32),
         ("Original$0.4 $0.3 (20% off for a limited time)", 0.3),
         ("$0.3 Original$0.4 (20% off for a limited time)", 0.3),
@@ -833,11 +1032,42 @@ def test_scrape_rate_in_force_per_cell_form(dashscope_cfg, monkeypatch, cell, ex
         "Original$0.4 (20% off during peak hours)",
         # two discounts: a peak and an off-peak rate, no single rate in force
         "Original$0.276 (limited-time 60% off for off-peak usage) 20% off during peak hours",
+        # two different `discount` markers, and both words with two percents,
+        # name no single rate
+        "Original$0.4 (20% discount and 30% discount)",
+        "Original$0.4 (20% off, a 30% discount)",
+        "Original$0.4 (20% discount, a 30% off)",
+        # the `NN% discount` marker reads only the one-label, one-amount,
+        # one-percent page shape: a second amount, a qualifying word, an `off`
+        # marker beside it or a second discount raises
+        "Original$0.4 $0.3 (20% discount for a limited time)",
+        "Original$0.4 (20% off, a 20% discount)",
+        "Original$0.4 $0.3 (20% off, a 20% discount)",
+        "Original $0.4 (20% discount on orders above $100)",
+        "Original $0.4 (limited-time 20% discount, max $50 credit)",
+        "Original $0.4 (limited-time 20% discount) Batch $0.2",
+        "Text Input: Original $0.4 Image Input: $0.8 (20% discount)",
+        "Original $0.4 (up to 20% discount)",
+        "Original $0.4 (up to 20% DISCOUNT)",
+        "Original $0.4 $0.3 (20% Discount)",
+        # a case-insensitive match also takes these letters for `i`
+        "Original $0.4 $0.3 (20% d\N{LATIN SMALL LETTER DOTLESS I}scount)",
+        "Original $0.4 (up to 20% d\N{LATIN SMALL LETTER DOTLESS I}scount)",
+        "Original $0.4 (20% D\N{LATIN CAPITAL LETTER I WITH DOT ABOVE}SCOUNT)",
+        "Original $0.4 (l\N{LATIN SMALL LETTER DOTLESS I}mited-time 20% discount)",
+        # a comma in the percent is a decimal mark or a thousands group
+        "Original $0.4 (2,5% discount)",
+        "Original $0.4 (\N{FULLWIDTH DIGIT TWO}\N{FULLWIDTH DIGIT ZERO}% discount)",
+        "Original $0.4 (10-20% discount)",
+        "Original $0.4 (20% discount for new users)",
+        "Original $0.4 (20% discount from January 5)",
         # a discount marker beside one unlabelled amount: list or charged is unknown
         "$0.4 (20% off for a limited time)",
+        "$0.4 (20% discount for a limited time)",
         # three amounts beside a discount marker
         "Original$0.4 $0.35 $0.32 (20% off for a limited time)",
         "Original$0.4 (120% off for a limited time)",
+        "Original$0.4 (120% discount for a limited time)",
         # a list label says the amount is not what the page charges, and no
         # marker gives the discount: the cell names no charged rate
         "Original$0.4 (limited time)",
@@ -863,6 +1093,11 @@ def test_scrape_rate_in_force_per_cell_form(dashscope_cfg, monkeypatch, cell, ex
         "Original$0.4 (10 00% off for a limited time)",
         "Original$0.4 (1, 000% off for a limited time)",
         "Original$0.4 (1. 000% off for a limited time)",
+        "Original$0.4 (1 000% discount for a limited time)",
+        "Original$0.4 (1, 000% discount for a limited time)",
+        "Original$0.4 ($1 000% discount for a limited time)",
+        "Original$0.4 20% discount",
+        "Original$0.420% discount for a limited time",
         # a split percent behind a dollar-led fragment
         "Original$0.4 ($1 000% off for a limited time)",
         "Original$0.4 $12 000% off",
@@ -876,8 +1111,16 @@ def test_scrape_rate_in_force_per_cell_form(dashscope_cfg, monkeypatch, cell, ex
         "Original$0.4 (1  000% off for a limited time)",
         "Original$0.4 (1 ,000% off for a limited time)",
         "Original$0.4 ($1.5 000% off for a limited time)",
-        # a marker without `off` is no discount token
+        # the `discount` word is a marker too: one unlabelled amount names no
+        # charged rate
         "$0.4 (50% discount)",
+        # a percent followed by another word is no marker, labelled or not
+        "Original$0.4 (20% rebate for a limited time)",
+        "$0.4 (20% rebate for a limited time)",
+        "Original$0.4 (20% discounted tokens)",
+        "$0.4 (20% discounted tokens)",
+        "Original$0.4 (20% discounts)",
+        "$0.4 (20% discounts)",
         # a percent token glued to the end of the amount reads the amount as
         # the percent
         "Original$0.420% off for a limited time",
@@ -913,12 +1156,16 @@ def test_scrape_rate_in_force_per_cell_form(dashscope_cfg, monkeypatch, cell, ex
         "Cache hit Original$0.1 (20% off for a limited time)",
         "List price $0.1 Limited-time 20% off cache hit",
         "Original$0.4 (20% off for a limited time) context caching discount available",
+        "Cache hit Original$0.1 (20% discount for a limited time)",
+        "Original$0.4 (20% discount for a limited time) CacheHit $0.1",
         # a zero-amount promo cell naming the cache axis raises rather than
         # reading as unpriced and falling through to a later table
         "20% off cache hit",
         "Original (20% off for a limited time) cache hit",
         "Context caching 50% off",
         "List price -- Limited-time 20% off cache hit",
+        "50% discount cache hit",
+        "Context caching 50% discount",
         # an amount-shaped suffix token the grammar cannot read beside a
         # readable dollar amount
         "$0.4 1.2.3 USD",
@@ -1080,12 +1327,12 @@ def test_scrape_zero_amount_promo_cell_raises_before_a_later_table(dashscope_cfg
         dashscope_scrape.scrape(dashscope_cfg, "qwen-x")
 
 
-@pytest.mark.parametrize("cell", ["List price --", "50% discount cache hit"])
+@pytest.mark.parametrize("cell", ["List price --", "20% discounted tokens cache hit"])
 def test_scrape_zero_amount_cell_without_a_discount_marker_yields_no_rate(
     dashscope_cfg, monkeypatch, cell
 ):
     rows = (
-        f"<tr><td>qwen-x</td><td>International</td><td>0&lt;Token≤1M</td>"
+        "<tr><td>qwen-x</td><td>International</td><td>0&lt;Token≤1M</td>"
         f"<td>{cell}</td><td>$1</td><td>None</td></tr>"
     )
     serve_html(monkeypatch, pricing_table(rows))
@@ -1239,3 +1486,10 @@ def test_fixtures_carry_the_2026_11_18_page_shapes():
     assert "Input price" in old
     # the CN page lists official versions only: no snapshot collapsible
     assert "查看快照版本" not in cn
+
+
+def test_live_fixture_drops_script_elements_and_request_ids():
+    live = (FIXTURES / LIVE_EN_FIXTURE).read_text()
+    soup = BeautifulSoup(live, "html.parser")
+    assert soup.find(["script", "style", "svg"]) is None
+    assert not any(token in live for token in ("asid", "traceid", "trid"))

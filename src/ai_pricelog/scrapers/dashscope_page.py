@@ -10,24 +10,31 @@ carry the same id with real prices, and a page with no such row returns None
 
 a price cell records the rate in force. a plain cell yields its first
 amount (`$`, or the `USD` suffix the audio rows print). a promo cell
-carries an `NN% off` marker: when it prints two amounts and the list label
-(`Original`, `List price`) attaches to one, the other is the charged rate
-(the zai and minimax precedent); a second amount with no list label, or one
-on another priced axis (cache, peak), names no single charged rate and
-raises; a cell carrying a discount marker is checked for the cache axis
-before any amount is read, and one holding its `cach` stem, in any case and
-inside any word, names no charged rate whatever its amount count and raises;
-when it prints only the labelled list amount (`Original$0.4 (20% off for a
-limited time)`, `List price $0.4 Limited-time 20% off`), the rate is
-list x (100 - NN) / 100. the percent runs to the whole token, so `1000%` and
-`1,000%` are past the cap; every `%` in a cell that carries an amount must
-start an `NN% off` token, so one split across elements (`1 000%`), one glued
-to its amount (`$0.420%`) and a notation the parser does not read
-(`50% discount`) are page-shape breaks. a list-labelled amount with no
-discount marker
-names no charged rate; a promo cell naming two different discounts
-(`Original$0.276 (limited-time 60% off for off-peak usage) 20% off during
-peak hours`), two different list amounts, a list label that places no
+carries an `NN% off` or `NN% discount` marker. an `NN% off` cell that
+prints two amounts with the list label (`Original`, `List price`) on one
+records the other as the charged rate (the zai and minimax precedent); an
+`NN% off` cell with only the labelled list amount (`Original$0.4 (20% off
+for a limited time)`, `List price $0.4 Limited-time 20% off`) records
+list x (100 - NN) / 100. the `NN% discount` spelling reads only the shape
+the page prints (`Original $0.4 (limited-time 20% discount)`): one list
+label, one amount, one percent and no other word than the time-limit phrase
+(`limited-time`, `for a limited time`); every other cell carrying an amount
+and a `discount` marker raises, whether it adds a second amount, a qualifying
+word, a missing list label, an `off` marker, a percent past 100 or a split
+percent. `off` keeps its prefix reading: `Original $0.4 (20% offer)` reads
+0.32. a second amount with no list label, or one on another priced axis
+(cache, peak), names no single charged rate and raises; a cell carrying an
+`NN% off` or `NN% discount` marker is checked for the cache axis before any
+amount is read, and one holding its `cach` stem, in any case and inside any
+word, names no charged rate whatever its amount count and raises. the
+percent runs to the whole token, so `1000%` and `1,000%` are past the cap;
+every `%` in a cell that carries an amount must start an `NN% off` or
+`NN% discount` token, so one split across elements (`1 000%`), one glued to
+its amount (`$0.420%`) and a percent followed by another word (`20% rebate`,
+`20% discounted tokens`) are page-shape breaks. a list-labelled amount with
+no discount marker names no charged rate; a promo cell naming two different
+discounts (`Original$0.276 (limited-time 60% off for off-peak usage) 20% off
+during peak hours`), two different list amounts, a list label that places no
 amount, or an amount the grammar cannot read is a page-shape break
 (FetchError).
 
@@ -68,19 +75,37 @@ from ai_pricelog.detectors.dashscope_page import cell_amounts, international_row
 from ai_pricelog.pricing import Pricing
 from ai_pricelog.web import FetchError, fetch_soup, unreadable_rate_error
 
-# a percent token starts behind neither an amount's digit, separator or `$`,
-# nor a number one space back: every `%` in a priced cell starts such a token
-_DISCOUNT_RE = re.compile(r"(?<![\d.,$])(?<![\d.,]\s)(\d[\d,]*(?:\.\d+)?)\s*%\s*off", re.IGNORECASE)
+# a percent token is an `NN% off` or `NN% discount` marker: every `%` in a
+# priced cell starts such a token, and the token starts behind neither an
+# amount's digit, separator or `$`, nor a number one space back. `discount`
+# is a whole word in ascii letters (a case-insensitive match would take a
+# dotless i too), while `off` keeps the earlier prefix reading so a word
+# starting with `off` (`20% offer`) stays a marker
+_DISCOUNT_RE = re.compile(
+    r"(?<![\d.,$])(?<![\d.,]\s)(\d[\d,]*(?:\.\d+)?)\s*%\s*(off|(?a:discount)\b)",
+    re.IGNORECASE,
+)
+# the `NN% discount` marker reads only the shape the page prints: one list
+# label, one `$` amount, one percent with no comma and no other word than the
+# time-limit phrase (`limited-time`, `for a limited time`)
+_DISCOUNT_CELL_RE = re.compile(
+    r"(?:Original|List price)\s*\$[0-9][0-9,]*(?:\.[0-9]+)?\s*"
+    r"(?:\(\s*(?:limited-time\s+)?\d+(?:\.\d+)?\s*%\s*discount"
+    r"(?:\s+for a limited time)?\s*\)"
+    r"|(?:limited-time\s+)?\d+(?:\.\d+)?\s*%\s*discount"
+    r"(?:\s+for a limited time)?)",
+    re.IGNORECASE | re.ASCII,
+)
 _LIST_LABEL_RE = re.compile(r"Original|List price", re.IGNORECASE)
 _LIST_AMOUNT_RE = re.compile(
     r"(?:Original|List price)\s*\$([0-9][0-9,]*(?:\.[0-9]+)?)", re.IGNORECASE
 )
-# a cell carrying a discount marker is checked for the cache axis before any
-# amount is read, whatever its amount count: the axis counts wherever its
-# `cach` stem appears, in any case and inside a longer word, and leaves the
-# charged rate unknown; a peak word never reaches this grammar from `scrape`,
-# since `_scheduled_amounts` takes every cell that names one, raising unless
-# it is the exact pair
+# a cell carrying an `NN% off` or `NN% discount` marker is checked for the
+# cache axis before any amount is read, whatever its amount count: the axis
+# counts wherever its `cach` stem appears, in any case and inside a longer
+# word, and leaves the charged rate unknown; a peak word never reaches this
+# grammar from `scrape`, since `_scheduled_amounts` takes every cell that
+# names one, raising unless it is the exact pair
 _SECOND_AXIS_RE = re.compile(r"cach", re.IGNORECASE)
 # a peak cell labels its two `$` amounts; the look-behind keeps `Off-peak` from
 # reading as a `Peak` label
@@ -115,9 +140,10 @@ def _rate_in_force(cell: str, model_id: str, url: str) -> float | None:
     # a cell may print runs of whitespace; the marker's look-behind measures
     # one space, so fold them before counting the tokens
     probe = " ".join(cell.split())
-    # a cell carrying a discount marker is checked for the cache axis before
-    # any amount is read: the `cach` stem, in any case and inside any word,
-    # leaves the charged rate unknown whatever the cell's amount count
+    # a cell carrying an `NN% off` or `NN% discount` marker is checked for
+    # the cache axis before any amount is read: the `cach` stem, in any case
+    # and inside any word, leaves the charged rate unknown whatever the cell's
+    # amount count
     if _DISCOUNT_RE.search(probe) and _SECOND_AXIS_RE.search(cell):
         raise unreadable_rate_error(cell, model_id, url)
     amounts, malformed = cell_amounts(cell)
@@ -131,7 +157,10 @@ def _rate_in_force(cell: str, model_id: str, url: str) -> float | None:
     markers = _DISCOUNT_RE.findall(probe)
     if probe.count("%") != len(markers):
         raise unreadable_rate_error(cell, model_id, url)
-    discounts = set(markers)
+    discount_marked = any(word.lower() == "discount" for _, word in markers)
+    if discount_marked and _DISCOUNT_CELL_RE.fullmatch(probe) is None:
+        raise unreadable_rate_error(cell, model_id, url)
+    discounts = {percent for percent, _ in markers}
     if not discounts:
         # the label says the amount is not what the page charges, and no
         # marker gives the discount
