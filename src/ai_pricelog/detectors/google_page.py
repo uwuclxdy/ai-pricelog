@@ -1,24 +1,29 @@
 """detect gemini/gemma model ids on the AI Studio pricing markdown twin.
 
 reads https://aistudio.google.com/docs/pricing.md, the static markdown twin
-the pricing page serves beside its Angular shell (the old ai.google.dev page
-302s into an OAuth auto-signin chain and is dead to a static fetch).
-devsite markdown: `## Title  {% id="anchor" %}` headings open sections,
-`{% tabs %}` wrap the tier tables, and `{% table %}` blocks hold rows as
-`* cell` bullet groups split by `---` lines.
+the pricing page serves beside its Angular shell. sections open with
+`## Title {#anchor}` headings; a heading at another level splits nothing. a
+plain tier line (`Standard`, `Batch`, `Flex`, `Priority`, `Contributor`)
+names the tier of the next raw HTML `<table>` block even across a note, and
+any other label right above a table (`Turbo`, `Batch API:`, `**Batch**`,
+`<b>Batch</b>`, `Priority (preview)`) names that table's tier; a model link
+or a sentence or quoted note of more than three words names none.
+sections with a single table may leave its tier unnamed. each table block
+holds `<tr>` rows of `<th>`/`<td>` cells whose text sits on its own lines and
+breaks with trailing spaces or a trailing backslash.
 
 a section spells its model ids as code-span links into /docs/models/: the
 api id is the link TEXT (the link target is the model page's slug and can
 differ from it), falling back to the heading anchor for a section that
 spells no link (gemma-4).
 
-only sections carrying a token pricing table are watched: a `{% table %}`
-whose header group holds "Paid Tier, per 1M tokens in USD" and that has a
-row group whose first cell starts "Input price" or "Text input price". that
-keeps out lyria (per request) and the tools/agents tables. input-only
-sections (the embeddings) are detected; the scraper prices them with output
-0 (embeddings bill input tokens only). ids are emitted as written on the
-page, page order.
+only sections carrying a token pricing table are watched: a table whose
+header row holds "Paid Tier, per 1M tokens in USD" and that has a row whose
+first cell starts "Input price" or "Text input price". that keeps out lyria
+(per request), the duplex session table (paid tier in USD), and the
+tools/agents tables. input-only sections (the embeddings) are detected; the
+scraper prices them with output 0 (embeddings bill input tokens only). ids
+are emitted as written on the page, page order.
 """
 
 from __future__ import annotations
@@ -28,21 +33,24 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 
 from ai_pricelog.config import ProviderCfg
-from ai_pricelog.web import FetchError, fetch_text, markdown_lines
+from ai_pricelog.web import (
+    FetchError,
+    fetch_text,
+    markdown_lines,
+    own_cells,
+    own_table_rows,
+    parse_html,
+)
 
 _PAID_HEADER = "Paid Tier, per 1M tokens in USD"
+_TIER_NAMES = frozenset({"Standard", "Batch", "Flex", "Priority", "Contributor"})
 
-_SECTION_HEADING_RE = re.compile(r'^## .+?\{% id="(?P<anchor>[^"]+)" %\}\s*$')
+_SECTION_HEADING_RE = re.compile(r"^## .+?\{#(?P<anchor>[^}]+)\}\s*$")
 _MODEL_LINK_RE = re.compile(r"\[`(?P<slug>[^\s`]+)`\]\((?P<target>/docs/models/\S+?)\)")
-_DEVSITE_TAG_RE = re.compile(r"\{%.*?%\}")
-_CELL_RE = re.compile(r"^\s*\* (?P<text>.*)$")
-_ROW_SEPARATOR_RE = re.compile(r"^\s*---\s*$")
-_TABS_OPEN_RE = re.compile(r"^\s*\{% tabs %\}\s*$")
-_TABS_CLOSE_RE = re.compile(r"^\s*\{% /tabs %\}\s*$")
-_TAB_OPEN_RE = re.compile(r'^\s*\{% tab title="(?P<title>[^"]*)" %\}\s*$')
-_TAB_CLOSE_RE = re.compile(r"^\s*\{% /tab %\}\s*$")
-_TABLE_OPEN_RE = re.compile(r"^\s*\{% table %\}\s*$")
-_TABLE_CLOSE_RE = re.compile(r"^\s*\{% /table %\}\s*$")
+_TABLE_OPEN_RE = re.compile(r"^\s*<table>\s*$")
+_TABLE_CLOSE_RE = re.compile(r"^\s*</table>\s*$")
+_LABEL_HEADING_RE = re.compile(r"^#{1,6}\s+")
+_LABEL_PARENTHETICAL_RE = re.compile(r"\s*\([^)]*\)\s*$")
 
 
 @dataclass
@@ -58,7 +66,7 @@ class _Table:
 
 
 def _sections(text: str) -> list[_Section]:
-    """the page's `{% id %}` sections in page order; a body runs to the next heading."""
+    """the page's `{#anchor}` sections in page order; a body runs to the next heading."""
     sections: list[_Section] = []
     anchor: str | None = None
     lines: list[str] = []
@@ -79,10 +87,10 @@ def _sections(text: str) -> list[_Section]:
 def _slugs(section: _Section) -> list[str]:
     """the model ids a section spells: its lead-in /docs/models/ links'
     code-span texts, else the heading anchor. the scan stops at the section's
-    first `{% table %}` block — every real id link sits in the lead-in
-    two-column-layout, and a cross-link past the table must not emit an id
-    whose scrape would resolve to the host section's rates. the link TEXT is
-    the api id (the target is the model page's slug and can differ)."""
+    first `<table>` block — every real id link sits in the lead-in, and a
+    cross-link past the table must not emit an id whose scrape would resolve
+    to the host section's rates. the link TEXT is the api id (the target is
+    the model page's slug and can differ)."""
     leadin: list[str] = []
     for line in markdown_lines(section.body):
         if _TABLE_OPEN_RE.match(line):
@@ -95,66 +103,88 @@ def _slugs(section: _Section) -> list[str]:
 
 
 def _clean_cell(text: str) -> str:
-    """a cell's text: devsite tags read as the spaces a tag boundary is in the
-    rendered cell, whitespace collapsed (cells hard-wrap with trailing spaces)."""
-    return " ".join(_DEVSITE_TAG_RE.sub(" ", text).split())
+    """a cell's text with its wrapped lines collapsed to single spaces."""
+    return " ".join(text.split())
 
 
 def _parse_table(lines: list[str]) -> _Table | None:
-    """a `{% table %}` block's rows: `* cell` bullets whose wrapped lines join
-    the cell, `---` lines splitting the row groups; None with no row at all."""
-    groups: list[list[list[str]]] = []
-    cells: list[list[str]] = []
-    for line in lines:
-        if _ROW_SEPARATOR_RE.match(line):
-            if cells:
-                groups.append(cells)
-            cells = []
-        elif (cell := _CELL_RE.match(line)) is not None:
-            cells.append([cell.group("text")])
-        elif line.strip() and cells:
-            cells[-1].append(line.strip())
-    if cells:
-        groups.append(cells)
-    if not groups:
+    """an HTML `<table>` block's rows: the first own row is the header and the
+    rest the body; each cell's own text has its wrapped lines collapsed to
+    spaces. None with no row at all."""
+    table = parse_html("\n".join(lines)).find("table")
+    if table is None:
         return None
+    rows = [
+        [_clean_cell(cell.get_text(" ", strip=True)) for cell in own_cells(row)]
+        for row in own_table_rows(table)
+    ]
+    if not rows:
+        return None
+    return _Table(header=rows[0], rows=rows[1:])
 
-    def cell_text(raw_lines: list[str]) -> str:
-        return _clean_cell(" ".join(raw_lines))
 
-    return _Table(
-        header=[cell_text(cell) for cell in groups[0]],
-        rows=[[cell_text(cell) for cell in group] for group in groups[1:]],
-    )
+def _tier_label(line: str) -> str:
+    """a label line's tier name: heading, emphasis and a trailing
+    parenthetical stripped (`### Batch`, `**Batch**`, `Priority (preview)`)."""
+    label = _LABEL_HEADING_RE.sub("", line.strip())
+    label = label.strip("*_` ")
+    label = _LABEL_PARENTHETICAL_RE.sub("", label)
+    return label.strip()
+
+
+def _table_label(lines: list[str], start: int) -> str | None:
+    """the label directly above the table at `lines[start]`: its preceding
+    paragraph, whatever its markup. a model link, and a sentence or quoted
+    note of more than three words, are no label."""
+    end = start - 1
+    while end >= 0 and not lines[end].strip():
+        end -= 1
+    begin = end
+    while begin >= 0 and lines[begin].strip():
+        begin -= 1
+    text = " ".join(line.strip() for line in lines[begin + 1 : end + 1])
+    if _MODEL_LINK_RE.search(text):
+        return None
+    if (text.endswith((".", "!", "?")) or text.startswith(">")) and len(text.split()) > 3:
+        return None
+    return _tier_label(text) or None
 
 
 def _section_tables(section: _Section) -> Iterator[tuple[str | None, _Table]]:
-    """the section's tables with the title of the tab each sits in (None outside
-    any tab)."""
-    tab: str | None = None
+    """the section's tables with the tier label naming each: a known tier line
+    holds to its table across prose, and any other label directly above the
+    table names it; None when neither sits above the table."""
+    lines = markdown_lines(section.body)
+    tier: str | None = None
     table_lines: list[str] | None = None
-    for line in markdown_lines(section.body):
+    table_start = 0
+    for index, line in enumerate(lines):
         if table_lines is not None:
             if _TABLE_CLOSE_RE.match(line):
                 parsed = _parse_table(table_lines)
                 if parsed is not None:
-                    yield (tab, parsed)
+                    label = _table_label(lines, table_start) or tier
+                    yield (label, parsed)
+                    tier = None
                 table_lines = None
             else:
                 table_lines.append(line)
             continue
-        if (tab_open := _TAB_OPEN_RE.match(line)) is not None:
-            tab = tab_open.group("title")
-        elif _TAB_CLOSE_RE.match(line) or _TABS_OPEN_RE.match(line) or _TABS_CLOSE_RE.match(line):
-            tab = None
-        elif _TABLE_OPEN_RE.match(line):
-            table_lines = []
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if _TABLE_OPEN_RE.match(line):
+            table_lines = [line]
+            table_start = index
+            continue
+        label = _tier_label(stripped)
+        if label in _TIER_NAMES:
+            tier = label
 
 
 def _section_prose(section: _Section) -> str:
-    """the section body outside its `{% table %}` blocks, lines joined: the
-    prose a phrase scan reads (the old html surface read paragraphs, never
-    cells)."""
+    """the section body outside its `<table>` blocks, lines joined: the prose
+    a phrase scan reads (never cells)."""
     prose: list[str] = []
     in_table = False
     for line in markdown_lines(section.body):

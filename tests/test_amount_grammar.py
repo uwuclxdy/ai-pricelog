@@ -289,16 +289,18 @@ def test_moonshot_scrape_reads_a_thousands_group(monkeypatch):
 
 
 GOOGLE_PAGE_URL = "https://aistudio.google.com/docs/pricing.md"
-GOOGLE_25_FLASH_INPUT = "$0.30 (text / image / video)"
+GOOGLE_35_FLASH_LITE_INPUT = "$0.30 (text / image / video / audio)"
 
 
-def scrape_google_25_flash(monkeypatch: pytest.MonkeyPatch, input_cell: str):
-    """serve the markdown twin with `input_cell` swapped into the 2.5-flash
-    Standard input row: the text-surface twin of the soup-based Case serve."""
+def scrape_google_35_flash_lite(monkeypatch: pytest.MonkeyPatch, input_cell: str):
+    """serve the markdown twin with `input_cell` swapped into the 3.5-flash-lite
+    Standard input row."""
     text = (FIXTURES / "google_page" / "pricing.md").read_text(encoding="utf-8")
-    assert text.count(GOOGLE_25_FLASH_INPUT) == 1
+    assert text.count(GOOGLE_35_FLASH_LITE_INPUT) == 1
     monkeypatch.setattr(
-        google_page, "fetch_text", lambda url: text.replace(GOOGLE_25_FLASH_INPUT, input_cell)
+        google_page,
+        "fetch_text",
+        lambda url: text.replace(GOOGLE_35_FLASH_LITE_INPUT, input_cell),
     )
     return google_page.scrape(
         ProviderCfg(
@@ -309,20 +311,20 @@ def scrape_google_25_flash(monkeypatch: pytest.MonkeyPatch, input_cell: str):
             scraper="google_page",
             scraper_url=GOOGLE_PAGE_URL,
         ),
-        "gemini-2.5-flash",
+        "gemini-3.5-flash-lite",
     )
 
 
 def test_google_scrape_rejects_a_comma_decimal_amount(monkeypatch):
     with pytest.raises(FetchError) as excinfo:
-        scrape_google_25_flash(monkeypatch, "$0,30 (text / image / video)")
+        scrape_google_35_flash_lite(monkeypatch, "$0,30 (text / image / video / audio)")
     message = str(excinfo.value)
-    assert "gemini-2.5" in message
+    assert "gemini-3.5-flash-lite" in message
     assert "0,30" in message
 
 
 def test_google_scrape_reads_a_thousands_group(monkeypatch):
-    pricing = scrape_google_25_flash(monkeypatch, "$1,000.30 (text / image / video)")
+    pricing = scrape_google_35_flash_lite(monkeypatch, "$1,000.30 (text / image / video / audio)")
     assert pricing is not None
     assert pricing.input_cost_per_token == pytest.approx(1000.30 / 1e6)
 

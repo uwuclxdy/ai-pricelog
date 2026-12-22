@@ -3,33 +3,38 @@ markdown twin.
 
 same markdown surface and sections as detection (the detector module owns
 the parsing; see its docstring). the watched table is the Standard tier: the
-table under the `{% tab title="Standard" %}` block when the section carries
-tabs, the section's single table otherwise. Batch/Flex/Priority/Contributor
-tabs are ignored.
+table labelled `Standard`, the section's single table when no table carries a
+label. any other labelled table, and a section with two or more token tables
+and no `Standard` label, raises FetchError naming the model. Batch, Flex,
+Priority and Contributor tables are ignored.
 
 rows are keyed by their first cell: "Input price*" -> input, "Output price*"
 -> output, "Context caching price" -> cache read; the paid column is the
 header cell holding "Paid Tier". every cell's first dollar amount is the base
-rate: two-step cells list the in-force rate first ($2.00 through November 30,
-2026. $4.00 starting December 1, 2026.), tiered cells list the <=200k base
-first ($2.00, prompts <= 200k tokens $4.00, prompts > 200k tokens), and
-cache cells list the read rate before the storage price. a cell carrying a
-`> N` tier marker (`> 200k tokens`, `> 200k`) also emits the `$` amount right
-before that marker as the long-context tier: one window_rates entry
-`{"min_tokens": N, "<axis>_mtok": amount}` per model, the amount per-1M
-verbatim (no /1e6); a cell without the marker contributes nothing, and a
-model whose cells carry none emits no window_rates. dollars per 1M
-tokens -> divided by 1e6. a first amount directly followed by "per " is a
-per-image/per-unit rate, not a per-token one (2.5 Flash Image output reads
-$0.039 per image) -> the model has no usable output rate. a cell carrying a
-malformed "$" amount (a comma-decimal, a glued digit) raises FetchError
-naming the model and cell. cells without a dollar amount (Free of charge,
-Not available) are unpriced -> None. sections without an output row
-(embedding models) price with output 0: embeddings bill input tokens only
-(the litellm convention); their input label is "Input price" or "Text input
-price". max_tokens_in comes from a "1M token context window" mention in the
-section's prose, the body outside its table blocks (only Gemini 2.5 Flash
-carries one), else 0. mode is chat.
+rate: dated-step cells list the in-force rate first ($0.75 through December
+31, 2026. $1.50 starting January 1, 2027.), tiered cells list the <= Nk base
+first, and cache cells list the read rate before the storage price. a cell
+carrying a `> N` tier marker (a `>` before a number) is read only when its
+whole whitespace-folded text is the page's tier shape: `$A, prompts <= Nk
+tokens $B, prompts > Nk`, the same N twice and `tokens` optional after the
+second, plus in the cache row an optional trailing `$C / 1,000,000 tokens per
+hour (storage price)`. any other text in such a cell raises FetchError naming
+the model and the cell. a matching cell emits `$B` as the long-context tier:
+one window_rates entry `{"min_tokens": N * 1000, "<axis>_mtok": B}` per
+model, the amount per-1M verbatim (no /1e6); a cell without the marker
+contributes nothing, and a model whose cells carry none emits no window_rates.
+dollars per 1M tokens -> divided by 1e6. a first amount directly followed by
+"per " is a per-image/per-unit rate, not a per-token one (2.5 Flash Image
+output reads $0.039 per image) -> the model has no usable output rate. a cell
+carrying a malformed "$" amount (a comma-decimal, a glued digit) raises
+FetchError naming the model and cell. cells without a dollar amount (Not
+available, Not applicable (0 output tokens)) are unpriced -> None. sections
+without an output row (embedding models) price with output 0: embeddings bill
+input tokens only (the litellm convention); their input label is "Input
+price" or "Text input price". max_tokens_in comes from a "1M token context
+window" or "1M-token context window" mention in the section's prose, the body
+outside its table blocks (Gemini 4 Neon, Helium and Hydrogen carry one), else
+0. mode is chat.
 
 dedup_keys maps page spellings the store holds under a different id:
 - gemini-3.1-flash-image / gemini-3-pro-image -> the stored -preview
@@ -45,6 +50,7 @@ import re
 from ai_pricelog.config import ProviderCfg
 from ai_pricelog.detectors.google_page import (
     _PAID_HEADER,
+    _is_token_table,
     _Section,
     _section_prose,
     _section_tables,
@@ -60,8 +66,18 @@ from ai_pricelog.web import (
     unreadable_rate_error,
 )
 
-_CONTEXT_WINDOW_RE = re.compile(r"(\d[\d,]*)\s*([KkMm])\s+token context window")
-_LONG_TIER_RE = re.compile(r">\s*(\d[\d,]*)\s*([KkMm])\b")
+_CONTEXT_WINDOW_RE = re.compile(r"(\d[\d,]*)\s*([KkMm])(?:-|\s+)token context window")
+_LONG_TIER_RE = re.compile(r">\s*\d")
+_AMOUNT_RE = r"\d[\d,]*(?:\.\d+)?"
+_TIERED_CELL_PREFIX = (
+    rf"\$(?P<first>{_AMOUNT_RE}), prompts <= (?P<n1>\d+)k tokens "
+    rf"\$(?P<long>{_AMOUNT_RE}), prompts > (?P<n2>\d+)k(?: tokens)?"
+)
+_TIERED_CELL_RE = re.compile(_TIERED_CELL_PREFIX)
+_TIERED_CACHE_CELL_RE = re.compile(
+    _TIERED_CELL_PREFIX
+    + rf"(?: \$(?P<storage>{_AMOUNT_RE}) / 1,000,000 tokens per hour \(storage price\))?"
+)
 
 _GA_IMAGE_IDS = {
     "gemini-3.1-flash-image": "gemini-3.1-flash-image-preview",
@@ -89,17 +105,21 @@ def _find_section(sections: list[_Section], model_id: str) -> _Section | None:
 
 
 def _standard_table(section: _Section, model_id: str, url: str) -> _Table:
-    """the section's Standard-tier table: the table under the `{% tab
-    title="Standard" %}` block when the section carries tabs, its single
-    table otherwise."""
+    """the section's Standard-tier table: the table labelled `Standard` when
+    the section labels its tables, its single table otherwise. raises when a
+    label names another tier with no Standard, or when two or more token
+    tables stand unlabelled."""
     tables = list(_section_tables(section))
-    if any(title is not None for title, _ in tables):
-        standard = next((table for title, table in tables if title == "Standard"), None)
+    if not tables:
+        raise FetchError(f"no pricing table for {model_id} on {url}")
+    labelled = [(tier, table) for tier, table in tables if tier is not None]
+    if labelled:
+        standard = next((table for tier, table in labelled if tier == "Standard"), None)
         if standard is None:
             raise FetchError(f"no Standard tier table for {model_id} on {url}")
         return standard
-    if not tables:
-        raise FetchError(f"no pricing table for {model_id} on {url}")
+    if sum(_is_token_table(table) for _, table in tables) > 1:
+        raise FetchError(f"no Standard tier table for {model_id} on {url}")
     return tables[0][1]
 
 
@@ -140,28 +160,33 @@ def _per_token(cell: str | None, model_id: str, url: str) -> float | None:
     return float(first.replace(",", ""))
 
 
-def _long_tier(cell: str | None, model_id: str, url: str) -> tuple[int, float] | None:
+def _long_tier(cell: str | None, axis: str, model_id: str, url: str) -> tuple[int, float] | None:
     """(threshold, per-1M amount) of the cell's `> N` long tier, or None.
 
-    the long-tier amount is the last `$` amount before the `> N` marker; a
-    storage price after the marker (cache cells) never reads as the tier. a
-    `> N` marker whose preceding amount is unreadable, or a cell carrying a
-    second `> N` marker (an unmodeled multi-tier cell), raises (plan #22):
-    silently dropping it would omit a rate the page carries.
+    a cell holding a `> N` marker prices only when its whole whitespace-folded
+    text is the page's tier shape: `$A, prompts <= Nk tokens $B, prompts >
+    Nk`, the same N twice and `tokens` optional after the second, plus in the
+    cache row an optional trailing `$C / 1,000,000 tokens per hour (storage
+    price)`. any other text in such a cell raises: pairing an unmodeled amount
+    with the tier would price the wrong tier. a cell without the marker
+    contributes nothing.
     """
     if cell is None:
         return None
-    match = _LONG_TIER_RE.search(cell)
-    if match is None:
+    if _LONG_TIER_RE.search(cell) is None:
         return None
-    if _LONG_TIER_RE.search(cell, match.end()) is not None:
-        raise FetchError(f"model {model_id!r}: cell carries a second long tier on {url}: {cell!r}")
-    scale = 1_000 if match.group(2) in ("k", "K") else 1_000_000
-    threshold = int(match.group(1).replace(",", "")) * scale
-    readable, malformed = amount_scan(cell[: match.start()], before="$")
+    folded = " ".join(cell.split())
+    shape = _TIERED_CACHE_CELL_RE if axis == "cache_read" else _TIERED_CELL_RE
+    match = shape.fullmatch(folded)
+    if match is None or int(match.group("n1")) != int(match.group("n2")):
+        raise FetchError(
+            f"model {model_id!r}: tiered cell does not match the page's tier shape"
+            f" on {url}: {cell!r}"
+        )
+    readable, malformed = amount_scan(cell, before="$")
     if malformed or not readable:
         raise unreadable_rate_error(cell, model_id, url)
-    return threshold, float(readable[-1].replace(",", ""))
+    return int(match.group("n2")) * 1_000, float(match.group("long").replace(",", ""))
 
 
 def _window_rates(
@@ -184,7 +209,7 @@ def _window_rates(
         ("output", output_cell),
         ("cache_read", cache_cell),
     ):
-        tier = _long_tier(cell, model_id, url)
+        tier = _long_tier(cell, axis, model_id, url)
         if tier is not None:
             tiers[axis] = tier
     if not tiers:
@@ -218,6 +243,14 @@ def scrape(cfg: ProviderCfg, model_id: str) -> Pricing | None:
     if section is None:
         return None
     rows = _rows(_standard_table(section, model_id, cfg.scraper_url), model_id, cfg.scraper_url)
+    # an unpriced cell returns early below, so every tiered cell is read first
+    for axis, prefix in (
+        ("input", "Input price"),
+        ("input", "Text input price"),
+        ("output", "Output price"),
+        ("cache_read", "Context caching price"),
+    ):
+        _long_tier(_cell_value(rows, prefix), axis, model_id, cfg.scraper_url)
     input_cell = _cell_value(rows, "Input price")
     input_cost = _per_token(input_cell, model_id, cfg.scraper_url)
     if input_cost is None:
