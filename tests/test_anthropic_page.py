@@ -1881,13 +1881,52 @@ def test_model_qualifier_paren_names_itself_a_model_qualifier(
     assert str(exc.value) == _qualifier_error(paren, name)
 
 
+# a linearity check compares the CPU time of one parse on an N-times larger
+# input with N back-to-back parses of the 1x input as pairs of adjacent
+# windows: each window times the calling thread's CPU time, each pair gives
+# the ratio of the Nx window to the 1x window, the pair order alternates
+# (1x first on the first pair, Nx first on the next), and the smallest pair
+# ratio is asserted, so a load step between windows still leaves a pair
+# whose two windows met the same load. measured 2026-12-22 at load averages
+# 37-164: the shipped parse read 0.77-1.04x, while the quadratic steps these
+# tests guard read 3.77x (test 1, at load 42-94), 1.35-1.64x (test 2, at
+# load 33-89) and 2.08-2.49x (test 3, at load 33-86) at these sizes, against
+# margins 2.0, 1.2 and 1.6
+_RATIO_REPEATS = 5
+
+
+def _parse_cpu_seconds(name: str, times: int = 1) -> float:
+    start = time.thread_time_ns()
+    for _ in range(times):
+        with contextlib.suppress(FetchError):
+            detector.split_name(name, PAGE_URL)
+    return (time.thread_time_ns() - start) / 1e9
+
+
+def _assert_linear_time(one: str, many: str, factor: int, margin: float) -> None:
+    ratios: list[float] = []
+    for repeat in range(_RATIO_REPEATS):
+        if repeat % 2:
+            larger = _parse_cpu_seconds(many)
+            base = _parse_cpu_seconds(one, factor)
+        else:
+            base = _parse_cpu_seconds(one, factor)
+            larger = _parse_cpu_seconds(many)
+        ratios.append(larger / base)
+    ratio = min(ratios)
+    measured = f"one parse at {factor}x took {ratio:.2f}x the CPU time of {factor} parses at 1x"
+    print(measured)
+    assert ratio < margin, f"{measured} (margin {margin})"
+
+
 def test_link_annotation_drop_is_linear():
-    # "([" x 8000 took 6.0 s per parse when the scan was quadratic
-    name = "([" * 8000
-    start = time.perf_counter()
-    with pytest.raises(FetchError):
-        detector.split_name(name, PAGE_URL)
-    assert time.perf_counter() - start < 1.0
+    # the scan drops each "([text](url))" through its bracket and paren match
+    # tables; a scan that walks forward to the closing "]" at each "([" reads
+    # quadratically, and the whole parse's time ratio catches it
+    one = "([" * 4000
+    with pytest.raises(FetchError, match="unreadable model name"):
+        detector.split_name(one, PAGE_URL)
+    _assert_linear_time(one, "([" * 16000, factor=4, margin=2.0)
 
 
 @pytest.mark.parametrize(
@@ -2331,14 +2370,14 @@ def test_markup_angle_brackets_are_no_comparison(monkeypatch: pytest.MonkeyPatch
 
 
 def test_trailing_entity_strip_is_linear():
-    # a quadratic strip took 2.1 s per parse at 16000 trailing entities; 64000
-    # keeps it red on a runner several times faster (27.7 s quadratic vs
-    # 0.16 s linear)
-    name = "Claude Haiku 5.5 (for prompts above 100,000 tokens)" + "&#42;" * 64000
-    start = time.perf_counter()
-    with pytest.raises(FetchError):
-        detector.split_name(name, PAGE_URL)
-    assert time.perf_counter() - start < 1.0
+    # the strip walks an end index back over trailing space-or-mark entities;
+    # a version that re-sliced the name once per entity reads quadratically,
+    # and the whole parse's time ratio catches it
+    name = "Claude Haiku 5.5 (for prompts above 100,000 tokens)"
+    one = name + "&#42;" * 9600
+    with pytest.raises(FetchError, match="unreadable prompt-length tier wording"):
+        detector.split_name(one, PAGE_URL)
+    _assert_linear_time(one, name + "&#42;" * 76800, factor=8, margin=1.2)
 
 
 @pytest.mark.parametrize(
@@ -2695,13 +2734,14 @@ def test_a_paren_naming_a_token_only_in_markup_stays_in_the_stem():
 
 
 def test_trailing_link_group_drop_is_linear():
-    # re-slicing the whole name per dropped group is quadratic: the base tree
-    # took 6.5 s per parse at this size, the linear walk 0.75-1.1 s
-    name = "Claude Opus 5 (for prompts above 100,000 tokens)" + " (x [y](z))" * 128000
-    start = time.perf_counter()
-    with pytest.raises(FetchError):
-        detector.split_name(name, PAGE_URL)
-    assert time.perf_counter() - start < 3.0
+    # the drop walks the end index back over each trailing link group; a
+    # version that re-sliced the name once per group reads quadratically,
+    # and the whole parse's time ratio catches it
+    name = "Claude Opus 5 (for prompts above 100,000 tokens)"
+    one = name + " (x [y](z))" * 4000
+    with pytest.raises(FetchError, match="unreadable prompt-length tier wording"):
+        detector.split_name(one, PAGE_URL)
+    _assert_linear_time(one, name + " (x [y](z))" * 64000, factor=16, margin=1.6)
 
 
 @pytest.mark.parametrize("tail", [" #9", " ٩", " &#٩;"], ids=["hash", "arabic-digit", "entity"])
