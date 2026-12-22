@@ -11,8 +11,9 @@ row with a warning naming the row. columns bind to the header text, never a
 position, and rows align to the header grid through rowspans: a tiered model's
 model and actions cells span its own tier rows, while every other cell covers
 one row and one column. a rowspan past the last row, a data-cell or header
-span other than the tier shape, a header row below the first (in the thead,
-holding a ``<th>`` or repeating a price column's label), or a
+span other than the tier shape, a row naming no model that holds a ``<th>``,
+sits in the thead or carries a price cell with text but no amount (a second
+header row), or a
 ``data-model-id`` anywhere on the page but alone in a model-column cell of a
 provider table is a parse failure (FetchError). a page with no
 provider section, a section table with a missing or renamed required header,
@@ -31,6 +32,7 @@ from bs4 import BeautifulSoup, Tag
 from ai_pricelog.config import ProviderCfg
 from ai_pricelog.web import (
     FetchError,
+    amount_scan,
     fetch_soup,
     fold_heading,
     header_grid,
@@ -173,20 +175,21 @@ def _read_table(table: Tag, url: str) -> PricingTable:
                 f" {header!r}"
             )
         columns[key] = positions[0]
-    # the columns bind to the first header row, so a second one can rename them
-    price_keys = ("input", "cache_write", "cache_read", "output")
-    labels = {fold_heading(_COLUMN_LABELS[key]) for key in price_keys}
-    for row in rows[1:]:
-        cells = own_cells(row)
-        texts = [cell.get_text(" ", strip=True) for cell in cells]
-        if (
-            row.find_parent("thead") is not None
-            or any(cell.name == "th" for cell in cells)
-            or any(fold_heading(text) in labels for text in texts)
-        ):
-            raise FetchError(f"provider table with a second header row {texts!r} on {url}")
     grid = _grid(rows[1:], columns, len(header), url)
     _check_model_ids(table, grid, columns, url)
+    # the columns bind to the first header row, so a second one can rename
+    # them: a row naming no model is made of body <td> cells and holds an
+    # amount, a dash or nothing in each price column
+    for line in grid:
+        if _model_id(line[columns["model"]]) is not None:
+            continue
+        texts = [cell.get_text(" ", strip=True) for cell in line]
+        if any(cell.name == "th" or cell.find_parent("thead") is not None for cell in line):
+            raise FetchError(f"provider table with a second header row {texts!r} on {url}")
+        for key in ("input", "cache_write", "cache_read", "output"):
+            text = texts[columns[key]]
+            if text not in ("", "-") and not amount_scan(text, before="$")[0]:
+                raise FetchError(f"provider table with a second header row {texts!r} on {url}")
     return PricingTable(columns, grid)
 
 

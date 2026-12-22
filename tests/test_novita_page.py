@@ -313,10 +313,12 @@ def read_page(read: str) -> object:
 @pytest.mark.parametrize("read", ["detect", "scrape"])
 @pytest.mark.parametrize("cell", ["th", "td"])
 @pytest.mark.parametrize("place", ["thead", "own-tbody", "same-tbody"])
-def test_second_header_row_raises(monkeypatch, place, cell, read):
-    # a second header row can rename the columns the first one bound
+@pytest.mark.parametrize("unit", ["(/Mt)", " (/Mt)", "", "(/M tokens)", " ($/Mt)"])
+def test_second_header_row_raises(monkeypatch, unit, place, cell, read):
+    # a second header row can rename the columns the first one bound, in any
+    # spelling
     swapped = {"Input(/Mt)": "Output(/Mt)", "Output(/Mt)": "Input(/Mt)"}
-    labels = [swapped.get(label, label) for label in HEADERS]
+    labels = [swapped.get(label, label).replace("(/Mt)", unit) for label in HEADERS]
     second = "<tr>" + "".join(f"<{cell}>{label}</{cell}>" for label in labels) + "</tr>"
     row = data_row("vendor/model")
     if place == "thead":
@@ -328,6 +330,25 @@ def test_second_header_row_raises(monkeypatch, place, cell, read):
         table = table_html([second, row])
     feed_page(monkeypatch, section_page(table))
     with pytest.raises(FetchError, match=r"second header row \['Model', "):
+        read_page(read)
+
+
+@pytest.mark.parametrize("read", ["detect", "scrape"])
+@pytest.mark.parametrize(("cell", "place"), [("th", "thead"), ("td", "thead"), ("th", "tbody")])
+def test_second_header_row_with_amounts_in_its_labels_raises(monkeypatch, cell, place, read):
+    # an amount in a label passes the price-text rule, so the row's own markup
+    # has to give it away
+    renamed = {"Input(/Mt)": "Output (from $0.10/Mt)", "Output(/Mt)": "Input (from $0.10/Mt)"}
+    labels = [renamed.get(label, "" if "/Mt" in label else label) for label in HEADERS]
+    second = "<tr>" + "".join(f"<{cell}>{label}</{cell}>" for label in labels) + "</tr>"
+    row = data_row("vendor/model")
+    if place == "thead":
+        table = table_html([row]).replace("</tr></thead>", f"</tr>{second}</thead>")
+        assert second in table
+    else:
+        table = table_html_groups([second], [row])
+    feed_page(monkeypatch, section_page(table))
+    with pytest.raises(FetchError, match="second header row"):
         read_page(read)
 
 
