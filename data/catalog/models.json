@@ -5340,6 +5340,15 @@
       },
       "vendor": "deepseek"
     },
+    "mistral/deepseek-v4-flash-1214": {
+      "curated": false,
+      "sources": {
+        "mistral": [
+          "deepseek-v4-flash-1214"
+        ]
+      },
+      "vendor": "deepseek"
+    },
     "mistral/devstral-2-25-12": {
       "curated": false,
       "sources": {
