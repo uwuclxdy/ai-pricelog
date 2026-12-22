@@ -5511,6 +5511,41 @@ def test_merge_fetches_a_branch_pushed_after_the_checkout(tmp_path):
     assert results[0].appended == 1
 
 
+@pytest.mark.parametrize(
+    ("rev", "path"),
+    [
+        ("origin/pricelog/alpha-00000000", "data/history/deepseek.ndjson"),
+        ("HEAD", "data/history/deepseek.ndjson"),
+        ("merge base", models.MODELS_FILE),
+        ("origin/pricelog/alpha-00000000", announce.ANNOUNCE_INDEX),
+    ],
+)
+def test_merge_stops_on_a_file_git_fails_to_read(tmp_path, rev, path):
+    # taken for a missing file, the branch's shard would land as 0 rows and the
+    # push would delete the only ref that holds them
+    repo, bare = build_repo(tmp_path)
+    make_branch(
+        repo,
+        "pricelog/alpha-00000000",
+        [make_row("deepseek", "deepseek-v4-flash", "2026-08-31", 0.05)],
+    )
+    head = git(repo, "rev-parse", "HEAD").strip()
+    refs = git(bare, "for-each-ref")
+    broken = f"{head if rev == 'merge base' else rev}:{path}"
+
+    class BrokenRead(pr.PrRunner):
+        def run(self, cmd: list[str], cwd: Path) -> str:
+            if cmd == ["git", "show", broken]:
+                raise pr.PrError(f"fatal: unable to read {broken}")
+            return super().run(cmd, cwd)
+
+    with pytest.raises(pr.PrError, match=f"unable to read {broken}"):
+        automerge.merge_branches(["pricelog/alpha-00000000"], repo, BrokenRead(), "main")
+
+    assert git(repo, "rev-parse", "HEAD").strip() == head
+    assert git(bare, "for-each-ref") == refs
+
+
 def test_merge_refuses_a_checkout_behind_the_remote_base(tmp_path):
     # a merge from a stale base drops the rows that landed upstream; before
     # the guard it surfaced only as a push rejection after the merge commits

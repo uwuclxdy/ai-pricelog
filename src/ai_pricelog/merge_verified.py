@@ -363,7 +363,9 @@ def _index_readings(
     One index read per candidate, shared by the merge's carrier question and
     the requeue question, so a settled-no read never re-runs `git show` per
     branch. A branch whose index cannot be read or does not exist is unread —
-    never carrying nothing, which would settle it vacuously.
+    never carrying nothing, which would settle it vacuously. A base index git
+    fails to read raises: with no base entries a stale yes PR would read as the
+    newest carrier of a held channel and release it.
     """
     try:
         base_index = automerge._announce_index(runner, repo_root, "HEAD", "base") or {}
@@ -376,7 +378,7 @@ def _index_readings(
             branch_index = automerge._announce_index(
                 runner, repo_root, f"origin/{head_ref}", f"branch {head_ref}"
             )
-        except automerge.AutoMergeError:
+        except (automerge.AutoMergeError, pr.PrError):
             unread.add(number)
             continue
         if branch_index is None:

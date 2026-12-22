@@ -275,6 +275,30 @@ def _delete_remote_branch(runner: pr.PrRunner, repo_root: Path, branch: str) -> 
             time.sleep(_RETRY_DELAYS[attempt])
 
 
+def _has_path(runner: pr.PrRunner, repo_root: Path, rev: str, path: str) -> bool:
+    """Whether ``rev``'s tree carries ``path``; a tree git cannot read raises."""
+    return bool(
+        runner.run(
+            ["git", "ls-tree", "--full-tree", "--name-only", rev, "--", path], cwd=repo_root
+        ).strip()
+    )
+
+
+def _file_text(runner: pr.PrRunner, repo_root: Path, rev: str, path: str) -> str | None:
+    """``rev``'s copy of a path, or None when its tree lacks the path.
+
+    `git show` fails alike on a missing path and on a read that broke, and a
+    broken read taken for a missing file lands a merge without its rows, so
+    the tree listing tells the two apart and the broken read raises.
+    """
+    try:
+        return runner.run(["git", "show", f"{rev}:{path}"], cwd=repo_root)
+    except pr.PrError:
+        if _has_path(runner, repo_root, rev, path):
+            raise
+        return None
+
+
 def _branch_text(runner: pr.PrRunner, repo_root: Path, branch: str, path: str) -> str:
     """The branch's copy of a path; a path the branch never had reads as empty.
 
@@ -282,9 +306,7 @@ def _branch_text(runner: pr.PrRunner, repo_root: Path, branch: str, path: str) -
     decode as text stop the merge by name rather than by traceback.
     """
     try:
-        return runner.run(["git", "show", f"origin/{branch}:{path}"], cwd=repo_root)
-    except pr.PrError:
-        return ""
+        return _file_text(runner, repo_root, f"origin/{branch}", path) or ""
     except UnicodeDecodeError as exc:
         raise AutoMergeError(
             f"branch {branch}: origin/{branch}:{path} is not UTF-8 text ({exc.reason} at"
@@ -409,10 +431,7 @@ def _check_appended_rows(
 
 def _head_text(runner: pr.PrRunner, repo_root: Path, path: str) -> str:
     """HEAD's copy of a shard; a shard HEAD never had reads as empty."""
-    try:
-        return runner.run(["git", "show", f"HEAD:{path}"], cwd=repo_root)
-    except pr.PrError:
-        return ""
+    return _file_text(runner, repo_root, "HEAD", path) or ""
 
 
 def _merge_base_text(runner: pr.PrRunner, repo_root: Path, branch: str, path: str) -> str:
@@ -423,9 +442,7 @@ def _merge_base_text(runner: pr.PrRunner, repo_root: Path, branch: str, path: st
     """
     sha = runner.run(["git", "merge-base", "HEAD", f"origin/{branch}"], cwd=repo_root).strip()
     try:
-        return runner.run(["git", "show", f"{sha}:{path}"], cwd=repo_root)
-    except pr.PrError:
-        return ""
+        return _file_text(runner, repo_root, sha, path) or ""
     except UnicodeDecodeError as exc:
         raise AutoMergeError(
             f"branch {branch}'s merge base: {sha[:7]}:{path} is not UTF-8 text"
@@ -464,9 +481,8 @@ def _announce_index(
     a hand-edited file field cannot point the merge's write outside the
     announce tree.
     """
-    try:
-        text = runner.run(["git", "show", f"{rev}:{ANNOUNCE_INDEX}"], cwd=repo_root)
-    except pr.PrError:
+    text = _file_text(runner, repo_root, rev, ANNOUNCE_INDEX)
+    if text is None:
         return None
     try:
         data = json.loads(text)
@@ -645,13 +661,6 @@ def _run_stamp(runner: pr.PrRunner, repo_root: Path, rev: str, path: str) -> int
     return int(text) if text else None
 
 
-def _head_has_path(runner: pr.PrRunner, repo_root: Path, path: str) -> bool:
-    """Whether HEAD's tree carries ``path``; false when HEAD deleted it."""
-    return bool(
-        runner.run(["git", "ls-tree", "--name-only", "HEAD", "--", path], cwd=repo_root).strip()
-    )
-
-
 def _stamp_iso(stamp: int) -> str:
     """A run stamp as UTC ``YYYY-MM-DDTHH:MM:SSZ``, for the keep note."""
     return datetime.fromtimestamp(stamp, tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -692,7 +701,7 @@ def _merge_absence(runner: pr.PrRunner, repo_root: Path, branch: str) -> None:
                 f"kept HEAD's {path} over {branch}: HEAD's copy is from a newer run"
                 f" ({_stamp_iso(head_stamp)} > {_stamp_iso(branch_stamp)})"
             )
-            if _head_has_path(runner, repo_root, path):
+            if _has_path(runner, repo_root, "HEAD", path):
                 # resolve the in-flight merge's worktree copy (conflict markers
                 # or a cleanly merged mix) back to HEAD's bytes
                 (repo_root / path).write_text(_head_text(runner, repo_root, path), encoding="utf-8")

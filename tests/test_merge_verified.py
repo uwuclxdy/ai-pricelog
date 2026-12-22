@@ -403,15 +403,33 @@ def test_held_channels_holds_a_readable_carrier_beside_an_unread_sibling(tmp_pat
         "origin/pricelog/readable-yes:state/announce/index.json",
         output=_channel_index("b", url, file, "2026-10-16"),
     )
-    runner.on(
-        "origin/pricelog/unread:state/announce/index.json",
-        failure=pr.PrError("git show: bad object"),
-    )
+    runner.on("origin/pricelog/unread", failure=pr.PrError("bad object"))
     candidates = [(552, "pricelog/readable-yes"), (553, "pricelog/unread")]
     dispositions = {552: True, 553: None}
     assert merge_verified._held_channels(runner, tmp_path, candidates, dispositions) == frozenset(
         {("perplexity", url)}
     )
+
+
+def test_held_channels_raises_when_git_fails_to_read_the_base_index(tmp_path):
+    # the yes PR carries the base's own copy, so the no PR is the only carrier;
+    # read as a base with no index, the yes PR would be the newest carrier and
+    # release a channel whose ruling is owed
+    runner, candidates, dispositions, (_source, url) = _held_fixture(
+        (552, "pricelog/older-no", False)
+    )
+    dispositions[553] = True
+    file = announce.channel_files("perplexity", [url])[url]
+    runner.on(
+        "origin/pricelog/newer-no:state/announce/index.json",
+        output=_channel_index("a", url, file, "2026-10-15"),
+    )
+    failure = pr.PrError("fatal: unable to read tree")
+    runner.on("HEAD:state/announce/index.json", failure=failure)
+    runner.on("git ls-tree", output="state/announce/index.json\n")
+    with pytest.raises(pr.PrError) as excinfo:
+        merge_verified._held_channels(runner, tmp_path, candidates, dispositions)
+    assert excinfo.value is failure
 
 
 def test_main_holds_a_channel_a_stale_yes_carries(monkeypatch, tmp_path):
@@ -511,7 +529,7 @@ def test_settled_no_heads_never_settles_an_unreadable_branch(tmp_path):
     file = announce.channel_files("perplexity", [url])[url]
     runner = FakeRunner()
     runner.on("HEAD:state/announce/index.json", output=_channel_index("a", url, file))
-    runner.on("origin/pricelog/older-no:state/announce/index.json", failure=pr.PrError("missing"))
+    runner.on("origin/pricelog/older-no", failure=pr.PrError("missing"))
     runner.on(
         "origin/pricelog/newer-yes:state/announce/index.json",
         output=_channel_index("b", url, file),
