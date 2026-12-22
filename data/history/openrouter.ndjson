@@ -844,6 +844,7 @@
 {"schema":4,"source":"openrouter","model_id":"elevenlabs/eleven-v4-turbo","observed_at":"2026-10-26","modality":"speech","rates":{"input":40.0,"output":0.0},"provenance":{"name":"Eleven v4 Turbo"}}
 {"schema":4,"source":"openrouter","model_id":"elevenlabs/scribe-v2","observed_at":"2026-10-26","modality":"transcription","rates":{"input":61.111111,"output":0.0},"provenance":{"name":"Scribe v2"}}
 {"schema":4,"source":"openrouter","model_id":"elevenlabs/scribe-v2-medical","observed_at":"2026-10-26","modality":"transcription","rates":{"input":61.111111,"output":0.0},"provenance":{"name":"Scribe v2 Medical"}}
+{"schema":4,"source":"openrouter","model_id":"elevenlabs/scribe-v3","observed_at":"2026-12-21","modality":"transcription","rates":{"input":55.555556,"output":0.0},"provenance":{"name":"Scribe v3"}}
 {"schema":4,"source":"openrouter","model_id":"elorian/glimpse","observed_at":"2026-10-17","rates":{"input":0.6,"output":3.0,"cache_read":0.06},"limits":{"context":262144},"provenance":{"name":"Glimpse"}}
 {"schema":4,"source":"openrouter","model_id":"fireworks/ember-1","observed_at":"2026-09-24","rates":{"input":3.0,"output":15.0,"cache_read":0.3},"limits":{"context":1048576},"provenance":{"name":"Ember-1"}}
 {"schema":4,"source":"openrouter","model_id":"fish-audio/drama-3","observed_at":"2026-10-26","modality":"speech","rates":{"input":2.0,"output":0.0},"provenance":{"name":"Drama 3"}}
@@ -3297,6 +3298,7 @@
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small","observed_at":"2026-12-16","rates":{"input":0.15,"output":0.5,"cache_read":0.03},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Small"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small:free","observed_at":"2026-11-09","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Small (free)"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small:free","observed_at":"2026-11-19","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":1048576}}
+{"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small:tee","observed_at":"2026-12-21","rates":{"input":0.3,"output":1.0,"cache_read":0.03},"limits":{"context":524288},"provenance":{"name":"Inkling 2 Small (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-small","observed_at":"2026-08-26","rates":{"input":0.45,"output":1.2,"cache_read":0.1},"limits":{"context":1048576},"provenance":{"name":"Inkling Small"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-small","observed_at":"2026-09-26","rates":{"input":0.45,"output":1.2,"cache_read":0.1},"limits":{"context":524288},"provenance":{"name":"Inkling Small"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-small:batch","observed_at":"2026-08-29","rates":{"input":0.5,"output":1.2,"cache_read":0.1},"limits":{"context":524288},"provenance":{"name":"Inkling Small (batch)"}}
