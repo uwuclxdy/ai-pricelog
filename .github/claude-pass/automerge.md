@@ -95,6 +95,17 @@ precedent (ruled 2026-11-18): PR 869's `deepseek/deepseek-v4.1-flash` row 0.051/
 | unverifiable rows | the source page fetch fails (bot wall, 403) |
 | ambiguous announce semantics | the rubric answer is not clear-cut |
 | an older run's PR whose own rows already landed | every own row of the PR already sits in `git show origin/mommy:data/history/<source>.ndjson` through a newer sibling that copied them: the PR lands nothing of its own, so the needs-human comment names that sibling and the human closes it |
+| a branch the merge refuses | `uv run ai-pricelog-check-branch <branch>` exits 1 |
+
+## check the branch before a yes
+
+run `uv run ai-pricelog-check-branch <branch>` before every `automerge: yes`, after your last push to that branch. it runs the merge's own checks on the pushed head and never merges. one refused branch marked yes stops the merge of every other yes-marked PR, each run until a person acts.
+
+| exit | what it means | what to do |
+|---|---|---|
+| 0 | it prints `ok <branch> at <sha>` | stamp that sha |
+| 1 | it prints `refused: <reason>` | needs human, with the reason in your comment. when the reason is a missing claim that a sibling marked yes adds, run it once more with both branches, lower PR number first; exit 0 then clears the branch |
+| 2 | it prints `error: <reason>`: no verdict on the branch | run it again. on a second 2, post nothing on that PR: it stays queued for the next pass |
 
 ## billing rules the pass may write
 

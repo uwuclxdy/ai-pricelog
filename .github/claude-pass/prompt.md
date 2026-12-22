@@ -20,7 +20,7 @@ a listed PR an earlier run opened carries rows observed on their `observed_at` d
 
 after every listed PR is judged, read `.github/claude-pass/automerge.md` and follow it. it owns the disposition table, the flip-flop rule, the endpoint-match rule, the always-human list, the billing-rule write shape, and the merge mechanics. the summary:
 
-- classify each PR: merge-eligible (verified, flip-flop, openrouter endpoint match, confirmed deprecation/retirement) or needs human (seed PRs, code PRs, promo/tier/free-tier rule changes, bot-blocked pages, anything unverified, an older run's PR whose own rows already landed)
+- classify each PR: merge-eligible (verified, flip-flop, openrouter endpoint match, confirmed deprecation/retirement) or needs human (seed PRs, code PRs, promo/tier/free-tier rule changes, bot-blocked pages, anything unverified, a branch `ai-pricelog-check-branch` refuses, an older run's PR whose own rows already landed)
 - post the `needs human` comment on every excluded PR
 - a confirmed deprecation/retirement: write the `data/catalog/billing-rules.json` entry on that PR branch, bump the `len(rules) == N` pin in `tests/test_billing_rules.py` in the same commit, then treat the PR as merge-eligible
 - end EVERY PR comment with exactly one machine line, the last line of the body: `automerge: yes <head sha>` for the merge-eligible classes, `automerge: no <head sha>` for everything else, `<head sha>` = the PR's head oid read in step 4
