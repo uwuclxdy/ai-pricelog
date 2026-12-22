@@ -134,8 +134,11 @@ import re
 import subprocess
 import sys
 import time
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -191,11 +194,45 @@ class AutoMergeError(Exception):
     """the merge stopped; the message names the branch and the fix."""
 
 
+class NoVerdictError(AutoMergeError):
+    """the merge stopped on something no branch caused: the base's own copy, the checkout or git."""
+
+
 @dataclass(frozen=True)
 class MergeResult:
     branch: str
     commit: str
     appended: int
+
+
+@dataclass(frozen=True)
+class PreFlight:
+    """What the pre-flight leaves for the merge: the branches to land and the base they land on."""
+
+    kept: list[str]
+    base_sha: str
+    base_index: dict[str, dict[str, dict[str, str]]]
+
+
+@contextmanager
+def _no_verdict(applies: Callable[[], bool] = lambda: True) -> Iterator[None]:
+    """Mark a refusal raised inside as no verdict on a branch, where ``applies`` holds.
+
+    the message stays as it is: only the type tells the two apart. where git
+    fails to answer ``applies``, the branch is not known to have caused it.
+    """
+    try:
+        yield
+    except NoVerdictError:
+        raise
+    except AutoMergeError as exc:
+        try:
+            of_a_branch = not applies()
+        except pr.PrError:
+            of_a_branch = False
+        if of_a_branch:
+            raise
+        raise NoVerdictError(str(exc)) from exc
 
 
 # the merge step runs hourly, so a single transient git read (a fetch or
@@ -394,6 +431,11 @@ def _merge_base_text(runner: pr.PrRunner, repo_root: Path, branch: str, path: st
             f"branch {branch}'s merge base: {sha[:7]}:{path} is not UTF-8 text"
             f" ({exc.reason} at byte {exc.start}); fix: {_FIX_MERGE_BASE_COPY}"
         ) from exc
+
+
+def _is_heads_copy(runner: pr.PrRunner, repo_root: Path, rev: str, path: str) -> bool:
+    """Whether ``rev`` holds HEAD's own copy of ``path``."""
+    return not runner.run(["git", "diff", "--name-only", "HEAD", rev, "--", path], cwd=repo_root)
 
 
 def _branch_tree_paths(
@@ -707,7 +749,7 @@ def _head_store_keys(runner: pr.PrRunner, repo_root: Path) -> set[tuple[str, str
         try:
             rows = store.parse(text, f"HEAD:{path}")
         except ValueError as exc:
-            raise AutoMergeError(
+            raise NoVerdictError(
                 f"HEAD: {exc}. do not retry: report the error and leave every PR open"
             ) from exc
         for row in rows:
@@ -953,7 +995,8 @@ def _burst_catalog(
     claim a branch's union dropped, the last branch whose union dropped it.
     """
     landed = _head_text(runner, repo_root, models.MODELS_FILE)
-    head_models = _parse_models(landed, "HEAD", _FIX_HEAD_COPY) if landed else {}
+    with _no_verdict():
+        head_models = _parse_models(landed, "HEAD", _FIX_HEAD_COPY) if landed else {}
     current = head_models
     landed_by: dict[str, str] = {}
     dropped_by: dict[tuple[str, str], str] = {}
@@ -1012,7 +1055,8 @@ def _check_landed_catalog(
         try:
             models.check_model_entries({canonical: entry}, f"{label}: {models.MODELS_FILE}")
         except models.MappingError as exc:
-            raise AutoMergeError(f"{exc}; fix: {fix}") from exc
+            refusal = AutoMergeError if branch else NoVerdictError
+            raise refusal(f"{exc}; fix: {fix}") from exc
     kept = _models_claims(entries)
     for canonical, entry in sorted(head_models.items()):
         for claim in sorted((_entry_claims(entry) & head_keys) - kept):
@@ -1222,9 +1266,14 @@ def _check_branches(branches: list[str], repo_root: Path, runner: pr.PrRunner) -
             modes = _branch_file_modes(runner, repo_root, branch)
             # before the index read: a type-changed index reads as bad json
             _refuse_non_regular(branch, paths, modes)
-            branch_index = _announce_index(
-                runner, repo_root, f"origin/{branch}", f"branch {branch}"
-            )
+            # an index the branch holds as HEAD does breaks on the base, whose
+            # own copy the end of the pre-flight reads
+            with _no_verdict(
+                partial(_is_heads_copy, runner, repo_root, f"origin/{branch}", ANNOUNCE_INDEX)
+            ):
+                branch_index = _announce_index(
+                    runner, repo_root, f"origin/{branch}", f"branch {branch}"
+                )
         # a channel's .md is read by path from the branch side when the branch's
         # own index names it, so the indexed paths join the deletion class. a
         # branch carrying no index skips the announce step and stages its
@@ -1240,7 +1289,9 @@ def _check_branches(branches: list[str], repo_root: Path, runner: pr.PrRunner) -
         deletion_indexed = indexed
         if branch_index is None and not merged:
             if head_indexed is None:
-                head_indexed = _indexed_files(_announce_index(runner, repo_root, "HEAD", "HEAD"))
+                with _no_verdict():
+                    head_index = _announce_index(runner, repo_root, "HEAD", "HEAD")
+                head_indexed = _indexed_files(head_index)
             indexed, deletion_indexed = _burst_index_in_effect(
                 runner, repo_root, branches, branch, head_indexed
             )
@@ -1474,17 +1525,30 @@ def _check_branch_catalogs(
             f"branch {branch}",
             _FIX_BRANCH_COPY,
         )
-        base_text = _merge_base_text(runner, repo_root, branch, models.MODELS_FILE)
-        if base_text:
-            _parse_models(base_text, f"branch {branch}'s merge base", _FIX_MERGE_BASE_COPY)
+        # a merge base holding HEAD's copy breaks on the base: no rebase of the
+        # branch gets it past the parse of HEAD's copy
+        with _no_verdict(
+            lambda: _is_heads_copy(
+                runner,
+                repo_root,
+                runner.run(
+                    ["git", "merge-base", "HEAD", f"origin/{branch}"], cwd=repo_root
+                ).strip(),
+                models.MODELS_FILE,
+            )
+        ):
+            base_text = _merge_base_text(runner, repo_root, branch, models.MODELS_FILE)
+            if base_text:
+                _parse_models(base_text, f"branch {branch}'s merge base", _FIX_MERGE_BASE_COPY)
     if BILLING_RULES_FILE in paths:
         branch_text = _branch_text(runner, repo_root, branch, BILLING_RULES_FILE)
         _parse_billing_rules(branch_text, f"branch {branch}", _FIX_BRANCH_COPY)
         head_text = _head_text(runner, repo_root, BILLING_RULES_FILE)
         if head_text:
-            _check_landed_rules(
-                _parse_billing_rules(head_text, "HEAD", _FIX_HEAD_COPY), "HEAD", _FIX_HEAD_COPY
-            )
+            with _no_verdict():
+                _check_landed_rules(
+                    _parse_billing_rules(head_text, "HEAD", _FIX_HEAD_COPY), "HEAD", _FIX_HEAD_COPY
+                )
         # the rules the merge lands, never the branch's raw list: the union
         # drops a duplicate id and a stale copy of a rule HEAD holds
         _check_landed_rules(
@@ -1521,7 +1585,7 @@ def _is_ancestor(runner: pr.PrRunner, repo_root: Path, a: str, b: str) -> bool:
         text=True,
     )
     if proc.returncode not in (0, 1):
-        raise AutoMergeError(f"git merge-base --is-ancestor {a[:7]} {b[:7]} failed: {proc.stderr}")
+        raise NoVerdictError(f"git merge-base --is-ancestor {a[:7]} {b[:7]} failed: {proc.stderr}")
     return proc.returncode == 0
 
 
@@ -1549,7 +1613,7 @@ def _check_checkout(repo_root: Path, runner: pr.PrRunner, base: str) -> None:
         return
     branch = runner.run(["git", "branch", "--show-current"], cwd=repo_root).strip()
     if branch != base:
-        raise AutoMergeError(
+        raise NoVerdictError(
             f"checkout is on {branch or head[:7]}, not {base};"
             " run the merge from the default branch"
         )
@@ -1558,10 +1622,109 @@ def _check_checkout(repo_root: Path, runner: pr.PrRunner, base: str) -> None:
         # has advanced the base past its remote tip
         return
     state = "behind" if _is_ancestor(runner, repo_root, head, base_tip) else "diverged from"
-    raise AutoMergeError(
+    raise NoVerdictError(
         f"the checkout is {state} {base}'s remote tip {base_tip[:7]}: merging here would"
         " drop the rows that landed upstream; fix: git pull and re-run"
     )
+
+
+def fetch_burst(branches: list[str], repo_root: Path, runner: pr.PrRunner, base: str) -> None:
+    """Fetch the base and the branches, which every check and the merges read as origin/* refs.
+
+    the checkout fetched at job start minutes ago (a local clone can be
+    arbitrarily stale), so a branch a sibling run or a human pushed since then
+    is invisible to them (observed 2026-09-22: the merge died `unknown
+    revision` on a concurrent run's ref). the base rides along so
+    _check_checkout reads the true tip.
+    """
+    if not branches:
+        raise AutoMergeError("no branches given; nothing to merge")
+    _retry_read(runner, repo_root, ["git", "fetch", "origin", base, *branches])
+
+
+def _log_waived_churn(churn: dict[str, tuple[int, int, int]]) -> None:
+    for branch, (appended, created, removed) in churn.items():
+        if (
+            created > MAX_CREATED_MODELS
+            or removed > MAX_REMOVED_MODELS
+            or appended > MAX_APPENDED_ROWS
+        ):
+            print(
+                f"waived churn bounds for {branch}: creates {created} model(s) (bound"
+                f" {MAX_CREATED_MODELS}), removes {removed} (bound {MAX_REMOVED_MODELS}),"
+                f" appends {appended} row(s) (bound {MAX_APPENDED_ROWS})"
+            )
+
+
+def pre_flight(
+    branches: list[str],
+    repo_root: Path,
+    runner: pr.PrRunner,
+    base: str,
+    *,
+    on_merged: Callable[[str], None] = lambda branch: None,
+    before_rows: Callable[[], None] = lambda: None,
+    waive_churn: Callable[[dict[str, tuple[int, int, int]]], None] | None = None,
+) -> PreFlight:
+    """Every check the merge runs before its first merge commit, in its order; writes nothing.
+
+    the one place those checks run: merge_branches passes what it does between
+    them, and the check command, which can only ask, passes nothing.
+    ``on_merged`` takes each branch HEAD already holds, ``before_rows`` runs
+    once when a branch is left to land, and ``waive_churn`` takes the churn
+    counts in place of the bounds check. ``fetch_burst`` comes first. a
+    refusal no branch caused raises NoVerdictError.
+    """
+    # checkout-state refusals report the real cause of a stopped rerun, so they
+    # come before every branch-side read, the staged leftover first of all: a
+    # run that raised after `git merge --no-commit` leaves MERGE_HEAD and
+    # staged files behind, and the `git pull` a behind checkout's refusal asks
+    # for fails while that merge is unconcluded
+    uncommitted = _uncommitted(runner, repo_root)
+    if uncommitted:
+        raise NoVerdictError(
+            "the merge needs the pipeline files committed and nothing staged: "
+            + "; ".join(uncommitted)
+        )
+    # then the checkout: a branch of a checkout behind origin/<base> may have
+    # landed upstream, and every branch-side read below answers for that
+    # landed state, so the checkout is the real cause to report
+    _check_checkout(repo_root, runner, base)
+    _check_branches(branches, repo_root, runner)
+    # a branch whose tip HEAD already holds (the state a failed branch-ref
+    # cleanup strands: the merge landed, the PR stayed open) drops out here:
+    # git merge would answer "Already up to date." and red the run
+    kept: list[str] = []
+    for branch in branches:
+        if _is_ancestor(runner, repo_root, f"origin/{branch}", "HEAD"):
+            on_merged(branch)
+        else:
+            kept.append(branch)
+    if not kept:
+        return PreFlight([], runner.run(["git", "rev-parse", "HEAD"], cwd=repo_root).strip(), {})
+    before_rows()
+    _check_appended_rows(runner, repo_root, kept, validate.load_schema_keys(repo_root))
+    head_keys = _head_store_keys(runner, repo_root)
+    churn = {branch: _branch_churn(runner, repo_root, branch, head_keys) for branch in kept}
+    if waive_churn is None:
+        _check_churn(churn)
+    else:
+        waive_churn(churn)
+    landed_catalog, dropped_by = _burst_catalog(runner, repo_root, kept, head_keys)
+    _check_carried_claims(
+        runner,
+        repo_root,
+        kept,
+        _catalog_claims(landed_catalog, "HEAD", _FIX_HEAD_COPY),
+        dropped_by,
+    )
+    # the burst base, captured once before the first merge commit advances
+    # HEAD: every per-channel announce resolution compares against the tree
+    # the burst started from
+    base_sha = runner.run(["git", "rev-parse", "HEAD"], cwd=repo_root).strip()
+    with _no_verdict():
+        base_index = _announce_index(runner, repo_root, base_sha, f"base {base_sha[:7]}") or {}
+    return PreFlight(kept, base_sha, base_index)
 
 
 def merge_branches(
@@ -1591,90 +1754,38 @@ def merge_branches(
     any other failure leaves the surviving branches' refs in place and raises;
     nothing is pushed.
     """
-    if not branches:
-        raise AutoMergeError("no branches given; nothing to merge")
-    # refs first: every check below and the merges themselves read origin/*
-    # refs, and the checkout fetched at job start minutes ago (a local clone
-    # can be arbitrarily stale) — a branch a sibling run or a human pushed
-    # since then is invisible to them (observed 2026-09-22: the merge died
-    # `unknown revision` on a concurrent run's ref). the base rides along so
-    # _check_checkout reads the true tip
-    _retry_read(runner, repo_root, ["git", "fetch", "origin", base, *branches])
-    # checkout-state refusals report the real cause of a stopped rerun, so they
-    # come before every branch-side read, the staged leftover first of all: a
-    # run that raised after `git merge --no-commit` leaves MERGE_HEAD and
-    # staged files behind, and the `git pull` a behind checkout's refusal asks
-    # for fails while that merge is unconcluded
-    uncommitted = _uncommitted(runner, repo_root)
-    if uncommitted:
-        raise AutoMergeError(
-            "the merge needs the pipeline files committed and nothing staged: "
-            + "; ".join(uncommitted)
-        )
-    # then the checkout: a branch of a checkout behind origin/<base> may have
-    # landed upstream, and every branch-side read below answers for that
-    # landed state, so the checkout is the real cause to report
-    _check_checkout(repo_root, runner, base)
-    _check_branches(branches, repo_root, runner)
-    # a branch whose tip HEAD already holds (the state a failed branch-ref
-    # cleanup strands: the merge landed, the PR stayed open) drops out here:
-    # git merge would answer "Already up to date." and red the run. under
-    # push the skip deletes the ref — that deletion is what closes the
-    # stranded PR — and a failed deletion warns for the next run to retry.
-    # the deletion needs the branch landed on origin/<base>, never HEAD
-    # alone: a checkout ahead of origin/<base> (the sanctioned --no-push
-    # rerun state) holds rows upstream has never seen, so deleting there
-    # would close a PR whose rows never landed (measured 2026-11-06); that
-    # ref is kept by name for a pushing run
-    kept: list[str] = []
-    for branch in branches:
-        if _is_ancestor(runner, repo_root, f"origin/{branch}", "HEAD"):
-            print(f"skipping {branch}: already merged into HEAD")
-            if push and _is_ancestor(runner, repo_root, f"origin/{branch}", f"origin/{base}"):
-                _delete_remote_branch(runner, repo_root, branch)
-            elif push:
-                print(
-                    f"keeping {branch}: its rows are not on origin/{base} yet;"
-                    " the ref stays until a pushing run lands them"
-                )
-            continue
-        kept.append(branch)
-    if not kept:
-        return runner.run(["git", "rev-parse", "HEAD"], cwd=repo_root).strip(), []
-    branches = kept
-    # the runner checkout carries no git identity; the merge commits need one
-    pr.ensure_author(repo_root, runner)
-    _check_appended_rows(runner, repo_root, branches, validate.load_schema_keys(repo_root))
-    head_keys = _head_store_keys(runner, repo_root)
-    churn = {branch: _branch_churn(runner, repo_root, branch, head_keys) for branch in branches}
-    if human:
-        for branch, (appended, created, removed) in churn.items():
-            if (
-                created > MAX_CREATED_MODELS
-                or removed > MAX_REMOVED_MODELS
-                or appended > MAX_APPENDED_ROWS
-            ):
-                print(
-                    f"waived churn bounds for {branch}: creates {created} model(s) (bound"
-                    f" {MAX_CREATED_MODELS}), removes {removed} (bound {MAX_REMOVED_MODELS}),"
-                    f" appends {appended} row(s) (bound {MAX_APPENDED_ROWS})"
-                )
-    else:
-        _check_churn(churn)
-    landed_catalog, dropped_by = _burst_catalog(runner, repo_root, branches, head_keys)
-    _check_carried_claims(
-        runner,
-        repo_root,
-        branches,
-        _catalog_claims(landed_catalog, "HEAD", _FIX_HEAD_COPY),
-        dropped_by,
-    )
 
-    # the burst base, captured once before the first merge commit advances
-    # HEAD: every per-channel announce resolution compares against the tree
-    # the burst started from
-    base_sha = runner.run(["git", "rev-parse", "HEAD"], cwd=repo_root).strip()
-    base_index = _announce_index(runner, repo_root, base_sha, f"base {base_sha[:7]}") or {}
+    def drop_merged(branch: str) -> None:
+        # under push the skip deletes the ref — that deletion is what closes
+        # the stranded PR — and a failed deletion warns for the next run to
+        # retry. the deletion needs the branch landed on origin/<base>, never
+        # HEAD alone: a checkout ahead of origin/<base> (the sanctioned
+        # --no-push rerun state) holds rows upstream has never seen, so
+        # deleting there would close a PR whose rows never landed (measured
+        # 2026-11-06); that ref is kept by name for a pushing run
+        print(f"skipping {branch}: already merged into HEAD")
+        if push and _is_ancestor(runner, repo_root, f"origin/{branch}", f"origin/{base}"):
+            _delete_remote_branch(runner, repo_root, branch)
+        elif push:
+            print(
+                f"keeping {branch}: its rows are not on origin/{base} yet;"
+                " the ref stays until a pushing run lands them"
+            )
+
+    fetch_burst(branches, repo_root, runner, base)
+    checked = pre_flight(
+        branches,
+        repo_root,
+        runner,
+        base,
+        on_merged=drop_merged,
+        # the runner checkout carries no git identity; the merge commits need one
+        before_rows=lambda: pr.ensure_author(repo_root, runner),
+        waive_churn=_log_waived_churn if human else None,
+    )
+    if not checked.kept:
+        return checked.base_sha, []
+    branches, base_sha, base_index = checked.kept, checked.base_sha, checked.base_index
     burst: list[tuple[str, dict[str, dict[str, dict[str, str]]]]] = []
 
     results: list[MergeResult] = []
