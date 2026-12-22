@@ -81,6 +81,24 @@
       },
       "vendor": "amazon"
     },
+    "anthropic/claude-2.0": {
+      "curated": false,
+      "sources": {
+        "anthropic": [
+          "claude-2.0"
+        ]
+      },
+      "vendor": "anthropic"
+    },
+    "anthropic/claude-2.1": {
+      "curated": false,
+      "sources": {
+        "anthropic": [
+          "claude-2.1"
+        ]
+      },
+      "vendor": "anthropic"
+    },
     "anthropic/claude-3-5-haiku-20241022": {
       "curated": false,
       "sources": {
@@ -117,11 +135,29 @@
       },
       "vendor": "anthropic"
     },
+    "anthropic/claude-3-haiku-20240307": {
+      "curated": false,
+      "sources": {
+        "anthropic": [
+          "claude-3-haiku-20240307"
+        ]
+      },
+      "vendor": "anthropic"
+    },
     "anthropic/claude-3-opus-20240229": {
       "curated": false,
       "sources": {
         "anthropic": [
           "claude-3-opus-20240229"
+        ]
+      },
+      "vendor": "anthropic"
+    },
+    "anthropic/claude-3-sonnet-20240229": {
+      "curated": false,
+      "sources": {
+        "anthropic": [
+          "claude-3-sonnet-20240229"
         ]
       },
       "vendor": "anthropic"
@@ -176,6 +212,15 @@
       "sources": {
         "anthropic": [
           "claude-mythos-5-2"
+        ]
+      },
+      "vendor": "anthropic"
+    },
+    "anthropic/claude-mythos-preview": {
+      "curated": false,
+      "sources": {
+        "anthropic": [
+          "claude-mythos-preview"
         ]
       },
       "vendor": "anthropic"
