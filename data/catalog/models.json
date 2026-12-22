@@ -5322,6 +5322,15 @@
       },
       "vendor": "mistral"
     },
+    "mistral/magistral-medium": {
+      "curated": false,
+      "sources": {
+        "mistral": [
+          "magistral-medium"
+        ]
+      },
+      "vendor": "mistral"
+    },
     "mistral/magistral-medium-1-0-25-06": {
       "curated": false,
       "sources": {
@@ -5336,6 +5345,15 @@
       "sources": {
         "mistral": [
           "magistral-medium-1-2-25-09"
+        ]
+      },
+      "vendor": "mistral"
+    },
+    "mistral/magistral-small": {
+      "curated": false,
+      "sources": {
+        "mistral": [
+          "magistral-small"
         ]
       },
       "vendor": "mistral"
@@ -5390,6 +5408,33 @@
       "sources": {
         "mistral": [
           "ministral-8b-24-1"
+        ]
+      },
+      "vendor": "mistral"
+    },
+    "mistral/mistral-5-flash": {
+      "curated": false,
+      "sources": {
+        "mistral": [
+          "mistral-5-flash"
+        ]
+      },
+      "vendor": "mistral"
+    },
+    "mistral/mistral-5-nano": {
+      "curated": false,
+      "sources": {
+        "mistral": [
+          "mistral-5-nano"
+        ]
+      },
+      "vendor": "mistral"
+    },
+    "mistral/mistral-7b": {
+      "curated": false,
+      "sources": {
+        "mistral": [
+          "mistral-7b"
         ]
       },
       "vendor": "mistral"
@@ -5480,6 +5525,15 @@
       "sources": {
         "mistral": [
           "zai-glm-5-3-flash"
+        ]
+      },
+      "vendor": "zai"
+    },
+    "mistral/zai-glm-5-4": {
+      "curated": false,
+      "sources": {
+        "mistral": [
+          "zai-glm-5-4"
         ]
       },
       "vendor": "zai"
