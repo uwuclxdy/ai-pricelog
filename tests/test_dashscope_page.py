@@ -193,6 +193,120 @@ EN_PRICED_IDS = [
     "qwen-plus-character-ja",
 ]
 
+# the ids `detect_priced` lists on the 2026-08-19 capture, page order
+OLD_EN_PRICED_IDS = [
+    "qwen3.7-plus",
+    "qwen3.7-plus-2026-05-26",
+    "qwen3.6-plus",
+    "qwen3.6-plus-2026-04-02",
+    "qwen3.5-plus",
+    "qwen3.5-plus-2026-04-20",
+    "qwen3.5-plus-2026-02-15",
+    "qwen-plus",
+    "qwen-plus-latest",
+    "qwen-plus-2025-12-01",
+    "qwen-plus-2025-09-11",
+    "qwen-plus-2025-07-28",
+    "qwen-plus-2025-07-14",
+    "qwen-plus-2025-04-28",
+    "qwen-plus-2025-01-25",
+    "glm-5.2-fast-preview",
+]
+
+# the ids `detect_priced` lists on the 2026-12-22 live capture, page order
+LIVE_EN_PRICED_IDS = [
+    "qwen4-max",
+    "qwen3.8-max",
+    "qwen3.8-max-0902",
+    "qwen3.7-max",
+    "qwen3.7-max-2026-06-08",
+    "qwen3.7-max-2026-05-20",
+    "qwen3.7-max-preview",
+    "qwen3.7-max-2026-05-17",
+    "qwen-max",
+    "qwen3.7-plus",
+    "qwen3.7-plus-2026-05-26",
+    "qwen3.6-plus",
+    "qwen3.6-plus-2026-04-02",
+    "qwen3.5-plus",
+    "qwen3.5-plus-2026-04-20",
+    "qwen3.5-plus-2026-02-15",
+    "qwen-plus",
+    "qwen-plus-latest",
+    "qwen-plus-2025-12-01",
+    "qwen-plus-2025-07-14",
+    "qwen-plus-2025-04-28",
+    "qwen-plus-2025-01-25",
+    "qwen3.8-flash",
+    "qwen3.7-flash",
+    "qwen3.7-flash-2026-07-15",
+    "qwen3.6-flash",
+    "qwen3.6-flash-2026-04-16",
+    "qwen3.5-flash",
+    "qwen3.5-flash-2026-02-23",
+    "qwen-flash",
+    "qwen-flash-2025-07-28",
+    "qwen3.8-omni-flash",
+    "qwen3.5-omni-plus",
+    "qwen3.5-omni-plus-2026-03-15",
+    "qwen3.5-omni-flash",
+    "qwen3.5-omni-flash-2026-03-15",
+    "qwen3-omni-flash",
+    "qwen3.5-omni-plus-realtime",
+    "qwen3.5-omni-plus-realtime-2026-03-15",
+    "qwen3.5-omni-flash-realtime",
+    "qwen3.5-omni-flash-realtime-2026-03-15",
+    "qwen3-omni-flash-realtime-2025-09-15",
+    "qwen3-vl-plus",
+    "qwen-vl-ocr",
+    "qwen-vl-ocr-2025-11-20",
+    "qwen3-coder-flash",
+    "qwen3-coder-flash-2025-07-28",
+    "qwen-mt-plus",
+    "qwen-mt-flash",
+    "qwen-mt-lite",
+    "qwen4-35b-a3b",
+    "qwen3.8-2.4t-a95b",
+    "qwen3.8-27b",
+    "qwen3.6-35b-a3b",
+    "qwen3.6-27b",
+    "qwen3.5-397b-a17b",
+    "qwen3.5-122b-a10b",
+    "qwen3.5-27b",
+    "qwen3.5-35b-a3b",
+    "deepseek-v4.1-flash-1017",
+    "deepseek-v4.1-flash-1214",
+    "deepseek-v4.1-flash",
+    "deepseek-v4-pro-0813",
+    "deepseek-v4-flash-0731",
+    "kimi-k3.1-pro",
+    "kimi-k3.1-pro-prime",
+    "kimi-k3",
+    "glm-5.4",
+    "glm-5.3",
+    "glm-5.2-fast-preview",
+    "glm-5.3-prime",
+    "qwen-image-3.0-pro",
+    "qwen-image-3.0",
+    "happywan-prime",
+    "happywan",
+    "qwen-audio-3.1-asr-flash",
+    "qwen-audio-3.1-asr-flash-streaming",
+    "qwen-audio-3.1-asr-flash-filetrans",
+    "qwen-audio-3.1-realtime-plus",
+    "qwen-audio-3.1-realtime-flash",
+    "qwen-audio-3.0-realtime-plus",
+    "qwen-audio-3.0-realtime-flash",
+    "qwen3.8-livetranslate-flash-realtime",
+    "qwen3.5-livetranslate-flash-realtime",
+    "qwen3.5-livetranslate-flash-realtime-2026-05-19",
+    "qwen3-livetranslate-flash",
+    "qwen3-livetranslate-flash-2025-12-01",
+    "qwen-plus-character",
+    "qwen-flash-character",
+    "qwen-plus-character-ja",
+]
+
 
 @pytest.fixture
 def dashscope_cfg() -> ProviderCfg:
@@ -238,6 +352,16 @@ def rates(cfg: ProviderCfg, model_id: str) -> tuple[float, float] | None:
     if pricing is None:
         return None
     return (to_mtok(pricing.input_cost_per_token), to_mtok(pricing.output_cost_per_token))
+
+
+def priced_ids(cfg: ProviderCfg) -> list[str]:
+    """`detect_priced`, with its no-priced-row page break read as an empty list."""
+    try:
+        return dashscope_detect.detect_priced(cfg)
+    except FetchError as exc:
+        if "no priced International rows" in str(exc):
+            return []
+        raise
 
 
 def pricing_table(rows: str, *, pattern: bool = False, scope: bool = True) -> str:
@@ -1297,8 +1421,8 @@ def test_every_fixture_price_cell_keeps_its_rate():
         name: [
             (
                 row.model_id,
-                dashscope_scrape._rate_in_force(row.input_cell, row.model_id, EN_URL),
-                dashscope_scrape._rate_in_force(row.output_cell, row.model_id, EN_URL),
+                dashscope_detect._rate_in_force(row.input_cell, row.model_id, EN_URL),
+                dashscope_detect._rate_in_force(row.output_cell, row.model_id, EN_URL),
             )
             for row in dashscope_detect.international_rows(
                 BeautifulSoup((FIXTURES / name).read_text(), "html.parser"), EN_URL
@@ -1655,6 +1779,27 @@ def test_live_capture_rows_keep_their_base_outcome_except_promo_and_peak_schedul
     assert rows == LIVE_ROWS
 
 
+def test_fixtures_keep_their_priced_ids_and_scraped_rows(dashscope_cfg, monkeypatch):
+    old_rows = {
+        model_id: ({"input": rate[0], "output": rate[1]}, [])
+        for model_id in OLD_EN_PRICED_IDS
+        for rate in (OLD_EN_RATES[model_id],)
+    }
+    cases = [
+        ("model-pricing-intl.html", EN_PRICED_IDS, FROZEN_SCRAPE, "2026-11-18"),
+        (OLD_EN_FIXTURE, OLD_EN_PRICED_IDS, old_rows, "2026-08-19"),
+        (LIVE_EN_FIXTURE, LIVE_EN_PRICED_IDS, LIVE_ROWS, "2026-12-22"),
+    ]
+    for fixture, expected_ids, expected_rows, date in cases:
+        serve_pages(monkeypatch, en=fixture)
+        assert dashscope_detect.detect_priced(dashscope_cfg) == expected_ids
+        for model_id in expected_ids:
+            pricing = dashscope_scrape.scrape(dashscope_cfg, model_id)
+            assert pricing is not None
+            row = store.build_row("dashscope", model_id, pricing, date, EN_URL, VERSION)
+            assert (row["rates"], row.get("overrides", [])) == expected_rows[model_id]
+
+
 @pytest.mark.parametrize(
     ("cell", "expected"),
     [
@@ -1801,8 +1946,9 @@ def test_scrape_rate_in_force_per_cell_form(dashscope_cfg, monkeypatch, cell, ex
         # a percent token glued to the end of the amount reads the amount as
         # the percent
         "Original$0.420% off for a limited time",
-        # a suffix-form amount beside a dollar amount is read too: the first
-        # two hit the axis guard, the last two the equal-list guard
+        # a suffix-form amount beside a dollar amount is read too: the first and
+        # third hit the axis guard, the second the peak pair check, the last the
+        # equal-list guard
         "Original$2 (20% off for a limited time) Cache hit input: 0.2 USD/million tokens",
         "Original$0.3 Peak 0.15 USD/million tokens (50% off for a limited time)",
         "Original$2 (20% off for a limited time) Cache hit input: 2 USD/million tokens",
@@ -1829,7 +1975,8 @@ def test_scrape_rate_in_force_per_cell_form(dashscope_cfg, monkeypatch, cell, ex
         "Original$0.4 (20% off for a limited time) CACHEHIT $0.1",
         "Original$0.4 (20% off for a limited time) cache_read $0.1",
         # a promo cell naming the cache axis raises whatever its amount count:
-        # a cell whose one amount is the list price names no charged rate
+        # the cache-axis guard fires on the marker and cache stem, so one
+        # list-labelled amount beside the marker still raises
         "Cache hit Original$0.1 (20% off for a limited time)",
         "List price $0.1 Limited-time 20% off cache hit",
         "Original$0.4 (20% off for a limited time) context caching discount available",
@@ -1861,36 +2008,38 @@ def test_scrape_unreadable_promo_cell_raises(dashscope_cfg, monkeypatch, cell):
 # --- the 2026-08-19 page (the `Input price` headers) ------------------------
 
 
+# the pre-change scraper's output on the 2026-08-19 fixture; qwen3.7-plus
+# alone moves, its `List price ... 20% off` cells now record the rate in force
+OLD_EN_RATES = {
+    "glm-5.1": (1.4, 4.4),
+    "glm-5.2": (1.4, 4.4),
+    "glm-5.2-fast-preview": (2.8, 8.8),
+    "qwen-plus": (0.4, 1.2),
+    "qwen-plus-2025-01-25": (0.4, 1.2),
+    "qwen-plus-2025-04-28": (0.4, 1.2),
+    "qwen-plus-2025-07-14": (0.4, 1.2),
+    "qwen-plus-2025-07-28": (0.4, 1.2),
+    "qwen-plus-2025-09-11": (0.4, 1.2),
+    "qwen-plus-2025-12-01": (0.4, 1.2),
+    "qwen-plus-latest": (0.4, 1.2),
+    "qwen3-max": None,
+    "qwen3-max-2026-01-23": None,
+    "qwen3.5-plus": (0.4, 2.4),
+    "qwen3.5-plus-2026-02-15": (0.4, 2.4),
+    "qwen3.5-plus-2026-04-20": (0.4, 2.4),
+    "qwen3.6-plus": (0.5, 3.0),
+    "qwen3.6-plus-2026-04-02": (0.5, 3.0),
+    "qwen3.7-max": None,
+    "qwen3.7-max-2026-05-20": None,
+    "qwen3.7-max-2026-06-08": None,
+    "qwen3.7-plus": (0.32, 1.28),
+    "qwen3.7-plus-2026-05-26": (0.4, 1.6),
+}
+
+
 def test_old_header_fixture_prices_as_before(dashscope_cfg, monkeypatch):
-    # the pre-change scraper's output on this fixture; qwen3.7-plus alone
-    # moves, its `List price ... 20% off` cells now record the rate in force
     serve_pages(monkeypatch, en=OLD_EN_FIXTURE)
-    expected = {
-        "glm-5.1": (1.4, 4.4),
-        "glm-5.2": (1.4, 4.4),
-        "glm-5.2-fast-preview": (2.8, 8.8),
-        "qwen-plus": (0.4, 1.2),
-        "qwen-plus-2025-01-25": (0.4, 1.2),
-        "qwen-plus-2025-04-28": (0.4, 1.2),
-        "qwen-plus-2025-07-14": (0.4, 1.2),
-        "qwen-plus-2025-07-28": (0.4, 1.2),
-        "qwen-plus-2025-09-11": (0.4, 1.2),
-        "qwen-plus-2025-12-01": (0.4, 1.2),
-        "qwen-plus-latest": (0.4, 1.2),
-        "qwen3-max": None,
-        "qwen3-max-2026-01-23": None,
-        "qwen3.5-plus": (0.4, 2.4),
-        "qwen3.5-plus-2026-02-15": (0.4, 2.4),
-        "qwen3.5-plus-2026-04-20": (0.4, 2.4),
-        "qwen3.6-plus": (0.5, 3.0),
-        "qwen3.6-plus-2026-04-02": (0.5, 3.0),
-        "qwen3.7-max": None,
-        "qwen3.7-max-2026-05-20": None,
-        "qwen3.7-max-2026-06-08": None,
-        "qwen3.7-plus": (0.32, 1.28),
-        "qwen3.7-plus-2026-05-26": (0.4, 1.6),
-    }
-    assert {model_id: rates(dashscope_cfg, model_id) for model_id in expected} == expected
+    assert {model_id: rates(dashscope_cfg, model_id) for model_id in OLD_EN_RATES} == OLD_EN_RATES
 
 
 def test_scrape_old_fixture_model_absent_returns_none(dashscope_cfg, monkeypatch):
@@ -2114,6 +2263,124 @@ def test_detect_priced_skips_rows_without_both_amounts(dashscope_cfg, monkeypatc
         "qwen-split",
         "qwen-comma",
     ]
+
+
+@pytest.mark.parametrize(
+    "cell",
+    [
+        "20% off cache hit",
+        "Context caching 50% off",
+        "Original (20% off for a limited time) cache hit",
+    ],
+)
+def test_detect_priced_lists_a_cache_marked_promo_cell_without_an_amount(
+    dashscope_cfg, monkeypatch, cell
+):
+    rows = (
+        "<tr><td>qwen-x</td><td>International</td><td>0&lt;Token≤1M</td>"
+        f"<td>{cell}</td><td>$1</td><td>None</td></tr>"
+    )
+    serve_html(monkeypatch, pricing_table(rows))
+    assert priced_ids(dashscope_cfg) == ["qwen-x"]
+    with pytest.raises(FetchError, match="qwen-x"):
+        dashscope_scrape.scrape(dashscope_cfg, "qwen-x")
+
+
+@pytest.mark.parametrize(
+    ("input_cell", "output_cell"),
+    [
+        ("$0,30", "Limited Time Free"),
+        ("Limited Time Free", "$0,30"),
+        ("$0,30", ""),
+    ],
+)
+def test_detect_priced_lists_a_row_with_one_unreadable_amount_and_one_empty_cell(
+    dashscope_cfg, monkeypatch, input_cell, output_cell
+):
+    rows = (
+        "<tr><td>qwen-x</td><td>International</td><td>0&lt;Token≤1M</td>"
+        f"<td>{input_cell}</td><td>{output_cell}</td><td>None</td></tr>"
+    )
+    serve_html(monkeypatch, pricing_table(rows))
+    assert priced_ids(dashscope_cfg) == ["qwen-x"]
+    with pytest.raises(FetchError, match="qwen-x"):
+        dashscope_scrape.scrape(dashscope_cfg, "qwen-x")
+
+
+@pytest.mark.parametrize(
+    "cell",
+    [
+        "Tier 2 20% off cache hit",
+        "Valid until 2026-12-31 20% off cache hit",
+    ],
+)
+def test_detect_priced_lists_a_cache_marker_behind_a_number(dashscope_cfg, monkeypatch, cell):
+    rows = (
+        "<tr><td>qwen-x</td><td>International</td><td>0&lt;Token≤1M</td>"
+        f"<td>{cell}</td><td>$1</td><td>None</td></tr>"
+    )
+    serve_html(monkeypatch, pricing_table(rows))
+    with pytest.raises(FetchError, match="qwen-x"):
+        dashscope_scrape.scrape(dashscope_cfg, "qwen-x")
+    assert priced_ids(dashscope_cfg) == ["qwen-x"]
+
+
+@pytest.mark.parametrize(
+    ("input_cell", "output_cell"),
+    [
+        ("$0.1", "$0.4"),
+        ("$0.1", "Limited Time Free"),
+        ("Limited Time Free", "--"),
+        ("$0,30", "Limited Time Free"),
+        ("20% off cache hit", "$0.4"),
+        ("Tier 2 20% off cache hit", "$0.4"),
+        ("$0.4 (20% off for a limited time)", "--"),
+        ("Original$0.4 (limited time)", "--"),
+        ("Peak $0.3", "Peak $0.9 Off-peak $0.5"),
+        ("Peak $0.3 Off-peak $0.15", "$0.9"),
+        ("Peak $0.3 Off-peak $0.15", "Limited Time Free"),
+        ("0.15 USD/million tokens", "Limited Time Free"),
+        ("$0.4 cached $0.04", "$0.1"),
+    ],
+)
+def test_detect_priced_lists_a_row_exactly_when_scrape_refuses_or_prices_it(
+    dashscope_cfg, monkeypatch, input_cell, output_cell
+):
+    rows = (
+        "<tr><td>qwen-x</td><td>International</td><td>0&lt;Token≤1M</td>"
+        f"<td>{input_cell}</td><td>{output_cell}</td><td>None</td></tr>"
+    )
+    serve_html(monkeypatch, pricing_table(rows))
+    try:
+        pricing = dashscope_scrape.scrape(dashscope_cfg, "qwen-x")
+    except FetchError:
+        scraper_lists = True
+    else:
+        scraper_lists = pricing is not None
+    assert (priced_ids(dashscope_cfg) == ["qwen-x"]) == scraper_lists
+
+
+def test_scraper_and_detector_share_one_row_price_reader():
+    assert dashscope_scrape.read_row_price is dashscope_detect.read_row_price
+
+
+def test_detect_priced_lists_an_id_when_any_international_row_counts(dashscope_cfg, monkeypatch):
+    rows = (
+        "<tr><td>qwen-first</td><td>International</td><td>0&lt;Token≤1M</td>"
+        "<td>$0.1</td><td>$0.4</td><td>None</td></tr>"
+        "<tr><td>qwen-first</td><td>International</td><td>0&lt;Token≤1M</td>"
+        "<td>Limited Time Free</td><td>--</td><td>None</td></tr>"
+        "<tr><td>qwen-later</td><td>International</td><td>0&lt;Token≤1M</td>"
+        "<td>$0.1</td><td>Limited Time Free</td><td>None</td></tr>"
+        "<tr><td>qwen-later</td><td>International</td><td>0&lt;Token≤1M</td>"
+        "<td>Tier 2 20% off cache hit</td><td>$0.4</td><td>None</td></tr>"
+        "<tr><td>qwen-none</td><td>International</td><td>0&lt;Token≤1M</td>"
+        "<td>Limited Time Free</td><td>--</td><td>None</td></tr>"
+    )
+    serve_html(monkeypatch, pricing_table(rows))
+    assert priced_ids(dashscope_cfg) == ["qwen-first", "qwen-later"]
+    with pytest.raises(FetchError, match="qwen-later"):
+        dashscope_scrape.scrape(dashscope_cfg, "qwen-later")
 
 
 def test_detect_priced_reads_the_usd_suffix_amount_form(dashscope_cfg, monkeypatch):

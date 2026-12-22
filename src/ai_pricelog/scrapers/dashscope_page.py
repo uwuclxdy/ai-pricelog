@@ -4,7 +4,8 @@ reads https://www.alibabacloud.com/help/en/model-studio/model-pricing (static
 html). the detector's `international_rows` walks the pricing tables (header
 labels, split spans, row alignment, the International scope); the scraper
 prices the first such row whose id equals the requested one and whose cells
-both read an amount. an unpriced row is not a verdict: a later table may
+both read a rate, through the detector's `read_row_price`. a row the
+grammar refuses raises; an unpriced row is not a verdict: a later table may
 carry the same id with real prices, and a page with no such row returns None
 (no entry beats a wrong one; the pipeline retries next run).
 
@@ -23,10 +24,11 @@ and a `discount` marker raises, whether it adds a second amount, a qualifying
 word, a missing list label, an `off` marker, a percent past 100 or a split
 percent. `off` keeps its prefix reading: `Original $0.4 (20% offer)` reads
 0.32. a second amount with no list label, or one on another priced axis
-(cache, peak), names no single charged rate and raises; a cell carrying an
-`NN% off` or `NN% discount` marker is checked for the cache axis before any
-amount is read, and one holding its `cach` stem, in any case and inside any
-word, names no charged rate whatever its amount count and raises. the
+(cache, peak), names no single charged rate and raises. a cell that carries an
+`NN% off` or `NN% discount` marker and the stem `cach`, in any case and inside
+any word, names no charged rate whatever its amount count and raises before
+its amounts are read; a cell that names `peak` never gets that far, because
+the peak pair check below reads it first and refuses every `%`. the
 percent runs to the whole token, so `1000%` and `1,000%` are past the cap;
 every `%` in a cell that carries an amount must start an `NN% off` or
 `NN% discount` token, so one split across elements (`1 000%`), one glued to
@@ -90,55 +92,14 @@ fields stay 0 (the entry builder omits them).
 from __future__ import annotations
 
 import re
-from decimal import Decimal
 
 from bs4 import Tag
 
 from ai_pricelog.config import ProviderCfg
-from ai_pricelog.detectors.dashscope_page import cell_amounts, international_rows
+from ai_pricelog.detectors.dashscope_page import international_rows, read_row_price
 from ai_pricelog.pricing import Pricing
-from ai_pricelog.web import FetchError, fetch_soup, unreadable_rate_error
+from ai_pricelog.web import FetchError, fetch_soup
 
-# a percent token is an `NN% off` or `NN% discount` marker: every `%` in a
-# priced cell starts such a token, and the token starts behind neither an
-# amount's digit, separator or `$`, nor a number one space back. `discount`
-# is a whole word in ascii letters (a case-insensitive match would take a
-# dotless i too), while `off` keeps the earlier prefix reading so a word
-# starting with `off` (`20% offer`) stays a marker
-_DISCOUNT_RE = re.compile(
-    r"(?<![\d.,$])(?<![\d.,]\s)(\d[\d,]*(?:\.\d+)?)\s*%\s*(off|(?a:discount)\b)",
-    re.IGNORECASE,
-)
-# the `NN% discount` marker reads only the shape the page prints: one list
-# label, one `$` amount, one percent with no comma and no other word than the
-# time-limit phrase (`limited-time`, `for a limited time`)
-_DISCOUNT_CELL_RE = re.compile(
-    r"(?:Original|List price)\s*\$[0-9][0-9,]*(?:\.[0-9]+)?\s*"
-    r"(?:\(\s*(?:limited-time\s+)?\d+(?:\.\d+)?\s*%\s*discount"
-    r"(?:\s+for a limited time)?\s*\)"
-    r"|(?:limited-time\s+)?\d+(?:\.\d+)?\s*%\s*discount"
-    r"(?:\s+for a limited time)?)",
-    re.IGNORECASE | re.ASCII,
-)
-_LIST_LABEL_RE = re.compile(r"Original|List price", re.IGNORECASE)
-_LIST_AMOUNT_RE = re.compile(
-    r"(?:Original|List price)\s*\$([0-9][0-9,]*(?:\.[0-9]+)?)", re.IGNORECASE
-)
-# a cell carrying an `NN% off` or `NN% discount` marker is checked for the
-# cache axis before any amount is read, whatever its amount count: the axis
-# counts wherever its `cach` stem appears, in any case and inside a longer
-# word, and leaves the charged rate unknown; a peak word never reaches this
-# grammar from `scrape`, since `_scheduled_amounts` takes every cell that
-# names one, raising unless it is the exact pair
-_SECOND_AXIS_RE = re.compile(r"cach", re.IGNORECASE)
-# a peak cell labels its two `$` amounts; the look-behind keeps `Off-peak` from
-# reading as a `Peak` label
-_PEAK_AMOUNT_RE = re.compile(r"(?<![-\w])Peak\s*\$([0-9][0-9,]*(?:\.[0-9]+)?)", re.IGNORECASE)
-_OFF_PEAK_AMOUNT_RE = re.compile(r"\bOff-peak\s*\$([0-9][0-9,]*(?:\.[0-9]+)?)", re.IGNORECASE)
-# any `peak` in a cell starts the schedule check, so a cell spelling the pair
-# any other way (`Peaks`, `Offpeak`, a glued label) raises instead of reading
-# one amount as the all-day rate
-_SCHEDULE_LABEL_RE = re.compile(r"peak", re.IGNORECASE)
 _SECTION_HEADINGS = ("h1", "h2", "h3")
 _WEEKDAY_DAYS = ("monday", "tuesday", "wednesday", "thursday", "friday")
 _EN_DASH = "\N{EN DASH}"
@@ -199,84 +160,6 @@ _WEEKEND_RULE_SENTENCE = (
     "Weekends (including makeup workdays) and Chinese public holidays are off-peak all day."
 )
 _DAY_MINUTES = 24 * 60
-
-
-def _rate_in_force(cell: str, model_id: str, url: str) -> float | None:
-    """the cell's charged per-1M amount; None when the cell holds no amount."""
-    # a cell may print runs of whitespace; the marker's look-behind measures
-    # one space, so fold them before counting the tokens
-    probe = " ".join(cell.split())
-    # a cell carrying an `NN% off` or `NN% discount` marker is checked for
-    # the cache axis before any amount is read: the `cach` stem, in any case
-    # and inside any word, leaves the charged rate unknown whatever the cell's
-    # amount count
-    if _DISCOUNT_RE.search(probe) and _SECOND_AXIS_RE.search(cell):
-        raise unreadable_rate_error(cell, model_id, url)
-    amounts, malformed = cell_amounts(cell)
-    if malformed:
-        raise unreadable_rate_error(cell, model_id, url)
-    if not amounts:
-        return None
-    values = [Decimal(amount.replace(",", "")) for amount in amounts]
-    list_values = [Decimal(text.replace(",", "")) for text in _LIST_AMOUNT_RE.findall(cell)]
-    labelled = _LIST_LABEL_RE.search(cell) is not None
-    markers = _DISCOUNT_RE.findall(probe)
-    if probe.count("%") != len(markers):
-        raise unreadable_rate_error(cell, model_id, url)
-    discount_marked = any(word.lower() == "discount" for _, word in markers)
-    if discount_marked and _DISCOUNT_CELL_RE.fullmatch(probe) is None:
-        raise unreadable_rate_error(cell, model_id, url)
-    discounts = {percent for percent, _ in markers}
-    if not discounts:
-        # the label says the amount is not what the page charges, and no
-        # marker gives the discount
-        if labelled:
-            raise unreadable_rate_error(cell, model_id, url)
-        return float(values[0])
-    if len(discounts) > 1:
-        raise FetchError(f"promo cell {cell!r} names more than one rate for {model_id} on {url}")
-    if len(values) == 2:
-        if not list_values:
-            # no list label or a label that places no amount: neither amount
-            # is known to be the charged one
-            raise unreadable_rate_error(cell, model_id, url)
-        if len(set(list_values)) > 1 or list_values[0] not in values:
-            raise unreadable_rate_error(cell, model_id, url)
-        others = [value for value in values if value != list_values[0]]
-        if not others:
-            raise unreadable_rate_error(cell, model_id, url)
-        return float(others[-1])
-    percent = Decimal(discounts.pop().replace(",", ""))
-    if len(values) == 1 and list_values == values and percent <= 100:
-        return float(values[0] * (100 - percent) / 100)
-    raise unreadable_rate_error(cell, model_id, url)
-
-
-def _scheduled_amounts(cell: str, model_id: str, url: str) -> tuple[float, float] | None:
-    """the cell's (off-peak, peak) per-1M amounts; None when it names no peak rate.
-
-    any cell containing `peak` starts the check; one that does not spell the
-    exact pair is a page-shape break rather than a plain or promo price. one
-    labelled amount without the other, a discount or list marker, a third
-    amount, or an amount the grammar cannot read is a page-shape break too.
-    """
-    if _SCHEDULE_LABEL_RE.search(cell) is None:
-        return None
-    peak_amounts = _PEAK_AMOUNT_RE.findall(cell)
-    off_peak_amounts = _OFF_PEAK_AMOUNT_RE.findall(cell)
-    amounts, malformed = cell_amounts(cell)
-    if (
-        malformed
-        or "%" in cell
-        or _LIST_LABEL_RE.search(cell) is not None
-        or len(peak_amounts) != 1
-        or len(off_peak_amounts) != 1
-        or len(amounts) != 2
-    ):
-        raise unreadable_rate_error(cell, model_id, url)
-    return float(Decimal(off_peak_amounts[0].replace(",", ""))), float(
-        Decimal(peak_amounts[0].replace(",", ""))
-    )
 
 
 def _note_error(detail: str, sentence: str, model_id: str, url: str) -> FetchError:
@@ -614,17 +497,10 @@ def scrape(cfg: ProviderCfg, model_id: str) -> Pricing | None:
     for row in international_rows(soup, cfg.scraper_url):
         if row.model_id != model_id:
             continue
-        input_schedule = _scheduled_amounts(row.input_cell, model_id, cfg.scraper_url)
-        output_schedule = _scheduled_amounts(row.output_cell, model_id, cfg.scraper_url)
-        if (input_schedule is None) != (output_schedule is None):
-            raise FetchError(
-                f"mixed peak and off-peak cells for {model_id} on {cfg.scraper_url}:"
-                f" input {row.input_cell!r}, output {row.output_cell!r};"
-                " fix: re-verify the pricing table"
-            )
-        if input_schedule is not None and output_schedule is not None:
-            input_off_peak, input_peak = input_schedule
-            output_off_peak, output_peak = output_schedule
+        row_price = read_row_price(row, cfg.scraper_url)
+        if row_price.input_schedule is not None and row_price.output_schedule is not None:
+            input_off_peak, input_peak = row_price.input_schedule
+            output_off_peak, output_peak = row_price.output_schedule
             peak_windows, peak_days = _peak_schedule(row.table, model_id, cfg.scraper_url)
             return Pricing(
                 input_cost_per_token=input_off_peak / 1e6,
@@ -636,9 +512,7 @@ def scrape(cfg: ProviderCfg, model_id: str) -> Pricing | None:
                 peak_days=peak_days,
                 timezone="UTC",
             )
-        input_amount = _rate_in_force(row.input_cell, model_id, cfg.scraper_url)
-        output_amount = _rate_in_force(row.output_cell, model_id, cfg.scraper_url)
-        if input_amount is None or output_amount is None:
+        if row_price.input_amount is None or row_price.output_amount is None:
             continue
-        return Pricing(input_amount / 1e6, output_amount / 1e6, mode="chat")
+        return Pricing(row_price.input_amount / 1e6, row_price.output_amount / 1e6, mode="chat")
     return None
