@@ -23,14 +23,27 @@ count and the url; so does more than one untiered row folding into the
 requested id.
 
 the fast-mode table (folded header Model | Input | Output) prices the
-request-body speed:"fast" premium: $ per MTok input/output, first-party
-only, full context, stacking with caching and data-residency multipliers,
-never batch. a model cell may join two names with " / " (the row covers
-both), and a row applying to the requested id attaches the rates as a
-window_rates entry keyed on the request mode. the fast table absent is
-additive drift: the base Pricing still ships, with no entries and a
-warning. a fast-table row whose every name yields no model id (an empty
-slug) raises every scrape, naming the row; a fast name whose stem holds a
+request-body speed:"fast" premium: input and output are read from its
+row in USD per MTok. the fast cache prices are computed, not printed:
+the model table's 5m Cache Writes, 1h Cache Writes and
+Cache Hits & Refreshes cells are each scaled by the fast table's Input
+over the model's Base Input Tokens, because the page's sentence
+"Prompt caching multipliers apply on top of fast mode pricing" (the
+linked form reads "Prompt caching multipliers and the data residency
+multiplier apply on top of fast mode prices") says the prompt caching
+multipliers apply to fast mode; no multiplier is written into
+the code, since the cache read multiple differs per model (0.025x,
+0.05x, 0.1x). a fast row for a model whose base input is 0 raises
+FetchError, and a model with a fast row raises FetchError when that
+page sentence is missing (markup and link targets ignored), naming the
+model and the missing statement. first-party only, full context,
+stacking with caching and data-residency multipliers, never batch. a
+model cell may join two names with " / " (the row covers both), and a
+row applying to the requested id attaches the rates as a window_rates
+entry keyed on the request mode. the fast table absent is additive
+drift: the base Pricing still ships, with no entries and a warning. a
+fast-table row whose every name yields no model id (an empty slug)
+raises every scrape, naming the row; a fast name whose stem holds a
 non-ASCII non-space character, or whose slug is empty or names no
 model-table row, is drift, skipped with a per-name warning that carries
 the provider key so the health step classes it, while the row still
@@ -52,6 +65,8 @@ raises for the requested model fails.
 from __future__ import annotations
 
 import logging
+import re
+from decimal import Decimal
 
 from ai_pricelog.config import ProviderCfg
 from ai_pricelog.detectors.anthropic_page import (
@@ -74,6 +89,7 @@ from ai_pricelog.web import (
     extract_markdown_tables,
     fetch_text,
     fold_heading,
+    unescape,
     unreadable_rate_error,
 )
 
@@ -84,6 +100,65 @@ _FAST_FOLDED_HEADER = [fold_heading(cell) for cell in _FAST_HEADER]
 # the two covered models share one cell, split on the literal separator
 _FAST_NAME_SPLIT = " / "
 _FAST_MODE = "fast"
+_FAST_CACHE_POLICY_RE = re.compile(
+    r"prompt caching multipliers"
+    r"(?: and the data residency multiplier)?"
+    r" apply on top of fast mode (?:pricing|prices)\.?",
+    re.IGNORECASE,
+)
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+_LIST_ITEM_RE = re.compile(r"^[*+-]\s+")
+_MARKDOWN_LINK_RE = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+_HTML_TAG_RE = re.compile(r"<[^>]*>")
+_EMPHASIS_RE = re.compile(r"[*_`~]+")
+_RATE_QUANTUM = Decimal("0.000001")
+
+
+def _plain_page_blocks(text: str) -> list[str]:
+    """the page's paragraphs and list items, each with markdown links
+    reduced to their text, tags and emphasis marks dropped, entities
+    decoded, and whitespace collapsed."""
+    text = _MARKDOWN_LINK_RE.sub(r"\1", text)
+    text = _HTML_TAG_RE.sub(" ", text)
+    text = unescape(text)
+    blocks: list[list[str]] = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped:
+            blocks.append([])
+            continue
+        bullet = _LIST_ITEM_RE.match(stripped)
+        if bullet is not None:
+            blocks.append([stripped[bullet.end() :]])
+        elif blocks and blocks[-1]:
+            blocks[-1].append(stripped)
+        else:
+            blocks.append([stripped])
+    folded: list[str] = []
+    for block in blocks:
+        plain = _EMPHASIS_RE.sub("", " ".join(block))
+        if plain.strip():
+            folded.append(" ".join(plain.split()))
+    return folded
+
+
+def _has_fast_cache_policy(text: str) -> bool:
+    """whether the page prints a whole sentence stating that prompt caching
+    multipliers apply on top of fast mode pricing: the printed words with
+    the optional data residency clause and either pricing or prices,
+    ignoring markup and link targets."""
+    for block in _plain_page_blocks(text):
+        for sentence in _SENTENCE_SPLIT_RE.split(block):
+            if _FAST_CACHE_POLICY_RE.fullmatch(sentence):
+                return True
+    return False
+
+
+def _scaled_rate(base: float, fast_input: float, base_input: float) -> float:
+    """the base cache rate scaled by fast input over base input, rounded to
+    six decimals to match the stored row."""
+    scaled = Decimal(str(base)) * Decimal(str(fast_input)) / Decimal(str(base_input))
+    return float(scaled.quantize(_RATE_QUANTUM))
 
 
 def _amount(cell: str, model_id: str, url: str) -> float:
@@ -111,10 +186,18 @@ def _fast_table(text: str) -> list[list[str]] | None:
 
 
 def _fast_window_rates(
-    text: str, model_id: str, url: str, main_ids: set[str], key: str
+    text: str,
+    model_id: str,
+    url: str,
+    main_ids: set[str],
+    key: str,
+    base_row: list[str],
 ) -> tuple[dict[str, object], ...]:
     """the model's fast-mode window_rates entries, () when none apply.
 
+    each fast row prices input and output from its own cells and computes
+    the three cache rates from `base_row`'s own cache cells scaled by the
+    fast input over the base input.
     `main_ids` is every id the model table carries, so a fast-table row
     naming an unknown model is told from a row for other known models: a
     row whose every name yields no model id at all raises every scrape,
@@ -162,14 +245,34 @@ def _fast_window_rates(
                     f"fast-mode row {row[0]!r} carries a prompt-length tier on {url}; "
                     "fix: teach the anthropic scraper fast-mode tiers"
                 )
+        if not _has_fast_cache_policy(text):
+            raise FetchError(
+                f"fast-mode cache prices for {model_id!r} on {url} need the page's"
+                ' statement "Prompt caching multipliers apply on top of fast mode'
+                ' pricing", and it is missing; fix: teach the anthropic scraper the'
+                " page's wording"
+            )
+        base = _amounts(base_row, model_id, url)
+        if base["input"] == 0:
+            raise FetchError(
+                f"fast-mode cache prices for {model_id!r} on {url} cannot be computed"
+                " from a zero base input price; fix: check the model-table row"
+            )
+        fast_input = _amount(row[1], model_id, url)
+        fast_output = _amount(row[2], model_id, url)
         applied.append(row[0])
-        entries.append(
-            {
-                "mode": _FAST_MODE,
-                "input_mtok": _amount(row[1], model_id, url),
-                "output_mtok": _amount(row[2], model_id, url),
-            }
-        )
+        entry: dict[str, object] = {
+            "mode": _FAST_MODE,
+            "input_mtok": fast_input,
+            "output_mtok": fast_output,
+        }
+        for axis in ("cache_read", "cache_write", "cache_write_1h"):
+            if base[axis] == 0:
+                # an override rate of 0 is refused by row validation; a left-out
+                # rate inherits the base rate, which is 0
+                continue
+            entry[f"{axis}_mtok"] = _scaled_rate(base[axis], fast_input, base["input"])
+        entries.append(entry)
     if len(applied) > 1:
         raise FetchError(
             f"more than one fast-mode row for {model_id!r} on {url}: {applied!r}; "
@@ -306,7 +409,10 @@ def scrape(cfg: ProviderCfg, model_id: str) -> Pricing | None:
                 "scraper which row prices the model"
             )
         return _pricing(
-            plain[0], model_id, url, _fast_window_rates(text, model_id, url, main_ids, cfg.key)
+            plain[0],
+            model_id,
+            url,
+            _fast_window_rates(text, model_id, url, main_ids, cfg.key, plain[0]),
         )
     up_to = [(tier, row) for tier, row, named in tiered if named and tier[0] == "up to"]
     over = [(tier, row) for tier, row, named in tiered if named and tier[0] == "over"]
@@ -328,5 +434,5 @@ def scrape(cfg: ProviderCfg, model_id: str) -> Pricing | None:
         model_id,
         url,
         (_tier_entry(over_row, threshold, model_id, url),)
-        + _fast_window_rates(text, model_id, url, main_ids, cfg.key),
+        + _fast_window_rates(text, model_id, url, main_ids, cfg.key, base_row),
     )

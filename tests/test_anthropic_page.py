@@ -22,10 +22,14 @@ from ai_pricelog.detectors import anthropic_page as detector
 from ai_pricelog.pricing import Pricing
 from ai_pricelog.scrapers import anthropic_page as scraper
 from ai_pricelog.store import build_row
+from ai_pricelog.validate import load_schema_keys, validate_row
 from ai_pricelog.web import FetchError
 
 PAGE_URL = "https://platform.claude.com/docs/en/about-claude/pricing.md"
 FIXTURE = Path(__file__).parent / "fixtures" / "anthropic_page" / "pricing.md"
+TODAY_FIXTURE = Path(__file__).parent / "fixtures" / "anthropic_page" / "pricing-2026-12-22.md"
+ROOT = Path(__file__).resolve().parents[1]
+SCHEMA_KEYS = load_schema_keys(ROOT)
 
 # the model table's rows in page order; the two Haiku 5.5 prompt-length
 # rows are one model, so its id appears once, where its first row sits
@@ -551,23 +555,538 @@ _FAST_TABLE = (
 )
 
 
+def _fast_entry(
+    input_mtok: float,
+    output_mtok: float,
+    cache_read_mtok: float,
+    cache_write_mtok: float,
+    cache_write_1h_mtok: float,
+) -> dict[str, object]:
+    return {
+        "mode": "fast",
+        "input_mtok": input_mtok,
+        "output_mtok": output_mtok,
+        "cache_read_mtok": cache_read_mtok,
+        "cache_write_mtok": cache_write_mtok,
+        "cache_write_1h_mtok": cache_write_1h_mtok,
+    }
+
+
+# the 2026-12-22 live page's fast-mode entries, in dollars per 1M tokens:
+# input, output, cache read, 5m cache write, 1h cache write
+_TODAY_FAST_RATES = {
+    "claude-fable-5-2": (16.0, 80.0, 0.4, 20.0, 32.0),
+    "claude-mythos-5-2": (16.0, 80.0, 0.4, 20.0, 32.0),
+    "claude-opus-5-6": (8.0, 40.0, 0.4, 10.0, 16.0),
+    "claude-opus-5-5": (8.0, 40.0, 0.4, 10.0, 16.0),
+    "claude-opus-5": (10.0, 50.0, 1.0, 12.5, 20.0),
+}
+
+
 @pytest.mark.parametrize(
-    ("model_id", "input_mtok", "output_mtok"),
+    ("model_id", "rates"),
+    list(_TODAY_FAST_RATES.items()),
+    ids=list(_TODAY_FAST_RATES),
+)
+def test_today_page_fast_entries_carry_five_rates(
+    monkeypatch: pytest.MonkeyPatch,
+    model_id: str,
+    rates: tuple[float, float, float, float, float],
+):
+    feed(monkeypatch, TODAY_FIXTURE.read_text())
+    pricing = scraper.scrape(cfg(), model_id)
+    assert pricing is not None
+    assert pricing.window_rates == (_fast_entry(*rates),)
+
+
+def test_fast_cache_prices_scale_base_cache_cells_by_fast_input_ratio(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    fixture = FIXTURE.read_text()
+    base_row = (
+        "| $4 / MTok             | $5 / MTok       | $8 / MTok       |"
+        " $0.20 / MTok<sup>2</sup> | $20 / MTok"
+    )
+    assert base_row in fixture
+    edited = fixture.replace(
+        base_row,
+        "| $4 / MTok             | $7 / MTok       | $11 / MTok      |"
+        " $0.30 / MTok<sup>2</sup> | $20 / MTok",
+        1,
+    )
+    fast_row = "| Claude Opus 5.5                 | $8 / MTok  | $40 / MTok |"
+    assert fast_row in edited
+    edited = edited.replace(
+        fast_row,
+        "| Claude Opus 5.5                 | $12 / MTok | $40 / MTok |",
+        1,
+    )
+    feed(monkeypatch, edited)
+    opus_55 = scraper.scrape(cfg(), "claude-opus-5-5")
+    opus_5 = scraper.scrape(cfg(), "claude-opus-5")
+    assert opus_55 is not None
+    assert opus_5 is not None
+    assert opus_55.window_rates == (_fast_entry(12.0, 40.0, 0.9, 21.0, 33.0),)
+    assert opus_5.window_rates == (_fast_entry(10.0, 50.0, 1.0, 12.5, 20.0),)
+
+
+def test_computed_fast_cache_prices_are_clean_decimals(monkeypatch: pytest.MonkeyPatch):
+    feed(monkeypatch, TODAY_FIXTURE.read_text())
+    pricing = scraper.scrape(cfg(), "claude-opus-5-5")
+    assert pricing is not None
+    assert pricing.window_rates == (_fast_entry(8.0, 40.0, 0.4, 10.0, 16.0),)
+    row = build_row(
+        source="anthropic",
+        model_id="claude-opus-5-5",
+        pricing=pricing,
+        observed_at="2026-12-22",
+        url=PAGE_URL,
+        schema_version=SCHEMA_KEYS.version,
+    )
+    assert row["overrides"][0]["rates"]["cache_read"] == 0.4
+
+    fixture = FIXTURE.read_text()
+    base_row = (
+        "| $4 / MTok             | $5 / MTok       | $8 / MTok       |"
+        " $0.20 / MTok<sup>2</sup> | $20 / MTok"
+    )
+    assert base_row in fixture
+    dust = fixture.replace(
+        base_row,
+        "| $1 / MTok | $1.25 / MTok | $2 / MTok | $0.10 / MTok<sup>2</sup> | $5 / MTok",
+        1,
+    )
+    fast_row = "| Claude Opus 5.5                 | $8 / MTok  | $40 / MTok |"
+    assert fast_row in dust
+    dust = dust.replace(
+        fast_row,
+        "| Claude Opus 5.5 | $3 / MTok | $10 / MTok |",
+        1,
+    )
+    feed(monkeypatch, dust)
+    priced = scraper.scrape(cfg(), "claude-opus-5-5")
+    assert priced is not None
+    assert priced.window_rates == (_fast_entry(3.0, 10.0, 0.3, 3.75, 6.0),)
+    row = build_row(
+        source="anthropic",
+        model_id="claude-opus-5-5",
+        pricing=priced,
+        observed_at="2026-12-22",
+        url=PAGE_URL,
+        schema_version=SCHEMA_KEYS.version,
+    )
+    assert row["overrides"][0]["rates"] == {
+        "input": 3.0,
+        "output": 10.0,
+        "cache_read": 0.3,
+        "cache_write": 3.75,
+        "cache_write_1h": 6.0,
+    }
+
+
+@pytest.mark.parametrize(
+    ("fixture_path", "sentence", "replacement", "model_id", "other_model_id"),
     [
-        ("claude-opus-5-5", 8.0, 40.0),
-        ("claude-opus-5", 10.0, 50.0),
-        ("claude-opus-4-8", 10.0, 50.0),
+        (
+            FIXTURE,
+            "* [Prompt caching multipliers](https://platform.claude.com/docs/en/about-claude/"
+            "pricing#prompt-caching) apply on top of fast mode pricing\n",
+            "",
+            "claude-opus-5-5",
+            "claude-sonnet-5",
+        ),
+        (
+            TODAY_FIXTURE,
+            "[Prompt caching multipliers](https://platform.claude.com/docs/en/about-claude/"
+            "pricing#prompt-caching) and the [data residency multiplier]"
+            "(https://platform.claude.com/docs/en/about-claude/"
+            "pricing#data-residency-pricing) apply on top of fast mode prices. ",
+            "",
+            "claude-fable-5-2",
+            "claude-sonnet-5-5",
+        ),
+        (
+            FIXTURE,
+            "* [Prompt caching multipliers](https://platform.claude.com/docs/en/about-claude/"
+            "pricing#prompt-caching) apply on top of fast mode pricing\n",
+            "* [Prompt caching multipliers](https://platform.claude.com/docs/en/about-claude/"
+            "pricing#prompt-caching) do not apply on top of fast mode pricing\n",
+            "claude-opus-5-5",
+            "claude-sonnet-5",
+        ),
+    ],
+    ids=["fixture-missing", "today-missing", "fixture-negated"],
+)
+def test_fast_row_raises_when_cache_multiplier_statement_is_missing(
+    monkeypatch: pytest.MonkeyPatch,
+    fixture_path: Path,
+    sentence: str,
+    replacement: str,
+    model_id: str,
+    other_model_id: str,
+):
+    page = fixture_path.read_text()
+    edited = page.replace(sentence, replacement, 1)
+    assert edited != page
+    feed(monkeypatch, edited)
+    with pytest.raises(FetchError) as exc:
+        scraper.scrape(cfg(), model_id)
+    message = str(exc.value)
+    assert model_id in message
+    assert "Prompt caching multipliers" in message
+    assert "missing" in message
+    other = scraper.scrape(cfg(), other_model_id)
+    assert other is not None
+    assert other.window_rates == ()
+
+
+def test_fast_cache_statement_ignores_markup_and_link_targets(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    fixture = FIXTURE.read_text()
+    sentence = (
+        "* [Prompt caching multipliers](https://platform.claude.com/docs/en/about-claude/"
+        "pricing#prompt-caching) apply on top of fast mode pricing"
+    )
+    assert sentence in fixture
+    marked = fixture.replace(
+        sentence,
+        "* [**Prompt caching multipliers**](https://example.test/moved)"
+        " apply on top of fast mode pricing",
+        1,
+    )
+    feed(monkeypatch, marked)
+    pricing = scraper.scrape(cfg(), "claude-opus-5-5")
+    assert pricing is not None
+    assert pricing.window_rates == (_fast_entry(8.0, 40.0, 0.4, 10.0, 16.0),)
+
+    today = TODAY_FIXTURE.read_text()
+    moved = today.replace(
+        "[Prompt caching multipliers](https://platform.claude.com/docs/en/about-claude/"
+        "pricing#prompt-caching)",
+        "[Prompt caching multipliers](https://example.test/moved)",
+        1,
+    )
+    assert moved != today
+    moved = moved.replace(
+        "[data residency multiplier](https://platform.claude.com/docs/en/about-claude/"
+        "pricing#data-residency-pricing)",
+        "**data residency multiplier**",
+        1,
+    )
+    feed(monkeypatch, moved)
+    pricing = scraper.scrape(cfg(), "claude-opus-5-5")
+    assert pricing is not None
+    assert pricing.window_rates == (_fast_entry(8.0, 40.0, 0.4, 10.0, 16.0),)
+
+
+@pytest.mark.parametrize(
+    "replacement",
+    [
+        "Prompt caching multipliers don\u2019t apply on top of fast mode prices. ",
+        "Prompt caching multipliers cannot apply on top of fast mode prices. ",
+        "No longer do Prompt caching multipliers apply on top of fast mode prices. ",
+        "Prompt caching multipliers apply on top of fast mode prices only when they stack. ",
+        "Prompt caching multipliers and the data residency multiplier do not apply on top of"
+        " fast mode prices. ",
+    ],
+    ids=[
+        "curly-apostrophe",
+        "cannot",
+        "fronted-negation",
+        "extra-clause",
+        "do-not",
+    ],
+)
+def test_fast_cache_policy_rejects_other_wording(monkeypatch: pytest.MonkeyPatch, replacement: str):
+    page = TODAY_FIXTURE.read_text()
+    sentence = (
+        "[Prompt caching multipliers](https://platform.claude.com/docs/en/about-claude/"
+        "pricing#prompt-caching) and the [data residency multiplier]"
+        "(https://platform.claude.com/docs/en/about-claude/"
+        "pricing#data-residency-pricing) apply on top of fast mode prices. "
+    )
+    assert sentence in page
+    feed(monkeypatch, page.replace(sentence, replacement, 1))
+    with pytest.raises(FetchError) as exc:
+        scraper.scrape(cfg(), "claude-opus-5-5")
+    message = str(exc.value)
+    assert "claude-opus-5-5" in message
+    assert "Prompt caching multipliers" in message
+
+
+def test_fast_row_with_zero_base_input_raises_fetch_error(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    fixture = FIXTURE.read_text()
+    base_row = (
+        "| $4 / MTok             | $5 / MTok       | $8 / MTok       |"
+        " $0.20 / MTok<sup>2</sup> | $20 / MTok"
+    )
+    assert base_row in fixture
+    zero = fixture.replace(
+        base_row,
+        "| $0 / MTok | $5 / MTok | $8 / MTok | $0.20 / MTok<sup>2</sup> | $20 / MTok",
+        1,
+    )
+    feed(monkeypatch, zero)
+    with pytest.raises(FetchError) as exc:
+        scraper.scrape(cfg(), "claude-opus-5-5")
+    assert "claude-opus-5-5" in str(exc.value)
+
+    no_fast = fixture.replace(
+        "| $2 / MTok<sup>3</sup> | $2.50 / MTok",
+        "| $0 / MTok | $2.50 / MTok",
+        1,
+    )
+    assert no_fast != fixture
+    feed(monkeypatch, no_fast)
+    pricing = scraper.scrape(cfg(), "claude-sonnet-5")
+    assert pricing is not None
+    assert pricing.input_cost_per_token == 0
+
+
+@pytest.mark.parametrize(
+    ("row", "rates"),
+    [
+        (
+            "| $4 / MTok | $5 / MTok | $8 / MTok | $0 / MTok | $20 / MTok",
+            {"input": 8.0, "output": 40.0, "cache_write": 10.0, "cache_write_1h": 16.0},
+        ),
+        (
+            "| $4 / MTok | $0 / MTok | $8 / MTok | $0.20 / MTok | $20 / MTok",
+            {"input": 8.0, "output": 40.0, "cache_read": 0.4, "cache_write_1h": 16.0},
+        ),
+        (
+            "| $4 / MTok | $5 / MTok | $0 / MTok | $0.20 / MTok | $20 / MTok",
+            {"input": 8.0, "output": 40.0, "cache_read": 0.4, "cache_write": 10.0},
+        ),
+    ],
+    ids=["cache-read-zero", "cache-write-zero", "cache-write-1h-zero"],
+)
+def test_zero_base_cache_rate_is_left_out_of_the_fast_override(
+    monkeypatch: pytest.MonkeyPatch,
+    row: str,
+    rates: dict[str, float],
+):
+    fixture = FIXTURE.read_text()
+    base_row = (
+        "| $4 / MTok             | $5 / MTok       | $8 / MTok       |"
+        " $0.20 / MTok<sup>2</sup> | $20 / MTok"
+    )
+    assert base_row in fixture
+    feed(monkeypatch, fixture.replace(base_row, row, 1))
+    pricing = scraper.scrape(cfg(), "claude-opus-5-5")
+    assert pricing is not None
+    built = build_row(
+        source="anthropic",
+        model_id="claude-opus-5-5",
+        pricing=pricing,
+        observed_at="2026-12-22",
+        url=PAGE_URL,
+        schema_version=SCHEMA_KEYS.version,
+    )
+    validate_row(built, SCHEMA_KEYS)
+    assert built["overrides"] == [{"when": {"mode": "fast"}, "rates": rates}]
+
+
+# base rates in dollars per 1M tokens from 6a781d7a: input, output, cache
+# read, 5m cache write, 1h cache write
+_BASE_RATES_6A781D7A = {
+    "claude-fable-5": (10.0, 50.0, 1.0, 12.5, 20.0),
+    "claude-fable-5-1": (10.0, 50.0, 0.25, 12.5, 20.0),
+    "claude-fable-5-2": (8.0, 40.0, 0.2, 10.0, 16.0),
+    "claude-haiku-3-5": (0.8, 4.0, 0.08, 1.0, 1.6),
+    "claude-haiku-4-5": (1.0, 5.0, 0.1, 1.25, 2.0),
+    "claude-haiku-5-5": (0.1, 0.5, 0.01, 0.125, 0.2),
+    "claude-mythos-5": (10.0, 50.0, 1.0, 12.5, 20.0),
+    "claude-mythos-5-1": (10.0, 50.0, 0.25, 12.5, 20.0),
+    "claude-mythos-5-2": (8.0, 40.0, 0.2, 10.0, 16.0),
+    "claude-opus-4": (15.0, 75.0, 1.5, 18.75, 30.0),
+    "claude-opus-4-1": (15.0, 75.0, 1.5, 18.75, 30.0),
+    "claude-opus-4-5": (5.0, 25.0, 0.5, 6.25, 10.0),
+    "claude-opus-4-6": (5.0, 25.0, 0.5, 6.25, 10.0),
+    "claude-opus-4-7": (5.0, 25.0, 0.5, 6.25, 10.0),
+    "claude-opus-4-8": (5.0, 25.0, 0.5, 6.25, 10.0),
+    "claude-opus-5": (5.0, 25.0, 0.5, 6.25, 10.0),
+    "claude-opus-5-5": (4.0, 20.0, 0.2, 5.0, 8.0),
+    "claude-opus-5-6": (4.0, 20.0, 0.2, 5.0, 8.0),
+    "claude-sonnet-4": (3.0, 15.0, 0.3, 3.75, 6.0),
+    "claude-sonnet-4-5": (3.0, 15.0, 0.3, 3.75, 6.0),
+    "claude-sonnet-4-6": (3.0, 15.0, 0.3, 3.75, 6.0),
+    "claude-sonnet-5": (2.0, 10.0, 0.2, 2.5, 4.0),
+    "claude-sonnet-5-5": (2.0, 10.0, 0.1, 2.5, 4.0),
+    "claude-sonnet-5-6": (2.0, 10.0, 0.1, 2.5, 4.0),
+}
+
+_FIXTURE_IDS = [
+    "claude-fable-5-1",
+    "claude-mythos-5-1",
+    "claude-fable-5",
+    "claude-mythos-5",
+    "claude-opus-5-5",
+    "claude-opus-5",
+    "claude-opus-4-8",
+    "claude-opus-4-7",
+    "claude-opus-4-6",
+    "claude-opus-4-5",
+    "claude-opus-4-1",
+    "claude-opus-4",
+    "claude-sonnet-5-5",
+    "claude-sonnet-5",
+    "claude-sonnet-4-6",
+    "claude-sonnet-4-5",
+    "claude-sonnet-4",
+    "claude-haiku-5-5",
+    "claude-haiku-4-5",
+    "claude-haiku-3-5",
+]
+
+_TODAY_IDS = [
+    "claude-fable-5-2",
+    "claude-mythos-5-2",
+    "claude-fable-5-1",
+    "claude-mythos-5-1",
+    "claude-fable-5",
+    "claude-mythos-5",
+    "claude-opus-5-6",
+    "claude-opus-5-5",
+    "claude-opus-5",
+    "claude-opus-4-8",
+    "claude-opus-4-7",
+    "claude-opus-4-6",
+    "claude-opus-4-5",
+    "claude-opus-4-1",
+    "claude-opus-4",
+    "claude-sonnet-5-6",
+    "claude-sonnet-5-5",
+    "claude-sonnet-5",
+    "claude-sonnet-4-6",
+    "claude-sonnet-4-5",
+    "claude-sonnet-4",
+    "claude-haiku-5-5",
+    "claude-haiku-4-5",
+]
+
+
+@pytest.mark.parametrize(
+    ("fixture_path", "expected_ids", "fast_ids"),
+    [
+        (
+            FIXTURE,
+            _FIXTURE_IDS,
+            {"claude-opus-5-5", "claude-opus-5", "claude-opus-4-8"},
+        ),
+        (
+            TODAY_FIXTURE,
+            _TODAY_IDS,
+            {
+                "claude-fable-5-2",
+                "claude-mythos-5-2",
+                "claude-opus-5-6",
+                "claude-opus-5-5",
+                "claude-opus-5",
+            },
+        ),
+    ],
+    ids=["fixture", "today"],
+)
+def test_models_without_fast_rows_and_every_base_rate_match_6a781d7a(
+    monkeypatch: pytest.MonkeyPatch,
+    fixture_path: Path,
+    expected_ids: list[str],
+    fast_ids: set[str],
+):
+    feed(monkeypatch, fixture_path.read_text())
+    assert detector.detect(cfg()) == expected_ids
+    for model_id in expected_ids:
+        pricing = scraper.scrape(cfg(), model_id)
+        assert pricing is not None
+        rates = (
+            round(pricing.input_cost_per_token * 1e6, 6),
+            round(pricing.output_cost_per_token * 1e6, 6),
+            round(pricing.cache_read_cost_per_token * 1e6, 6),
+            round(pricing.cache_write_cost_per_token * 1e6, 6),
+            round(pricing.cache_write_1h_cost_per_token * 1e6, 6),
+        )
+        assert rates == _BASE_RATES_6A781D7A[model_id], model_id
+        if model_id == "claude-haiku-5-5":
+            assert pricing.window_rates == (_HAIKU_TIER_ENTRY,), model_id
+        elif model_id not in fast_ids:
+            assert pricing.window_rates == (), model_id
+        else:
+            assert len(pricing.window_rates) == 1, model_id
+            assert pricing.window_rates[0]["mode"] == "fast"
+
+
+@pytest.mark.parametrize(
+    ("model_id", "rates"),
+    list(_TODAY_FAST_RATES.items()),
+    ids=list(_TODAY_FAST_RATES),
+)
+def test_fast_scrape_builds_a_valid_row_with_all_five_override_rates(
+    monkeypatch: pytest.MonkeyPatch,
+    model_id: str,
+    rates: tuple[float, float, float, float, float],
+):
+    feed(monkeypatch, TODAY_FIXTURE.read_text())
+    pricing = scraper.scrape(cfg(), model_id)
+    assert pricing is not None
+    row = build_row(
+        source="anthropic",
+        model_id=model_id,
+        pricing=pricing,
+        observed_at="2026-12-22",
+        url=PAGE_URL,
+        schema_version=SCHEMA_KEYS.version,
+    )
+    validate_row(row, SCHEMA_KEYS)
+    input_mtok, output_mtok, cache_read, cache_write, cache_write_1h = rates
+    assert row["overrides"] == [
+        {
+            "when": {"mode": "fast"},
+            "rates": {
+                "input": input_mtok,
+                "output": output_mtok,
+                "cache_read": cache_read,
+                "cache_write": cache_write,
+                "cache_write_1h": cache_write_1h,
+            },
+        }
+    ]
+
+
+def test_module_docstring_states_the_computed_fast_cache_prices():
+    doc = scraper.__doc__ or ""
+    assert "computed" in doc
+    for cell in (
+        "Base Input Tokens",
+        "5m Cache Writes",
+        "1h Cache Writes",
+        "Cache Hits & Refreshes",
+    ):
+        assert cell in doc
+    assert "fast table's Input" in doc
+    assert "Prompt caching multipliers apply on top of fast mode pricing" in doc
+
+
+@pytest.mark.parametrize(
+    ("model_id", "rates"),
+    [
+        ("claude-opus-5-5", (8.0, 40.0, 0.4, 10.0, 16.0)),
+        ("claude-opus-5", (10.0, 50.0, 1.0, 12.5, 20.0)),
+        ("claude-opus-4-8", (10.0, 50.0, 1.0, 12.5, 20.0)),
     ],
 )
 def test_scrape_attaches_fast_mode_entry(
-    monkeypatch: pytest.MonkeyPatch, model_id: str, input_mtok: float, output_mtok: float
+    monkeypatch: pytest.MonkeyPatch,
+    model_id: str,
+    rates: tuple[float, float, float, float, float],
 ):
     feed(monkeypatch)
     pricing = scraper.scrape(cfg(), model_id)
     assert pricing is not None
-    assert pricing.window_rates == (
-        {"mode": "fast", "input_mtok": input_mtok, "output_mtok": output_mtok},
-    )
+    assert pricing.window_rates == (_fast_entry(*rates),)
 
 
 def test_scrape_other_model_carries_no_fast_entry(monkeypatch: pytest.MonkeyPatch):
@@ -609,7 +1128,7 @@ def test_fast_table_row_outside_shape_blames_its_own_model(monkeypatch: pytest.M
     feed(monkeypatch, fixture)
     pricing = scraper.scrape(cfg(), "claude-opus-5")
     assert pricing is not None
-    assert pricing.window_rates == ({"mode": "fast", "input_mtok": 10.0, "output_mtok": 50.0},)
+    assert pricing.window_rates == (_fast_entry(10.0, 50.0, 1.0, 12.5, 20.0),)
     with pytest.raises(FetchError) as exc:
         scraper.scrape(cfg(), "claude-opus-4-6")
     assert (
@@ -656,7 +1175,7 @@ def test_fast_table_row_with_one_unknown_name_still_applies(
     with caplog.at_level(logging.WARNING):
         pricing = scraper.scrape(cfg(), "claude-opus-5")
     assert pricing is not None
-    assert pricing.window_rates == ({"mode": "fast", "input_mtok": 10.0, "output_mtok": 50.0},)
+    assert pricing.window_rates == (_fast_entry(10.0, 50.0, 1.0, 12.5, 20.0),)
     assert caplog.messages == [_fast_name_warning("Claude Cybertruck")]
 
 
@@ -680,7 +1199,7 @@ def test_fast_table_row_naming_no_known_model_skips(
 
 def test_build_row_copies_the_mode_into_the_overrides_when():
     """The full-row contract: the fast entry lands as one override whose
-    `when` keys on the request mode and whose rates carry the page's amounts.
+    `when` keys on the request mode and whose rates carry all five fast rates.
 
     Lands the build_row expectation: store.build_row copies the entry's
     `mode` into the override's `when` beside the days/window keys. until that
@@ -694,7 +1213,7 @@ def test_build_row_copies_the_mode_into_the_overrides_when():
         cache_read_cost_per_token=0.5 / 1e6,
         cache_write_cost_per_token=6.25 / 1e6,
         cache_write_1h_cost_per_token=10 / 1e6,
-        window_rates=({"mode": "fast", "input_mtok": 10.0, "output_mtok": 50.0},),
+        window_rates=(_fast_entry(10.0, 50.0, 1.0, 12.5, 20.0),),
     )
     row = build_row(
         source="anthropic",
@@ -705,7 +1224,16 @@ def test_build_row_copies_the_mode_into_the_overrides_when():
         schema_version=4,
     )
     assert row["overrides"] == [
-        {"when": {"mode": "fast"}, "rates": {"input": 10.0, "output": 50.0}}
+        {
+            "when": {"mode": "fast"},
+            "rates": {
+                "input": 10.0,
+                "output": 50.0,
+                "cache_read": 1.0,
+                "cache_write": 12.5,
+                "cache_write_1h": 20.0,
+            },
+        }
     ]
 
 
@@ -799,7 +1327,7 @@ def test_fast_table_unreadable_threshold_blames_its_own_model(monkeypatch: pytes
     assert sonnet.window_rates == ()
     opus = scraper.scrape(cfg(), "claude-opus-5")
     assert opus is not None
-    assert opus.window_rates == ({"mode": "fast", "input_mtok": 10.0, "output_mtok": 50.0},)
+    assert opus.window_rates == (_fast_entry(10.0, 50.0, 1.0, 12.5, 20.0),)
     with pytest.raises(FetchError) as exc:
         scraper.scrape(cfg(), "claude-opus-4-6")
     assert str(exc.value) == (
@@ -827,7 +1355,7 @@ def test_fast_table_tier_rows_raise_for_their_model(monkeypatch: pytest.MonkeyPa
     )
     opus = scraper.scrape(cfg(), "claude-opus-5")
     assert opus is not None
-    assert opus.window_rates == ({"mode": "fast", "input_mtok": 10.0, "output_mtok": 50.0},)
+    assert opus.window_rates == (_fast_entry(10.0, 50.0, 1.0, 12.5, 20.0),)
 
 
 def test_fast_table_duplicate_rows_for_one_model_raise(monkeypatch: pytest.MonkeyPatch):
@@ -1011,7 +1539,7 @@ def test_fast_name_link_note_with_text_outside_the_link_drops(monkeypatch: pytes
     feed(monkeypatch, fixture.replace(_FAST_TABLE, noted))
     pricing = scraper.scrape(cfg(), "claude-opus-5")
     assert pricing is not None
-    assert pricing.window_rates == ({"mode": "fast", "input_mtok": 10.0, "output_mtok": 50.0},)
+    assert pricing.window_rates == (_fast_entry(10.0, 50.0, 1.0, 12.5, 20.0),)
 
 
 @pytest.mark.parametrize(
@@ -1302,7 +1830,7 @@ def test_short_fast_row_naming_no_model_warns(
     with caplog.at_level(logging.WARNING):
         pricing = scraper.scrape(cfg(), "claude-opus-5")
     assert pricing is not None
-    assert pricing.window_rates == ({"mode": "fast", "input_mtok": 10.0, "output_mtok": 50.0},)
+    assert pricing.window_rates == (_fast_entry(10.0, 50.0, 1.0, 12.5, 20.0),)
     assert caplog.messages == [_fast_name_warning("Claude Opus 9")]
 
 
@@ -1324,7 +1852,7 @@ def test_name_without_a_leading_shape_fails_no_scrape(
 
 _ZWSP = chr(0x200B)
 _BOM = chr(0xFEFF)
-_FAST_ENTRY = {"mode": "fast", "input_mtok": 10.0, "output_mtok": 50.0}
+_FAST_ENTRY = _fast_entry(10.0, 50.0, 1.0, 12.5, 20.0)
 
 
 @pytest.mark.parametrize(
