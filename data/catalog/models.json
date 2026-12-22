@@ -8553,6 +8553,33 @@
       },
       "vendor": "intfloat"
     },
+    "openrouter/inworld/inworld-stt-1.5": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "inworld/inworld-stt-1.5"
+        ]
+      },
+      "vendor": "inworld"
+    },
+    "openrouter/inworld/inworld-tts-2": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "inworld/inworld-tts-2"
+        ]
+      },
+      "vendor": "inworld"
+    },
+    "openrouter/inworld/inworld-tts-2-flash": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "inworld/inworld-tts-2-flash"
+        ]
+      },
+      "vendor": "inworld"
+    },
     "openrouter/jaredpalmer/kev-4b": {
       "curated": false,
       "sources": {
