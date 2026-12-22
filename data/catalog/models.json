@@ -6723,6 +6723,15 @@
       },
       "vendor": "anthropic"
     },
+    "openrouter/anthropic/claude-opus-5.6": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "anthropic/claude-opus-5.6"
+        ]
+      },
+      "vendor": "anthropic"
+    },
     "openrouter/anthropic/claude-opus-5:batch": {
       "curated": false,
       "sources": {
@@ -6755,6 +6764,15 @@
       "sources": {
         "openrouter": [
           "anthropic/claude-sonnet-5.5:batch"
+        ]
+      },
+      "vendor": "anthropic"
+    },
+    "openrouter/anthropic/claude-sonnet-5.6": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "anthropic/claude-sonnet-5.6"
         ]
       },
       "vendor": "anthropic"
