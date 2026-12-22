@@ -12747,6 +12747,24 @@
       },
       "vendor": "relace"
     },
+    "openrouter/resembleai/chatterbox-multilingual": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "resembleai/chatterbox-multilingual"
+        ]
+      },
+      "vendor": "resembleai"
+    },
+    "openrouter/resembleai/chatterbox-turbo": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "resembleai/chatterbox-turbo"
+        ]
+      },
+      "vendor": "resembleai"
+    },
     "openrouter/respan/span-01": {
       "curated": false,
       "sources": {
