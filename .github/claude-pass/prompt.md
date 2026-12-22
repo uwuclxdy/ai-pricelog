@@ -143,6 +143,7 @@ measured 2026-08-24 against the pinned pricing-page snapshots (tests/fixtures/<p
   - a matrix without an Output column at all is a shape break, never an input-only model.
   - cache-read is the chosen row's Cache read cell (an N/A cell or a missing column means no rate); the Cache write columns are skipped (ruled 2026-09-18).
   - a non-Standard mode row prices its own stored id (`<base>-fast-mode`, `<base>-flex-mode`). fal rows (per megapixel/second), per-character and per-video rows (no matrix), and image models (by name) are out of scope.
+  - a discounted model prints two rows for one mode, `Standard, list price` (struck through) and `Standard, discounted price`. both belong to the one model id, and the stored rate is the discounted one: `deepseek-v4.1-flash-1214` at $0.24/$0.96, cache read $0.0048 (observed 2026-12-22). an id ending in `-list-price` or `-discounted-price` is a misread.
   - the model name is its link text when present ("MiniMax M2.5 (Public Preview)" keys as minimax-m2.5).
 - sambanova: one table; amounts render without "$" ("0.60 USD"); "N/A" cached cells mean no cached rate.
 - publicai: ids are the page org/model slugs case-folded (case is the only folding); the pricing cell is "in / out per 1M tokens"; context labels are decimal-K ("262K" -> 262000).
