@@ -12828,6 +12828,15 @@
       },
       "vendor": "sourceful"
     },
+    "openrouter/sourceful/riverflow-v2.7-pro": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "sourceful/riverflow-v2.7-pro"
+        ]
+      },
+      "vendor": "sourceful"
+    },
     "openrouter/speechify/simba-3.5": {
       "curated": false,
       "sources": {
