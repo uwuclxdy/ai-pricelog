@@ -1,7 +1,14 @@
 --- agent: instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages.
 Results are returned in Markdown.
 endpoint: https://docs.together.ai/.well-known/search?q={query} method: GET documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/ --- > ## Documentation Index > Fetch the complete documentation index at: https://docs.together.ai/llms.txt > Use this file to discover all available pages before exploring further.
-# Changelog **December 18, 2026** ## Model deprecations The following models have been deprecated and are no longer available on serverless: * `reflection/Beam-1.0-501B-A23B`.
+# Changelog **December 22, 2026** ## Post-training: multi-LoRA deployment for DeepSeek V4.1 Flash 1214 Low-rank adapters (LoRAs) trained on `deepseek-ai/DeepSeek-V4.1-Flash-1214` or its single-node variant `deepseek-ai/DeepSeek-V4.1-Flash-1214-8xb200` in [post-training](https://docs.together.ai/docs/post-training/overview.md) now register against `deepseek-ai/DeepSeek-V4.1-Flash-1214-MXFP4`.
+You can [attach them to a multi-LoRA deployment](https://docs.together.ai/docs/post-training/multi-lora-deployment.md) of that model and choose an adapter per request.
+These adapters can't deploy with `--merge`.
+Inference checkpoints saved before this change aren't in the model registry, so they can't be deployed.
+See [Checkpoints and deployment](https://docs.together.ai/docs/post-training/supported-models.md#checkpoints-and-deployment) for details.
+## Post-training: longer context on the DeepSeek V4.1 Flash single-node variants The [single-node variants](https://docs.together.ai/docs/post-training/supported-models.md#single-node-variants) of DeepSeek V4.1 Flash now train on up to 131,072 tokens per sample, up from 114,688, and their generators handle up to 135,168 tokens, up from 118,784: * `deepseek-ai/DeepSeek-V4.1-Flash-8xb200` * `deepseek-ai/DeepSeek-V4.1-Flash-1017-8xb200` * `deepseek-ai/DeepSeek-V4.1-Flash-1214-8xb200` Each generator replica of these variants holds up to 24 full-length samples at once, down from 27.
+Shorter samples still run up to 128 at a time.
+**December 18, 2026** ## Model deprecations The following models have been deprecated and are no longer available on serverless: * `reflection/Beam-1.0-501B-A23B`.
 Use `thinkingmachines/Inkling-2-Small` instead.
 `reflection/Beam-1.0-501B-A23B` remains available through on-demand [dedicated endpoints](https://docs.together.ai/docs/dedicated-endpoints.md).
 See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration options.
