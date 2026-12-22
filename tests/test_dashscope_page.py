@@ -678,9 +678,121 @@ def test_every_fixture_price_cell_keeps_its_rate():
         )
 
 
+# every id `detect_priced` lists on the 2026-11-18 capture, with its built
+# row's rates and peak overrides as the scraper at 949e1723 priced them
+# (measured 2026-11-26): a grammar change keeps every row here
+FROZEN_SCRAPE = {
+    "qwen4-max": ({"input": 1.5, "output": 4.5}, []),
+    "qwen3.8-max": ({"input": 2.0, "output": 6.0}, []),
+    "qwen3.8-max-0902": ({"input": 2.0, "output": 6.0}, []),
+    "qwen3.7-max": ({"input": 2.5, "output": 7.5}, []),
+    "qwen3.7-max-2026-06-08": ({"input": 2.5, "output": 7.5}, []),
+    "qwen3.7-max-2026-05-20": ({"input": 2.5, "output": 7.5}, []),
+    "qwen3.7-max-preview": ({"input": 2.5, "output": 7.5}, []),
+    "qwen3.7-max-2026-05-17": ({"input": 2.5, "output": 7.5}, []),
+    "qwen-max": ({"input": 1.6, "output": 6.4}, []),
+    "qwen3.7-plus": ({"input": 0.32, "output": 1.28}, []),
+    "qwen3.7-plus-2026-05-26": ({"input": 0.4, "output": 1.6}, []),
+    "qwen3.6-plus": ({"input": 0.5, "output": 3.0}, []),
+    "qwen3.6-plus-2026-04-02": ({"input": 0.5, "output": 3.0}, []),
+    "qwen3.5-plus": ({"input": 0.4, "output": 2.4}, []),
+    "qwen3.5-plus-2026-04-20": ({"input": 0.4, "output": 2.4}, []),
+    "qwen3.5-plus-2026-02-15": ({"input": 0.4, "output": 2.4}, []),
+    "qwen-plus": ({"input": 0.4, "output": 1.2}, []),
+    "qwen-plus-latest": ({"input": 0.4, "output": 1.2}, []),
+    "qwen-plus-2025-12-01": ({"input": 0.4, "output": 1.2}, []),
+    "qwen-plus-2025-07-14": ({"input": 0.4, "output": 1.2}, []),
+    "qwen-plus-2025-04-28": ({"input": 0.4, "output": 1.2}, []),
+    "qwen-plus-2025-01-25": ({"input": 0.4, "output": 1.2}, []),
+    "qwen3.8-flash": ({"input": 0.15, "output": 0.47}, []),
+    "qwen3.7-flash": ({"input": 0.03, "output": 0.13}, []),
+    "qwen3.7-flash-2026-07-15": ({"input": 0.03, "output": 0.13}, []),
+    "qwen3.6-flash": ({"input": 0.25, "output": 1.5}, []),
+    "qwen3.6-flash-2026-04-16": ({"input": 0.25, "output": 1.5}, []),
+    "qwen3.5-flash": ({"input": 0.1, "output": 0.4}, []),
+    "qwen3.5-flash-2026-02-23": ({"input": 0.1, "output": 0.4}, []),
+    "qwen-flash": ({"input": 0.05, "output": 0.4}, []),
+    "qwen-flash-2025-07-28": ({"input": 0.05, "output": 0.4}, []),
+    "qwen3-coder-flash": ({"input": 0.3, "output": 1.5}, []),
+    "qwen3-coder-flash-2025-07-28": ({"input": 0.3, "output": 1.5}, []),
+    "qwen-mt-plus": ({"input": 2.46, "output": 7.37}, []),
+    "qwen-mt-flash": ({"input": 0.16, "output": 0.49}, []),
+    "qwen-mt-lite": ({"input": 0.12, "output": 0.36}, []),
+    "qwen3.6-35b-a3b": ({"input": 0.375, "output": 2.25}, []),
+    "qwen3.6-27b": ({"input": 0.6, "output": 3.6}, []),
+    "qwen3.5-397b-a17b": ({"input": 0.6, "output": 3.6}, []),
+    "qwen3.5-122b-a10b": ({"input": 0.4, "output": 3.2}, []),
+    "qwen3.5-27b": ({"input": 0.3, "output": 2.4}, []),
+    "qwen3.5-35b-a3b": ({"input": 0.25, "output": 2.0}, []),
+    "deepseek-v4.1-flash-1017": (
+        {"input": 0.15, "output": 0.6},
+        [
+            {
+                "rates": {"input": 0.3, "output": 1.2},
+                "when": {"window": [0, 1400], "timezone": "UTC"},
+            }
+        ],
+    ),
+    "deepseek-v4.1-flash": (
+        {"input": 0.15, "output": 0.6},
+        [
+            {
+                "rates": {"input": 0.3, "output": 1.2},
+                "when": {"window": [0, 1400], "timezone": "UTC"},
+            }
+        ],
+    ),
+    "deepseek-v4-pro-0813": (
+        {"input": 0.66, "output": 1.98},
+        [
+            {
+                "rates": {"input": 1.32, "output": 3.96},
+                "when": {"window": [0, 1400], "timezone": "UTC"},
+            }
+        ],
+    ),
+    "deepseek-v4-flash-0731": (
+        {"input": 0.22, "output": 0.66},
+        [
+            {
+                "rates": {"input": 0.44, "output": 1.32},
+                "when": {"window": [0, 1400], "timezone": "UTC"},
+            }
+        ],
+    ),
+    "kimi-k3": ({"input": 3.0, "output": 15.0}, []),
+    "kimi-k3.1-pro": ({"input": 2.0, "output": 10.0}, []),
+    "glm-5.3": ({"input": 1.4, "output": 4.4}, []),
+    "glm-5.2-fast-preview": ({"input": 2.8, "output": 8.8}, []),
+    "glm-5.3-prime": ({"input": 2.8, "output": 8.8}, []),
+    "qwen-image-3.0-pro": ({"input": 0.003, "output": 0.04}, []),
+    "qwen-image-3.0": ({"input": 0.003, "output": 0.03}, []),
+    "qwen-plus-character": ({"input": 0.5, "output": 1.4}, []),
+    "qwen-flash-character": ({"input": 0.05, "output": 0.4}, []),
+    "qwen-plus-character-ja": ({"input": 0.5, "output": 1.4}, []),
+}
+
+
+def test_every_listed_id_keeps_its_scraped_row(dashscope_cfg, monkeypatch):
+    serve_pages(monkeypatch)
+    rows = {}
+    for model_id in dashscope_detect.detect_priced(dashscope_cfg):
+        pricing = dashscope_scrape.scrape(dashscope_cfg, model_id)
+        if pricing is None:
+            rows[model_id] = None
+            continue
+        row = store.build_row("dashscope", model_id, pricing, "2026-11-18", EN_URL, VERSION)
+        rows[model_id] = (row["rates"], row.get("overrides", []))
+    assert rows == FROZEN_SCRAPE
+
+
 @pytest.mark.parametrize(
     ("cell", "expected"),
     [
+        # cells the reader prices; no cell holds a discount marker beside a
+        # `cach` word, so the promo forms, the plain forms (the `cached`
+        # spelling without a marker included) and the audio rows' suffix all
+        # keep a rate
         ("Original$0.4 (20% off for a limited time)", 0.32),
         ("List price $1.65 Limited-time 15% off", 1.4025),
         ("Original$0.4 (20%off)", 0.32),
@@ -692,6 +804,10 @@ def test_every_fixture_price_cell_keeps_its_rate():
         ("Original$0.4 (100% off for a limited time)", 0.0),
         ("$0.4", 0.4),
         ("$0.4 cached $0.04", 0.4),
+        # a word holding no `cach` stem beside the list amount keeps the
+        # charged rate, so a stem shortened to a prefix fails loudly
+        ("Original$0.4 $0.3 cash (20% off for a limited time)", 0.3),
+        ("Original$0.4 $0.3 cacao (20% off for a limited time)", 0.3),
         # the live audio rows' currency suffix form
         ("0.15 USD/million tokens", 0.15),
         # both currency forms in one plain cell: the first amount still wins
@@ -779,6 +895,30 @@ def test_scrape_rate_in_force_per_cell_form(dashscope_cfg, monkeypatch, cell, ex
         # the page's `cached` spelling names another priced axis too
         "Original$0.4 $0.3 cached (20% off for a limited time)",
         "Original$0.4 $0.3 Cached (20% off for a limited time)",
+        # the cache axis matches its `cach` stem anywhere in the cell, in any
+        # case and inside a longer word, glued or with a separator; each cell
+        # below prints that axis beside the list amount, so no single charged
+        # rate is read
+        "Original$0.4 (20% off for a limited time) CacheHit $0.1",
+        "Original$0.4 (20% off for a limited time) cache-hit $0.1",
+        "Original$0.4 (20% off for a limited time) Cachehit $0.1",
+        "Original$0.4 (20% off for a limited time) xcache $0.1",
+        "Original$0.4 (20% off for a limited time) Implicit caching: $0.1",
+        "Original$0.4 (20% off for a limited time) Context caching $0.1",
+        "Original$0.4 (20% off for a limited time) CACHING $0.1",
+        "Original$0.4 (20% off for a limited time) CACHEHIT $0.1",
+        "Original$0.4 (20% off for a limited time) cache_read $0.1",
+        # a promo cell naming the cache axis raises whatever its amount count:
+        # a cell whose one amount is the list price names no charged rate
+        "Cache hit Original$0.1 (20% off for a limited time)",
+        "List price $0.1 Limited-time 20% off cache hit",
+        "Original$0.4 (20% off for a limited time) context caching discount available",
+        # a zero-amount promo cell naming the cache axis raises rather than
+        # reading as unpriced and falling through to a later table
+        "20% off cache hit",
+        "Original (20% off for a limited time) cache hit",
+        "Context caching 50% off",
+        "List price -- Limited-time 20% off cache hit",
         # an amount-shaped suffix token the grammar cannot read beside a
         # readable dollar amount
         "$0.4 1.2.3 USD",
@@ -920,6 +1060,36 @@ def test_scrape_unpriced_row_falls_through_to_later_tables(dashscope_cfg, monkey
     assert pricing is not None
     assert pricing.input_cost_per_token == pytest.approx(0.1 / 1e6)
     assert pricing.output_cost_per_token == pytest.approx(0.5 / 1e6)
+
+
+def test_scrape_zero_amount_promo_cell_raises_before_a_later_table(dashscope_cfg, monkeypatch):
+    header = (
+        "<td>Input price (per 1 million tokens)</td><td>Output price (per 1 million tokens)</td>"
+    )
+    html = (
+        "<table><tr><td>Model ID</td><td>Deployment scope</td>"
+        f"{header}</tr>"
+        "<tr><td>qwen-x</td><td>International</td>"
+        "<td>20% off cache hit</td><td>$1</td></tr></table>"
+        "<table><tr><td>Model ID</td><td>Deployment scope</td>"
+        f"{header}</tr>"
+        "<tr><td>qwen-x</td><td>International</td><td>$0.1</td><td>$0.5</td></tr></table>"
+    )
+    serve_html(monkeypatch, html)
+    with pytest.raises(FetchError, match="qwen-x"):
+        dashscope_scrape.scrape(dashscope_cfg, "qwen-x")
+
+
+@pytest.mark.parametrize("cell", ["List price --", "50% discount cache hit"])
+def test_scrape_zero_amount_cell_without_a_discount_marker_yields_no_rate(
+    dashscope_cfg, monkeypatch, cell
+):
+    rows = (
+        f"<tr><td>qwen-x</td><td>International</td><td>0&lt;Token≤1M</td>"
+        f"<td>{cell}</td><td>$1</td><td>None</td></tr>"
+    )
+    serve_html(monkeypatch, pricing_table(rows))
+    assert rates(dashscope_cfg, "qwen-x") is None
 
 
 def test_scrape_page_without_pricing_tables_raises_fetch_error(dashscope_cfg, monkeypatch):

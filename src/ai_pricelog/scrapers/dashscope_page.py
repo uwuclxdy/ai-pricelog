@@ -14,8 +14,11 @@ carries an `NN% off` marker: when it prints two amounts and the list label
 (`Original`, `List price`) attaches to one, the other is the charged rate
 (the zai and minimax precedent); a second amount with no list label, or one
 on another priced axis (cache, peak), names no single charged rate and
-raises; when it prints only the labelled list amount (`Original$0.4 (20% off
-for a limited time)`, `List price $0.4 Limited-time 20% off`), the rate is
+raises; a cell carrying a discount marker is checked for the cache axis
+before any amount is read, and one holding its `cach` stem, in any case and
+inside any word, names no charged rate whatever its amount count and raises;
+when it prints only the labelled list amount (`Original$0.4 (20% off for a
+limited time)`, `List price $0.4 Limited-time 20% off`), the rate is
 list x (100 - NN) / 100. the percent runs to the whole token, so `1000%` and
 `1,000%` are past the cap; every `%` in a cell that carries an amount must
 start an `NN% off` token, so one split across elements (`1 000%`), one glued
@@ -72,11 +75,13 @@ _LIST_LABEL_RE = re.compile(r"Original|List price", re.IGNORECASE)
 _LIST_AMOUNT_RE = re.compile(
     r"(?:Original|List price)\s*\$([0-9][0-9,]*(?:\.[0-9]+)?)", re.IGNORECASE
 )
-# a price cell naming another priced axis beside the marker leaves which
-# amount the discount applies to unknown; a peak word never reaches this
-# grammar from `scrape`, since `_scheduled_amounts` takes every cell that
-# names one, raising unless it is the exact pair
-_SECOND_AXIS_RE = re.compile(r"\bCached?\b", re.IGNORECASE)
+# a cell carrying a discount marker is checked for the cache axis before any
+# amount is read, whatever its amount count: the axis counts wherever its
+# `cach` stem appears, in any case and inside a longer word, and leaves the
+# charged rate unknown; a peak word never reaches this grammar from `scrape`,
+# since `_scheduled_amounts` takes every cell that names one, raising unless
+# it is the exact pair
+_SECOND_AXIS_RE = re.compile(r"cach", re.IGNORECASE)
 # a peak cell labels its two `$` amounts; the look-behind keeps `Off-peak` from
 # reading as a `Peak` label
 _PEAK_AMOUNT_RE = re.compile(r"(?<![-\w])Peak\s*\$([0-9][0-9,]*(?:\.[0-9]+)?)", re.IGNORECASE)
@@ -107,6 +112,14 @@ _DAY_MINUTES = 24 * 60
 
 def _rate_in_force(cell: str, model_id: str, url: str) -> float | None:
     """the cell's charged per-1M amount; None when the cell holds no amount."""
+    # a cell may print runs of whitespace; the marker's look-behind measures
+    # one space, so fold them before counting the tokens
+    probe = " ".join(cell.split())
+    # a cell carrying a discount marker is checked for the cache axis before
+    # any amount is read: the `cach` stem, in any case and inside any word,
+    # leaves the charged rate unknown whatever the cell's amount count
+    if _DISCOUNT_RE.search(probe) and _SECOND_AXIS_RE.search(cell):
+        raise unreadable_rate_error(cell, model_id, url)
     amounts, malformed = cell_amounts(cell)
     if malformed:
         raise unreadable_rate_error(cell, model_id, url)
@@ -115,9 +128,6 @@ def _rate_in_force(cell: str, model_id: str, url: str) -> float | None:
     values = [Decimal(amount.replace(",", "")) for amount in amounts]
     list_values = [Decimal(text.replace(",", "")) for text in _LIST_AMOUNT_RE.findall(cell)]
     labelled = _LIST_LABEL_RE.search(cell) is not None
-    # a cell may print runs of whitespace; the marker's look-behind measures
-    # one space, so fold them before counting the tokens
-    probe = " ".join(cell.split())
     markers = _DISCOUNT_RE.findall(probe)
     if probe.count("%") != len(markers):
         raise unreadable_rate_error(cell, model_id, url)
@@ -138,7 +148,7 @@ def _rate_in_force(cell: str, model_id: str, url: str) -> float | None:
         if len(set(list_values)) > 1 or list_values[0] not in values:
             raise unreadable_rate_error(cell, model_id, url)
         others = [value for value in values if value != list_values[0]]
-        if not others or _SECOND_AXIS_RE.search(cell):
+        if not others:
             raise unreadable_rate_error(cell, model_id, url)
         return float(others[-1])
     percent = Decimal(discounts.pop().replace(",", ""))
