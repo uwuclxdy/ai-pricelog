@@ -65,7 +65,9 @@ It lists current DigitalOcean products and prices, and lets you search products 
 The API doesn’t require authentication.
 For endpoints and examples, see the Product Catalog API reference .
 12 December The following OpenAI model is now available on DigitalOcean Inference: GPT-6.3 Astra For more information, see the Available Models page .
-11 December The following OpenAI models are deprecated from DigitalOcean Inference as of 11 December 2026: GPT-5 GPT-5 mini GPT-5 nano o3 Migrate GPT-5 and o3 to GPT-6.1 Sol ( openai-gpt-6-1-sol ), GPT-5 mini to GPT-6.1 Terra ( openai-gpt-6.1-terra ), and GPT-5 nano to GPT-6 Luna ( openai-gpt-6-luna ) to avoid service disruption.
+11 December In all regions, you can now forward logs from MongoDB clusters to OpenSearch clusters that have trusted sources enabled without adding the MongoDB cluster’s node IP addresses to the OpenSearch cluster’s trusted sources.
+To use this with a log sink created on or before 11 December 2026, create a new log sink, then delete the old one.
+The following OpenAI models are deprecated from DigitalOcean Inference as of 11 December 2026: GPT-5 GPT-5 mini GPT-5 nano o3 Migrate GPT-5 and o3 to GPT-6.1 Sol ( openai-gpt-6-1-sol ), GPT-5 mini to GPT-6.1 Terra ( openai-gpt-6.1-terra ), and GPT-5 nano to GPT-6 Luna ( openai-gpt-6-luna ) to avoid service disruption.
 For information on our model deprecation policy and recommended replacement models, see Model Support Policy .
 10 December The organization dashboard now opens on a new Overview tab that summarizes organization spend, teams, spend alerts, and team resource limits.
 The tab also provides quick actions to invite members, create teams, and download a month-to-date spend report.
