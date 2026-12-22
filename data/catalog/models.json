@@ -12621,6 +12621,15 @@
       },
       "vendor": "stepfun"
     },
+    "openrouter/subquadratic/subq-savant-1.5": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "subquadratic/subq-savant-1.5"
+        ]
+      },
+      "vendor": "subquadratic"
+    },
     "openrouter/tbc/mischief-1": {
       "curated": false,
       "sources": {
