@@ -518,6 +518,7 @@ def test_prompt_dashscope_promo_spellings_price_as_the_scraper_reads_them():
     for cell in (
         "Original$0.4 (20% off for a limited time)",
         "List price $0.4 Limited-time 20% off",
+        "Original $0.4 (limited-time 20% discount)",
     ):
         assert f"`{cell}`" in shapes, f"the promo bullet lost {cell!r}"
         assert dashscope_scrape._rate_in_force(cell, "qwen-x", "https://example.com") == 0.32
