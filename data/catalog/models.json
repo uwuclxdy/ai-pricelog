@@ -5691,6 +5691,15 @@
       },
       "vendor": "deepseek"
     },
+    "novita/deepseek/deepseek-v4.1-flash-1214": {
+      "curated": false,
+      "sources": {
+        "novita": [
+          "deepseek/deepseek-v4.1-flash-1214"
+        ]
+      },
+      "vendor": "deepseek"
+    },
     "novita/deepseek/deepseek-v4.1-flash-p": {
       "curated": false,
       "sources": {
@@ -5844,6 +5853,15 @@
       },
       "vendor": "qwen"
     },
+    "novita/qwen/qwen4-35b-a3b": {
+      "curated": false,
+      "sources": {
+        "novita": [
+          "qwen/qwen4-35b-a3b"
+        ]
+      },
+      "vendor": "qwen"
+    },
     "novita/qwen/qwen4-max": {
       "curated": false,
       "sources": {
@@ -5870,6 +5888,15 @@
         ]
       },
       "vendor": "sao10k"
+    },
+    "novita/stepfun/step-5": {
+      "curated": false,
+      "sources": {
+        "novita": [
+          "stepfun/step-5"
+        ]
+      },
+      "vendor": "stepfun"
     },
     "novita/stepfun/step-5-preview": {
       "curated": false,
@@ -5939,6 +5966,15 @@
       "sources": {
         "novita": [
           "zai-org/glm-5.3-flashX"
+        ]
+      },
+      "vendor": "zai-org"
+    },
+    "novita/zai-org/glm-5.4": {
+      "curated": false,
+      "sources": {
+        "novita": [
+          "zai-org/glm-5.4"
         ]
       },
       "vendor": "zai-org"

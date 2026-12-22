@@ -58,8 +58,8 @@
     },
     "https://www.minimax.io/blog": {
       "file": "state/announce/minimax/blog.md",
-      "sha256": "34f0a2b605b0130ab72a120c259c4d7a903b4a948c7ab7ce06deb5a64300588b",
-      "fetched": "2026-12-16T08:00:25Z"
+      "sha256": "435b43bfce2183528692902313f8c9f547d79f3b4133d5946f8d04444df4b068",
+      "fetched": "2026-12-22T12:00:27Z"
     }
   },
   "xai": {
@@ -84,8 +84,8 @@
   "perplexity": {
     "https://docs.perplexity.ai/docs/resources/changelog.md": {
       "file": "state/announce/perplexity/changelog-md.md",
-      "sha256": "d17f0d2026777c84526a4e3c914d81fc0cca529209fffbfc65b5fb9b20f4cf60",
-      "fetched": "2026-12-22T04:00:28Z"
+      "sha256": "a701fc7dbad974acde81d2a1288725ff3d24a8bd5bfa2f223566fd11855f1c35",
+      "fetched": "2026-12-22T12:00:27Z"
     }
   },
   "together": {
@@ -143,8 +143,8 @@
   "digitalocean": {
     "https://docs.digitalocean.com/release-notes/": {
       "file": "state/announce/digitalocean/release-notes.md",
-      "sha256": "0bcef15aa6afafbe39c8afbbd27fffd5a5e02006378a42ad378b25544e571dbd",
-      "fetched": "2026-12-22T04:00:28Z"
+      "sha256": "a52e532f015d443da920e965b947d8abf8d62876a461ebf8f214c69df4352850",
+      "fetched": "2026-12-22T12:00:27Z"
     }
   },
   "databricks": {

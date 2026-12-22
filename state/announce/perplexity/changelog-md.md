@@ -85,7 +85,7 @@ See [Guardian](https://docs.perplexity.ai/docs/decisions/guardian.md).
 The model has a 262,144-token context window and returns up to 65,536 output tokens.
 It works at every usage tier.
 It costs \$0.30 per million input tokens, \$1.20 per million output tokens, and \$0.006 per million cached input tokens.
-`perplexity/deepseek-v4.1-flash` stays on the earlier checkpoint.
+`perplexity/deepseek-v4.1-flash` stays on DeepSeek-V4.1-Flash-1017, the checkpoint that DeepSeek released on October 17, 2026.
 The new model is not available on the Agent API.
 See [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
 **December 2026** **Decisions API: pplx-decider-flash-v1.2 sunset** `pplx-decider-flash-v1.2` is deprecated.
