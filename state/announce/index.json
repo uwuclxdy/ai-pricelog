@@ -84,8 +84,8 @@
   "perplexity": {
     "https://docs.perplexity.ai/docs/resources/changelog.md": {
       "file": "state/announce/perplexity/changelog-md.md",
-      "sha256": "a701fc7dbad974acde81d2a1288725ff3d24a8bd5bfa2f223566fd11855f1c35",
-      "fetched": "2026-12-22T11:00:25Z"
+      "sha256": "b27d492d335573f2e8a4cea6fc1d78c7478603748d945178867e81aa47ad136a",
+      "fetched": "2026-12-22T21:00:23Z"
     }
   },
   "together": {
