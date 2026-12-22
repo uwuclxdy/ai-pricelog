@@ -3100,6 +3100,15 @@
       },
       "vendor": "moonshot"
     },
+    "fireworks/minimax-m3.1-flash": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "minimax-m3.1-flash"
+        ]
+      },
+      "vendor": "minimax"
+    },
     "fireworks/minimax-m4": {
       "curated": false,
       "sources": {
