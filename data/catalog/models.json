@@ -2863,6 +2863,15 @@
       },
       "vendor": "deepseek"
     },
+    "fireworks/deepseek-v4.1-flash-1214-flex": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "deepseek-v4.1-flash-1214-flex"
+        ]
+      },
+      "vendor": "deepseek"
+    },
     "fireworks/deepseek-v4.1-flash-1214-ultra-fast-preview": {
       "curated": false,
       "sources": {
