@@ -1,11 +1,13 @@
 """databricks pricing pair tests, pinned against the saved live pricing page.
 
-the fixture is the full 2026-10-14 capture of the foundation-model-serving
-pricing page. the per-token rates live in two tables ("Pay Per Token" and
-"Priority Pay Per Token", each `Input | Output | Cache read`; the standard
-table's span read "Standard Pay Per Token" until the page dropped the
-qualifier, by 2026-10-06); the page carries display names only, so ids
-resolve through the detector's display-name mapping.
+pricing.html is the full 2026-10-14 capture of the foundation-model-serving
+pricing page; pricing-2026-12-22.html is the two per-token tables cut byte
+for byte from the 2026-12-22 capture. the per-token rates live in two
+tables ("Pay Per Token" and "Priority Pay Per Token", each
+`Input | Output | Cache read`; the standard table's span read "Standard
+Pay Per Token" until the page dropped the qualifier, by 2026-10-06); the
+page carries display names only, so ids resolve through the detector's
+base names and name patterns.
 """
 
 from __future__ import annotations
@@ -26,6 +28,7 @@ from ai_pricelog.web import FetchError
 
 PAGE_URL = "https://www.databricks.com/product/pricing/foundation-model-serving"
 FIXTURE = Path(__file__).parent / "fixtures" / "databricks_page" / "pricing.html"
+SAVED_FIXTURE = Path(__file__).parent / "fixtures" / "databricks_page" / "pricing-2026-12-22.html"
 
 # every priced row across the two per-token tables, page order; the merged
 # "GLM-5.2, 5.3" row covers both store ids at one rate pair in EACH table;
@@ -92,6 +95,17 @@ def live_page(monkeypatch: pytest.MonkeyPatch) -> None:
         from bs4 import BeautifulSoup
 
         return BeautifulSoup(FIXTURE.read_text(), "html.parser")
+
+    monkeypatch.setattr(detector, "fetch_soup", feed)
+
+
+@pytest.fixture
+def saved_page(monkeypatch: pytest.MonkeyPatch) -> None:
+    # the 2026-12-22 page's two per-token tables, cut byte for byte.
+    def feed(url: str):
+        from bs4 import BeautifulSoup
+
+        return BeautifulSoup(SAVED_FIXTURE.read_text(), "html.parser")
 
     monkeypatch.setattr(detector, "fetch_soup", feed)
 
@@ -165,7 +179,7 @@ def test_detect_matches_both_pay_per_token_tables(monkeypatch: pytest.MonkeyPatc
         [
             table(
                 _STANDARD_HEADER,
-                row("GTE", "1.857", "-", "-"),
+                row("Kimi K2.7", "1.857", "-", "-"),
                 row("GLM-5.2, 5.3", "20.000", "62.857", "3.714"),
             ),
             table(_PRIORITY_HEADER, row("GLM-5.2, 5.3", "35.000", "110.000", "6.500")),
@@ -173,7 +187,7 @@ def test_detect_matches_both_pay_per_token_tables(monkeypatch: pytest.MonkeyPatc
         ],
     )
     assert detector.detect(make_cfg()) == [
-        "gte",
+        "kimi-k2.7",
         "glm-5.2",
         "glm-5.3",
         "glm-5.2-priority",
@@ -193,10 +207,11 @@ def test_detect_skips_dash_rate_rows(monkeypatch: pytest.MonkeyPatch):
                 row("GTE", "-", "-", "-"),
                 row("BGE Large", "1.000", "-", "-"),
                 row("GLM-5.2, 5.3", "20.000", "62.857", "3.714"),
+                row("Kimi K2.7", "1.857", "-", "-"),
             )
         ],
     )
-    assert detector.detect(make_cfg()) == ["bge-large", "glm-5.2", "glm-5.3"]
+    assert detector.detect(make_cfg()) == ["bge-large", "glm-5.2", "glm-5.3", "kimi-k2.7"]
 
 
 def test_detect_hourly_table_alone_raises(monkeypatch: pytest.MonkeyPatch):
@@ -219,14 +234,14 @@ def test_detect_unqualified_span_is_the_standard_tier(monkeypatch: pytest.Monkey
         [
             table(
                 unqualified,
-                row("GTE", "1.857", "-", "-"),
+                row("Kimi K2.7", "1.857", "-", "-"),
                 row("GLM-5.2, 5.3", "20.000", "62.857", "3.714"),
             ),
             table(_PRIORITY_HEADER, row("GLM-5.2, 5.3", "35.000", "110.000", "6.500")),
         ],
     )
     assert detector.detect(make_cfg()) == [
-        "gte",
+        "kimi-k2.7",
         "glm-5.2",
         "glm-5.3",
         "glm-5.2-priority",
@@ -383,8 +398,8 @@ def test_detect_lone_standard_table_reads_after_priority_retirement(
     monkeypatch: pytest.MonkeyPatch,
 ):
     # a retired priority tier leaves the standard table alone on the page; it
-    # lists standard-only models (GTE), so it keeps reading as the standard
-    # tier and only the "-priority" ids go absent
+    # lists standard-only models (Kimi K2.7), so it keeps reading as the
+    # standard tier and only the "-priority" ids go absent
     bare = _STANDARD_HEADER.replace("Standard Pay Per Token", "Pay Per Token")
     _detect_serve(
         monkeypatch,
@@ -392,26 +407,26 @@ def test_detect_lone_standard_table_reads_after_priority_retirement(
             table(
                 bare,
                 row("Kimi K3 ⌖", "42.857", "214.286", "4.286"),
-                row("GTE", "1.857", "-", "-"),
+                row("Kimi K2.7", "1.857", "-", "-"),
             )
         ],
     )
-    assert detector.detect(make_cfg()) == ["kimi-k3", "gte"]
+    assert detector.detect(make_cfg()) == ["kimi-k3", "kimi-k2.7"]
 
 
 def test_detect_relabelled_priority_table_with_an_unpriced_standard_only_row_raises(
     monkeypatch: pytest.MonkeyPatch,
 ):
     # a "-" row is unpriced (detect skips it), so it is no evidence that a
-    # table is the standard one: a relabelled priority table listing GTE as
-    # "-" still raises
+    # table is the standard one: a relabelled priority table listing a
+    # standard-only model such as Kimi K2.7 as "-" still raises
     bare = _PRIORITY_HEADER.replace("Priority Pay Per Token", "Pay Per Token")
     tables = [
         table(
             bare,
             row("Kimi K3 ⌖", "60.000", "300.000", "6.000"),
             row("GLM-5.2, 5.3", "35.000", "110.000", "6.500"),
-            row("GTE", "-", "-", "-"),
+            row("Kimi K2.7", "-", "-", "-"),
         )
     ]
     assert _detect_error(monkeypatch, tables) == _NO_STANDARD_ONLY
@@ -462,7 +477,7 @@ def test_detect_priority_table_off_the_structural_pin_raises(
         table(
             _STANDARD_HEADER,
             row("Kimi K3 ⌖", "42.857", "214.286", "4.286"),
-            row("GTE", "1.857", "-", "-"),
+            row("Kimi K2.7", "1.857", "-", "-"),
         ),
         priority_table,
     ]
@@ -482,11 +497,11 @@ def test_detect_spacer_row_in_a_lone_standard_table_reads(monkeypatch: pytest.Mo
                 bare,
                 "<tr></tr>",
                 row("Kimi K3 ⌖", "42.857", "214.286", "4.286"),
-                row("GTE", "1.857", "-", "-"),
+                row("Kimi K2.7", "1.857", "-", "-"),
             )
         ],
     )
-    assert detector.detect(make_cfg()) == ["kimi-k3", "gte"]
+    assert detector.detect(make_cfg()) == ["kimi-k3", "kimi-k2.7"]
 
 
 def test_detect_uplift_marked_standard_only_name_counts(monkeypatch: pytest.MonkeyPatch):
@@ -499,17 +514,17 @@ def test_detect_uplift_marked_standard_only_name_counts(monkeypatch: pytest.Monk
             table(
                 bare,
                 row("Kimi K3 ⌖", "42.857", "214.286", "4.286"),
-                row("GTE ⌖", "1.857", "-", "-"),
+                row("Kimi K2.7 ⌖", "1.857", "-", "-"),
             )
         ],
     )
-    assert detector.detect(make_cfg()) == ["kimi-k3", "gte"]
+    assert detector.detect(make_cfg()) == ["kimi-k3", "kimi-k2.7"]
 
 
 _STANDARD_TABLE = table(
     _STANDARD_HEADER,
     row("Kimi K3 ⌖", "42.857", "214.286", "4.286"),
-    row("GTE", "1.857", "-", "-"),
+    row("Kimi K2.7", "1.857", "-", "-"),
 )
 _PRIORITY_BODY = row("Kimi K3 ⌖", "60.000", "300.000", "6.000") + row(
     "GLM-5.2, 5.3", "35.000", "110.000", "6.500"
@@ -586,7 +601,7 @@ def test_detect_legend_table_carrying_a_tier_span_reads(monkeypatch: pytest.Monk
     _detect_serve(monkeypatch, [_STANDARD_TABLE, table(_PRIORITY_HEADER, _PRIORITY_BODY), legend])
     assert detector.detect(make_cfg()) == [
         "kimi-k3",
-        "gte",
+        "kimi-k2.7",
         "kimi-k3-priority",
         "glm-5.2-priority",
         "glm-5.3-priority",
@@ -614,14 +629,14 @@ def test_detect_reads_every_tbody_of_a_table(monkeypatch: pytest.MonkeyPatch):
         f"<table class='table'><thead>{_STANDARD_HEADER}</thead>"
         f"<tbody>{row('Kimi K3 ⌖', '42.857', '214.286', '4.286')}"
         f"{row('GPT-OSS-120B', '2.143', '8.571')}</tbody>"
-        f"<tbody>{row('GTE', '1.857', '-', '-')}"
+        f"<tbody>{row('Kimi K2.7', '1.857', '-', '-')}"
         f"{row('BGE Large', '1.429', '-', '-')}</tbody></table>"
     )
     _detect_serve(monkeypatch, [split, table(_PRIORITY_HEADER, _PRIORITY_BODY)])
     assert detector.detect(make_cfg()) == [
         "kimi-k3",
         "gpt-oss-120b",
-        "gte",
+        "kimi-k2.7",
         "bge-large",
         "kimi-k3-priority",
         "glm-5.2-priority",
@@ -633,10 +648,10 @@ def test_detect_reads_every_tbody_of_a_table(monkeypatch: pytest.MonkeyPatch):
 
 
 def test_detect_three_cell_standard_only_row_is_no_evidence(monkeypatch: pytest.MonkeyPatch):
-    # the guard counts only four-cell priced rows: a short GTE row in a
+    # the guard counts only four-cell priced rows: a short Kimi K2.7 row in a
     # relabelled priority table does not make it the standard table
     bare = _PRIORITY_HEADER.replace("Priority Pay Per Token", "Pay Per Token")
-    tables = [table(bare, _PRIORITY_BODY, "<tr><td>GTE</td><td>1.857</td><td>-</td></tr>")]
+    tables = [table(bare, _PRIORITY_BODY, "<tr><td>Kimi K2.7</td><td>1.857</td><td>-</td></tr>")]
     assert _detect_error(monkeypatch, tables) == _NO_STANDARD_ONLY
 
 
@@ -657,12 +672,12 @@ def test_detect_section_row_warns_without_freezing_counters(
                 bare,
                 "<tr><td colspan='4'>Embedding models</td></tr>",
                 row("Kimi K3 ⌖", "42.857", "214.286", "4.286"),
-                row("GTE", "1.857", "-", "-"),
+                row("Kimi K2.7", "1.857", "-", "-"),
             )
         ],
     )
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["kimi-k3", "gte"]
+        assert detector.detect(make_cfg()) == ["kimi-k3", "kimi-k2.7"]
     lines = _warning_lines(caplog)
     assert not any(health.DETECT_SKIP.search(line) for line in lines)
     assert lines == [f"parse skip for databricks: section row 'Embedding models' on {PAGE_URL}"]
@@ -680,7 +695,7 @@ def _lone_standard_with(monkeypatch: pytest.MonkeyPatch, odd_row: str) -> None:
                 bare,
                 odd_row,
                 row("Kimi K3 ⌖", "42.857", "214.286", "4.286"),
-                row("GTE", "1.857", "-", "-"),
+                row("Kimi K2.7", "1.857", "-", "-"),
             )
         ],
     )
@@ -693,7 +708,7 @@ def test_detect_one_cell_row_naming_a_model_still_freezes(
     # section label: the id set is incomplete, so the counters freeze
     _lone_standard_with(monkeypatch, "<tr><td colspan='4'>BGE Large</td></tr>")
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["kimi-k3", "gte"]
+        assert detector.detect(make_cfg()) == ["kimi-k3", "kimi-k2.7"]
     assert _warning_lines(caplog) == [
         f"detect skip for databricks: row outside the pricing shape on {PAGE_URL}: 'BGE Large'"
     ]
@@ -1020,7 +1035,7 @@ def test_detect_one_cell_row_that_may_be_a_model_row_freezes(
     # header row with extra text, or more than one non-empty cell
     _lone_standard_with(monkeypatch, odd_row)
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["kimi-k3", "gte"]
+        assert detector.detect(make_cfg()) == ["kimi-k3", "kimi-k2.7"]
     assert _warning_lines(caplog) == [f"detect skip for databricks: {message}"]
 
 
@@ -1059,13 +1074,19 @@ def test_detect_row_naming_no_model_warns_without_freezing(
     # warns on the soft line and never freezes the counters
     _lone_standard_with(monkeypatch, odd_row)
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["kimi-k3", "gte"]
+        assert detector.detect(make_cfg()) == ["kimi-k3", "kimi-k2.7"]
     assert _warning_lines(caplog) == [
         f"parse skip for databricks: section row {label!r} on {PAGE_URL}"
     ]
 
 
-_TWO_TABLE_IDS = ["kimi-k3", "gte", "kimi-k3-priority", "glm-5.2-priority", "glm-5.3-priority"]
+_TWO_TABLE_IDS = [
+    "kimi-k3",
+    "kimi-k2.7",
+    "kimi-k3-priority",
+    "glm-5.2-priority",
+    "glm-5.3-priority",
+]
 
 
 def test_detect_priority_rows_beside_a_nested_tbody_read(
@@ -1090,15 +1111,15 @@ def test_detect_priority_rows_beside_a_nested_tbody_read(
 
 _KIMI_CELLS = "<td>Kimi K3 ⌖</td><td>42.857</td><td>214.286</td><td>4.286</td>"
 _BGE_CELLS = "<td>BGE Large</td><td>1.429</td><td>-</td><td>-</td>"
-_GTE_CELLS = "<td>GTE</td><td>1.857</td><td>-</td><td>-</td>"
+_KIMI_K27_CELLS = "<td>Kimi K2.7</td><td>1.857</td><td>-</td><td>-</td>"
 
 
 @pytest.mark.parametrize(
     "body",
     [
-        f"<tr>{_KIMI_CELLS}<tr>{_BGE_CELLS}</tr></tr><tr>{_GTE_CELLS}</tr>",
-        f"<tr>{_KIMI_CELLS}<tr>{_BGE_CELLS}<tr>{_GTE_CELLS}",
-        f"<tr>{_KIMI_CELLS}</tr><div><tr>{_BGE_CELLS}</tr></div><tr>{_GTE_CELLS}</tr>",
+        f"<tr>{_KIMI_CELLS}<tr>{_BGE_CELLS}</tr></tr><tr>{_KIMI_K27_CELLS}</tr>",
+        f"<tr>{_KIMI_CELLS}<tr>{_BGE_CELLS}<tr>{_KIMI_K27_CELLS}",
+        f"<tr>{_KIMI_CELLS}</tr><div><tr>{_BGE_CELLS}</tr></div><tr>{_KIMI_K27_CELLS}</tr>",
     ],
     ids=["one-omitted-end-tag", "every-end-tag-omitted", "wrapper-between-tbody-and-row"],
 )
@@ -1111,7 +1132,7 @@ def test_detect_and_scrape_read_rows_whose_nearest_table_is_this_one(
     html = f"<table class='table'><thead>{bare}</thead><tbody>{body}</tbody></table>"
     _detect_serve(monkeypatch, [html])
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["kimi-k3", "bge-large", "gte"]
+        assert detector.detect(make_cfg()) == ["kimi-k3", "bge-large", "kimi-k2.7"]
     assert _warning_lines(caplog) == []
     pricing = scraper.scrape(make_cfg(), "bge-large")
     assert pricing is not None
@@ -1130,7 +1151,7 @@ def test_detect_and_scrape_read_cells_under_a_wrapper_element(
     )
     _lone_standard_with(monkeypatch, wrapped_row)
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["bge-large", "kimi-k3", "gte"]
+        assert detector.detect(make_cfg()) == ["bge-large", "kimi-k3", "kimi-k2.7"]
     assert _warning_lines(caplog) == []
     pricing = scraper.scrape(make_cfg(), "bge-large")
     assert pricing is not None
@@ -1143,14 +1164,16 @@ def test_detect_unpriced_dash_row_stays_silent(
     # a "-" input cell is the known unpriced form: no line at all
     _lone_standard_with(monkeypatch, row("Llama 5 70B", "-", "-", "-"))
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["kimi-k3", "gte"]
+        assert detector.detect(make_cfg()) == ["kimi-k3", "kimi-k2.7"]
     assert _warning_lines(caplog) == []
 
 
 _ONE_ROW_HEADER = "<tr><th>Model</th><th>Input</th><th>Output</th><th>Cache read</th></tr>"
 _STANDARD_SPAN = "Pay Per Token (DBU Per 1M Tokens)"
 _PRIORITY_SPAN = "Priority Pay Per Token (DBU Per 1M Tokens)"
-_STANDARD_BODY = row("Kimi K3 ⌖", "42.857", "214.286", "4.286") + row("GTE", "1.857", "-", "-")
+_STANDARD_BODY = row("Kimi K3 ⌖", "42.857", "214.286", "4.286") + row(
+    "Kimi K2.7", "1.857", "-", "-"
+)
 
 
 def _captioned(span: str, body: str) -> str:
@@ -1420,7 +1443,7 @@ def test_detect_and_scrape_agree_past_an_unpriced_duplicate_row(monkeypatch: pyt
         f"<table class='table'><thead>{_STANDARD_HEADER}</thead>"
         f"<tbody>{row('Kimi K3 ⌖', '-', '-', '-')}</tbody>"
         f"<tbody>{row('Kimi K3 ⌖', '42.857', '214.286', '4.286')}"
-        f"{row('GTE', '1.857', '-', '-')}</tbody></table>"
+        f"{row('Kimi K2.7', '1.857', '-', '-')}</tbody></table>"
     )
     _detect_serve(monkeypatch, [standard, table(_PRIORITY_HEADER, _PRIORITY_BODY)])
     assert "kimi-k3" in detector.detect(make_cfg())
@@ -1466,7 +1489,7 @@ def test_guard_reads_standard_only_rows_in_a_later_tbody(monkeypatch: pytest.Mon
     split = (
         f"<table class='table'><thead>{_STANDARD_HEADER}</thead>"
         f"<tbody>{row('Kimi K3 ⌖', '42.857', '214.286', '4.286')}</tbody>"
-        f"<tbody>{row('GTE', '1.857', '-', '-')}</tbody></table>"
+        f"<tbody>{row('Kimi K2.7', '1.857', '-', '-')}</tbody></table>"
     )
     _detect_serve(monkeypatch, [split, table(_PRIORITY_HEADER, _PRIORITY_BODY)])
     assert detector.detect(make_cfg()) == _TWO_TABLE_IDS
@@ -1482,7 +1505,7 @@ def test_detect_nested_table_rows_stay_out_of_the_outer_table(monkeypatch: pytes
     standard = table(
         _STANDARD_HEADER,
         row("Kimi K3 ⌖", "42.857", "214.286", "4.286"),
-        row("GTE", "1.857", "-", "-"),
+        row("Kimi K2.7", "1.857", "-", "-"),
         note,
     )
     _detect_serve(monkeypatch, [standard, table(_PRIORITY_HEADER, _PRIORITY_BODY)])
@@ -1514,7 +1537,7 @@ def test_detect_folded_span_skips_a_nested_cell_in_the_first_row(
     standard = table(
         header,
         row("Kimi K3 ⌖", "42.857", "214.286", "4.286"),
-        row("GTE", "1.857", "-", "-"),
+        row("Kimi K2.7", "1.857", "-", "-"),
     )
     _detect_serve(monkeypatch, [standard, table(_PRIORITY_HEADER, _PRIORITY_BODY)])
     assert detector.detect(make_cfg()) == _TWO_TABLE_IDS
@@ -1593,7 +1616,7 @@ def test_scrape_matched_row_odd_cell_raises(monkeypatch: pytest.MonkeyPatch):
     # reads as unpriced (plan #22)
     text = table(
         _STANDARD_HEADER,
-        row("GTE", "1.857", "-", "-"),
+        row("Kimi K2.7", "1.857", "-", "-"),
         row("Kimi K3", "42.857 DBU", "214.286"),
     )
     serve(monkeypatch, text)
@@ -1604,7 +1627,7 @@ def test_scrape_matched_row_odd_cell_raises(monkeypatch: pytest.MonkeyPatch):
 def test_scrape_skips_unrelated_odd_rows(monkeypatch: pytest.MonkeyPatch):
     text = table(
         _STANDARD_HEADER,
-        row("GTE", "1.857", "-", "-"),
+        row("Kimi K2.7", "1.857", "-", "-"),
         row("Kimi K3", "42.857 DBU", "214.286"),
         row("GLM-5.2, 5.3", "20.000", "62.857"),
     )
@@ -1617,7 +1640,7 @@ def test_scrape_skips_unrelated_odd_rows(monkeypatch: pytest.MonkeyPatch):
 def test_scrape_skips_unmapped_rows(monkeypatch: pytest.MonkeyPatch):
     text = table(
         _STANDARD_HEADER,
-        row("GTE", "1.857", "-", "-"),
+        row("Kimi K2.7", "1.857", "-", "-"),
         row("Brand New Model", "20.000", "62.857"),
         row("GLM-5.2, 5.3", "20.000", "62.857"),
     )
@@ -1638,7 +1661,7 @@ def test_scrape_priority_table_row_never_matches_base_id(monkeypatch: pytest.Mon
     # the base id's row scan must stay scoped to the standard table: the
     # priority table's merged GLM row must not answer a glm-5.2 scrape when
     # the standard table carries no GLM row
-    text = table(_STANDARD_HEADER, row("GTE", "1.857", "-", "-")) + table(
+    text = table(_STANDARD_HEADER, row("Kimi K2.7", "1.857", "-", "-")) + table(
         _PRIORITY_HEADER, row("GLM-5.2, 5.3", "35.000", "110.000", "6.500")
     )
     serve(monkeypatch, text)
@@ -1713,7 +1736,7 @@ def test_scrape_dash_input_returns_none(monkeypatch: pytest.MonkeyPatch):
     # per-token pricing: None, never a priced row
     text = table(
         _STANDARD_HEADER,
-        row("GTE", "1.857", "-", "-"),
+        row("Kimi K2.7", "1.857", "-", "-"),
         row("GLM-5.2, 5.3", "-", "-", "-"),
         row("Kimi K3", "42.857", "214.286", "4.286"),
     )
@@ -1728,16 +1751,17 @@ def test_detect_zero_rate_rows_emitted(monkeypatch: pytest.MonkeyPatch):
         _STANDARD_HEADER,
         row("GLM-5.2, 5.3", "0.000", "0.000"),
         row("GPT-OSS-120B", "2.143", "8.571"),
+        row("Kimi K2.7", "1.857", "-", "-"),
     )
     serve(monkeypatch, text)
-    assert detector.detect(make_cfg()) == ["glm-5.2", "glm-5.3", "gpt-oss-120b"]
+    assert detector.detect(make_cfg()) == ["glm-5.2", "glm-5.3", "gpt-oss-120b", "kimi-k2.7"]
 
 
 def test_scrape_both_zero_rates_price_zero(monkeypatch: pytest.MonkeyPatch):
     # free is a price: a fully free row scrapes as a 0.0/0.0 pair, never None
     text = table(
         _STANDARD_HEADER,
-        row("GTE", "1.857", "-", "-"),
+        row("Kimi K2.7", "1.857", "-", "-"),
         row("GLM-5.2, 5.3", "0.000", "0.000"),
     )
     serve(monkeypatch, text)
@@ -1755,13 +1779,13 @@ def test_detect_unknown_rate_shape_skips(
     # is the wrong-data guard
     text = table(
         _STANDARD_HEADER,
-        row("GTE", "1.857", "-", "-"),
+        row("Kimi K2.7", "1.857", "-", "-"),
         row("GLM-5.2", "20.000 DBU", "62.857"),
         row("Kimi K3", "42.857", "214.286"),
     )
     serve(monkeypatch, text)
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["gte", "kimi-k3"]
+        assert detector.detect(make_cfg()) == ["kimi-k2.7", "kimi-k3"]
     assert "unreadable dbu rate cell" in caplog.text
 
 
@@ -1770,13 +1794,13 @@ def test_detect_unknown_output_shape_skips(
 ):
     text = table(
         _STANDARD_HEADER,
-        row("GTE", "1.857", "-", "-"),
+        row("Kimi K2.7", "1.857", "-", "-"),
         row("GLM-5.2", "20.000", "62.857 DBU"),
         row("Kimi K3", "42.857", "214.286"),
     )
     serve(monkeypatch, text)
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["gte", "kimi-k3"]
+        assert detector.detect(make_cfg()) == ["kimi-k2.7", "kimi-k3"]
     assert "unreadable dbu rate cell" in caplog.text
 
 
@@ -1785,39 +1809,39 @@ def test_detect_unknown_cache_shape_skips(
 ):
     text = table(
         _STANDARD_HEADER,
-        row("GTE", "1.857", "-", "-"),
+        row("Kimi K2.7", "1.857", "-", "-"),
         row("GLM-5.2", "20.000", "62.857", "3.714 DBU"),
         row("Kimi K3", "42.857", "214.286"),
     )
     serve(monkeypatch, text)
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["gte", "kimi-k3"]
+        assert detector.detect(make_cfg()) == ["kimi-k2.7", "kimi-k3"]
     assert "unreadable dbu rate cell" in caplog.text
 
 
 def test_detect_unmapped_name_skips(
     monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ):
-    # a priced row whose display name the mapping does not hold skips with
-    # a warning; one new model can no longer blind the provider (plan #22)
+    # a priced row whose display name is unknown skips with a warning; one
+    # new model can no longer blind the provider (plan #22)
     text = table(
         _STANDARD_HEADER,
-        row("GTE", "1.857", "-", "-"),
+        row("Kimi K2.7", "1.857", "-", "-"),
         row("Brand New Model", "20.000", "62.857"),
         row("GLM-5.2, 5.3", "20.000", "62.857"),
     )
     serve(monkeypatch, text)
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["gte", "glm-5.2", "glm-5.3"]
+        assert detector.detect(make_cfg()) == ["kimi-k2.7", "glm-5.2", "glm-5.3"]
     assert "unmapped model name" in caplog.text
 
 
 def test_detect_all_rows_skipped_raises(monkeypatch: pytest.MonkeyPatch):
-    # GTE's priced input satisfies the guard, then its output cell fails the
-    # strict read, so every row skips and the empty result still raises
+    # Kimi K2.7's priced input satisfies the guard, then its output cell fails
+    # the strict read, so every row skips and the empty result still raises
     text = table(
         _STANDARD_HEADER,
-        row("GTE", "1.857", "1.000 DBU", "-"),
+        row("Kimi K2.7", "1.857", "1.000 DBU", "-"),
         row("GLM-5.2", "20.000 DBU", "62.857"),
     )
     serve(monkeypatch, text)
@@ -1916,7 +1940,7 @@ def test_a_label_row_with_omitted_end_tag_judges_its_own_subtree(
         "<td>BGE Large</td><td>1.429</td><td>-</td><td>-</td></tr></tr>",
     )
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["bge-large", "kimi-k3", "gte"]
+        assert detector.detect(make_cfg()) == ["bge-large", "kimi-k3", "kimi-k2.7"]
     assert _warning_lines(caplog) == [
         f"parse skip for databricks: section row 'Embedding models' on {PAGE_URL}"
     ]
@@ -1931,7 +1955,7 @@ def test_a_role_img_span_freezes(monkeypatch: pytest.MonkeyPatch, caplog: pytest
         "<tr><td colspan='4'><span role='img' aria-labelledby='bge'></span></td></tr>",
     )
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["kimi-k3", "gte"]
+        assert detector.detect(make_cfg()) == ["kimi-k3", "kimi-k2.7"]
     assert _warning_lines(caplog) == [
         f"detect skip for databricks: row outside the pricing shape on {PAGE_URL}: ''"
     ]
@@ -1950,7 +1974,7 @@ def test_a_homoglyph_display_freezes(
     # reader and must freeze again
     _lone_standard_with(monkeypatch, f"<tr><td colspan='4'>{display}</td></tr>")
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["kimi-k3", "gte"]
+        assert detector.detect(make_cfg()) == ["kimi-k3", "kimi-k2.7"]
     assert _warning_lines(caplog) == [
         f"detect skip for databricks: row outside the pricing shape on {PAGE_URL}: {display!r}"
     ]
@@ -1966,7 +1990,7 @@ def test_an_image_input_element_freezes(
         "<tr><td colspan='4'><input type='image' src='bge-large.png'></td></tr>",
     )
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["kimi-k3", "gte"]
+        assert detector.detect(make_cfg()) == ["kimi-k3", "kimi-k2.7"]
     assert _warning_lines(caplog) == [
         f"detect skip for databricks: row outside the pricing shape on {PAGE_URL}: ''"
     ]
@@ -1979,7 +2003,7 @@ def test_a_nameless_dash_row_skip_warns(
     # section test and stays silent; a drifted row must warn so it is visible
     _lone_standard_with(monkeypatch, "<tr><td></td><td>-</td><td></td><td></td></tr>")
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["kimi-k3", "gte"]
+        assert detector.detect(make_cfg()) == ["kimi-k3", "kimi-k2.7"]
     assert _warning_lines(caplog) == [f"parse skip for databricks: section row '' on {PAGE_URL}"]
 
 
@@ -1993,7 +2017,419 @@ def test_a_dash_filled_label_row_warns_soft(
         monkeypatch, "<tr><td>Embedding models</td><td>-</td><td>-</td><td>-</td></tr>"
     )
     with caplog.at_level(logging.WARNING):
-        assert detector.detect(make_cfg()) == ["kimi-k3", "gte"]
+        assert detector.detect(make_cfg()) == ["kimi-k3", "kimi-k2.7"]
     assert _warning_lines(caplog) == [
         f"parse skip for databricks: section row 'Embedding models' on {PAGE_URL}"
     ]
+
+
+_SAVED_ROW_IDS: dict[str, tuple[str, ...]] = {
+    "Kimi K3.1 Pro": ("kimi-k3.1-pro",),
+    "Kimi K3.1 Pro Fast": ("kimi-k3.1-pro-fast",),
+    "Kimi K3": ("kimi-k3",),
+    "GLM-5.2, 5.3, 5.4": ("glm-5.2", "glm-5.3", "glm-5.4"),
+    "GLM-5.3 Flash": ("glm-5.3-flash",),
+    "DeepSeek V4.1 Flash (1214)": ("deepseek-v4.1-flash-1214",),
+    "DeepSeek V4.1 Flash (1214) Fast": ("deepseek-v4.1-flash-1214-fast",),
+    "DeepSeek V4.1 Flash (1017)": ("deepseek-v4.1-flash-1017",),
+    "DeepSeek V4.1 Flash (1017) Fast": ("deepseek-v4.1-flash-1017-fast",),
+    "Qwen 3.5 122B": ("qwen3.5-122b-a10b",),
+    "Llama 4 Maverick": ("llama-4-maverick",),
+    "Llama 3.3 70B": ("llama-3.3-70b-instruct",),
+    "Qwen 3 80B Instruct": ("qwen3-next-80b-a3b-instruct",),
+    "GPT-OSS-120B": ("gpt-oss-120b",),
+    "Gemma 3 12B": ("gemma-3-12b-it",),
+    "Llama 3.1 8B": ("llama-3.1-8b-instruct",),
+    "GPT-OSS-20B": ("gpt-oss-20b",),
+    "OpenJev (Qwen 3.5 4B)": ("openjev-qwen3.5-4b",),
+    "GTE": ("gte",),
+    "BGE Large": ("bge-large",),
+    "Qwen 3 0.6B Embedding": ("qwen3-embedding-0.6b",),
+    "GLM-5.2, 5.3": ("glm-5.2", "glm-5.3"),
+}
+
+
+def _saved_rows() -> list[tuple[str, tuple[str, str, str], tuple[str, ...]]]:
+    """the saved page's rows read straight from the fixture: display name,
+    input/output/cache cells, expected ids; standard table then priority."""
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup(SAVED_FIXTURE.read_text(), "html.parser")
+    rows: list[tuple[str, tuple[str, str, str], tuple[str, ...]]] = []
+    for priority, table in zip((False, True), soup.find_all("table"), strict=True):
+        for tr in table.find_all("tr"):
+            if tr.find_parent("table") is not table:
+                continue
+            cells = [
+                cell.get_text(" ", strip=True)
+                for cell in tr.find_all(["th", "td"], recursive=False)
+            ]
+            if len(cells) != 4:
+                continue
+            name = cells[0].replace("⌖", "").strip()
+            ids = _SAVED_ROW_IDS[name]
+            if priority:
+                ids = tuple(f"{model_id}-priority" for model_id in ids)
+            rows.append((name, (cells[1], cells[2], cells[3]), ids))
+    return rows
+
+
+def test_detect_saved_december_page_data_tables(saved_page, caplog: pytest.LogCaptureFixture):
+    rows = _saved_rows()
+    with caplog.at_level(logging.WARNING):
+        ids = detector.detect(make_cfg())
+    assert _warning_lines(caplog) == []
+    expected = [model_id for _name, _cells, row_ids in rows for model_id in row_ids]
+    assert ids == expected
+    standard = [model_id for model_id in ids if not model_id.endswith("-priority")]
+    priority = [model_id for model_id in ids if model_id.endswith("-priority")]
+    assert len(rows) == 38
+    assert (len(standard), len(priority)) == (23, 18)
+    assert len(ids) == sum(len(row_ids) for _name, _cells, row_ids in rows) == 41
+
+
+def test_scrape_saved_december_page_every_row_rate(saved_page):
+    for _name, (input_cell, output_cell, cache_cell), row_ids in _saved_rows():
+        for model_id in row_ids:
+            pricing = scraper.scrape(make_cfg(), model_id)
+            assert pricing is not None, model_id
+            assert pricing.input_cost_per_token == pytest.approx(float(input_cell) / 1e6)
+            expected_output = 0.0 if output_cell == "-" else float(output_cell) / 1e6
+            assert pricing.output_cost_per_token == pytest.approx(expected_output)
+            if cache_cell == "-":
+                assert pricing.cache_read_cost_per_token is None
+            else:
+                assert pricing.cache_read_cost_per_token == pytest.approx(float(cache_cell) / 1e6)
+
+
+def test_scrape_saved_december_page_named_rates(saved_page):
+    kimi = scraper.scrape(make_cfg(), "kimi-k3.1-pro-fast")
+    assert kimi is not None
+    assert kimi.input_cost_per_token == pytest.approx(57.142 / 1e6)
+    assert kimi.output_cost_per_token == pytest.approx(285.714 / 1e6)
+    assert kimi.cache_read_cost_per_token == pytest.approx(5.714 / 1e6)
+    glm = scraper.scrape(make_cfg(), "glm-5.4")
+    assert glm is not None
+    assert glm.input_cost_per_token == pytest.approx(20.000 / 1e6)
+    assert glm.output_cost_per_token == pytest.approx(62.857 / 1e6)
+    assert glm.cache_read_cost_per_token == pytest.approx(3.714 / 1e6)
+    deepseek_fast = scraper.scrape(make_cfg(), "deepseek-v4.1-flash-1214-fast")
+    assert deepseek_fast is not None
+    assert deepseek_fast.input_cost_per_token == pytest.approx(7.143 / 1e6)
+    assert deepseek_fast.output_cost_per_token == pytest.approx(28.571 / 1e6)
+    assert deepseek_fast.cache_read_cost_per_token == pytest.approx(0.143 / 1e6)
+    deepseek_priority = scraper.scrape(make_cfg(), "deepseek-v4.1-flash-1017-priority")
+    assert deepseek_priority is not None
+    assert deepseek_priority.input_cost_per_token == pytest.approx(7.500 / 1e6)
+    assert deepseek_priority.output_cost_per_token == pytest.approx(30.000 / 1e6)
+    assert deepseek_priority.cache_read_cost_per_token == pytest.approx(0.175 / 1e6)
+    openjev = scraper.scrape(make_cfg(), "openjev-qwen3.5-4b")
+    assert openjev is not None
+    assert openjev.input_cost_per_token == pytest.approx(0.600 / 1e6)
+    assert openjev.output_cost_per_token == 0.0
+    assert openjev.cache_read_cost_per_token is None
+
+
+def test_detect_and_scrape_unlisted_snapshot_fast_date(monkeypatch: pytest.MonkeyPatch):
+    text = table(
+        _STANDARD_HEADER,
+        row("DeepSeek V4.1 Flash (0115) Fast", "7.143", "28.571", "0.143"),
+        row("Kimi K2.7", "1.857", "-", "-"),
+    )
+    serve(monkeypatch, text)
+    assert detector.detect(make_cfg()) == ["deepseek-v4.1-flash-0115-fast", "kimi-k2.7"]
+    pricing = scraper.scrape(make_cfg(), "deepseek-v4.1-flash-0115-fast")
+    assert pricing is not None
+    assert pricing.input_cost_per_token == pytest.approx(7.143 / 1e6)
+    assert pricing.output_cost_per_token == pytest.approx(28.571 / 1e6)
+    assert pricing.cache_read_cost_per_token == pytest.approx(0.143 / 1e6)
+
+
+@pytest.mark.parametrize(
+    ("name", "expected", "unknown"),
+    [
+        ("GLM-5.3, 5.4, 5.5", ["glm-5.3", "glm-5.4"], ("5.5",)),
+        ("GLM-5.5, 5.4, 5.3", ["glm-5.4", "glm-5.3"], ("5.5",)),
+        ("GLM-5.1, 5.2", ["glm-5.2"], ("5.1",)),
+        ("GLM-5.2, 5.3.1", ["glm-5.2"], ("5.3.1",)),
+    ],
+    ids=["unknown-last", "unknown-first", "unknown-oldest", "two-dot-version"],
+)
+def test_detect_and_scrape_version_list_with_unknown_version(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+    name: str,
+    expected: list[str],
+    unknown: tuple[str, ...],
+):
+    text = table(
+        _STANDARD_HEADER,
+        row(name, "20.000", "62.857", "3.714"),
+        row("Kimi K2.7", "1.857", "-", "-"),
+    )
+    serve(monkeypatch, text)
+    with caplog.at_level(logging.WARNING):
+        ids = detector.detect(make_cfg())
+    assert ids == [*expected, "kimi-k2.7"]
+    lines = _warning_lines(caplog)
+    assert lines == [
+        f"detect skip for databricks: unmapped version {', '.join(map(repr, unknown))}"
+        f" in model name {name!r} on {PAGE_URL}"
+    ]
+    match = health.DETECT_SKIP.match(lines[0])
+    assert match is not None
+    assert match.group(1) == "databricks"
+    for model_id in expected:
+        pricing = scraper.scrape(make_cfg(), model_id)
+        assert pricing is not None, model_id
+        assert pricing.input_cost_per_token == pytest.approx(20.000 / 1e6)
+        assert pricing.output_cost_per_token == pytest.approx(62.857 / 1e6)
+        assert pricing.cache_read_cost_per_token == pytest.approx(3.714 / 1e6)
+
+
+@pytest.mark.parametrize(
+    ("name", "guessed_id"),
+    [
+        ("Kimi K4", "kimi-k4"),
+        ("DeepSeek V4.1 Flash (2026)", "deepseek-v4.1-flash-2026"),
+        ("DeepSeek V4.1 Flash Fast (1214)", "deepseek-v4.1-flash-fast-1214"),
+        ("GLM-5.3, 5.4 Fast", "glm-5.4"),
+        ("GLM-5.3, 5.4 (1214)", "glm-5.4"),
+        ("GLM-5.6, 5.7", "glm-5.6"),
+    ],
+    ids=[
+        "new-base-name",
+        "year-in-parentheses",
+        "fast-before-date",
+        "fast-on-version-list",
+        "date-on-version-list",
+        "list-with-no-known-version",
+    ],
+)
+def test_detect_and_scrape_refuse_unknown_names(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+    name: str,
+    guessed_id: str,
+):
+    text = table(
+        _STANDARD_HEADER,
+        row(name, "20.000", "62.857", "3.714"),
+        row("Kimi K2.7", "1.857", "-", "-"),
+    )
+    serve(monkeypatch, text)
+    with caplog.at_level(logging.WARNING):
+        assert detector.detect(make_cfg()) == ["kimi-k2.7"]
+    assert _warning_lines(caplog) == [
+        f"detect skip for databricks: unmapped model name {name!r} on {PAGE_URL}"
+    ]
+    assert scraper.scrape(make_cfg(), guessed_id) is None
+
+
+@pytest.mark.parametrize("order", ["merged-first", "separate-first"])
+def test_scrape_conflicting_duplicate_rows_raises_naming_id(
+    monkeypatch: pytest.MonkeyPatch, order: str
+):
+    merged = row("GLM-5.2, 5.3, 5.4", "20.000", "62.857", "3.714")
+    separate = row("GLM-5.4", "21.000", "63.000", "4.000")
+    rows = (merged, separate) if order == "merged-first" else (separate, merged)
+    serve(monkeypatch, table(_STANDARD_HEADER, *rows))
+    ids = detector.detect(make_cfg())
+    assert {"glm-5.2", "glm-5.3", "glm-5.4"} <= set(ids)
+    with pytest.raises(FetchError) as excinfo:
+        scraper.scrape(make_cfg(), "glm-5.4")
+    assert "glm-5.4" in str(excinfo.value)
+    other = scraper.scrape(make_cfg(), "glm-5.2")
+    assert other is not None
+    assert other.input_cost_per_token == pytest.approx(20.000 / 1e6)
+
+
+def test_scrape_duplicate_rows_same_rates_price(monkeypatch: pytest.MonkeyPatch):
+    text = table(
+        _STANDARD_HEADER,
+        row("GLM-5.2, 5.3, 5.4", "20.000", "62.857", "3.714"),
+        row("GLM-5.4", "20.000", "62.857", "3.714"),
+    )
+    serve(monkeypatch, text)
+    pricing = scraper.scrape(make_cfg(), "glm-5.4")
+    assert pricing is not None
+    assert pricing.input_cost_per_token == pytest.approx(20.000 / 1e6)
+    assert pricing.output_cost_per_token == pytest.approx(62.857 / 1e6)
+    assert pricing.cache_read_cost_per_token == pytest.approx(3.714 / 1e6)
+
+
+@pytest.mark.parametrize(
+    ("display", "model_id"),
+    [
+        ("GLM-5.4", "glm-5.4"),
+        ("Kimi K3.1 Pro Fast", "kimi-k3.1-pro-fast"),
+        ("DeepSeek V4.1 Flash (1214)", "deepseek-v4.1-flash-1214"),
+        ("DeepSeek V4.1 Flash (1214) Fast", "deepseek-v4.1-flash-1214-fast"),
+        ("DeepSeek V4.1 Flash (1017) Fast", "deepseek-v4.1-flash-1017-fast"),
+        ("Kimi K2.7", "kimi-k2.7"),
+        ("Inkling", "inkling"),
+        ("DeepSeek V4 Pro", "deepseek-v4-pro"),
+        ("DeepSeek V4.1 Flash", "deepseek-v4.1-flash"),
+        ("DeepSeek V4 Flash", "deepseek-v4-flash"),
+    ],
+)
+def test_guard_accepts_explicit_standard_only_ids(
+    monkeypatch: pytest.MonkeyPatch, display: str, model_id: str
+):
+    _detect_serve(monkeypatch, [table(_STANDARD_HEADER, row(display, "1.857", "-", "-"))])
+    assert detector.detect(make_cfg()) == [model_id]
+
+
+def test_guard_rejects_pattern_only_standard_id_as_evidence(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    tables = [
+        table(
+            _STANDARD_HEADER,
+            row("DeepSeek V4.1 Flash (0115) Fast", "7.143", "28.571", "0.143"),
+        )
+    ]
+    assert _detect_error(monkeypatch, tables) == _NO_STANDARD_ONLY
+
+
+def test_detect_saved_december_page_swapped_tier_labels_raise(monkeypatch: pytest.MonkeyPatch):
+    html = SAVED_FIXTURE.read_text()
+    swapped = (
+        html.replace("Priority Pay Per Token (DBU Per 1M Tokens)", "@@PRIORITY@@")
+        .replace(
+            "Pay Per Token (DBU Per 1M Tokens)",
+            "Priority Pay Per Token (DBU Per 1M Tokens)",
+        )
+        .replace("@@PRIORITY@@", "Pay Per Token (DBU Per 1M Tokens)")
+    )
+    assert swapped != html
+    assert _detect_error(monkeypatch, [swapped]) == _NO_STANDARD_ONLY
+
+
+def test_detect_saved_december_page_priority_table_alone_raises(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    html = SAVED_FIXTURE.read_text()
+    first_end = html.index("</table>") + len("</table>")
+    priority_html = html[first_end:]
+    assert "Priority Pay Per Token" in priority_html
+    standard_labelled = priority_html.replace(
+        "Priority Pay Per Token (DBU Per 1M Tokens)",
+        "Pay Per Token (DBU Per 1M Tokens)",
+    )
+    assert _detect_error(monkeypatch, [standard_labelled]) == _NO_STANDARD_ONLY
+
+
+@pytest.mark.parametrize(
+    "display",
+    ["DeepSeek V4.1 Flash (1214) Fast", "GLM-5.2, 5.3, 5.4"],
+    ids=["date-and-fast", "version-list"],
+)
+def test_off_pin_table_naming_pattern_model_raises(monkeypatch: pytest.MonkeyPatch, display: str):
+    priority = (
+        "<table class='table'><thead>"
+        "<tr><th colspan='4'>Priority Pay Per Token (DBU Per 1M Tokens)</th></tr>"
+        "<tr><th>Model</th><th>Input</th><th>Output</th><th>Cache read</th></tr>"
+        f"</thead><tbody>{row(display, '20.000', '62.857', '3.714')}</tbody></table>"
+    )
+    assert _detect_error(monkeypatch, [_STANDARD_TABLE, priority]) == _PRIORITY_OFF_PIN
+
+
+def test_names_stripped_display_reads_pattern_names():
+    for text in (
+        "GLM-5.2, 5.3, 5.4",
+        "DeepSeek V4.1 Flash (1214) Fast",
+        "Kimi K3.1 Pro Fast",
+        "OpenJev (Qwen 3.5 4B)",
+    ):
+        assert detector._names_stripped_display(text), text
+    assert not detector._names_stripped_display("Kimi K4")
+
+
+@pytest.mark.parametrize(
+    ("name", "guessed_id"),
+    [
+        ("Kimi K3.1 Pro (\u0661\u0662\u0661\u0664)", "kimi-k3.1-pro-\u0661\u0662\u0661\u0664"),
+        ("Kimi K3.1 Pro (\uff11\uff12\uff11\uff14)", "kimi-k3.1-pro-\uff11\uff12\uff11\uff14"),
+        ("GLM-5.2, \u0665.\u0663", "glm-5.3"),
+    ],
+    ids=["arabic-indic-date", "fullwidth-date", "arabic-indic-version"],
+)
+def test_detect_and_scrape_refuse_non_ascii_digits(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+    name: str,
+    guessed_id: str,
+):
+    text = table(
+        _STANDARD_HEADER,
+        row(name, "20.000", "62.857", "3.714"),
+        row("Kimi K2.7", "1.857", "-", "-"),
+    )
+    serve(monkeypatch, text)
+    with caplog.at_level(logging.WARNING):
+        assert detector.detect(make_cfg()) == ["kimi-k2.7"]
+    assert _warning_lines(caplog) == [
+        f"detect skip for databricks: unmapped model name {name!r} on {PAGE_URL}"
+    ]
+    assert scraper.scrape(make_cfg(), guessed_id) is None
+
+
+_NEW_SHARED_PRICE_ERROR = (
+    "pay-per-token table read as the standard tier prices every shared model id"
+    f" above the priority tier on {PAGE_URL}"
+)
+
+
+def _swap_tier_labels(html: str) -> str:
+    swapped = (
+        html.replace("Priority Pay Per Token (DBU Per 1M Tokens)", "@@PRIORITY@@")
+        .replace(
+            "Pay Per Token (DBU Per 1M Tokens)",
+            "Priority Pay Per Token (DBU Per 1M Tokens)",
+        )
+        .replace("@@PRIORITY@@", "Pay Per Token (DBU Per 1M Tokens)")
+    )
+    assert swapped != html
+    return swapped
+
+
+def test_shared_price_guard_rejects_every_shared_id_dearer_in_standard(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    html = SAVED_FIXTURE.read_text()
+    last_body_end = html.rindex("</tbody></table>")
+    with_priority_glm = (
+        html[:last_body_end] + row("GLM-5.4", "36.000", "112.000", "6.600") + html[last_body_end:]
+    )
+    assert with_priority_glm != html
+    tables = [_swap_tier_labels(with_priority_glm)]
+    assert _detect_error(monkeypatch, tables) == _NEW_SHARED_PRICE_ERROR
+
+
+def test_shared_price_guard_lets_a_cheaper_shared_id_through(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+):
+    html = SAVED_FIXTURE.read_text()
+    reversed_rates = html.replace(
+        '<td>Llama 4 Maverick</td><td style="text-align:right">7.143</td>',
+        '<td>Llama 4 Maverick</td><td style="text-align:right">12.500</td>',
+    ).replace(
+        '<td>Llama 4 Maverick</td><td><p class="text-align-right">12.500</p></td>',
+        '<td>Llama 4 Maverick</td><td><p class="text-align-right">7.143</p></td>',
+    )
+    assert '<td>Llama 4 Maverick</td><td style="text-align:right">12.500</td>' in reversed_rates
+    assert (
+        '<td>Llama 4 Maverick</td><td><p class="text-align-right">7.143</p></td>' in reversed_rates
+    )
+    serve(monkeypatch, reversed_rates)
+    with caplog.at_level(logging.WARNING):
+        ids = detector.detect(make_cfg())
+    assert _warning_lines(caplog) == []
+    assert ids == [model_id for _name, _cells, row_ids in _saved_rows() for model_id in row_ids]
+    standard = scraper.scrape(make_cfg(), "llama-4-maverick")
+    assert standard is not None
+    assert standard.input_cost_per_token == pytest.approx(12.500 / 1e6)
+    priority = scraper.scrape(make_cfg(), "llama-4-maverick-priority")
+    assert priority is not None
+    assert priority.input_cost_per_token == pytest.approx(7.143 / 1e6)
