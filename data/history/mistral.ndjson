@@ -2,6 +2,7 @@
 {"schema":4,"source":"mistral","model_id":"codestral-2405","observed_at":"2024-09-17","rates":{"input":0.2,"output":0.6},"provenance":{"url":"https://mistral.ai/news/september-24-release"}}
 {"schema":4,"source":"mistral","model_id":"codestral-2405","observed_at":"2026-08-28","removed":true}
 {"schema":4,"source":"mistral","model_id":"codestral-25-08","observed_at":"2026-08-29","rates":{"input":0.3,"output":0.9,"cache_read":0.03},"provenance":{"url":"https://docs.mistral.ai/inference/pricing"}}
+{"schema":4,"source":"mistral","model_id":"codestral-25-08","observed_at":"2026-12-22","removed":true,"rates":{"input":0.3,"output":0.9,"cache_read":0.03}}
 {"schema":4,"source":"mistral","model_id":"deepseek-v4-flash-1017","observed_at":"2026-10-28","rates":{"input":0.3,"output":1.2,"cache_read":0.007},"provenance":{"url":"https://docs.mistral.ai/inference/pricing"}}
 {"schema":4,"source":"mistral","model_id":"devstral-2-25-12","observed_at":"2025-12-09","rates":{"input":0.4,"output":2.0},"provenance":{"url":"https://mistral.ai/news/devstral-2-vibe-cli"}}
 {"schema":4,"source":"mistral","model_id":"devstral-2-25-12","observed_at":"2026-08-27","removed":true}
@@ -38,6 +39,7 @@
 {"schema":4,"source":"mistral","model_id":"mistral-large-2-0-24-07","observed_at":"2026-08-27","removed":true}
 {"schema":4,"source":"mistral","model_id":"mistral-large-3-25-12","observed_at":"2025-12-02","rates":{"input":0.5,"output":1.5},"provenance":{"url":"https://mistral.ai/news/mistral-3"}}
 {"schema":4,"source":"mistral","model_id":"mistral-large-3-25-12","observed_at":"2026-08-29","rates":{"input":0.5,"output":1.5,"cache_read":0.05},"provenance":{"url":"https://docs.mistral.ai/inference/pricing"}}
+{"schema":4,"source":"mistral","model_id":"mistral-large-3-25-12","observed_at":"2026-12-22","removed":true,"rates":{"input":0.5,"output":1.5,"cache_read":0.05}}
 {"schema":4,"source":"mistral","model_id":"mistral-large-4-0","observed_at":"2026-10-06","rates":{"input":0.68,"output":2.09,"cache_read":0.07},"provenance":{"url":"https://docs.mistral.ai/inference/pricing"}}
 {"schema":4,"source":"mistral","model_id":"mistral-large-4-0","observed_at":"2026-10-20","rates":{"input":1.36,"output":4.18,"cache_read":0.14},"provenance":{"url":"https://docs.mistral.ai/inference/pricing"}}
 {"schema":4,"source":"mistral","model_id":"mistral-large-4-0","observed_at":"2026-10-29","rates":{"input":0.7,"output":2.1,"cache_read":0.07},"provenance":{"url":"https://docs.mistral.ai/inference/pricing"}}
@@ -45,6 +47,7 @@
 {"schema":4,"source":"mistral","model_id":"mistral-medium-3-25-05","observed_at":"2026-08-27","removed":true}
 {"schema":4,"source":"mistral","model_id":"mistral-medium-3-5-26-04","observed_at":"2026-05-22","rates":{"input":1.5,"output":7.5},"provenance":{"url":"https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5"}}
 {"schema":4,"source":"mistral","model_id":"mistral-medium-3-5-26-04","observed_at":"2026-08-29","rates":{"input":1.5,"output":7.5,"cache_read":0.15},"provenance":{"url":"https://docs.mistral.ai/inference/pricing"}}
+{"schema":4,"source":"mistral","model_id":"mistral-medium-3-5-26-04","observed_at":"2026-12-22","removed":true,"rates":{"input":1.5,"output":7.5,"cache_read":0.15}}
 {"schema":4,"source":"mistral","model_id":"mistral-small-4-0-26-03","observed_at":"2026-03-16","rates":{"input":0.15,"output":0.6},"provenance":{"url":"https://mistral.ai/news/mistral-small-4"}}
 {"schema":4,"source":"mistral","model_id":"mistral-small-4-0-26-03","observed_at":"2026-08-29","rates":{"input":0.15,"output":0.6,"cache_read":0.015},"provenance":{"url":"https://docs.mistral.ai/inference/pricing"}}
 {"schema":4,"source":"mistral","model_id":"mistral-small-4-0-26-03","observed_at":"2026-12-22","rates":{"input":0.15,"output":0.6},"provenance":{"url":"https://docs.mistral.ai/inference/pricing"}}
