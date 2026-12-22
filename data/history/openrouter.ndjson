@@ -3483,6 +3483,7 @@
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5","observed_at":"2026-10-15","rates":{"input":1.0,"output":3.2,"cache_read":0.2},"limits":{"context":204800},"provenance":{"name":"GLM 5"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5","observed_at":"2026-10-20","rates":{"input":0.6,"output":1.92,"cache_read":0.12},"limits":{"context":204800},"provenance":{"name":"GLM 5"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5","observed_at":"2026-10-21","rates":{"input":1.0,"output":3.2,"cache_read":0.2},"limits":{"context":204800},"provenance":{"name":"GLM 5"}}
+{"schema":4,"source":"openrouter","model_id":"z-ai/glm-5","observed_at":"2026-12-19","rates":{"input":0.6,"output":1.92,"cache_read":0.12},"limits":{"context":204800},"provenance":{"name":"GLM 5"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5-turbo","observed_at":"2026-08-26","rates":{"input":1.2,"output":4.0,"cache_read":0.24},"limits":{"context":202752},"provenance":{"name":"GLM 5 Turbo"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-08-26","rates":{"input":1.26,"output":3.96,"cache_read":0.234},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
 {"schema":4,"source":"openrouter","model_id":"z-ai/glm-5.1","observed_at":"2026-08-30","rates":{"input":0.966,"output":3.036,"cache_read":0.1794},"limits":{"context":204800},"provenance":{"name":"GLM 5.1"}}
