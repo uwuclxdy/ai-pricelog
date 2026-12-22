@@ -46,8 +46,8 @@
     },
     "https://platform.kimi.ai/docs/llms.txt": {
       "file": "state/announce/moonshot/llms-txt.md",
-      "sha256": "6131f0c89b1f9fe129bd3ec6a53fcb2d580a68cdb65e60fc73074a46df59fd60",
-      "fetched": "2026-12-16T16:00:35Z"
+      "sha256": "2bbd8cef851fba89a49737497206a7414b5bb0ad299c436382c08e6331901844",
+      "fetched": "2026-12-22T14:00:23Z"
     }
   },
   "minimax": {
@@ -58,8 +58,8 @@
     },
     "https://www.minimax.io/blog": {
       "file": "state/announce/minimax/blog.md",
-      "sha256": "34f0a2b605b0130ab72a120c259c4d7a903b4a948c7ab7ce06deb5a64300588b",
-      "fetched": "2026-12-16T08:00:25Z"
+      "sha256": "435b43bfce2183528692902313f8c9f547d79f3b4133d5946f8d04444df4b068",
+      "fetched": "2026-12-22T14:00:23Z"
     }
   },
   "xai": {
@@ -84,15 +84,15 @@
   "perplexity": {
     "https://docs.perplexity.ai/docs/resources/changelog.md": {
       "file": "state/announce/perplexity/changelog-md.md",
-      "sha256": "d17f0d2026777c84526a4e3c914d81fc0cca529209fffbfc65b5fb9b20f4cf60",
-      "fetched": "2026-12-22T04:00:28Z"
+      "sha256": "a701fc7dbad974acde81d2a1288725ff3d24a8bd5bfa2f223566fd11855f1c35",
+      "fetched": "2026-12-22T14:00:23Z"
     }
   },
   "together": {
     "https://docs.together.ai/docs/changelog.md": {
       "file": "state/announce/together/changelog-md.md",
-      "sha256": "1931d2816b21b921a4ea2c5353a0bd144ffc0c3df8be19bdd20645113746c8ce",
-      "fetched": "2026-12-22T04:00:28Z"
+      "sha256": "e94d551d0e8e491f1031c94d394fb2d9a06946bf9fdd45b6e7e93d0f3ceefe32",
+      "fetched": "2026-12-22T14:00:23Z"
     },
     "https://www.together.ai/blog/rss.xml": {
       "file": "state/announce/together/rss-xml.md",
@@ -103,8 +103,8 @@
   "novita": {
     "https://novita.ai/docs/changelog": {
       "file": "state/announce/novita/changelog.md",
-      "sha256": "68917cdb146a9864c62900d6cfd41e51ce5a3b12511b77b8c00fd340570f82f3",
-      "fetched": "2026-12-22T04:00:28Z"
+      "sha256": "febbcb622b6e783af3ff083e79cc48945e1087e246de110ab347ce39e4d61239",
+      "fetched": "2026-12-22T14:00:23Z"
     }
   },
   "fireworks": {
@@ -143,8 +143,8 @@
   "digitalocean": {
     "https://docs.digitalocean.com/release-notes/": {
       "file": "state/announce/digitalocean/release-notes.md",
-      "sha256": "0bcef15aa6afafbe39c8afbbd27fffd5a5e02006378a42ad378b25544e571dbd",
-      "fetched": "2026-12-22T04:00:28Z"
+      "sha256": "a52e532f015d443da920e965b947d8abf8d62876a461ebf8f214c69df4352850",
+      "fetched": "2026-12-22T14:00:23Z"
     }
   },
   "databricks": {
