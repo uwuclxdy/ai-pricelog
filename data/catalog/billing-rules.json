@@ -589,6 +589,36 @@
       "citation": [
         "https://docs.perplexity.ai/docs/resources/changelog.md"
       ]
+    },
+    {
+      "id": "novita-open-source-llm-retirement-2026-12-31",
+      "provider": "novita",
+      "effective": "2026-12-31",
+      "timezone": "UTC",
+      "statement": "the changelog's December 31, 2026 Model Deprecation Notice (Open-Source LLMs) retires ten legacy open-source LLM and embedding models from the Novita platform at 10:00 UTC on Dec 31, 2026: deepseek/deepseek-v4-pro (to deepseek/deepseek-v4-pro-0813), stepfun/step-3.7-flash and stepfun/step-5-preview (to stepfun/step-5), zai-org/glm-4.6 and zai-org/glm-4.5-air (to zai-org/glm-5.4), tencent/hy3 (to tencent/hy4), and qwen/qwen-mt-plus, inclusionai/ling-3.0-flash-sante, inclusionai/ling-3.0-flash-fin and baai/bge-m3 with no replacement: after the cutoff API requests to the retired ids return an error, so their stored novita rows' rates stop applying from that instant. the notice states the 10:00 UTC cutoff explicitly, so UTC is the recorded frame",
+      "citation": [
+        "https://novita.ai/docs/changelog"
+      ]
+    },
+    {
+      "id": "perplexity-orchestrator-list-prices-2026-12-16",
+      "provider": "perplexity",
+      "effective": "2026-12-16",
+      "timezone": "UTC",
+      "statement": "the $0.00 rates for perplexity/deepseek-v4.1-flash and perplexity/glm-5.3-flash on the Orchestrator API ended on 2026-12-16, and the API bills list prices: $0.30 per million input tokens, $1.20 per million output tokens and $0.006 per million cached input tokens for perplexity/deepseek-v4.1-flash; $0.15, $0.50 and $0.03 for perplexity/glm-5.3-flash. the entry names no timezone; UTC is the recorded frame. no perplexity store row is keyed by either id",
+      "citation": [
+        "https://docs.perplexity.ai/docs/resources/changelog.md"
+      ]
+    },
+    {
+      "id": "together-serverless-deprecation-2026-12-18",
+      "provider": "together",
+      "effective": "2026-12-18",
+      "timezone": "UTC",
+      "statement": "the December 18, 2026 changelog entry (its Model deprecations section) deprecates reflection/Beam-1.0-501B-A23B and makes it no longer available on serverless, migrating it to thinkingmachines/Inkling-2-Small; it remains available through on-demand dedicated endpoints. the page names no timezone; UTC is the recorded frame",
+      "citation": [
+        "https://docs.together.ai/docs/changelog.md"
+      ]
     }
   ]
 }
