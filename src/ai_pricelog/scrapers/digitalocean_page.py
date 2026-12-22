@@ -3,8 +3,21 @@
 same per-model tables as detection. a Serverless Inference cell is a
 span.gen-ai-pricing-matrix (role=table): a header row naming the columns
 (Processing mode, Prompt length, Input, Output, Cache write (5m), Cache
-write (1h), Cache read) and one data row per processing mode. the
-standard rate is the first Standard row carrying both an input and an
+write (1h), Cache read) and one data row per processing mode. a
+discounted model prints as two rows of one matrix: a list price row
+with struck-through rates ("Standard, list price") and a discounted
+price row with the rate charged ("Standard, discounted price"), or the
+same pair beside any other mode label. the discounted price row is read:
+the list price row is never priced (the row schema stores no list price),
+and a list price row whose mode and prompt length have no discounted
+price row beside it is a shape break (FetchError naming the model). a
+struck-through rate cell on a row not labelled as a list price is a
+shape break too, so no struck amount is ever priced. a Processing mode
+cell with any other comma suffix, or a mode text still naming a price
+kind without an ASCII comma, is a shape break (FetchError) too. a
+discounted row follows the same base and long-context tier rules as a
+plain row, at its discounted rates; list rows never emit window_rates.
+the standard rate is the first Standard row carrying both an input and an
 output amount (tiered models price the "<= 272K tokens" row first);
 later Standard rows reading "> N tokens"/"> N" (N with a K/M scale
 suffix) are long-context tiers and emit one window_rates override each:
@@ -42,10 +55,17 @@ import re
 from ai_pricelog.config import ProviderCfg
 from ai_pricelog.detectors.digitalocean_page import (
     _MODE_LABEL,
+    _PRICE_KIND_DISCOUNTED,
+    _PRICE_KIND_LIST,
+    _PROMPT_LENGTH_LABEL,
+    _check_list_price_pairs,
     _column_index,
     _matrix_rows,
+    _MatrixRow,
+    _mode_rows,
     _normalize_id,
     _priced_rows,
+    _prompt_key,
 )
 from ai_pricelog.pricing import Pricing
 from ai_pricelog.web import FetchError, fetch_soup
@@ -53,7 +73,6 @@ from ai_pricelog.web import FetchError, fetch_soup
 _AMOUNT_RE = re.compile(r"^\$(\d+(?:\.\d+)?)$")
 _NONE_CELLS = frozenset({"n/a", "-", ""})
 _LONG_PROMPT_RE = re.compile(r">\s*(\d[\d,]*)\s*([KkMm])(?:\s*tokens?)?\s*")
-_PROMPT_LENGTH_LABEL = "prompt length"
 
 
 def scrape(cfg: ProviderCfg, model_id: str) -> Pricing | None:
@@ -61,13 +80,20 @@ def scrape(cfg: ProviderCfg, model_id: str) -> Pricing | None:
     for name, matrix in _priced_rows(fetch_soup(cfg.scraper_url), cfg.scraper_url):
         labels, data_rows = _matrix_rows(matrix, cfg.scraper_url)
         mode_col = _column_index(labels, _MODE_LABEL, cfg.scraper_url)
+        rows = _requested_rows(data_rows, mode_col, name, requested, cfg.scraper_url)
+        _check_list_price_pairs(labels, rows, name, cfg.scraper_url)
+        discounted_keys = {
+            (slug, _prompt_key(labels, row))
+            for slug, kind, row in rows
+            if kind == _PRICE_KIND_DISCOUNTED
+        }
         base: tuple[float, float, float | None] | None = None
         input_only: tuple[float, float | None] | None = None
         long_tiers: list[tuple[int, float, float, float | None]] = []
-        for row in data_rows:
-            slug = _normalize_id(row[mode_col])
-            candidate = name if slug == "standard" else f"{name}-{slug}"
-            if candidate != requested:
+        for slug, kind, row in rows:
+            if kind == _PRICE_KIND_LIST:
+                continue
+            if kind is None and (slug, _prompt_key(labels, row)) in discounted_keys:
                 continue
             input_cost, output_cost, cache_read = _row_rates(
                 labels, row, requested, cfg.scraper_url
@@ -108,6 +134,22 @@ def scrape(cfg: ProviderCfg, model_id: str) -> Pricing | None:
         if name == requested:
             raise FetchError(f"no per-1M input/output rates for {requested} on {cfg.scraper_url}")
     return None
+
+
+def _requested_rows(
+    data_rows: list[_MatrixRow],
+    mode_col: int,
+    name: str,
+    requested: str,
+    url: str,
+) -> list[tuple[str, str | None, tuple[str, ...]]]:
+    """the matrix rows whose id is the requested model, as (mode slug, price kind, cells)."""
+    rows: list[tuple[str, str | None, tuple[str, ...]]] = []
+    for slug, kind, row in _mode_rows(data_rows, mode_col, name, url):
+        candidate = name if slug == "standard" else f"{name}-{slug}"
+        if candidate == requested:
+            rows.append((slug, kind, row))
+    return rows
 
 
 def _row_rates(

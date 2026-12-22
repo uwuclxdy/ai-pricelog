@@ -7,12 +7,14 @@ from bs4 import BeautifulSoup
 
 from ai_pricelog.config import ProviderCfg
 from ai_pricelog.detectors import digitalocean_page as detector
+from ai_pricelog.pricing import to_mtok
 from ai_pricelog.scrapers import digitalocean_page as scraper
 from ai_pricelog.web import FetchError
 from conftest import move_last_row_to_second_tbody
 
 PAGE_URL = "https://docs.digitalocean.com/products/inference/details/pricing/"
 FIXTURE = Path(__file__).parent / "fixtures" / "digitalocean_page" / "pricing.html"
+CAPTURE = Path(__file__).parent / "fixtures" / "digitalocean_page" / "pricing-2026-12-22.html"
 
 EXPECTED_IDS = [
     "claude-fable-5.1",
@@ -600,3 +602,608 @@ def test_an_over_long_rate_cell_raises_instead_of_inf(monkeypatch):
     )
     with pytest.raises(FetchError, match="unparseable rate cell"):
         scraper.scrape(cfg(), "kimi-k3")
+
+
+def load_capture() -> BeautifulSoup:
+    return BeautifulSoup(CAPTURE.read_text(encoding="utf-8"), "html.parser")
+
+
+def pricing_outcome(
+    pricing,
+) -> tuple[
+    tuple[float, float, float | None],
+    tuple[tuple[int, float, float, float | None], ...],
+]:
+    rates = (
+        to_mtok(pricing.input_cost_per_token),
+        to_mtok(pricing.output_cost_per_token),
+        None
+        if pricing.cache_read_cost_per_token is None
+        else to_mtok(pricing.cache_read_cost_per_token),
+    )
+    tiers = tuple(
+        (
+            entry["min_tokens"],
+            entry["input_mtok"],
+            entry["output_mtok"],
+            entry.get("cache_read_mtok"),
+        )
+        for entry in pricing.window_rates
+    )
+    return rates, tiers
+
+
+PRICE_HEADER = (
+    '<span class="gen-ai-pricing-matrix-row gen-ai-pricing-matrix-header" role="row">'
+    '<span role="columnheader">Processing mode</span>'
+    '<span role="columnheader">Prompt length</span>'
+    '<span role="columnheader">Input</span>'
+    '<span role="columnheader">Output</span>'
+    '<span role="columnheader">Cache read</span></span>'
+)
+
+
+def rate_row(mode: str, prompt: str, input_cell: str, output_cell: str, cache_cell: str) -> str:
+    return (
+        '<span class="gen-ai-pricing-matrix-row" role="row">'
+        f'<span role="rowheader">{mode}</span>'
+        f'<span role="rowheader">{prompt}</span>'
+        f'<span role="cell">{input_cell}</span>'
+        f'<span role="cell">{output_cell}</span>'
+        f'<span role="cell">{cache_cell}</span></span>'
+    )
+
+
+def list_price_row(mode: str, prompt: str, rates: tuple[str, str, str]) -> str:
+    input_amount, output_amount, cache_amount = rates
+    return rate_row(
+        f"{mode}, list price",
+        prompt,
+        f"<del>${input_amount}</del>",
+        f"<del>${output_amount}</del>",
+        f"<del>${cache_amount}</del>",
+    )
+
+
+def discounted_price_row(mode: str, prompt: str, rates: tuple[str, str, str]) -> str:
+    input_amount, output_amount, cache_amount = rates
+    return rate_row(
+        f"{mode}, discounted price",
+        prompt,
+        f"<strong>${input_amount}</strong>",
+        f"<strong>${output_amount}</strong>",
+        f"<strong>${cache_amount}</strong>",
+    )
+
+
+def reverse_discount_rows(soup: BeautifulSoup) -> BeautifulSoup:
+    matrix = soup.find("span", class_="gen-ai-pricing-matrix-discount")
+    assert matrix is not None
+    rows = matrix.find_all("span", class_="gen-ai-pricing-matrix-row", recursive=False)
+    data_rows = [
+        row for row in rows if "gen-ai-pricing-matrix-header" not in (row.get("class") or [])
+    ]
+    assert len(data_rows) == 2
+    for row in data_rows:
+        row.extract()
+    for row in reversed(data_rows):
+        matrix.append(row)
+    return soup
+
+
+CAPTURE_EXPECTED_IDS = [
+    "claude-fable-5.2",
+    "claude-fable-5.2-fast-mode",
+    "claude-fable-5.1",
+    "claude-fable-5",
+    "claude-haiku-5.5",
+    "claude-haiku-4.5",
+    "claude-opus-5.6",
+    "claude-opus-5.6-fast-mode",
+    "claude-opus-5.5",
+    "claude-opus-5.5-fast-mode",
+    "claude-opus-5",
+    "claude-opus-5-fast-mode",
+    "claude-opus-4.8",
+    "claude-opus-4.7",
+    "claude-opus-4.6",
+    "claude-opus-4.5",
+    "claude-sonnet-5.6",
+    "claude-sonnet-5.5",
+    "claude-sonnet-5",
+    "claude-sonnet-4.6",
+    "gpt-oss-120b",
+    "gpt-6.3-astra",
+    "gpt-6.3-astra-fast-mode",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-fast-mode",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-fast-mode",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-fast-mode",
+    "gpt-6.1-sol-flex-mode",
+    "gpt-6.1-terra",
+    "gpt-6.1-terra-fast-mode",
+    "gpt-6-astra",
+    "gpt-6-astra-fast-mode",
+    "gpt-6-astra-flex-mode",
+    "gpt-6-sol",
+    "gpt-6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-sol-fast-mode",
+    "gpt-5.6-sol-flex-mode",
+    "gpt-5.6-terra",
+    "gpt-5.6-terra-fast-mode",
+    "gpt-5.6-terra-flex-mode",
+    "gpt-5.6-luna",
+    "gpt-5.6-luna-fast-mode",
+    "gpt-5.6-luna-flex-mode",
+    "gpt-5.5",
+    "gpt-5.5-fast-mode",
+    "gpt-5.5-flex-mode",
+    "gpt-5.4",
+    "gpt-5.4-fast-mode",
+    "gpt-5.4-flex-mode",
+    "gpt-5.4-mini",
+    "gpt-5.4-mini-fast-mode",
+    "gpt-5.4-mini-flex-mode",
+    "gpt-5.4-nano",
+    "gpt-5.4-nano-flex-mode",
+    "gpt-5.4-pro",
+    "gpt-5.4-pro-flex-mode",
+    "gpt-5.3-codex",
+    "gpt-5.3-codex-fast-mode",
+    "gpt-5.2",
+    "gpt-5.2-fast-mode",
+    "gpt-5.2-flex-mode",
+    "gpt-5.2-pro",
+    "gpt-4.1",
+    "gpt-4.1-fast-mode",
+    "gpt-4o",
+    "gpt-4o-fast-mode",
+    "gpt-4o-mini",
+    "gpt-4o-mini-fast-mode",
+    "jev",
+    "qwen3.8-max",
+    "deepseek-v4.1-flash-1214",
+    "deepseek-v4.1-flash-1017",
+    "deepseek-v4.1-flash",
+    "deepseek-v4-pro-0813",
+    "deepseek-v4-flash-0731",
+    "minimax-m3.1-flash",
+    "minimax-m2.5",
+    "kimi-k3.1-pro",
+    "kimi-k3",
+    "kimi-k2.6",
+    "ministral-3-14b-instruct",
+    "nvidia-nemotron-3.5-super-vl",
+    "beam",
+    "inkling-2-small",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "glm-5.2",
+]
+
+CAPTURE_PRICES = {
+    "claude-fable-5.2": (8.0, 40.0, 0.2),
+    "claude-fable-5.2-fast-mode": (16.0, 80.0, 0.4),
+    "claude-fable-5.1": (10.0, 50.0, 0.25),
+    "claude-fable-5": (10.0, 50.0, 1.0),
+    "claude-haiku-5.5": (0.1, 0.5, 0.01),
+    "claude-haiku-4.5": (1.0, 5.0, 0.1),
+    "claude-opus-5.6": (4.0, 20.0, 0.4),
+    "claude-opus-5.6-fast-mode": (8.0, 40.0, 0.8),
+    "claude-opus-5.5": (4.0, 20.0, 0.2),
+    "claude-opus-5.5-fast-mode": (8.0, 40.0, 0.4),
+    "claude-opus-5": (5.0, 25.0, 0.5),
+    "claude-opus-5-fast-mode": (10.0, 50.0, 1.0),
+    "claude-opus-4.8": (5.0, 25.0, 0.5),
+    "claude-opus-4.7": (5.0, 25.0, 0.5),
+    "claude-opus-4.6": (5.0, 25.0, 0.5),
+    "claude-opus-4.5": (5.0, 25.0, 0.5),
+    "claude-sonnet-5.6": (2.0, 10.0, 0.2),
+    "claude-sonnet-5.5": (2.0, 10.0, 0.1),
+    "claude-sonnet-5": (2.0, 10.0, 0.2),
+    "claude-sonnet-4.6": (3.0, 15.0, 0.3),
+    "gpt-oss-120b": (0.1, 0.7, None),
+    "gpt-6.3-astra": (8.0, 40.0, 0.4),
+    "gpt-6.3-astra-fast-mode": (16.0, 80.0, 0.8),
+    "gpt-6.2-astra": (8.0, 40.0, 0.4),
+    "gpt-6.2-astra-fast-mode": (16.0, 80.0, 0.8),
+    "gpt-6.2-sol": (2.0, 10.0, 0.1),
+    "gpt-6.2-sol-fast-mode": (4.0, 20.0, 0.2),
+    "gpt-6.1-sol": (2.0, 10.0, 0.1),
+    "gpt-6.1-sol-fast-mode": (4.0, 20.0, 0.2),
+    "gpt-6.1-sol-flex-mode": (1.0, 5.0, 0.05),
+    "gpt-6.1-terra": (1.0, 5.0, 0.05),
+    "gpt-6.1-terra-fast-mode": (2.0, 10.0, 0.1),
+    "gpt-6-astra": (10.0, 50.0, 1.0),
+    "gpt-6-astra-fast-mode": (20.0, 100.0, 2.0),
+    "gpt-6-astra-flex-mode": (5.0, 25.0, 0.5),
+    "gpt-6-sol": (2.0, 10.0, 0.2),
+    "gpt-6-luna": (0.1, 0.5, 0.01),
+    "gpt-5.6-sol": (5.0, 30.0, 0.5),
+    "gpt-5.6-sol-fast-mode": (10.0, 60.0, 1.0),
+    "gpt-5.6-sol-flex-mode": (2.5, 15.0, 0.25),
+    "gpt-5.6-terra": (2.0, 12.0, 0.2),
+    "gpt-5.6-terra-fast-mode": (4.0, 24.0, 0.4),
+    "gpt-5.6-terra-flex-mode": (1.0, 6.0, 0.1),
+    "gpt-5.6-luna": (0.2, 1.2, 0.02),
+    "gpt-5.6-luna-fast-mode": (0.4, 2.4, 0.04),
+    "gpt-5.6-luna-flex-mode": (0.1, 0.6, 0.01),
+    "gpt-5.5": (5.0, 30.0, 0.5),
+    "gpt-5.5-fast-mode": (12.5, 75.0, 1.25),
+    "gpt-5.5-flex-mode": (2.5, 15.0, 0.25),
+    "gpt-5.4": (2.5, 15.0, 0.25),
+    "gpt-5.4-fast-mode": (5.0, 30.0, 0.5),
+    "gpt-5.4-flex-mode": (1.25, 7.5, 0.13),
+    "gpt-5.4-mini": (0.75, 4.5, 0.075),
+    "gpt-5.4-mini-fast-mode": (1.5, 9.0, 0.15),
+    "gpt-5.4-mini-flex-mode": (0.375, 2.25, 0.0375),
+    "gpt-5.4-nano": (0.2, 1.25, 0.02),
+    "gpt-5.4-nano-flex-mode": (0.1, 0.625, 0.01),
+    "gpt-5.4-pro": (30.0, 180.0, None),
+    "gpt-5.4-pro-flex-mode": (15.0, 90.0, None),
+    "gpt-5.3-codex": (1.75, 14.0, 0.175),
+    "gpt-5.3-codex-fast-mode": (3.5, 28.0, 0.35),
+    "gpt-5.2": (1.75, 14.0, 0.175),
+    "gpt-5.2-fast-mode": (3.5, 28.0, 0.35),
+    "gpt-5.2-flex-mode": (0.875, 7.0, 0.0875),
+    "gpt-5.2-pro": (21.0, 168.0, None),
+    "gpt-4.1": (2.0, 8.0, 0.5),
+    "gpt-4.1-fast-mode": (3.5, 14.0, 0.875),
+    "gpt-4o": (2.5, 10.0, 1.25),
+    "gpt-4o-fast-mode": (4.25, 17.0, 2.125),
+    "gpt-4o-mini": (0.15, 0.6, 0.075),
+    "gpt-4o-mini-fast-mode": (0.25, 1.0, 0.125),
+    "jev": (0.042, 0.0, None),
+    "qwen3.8-max": (2.0, 6.0, 0.2),
+    "deepseek-v4.1-flash-1214": (0.24, 0.96, 0.0048),
+    "deepseek-v4.1-flash-1017": (0.3, 1.2, 0.006),
+    "deepseek-v4.1-flash": (0.3, 1.2, 0.006),
+    "deepseek-v4-pro-0813": (1.32, 3.96, 0.044),
+    "deepseek-v4-flash-0731": (0.14, 0.28, 0.028),
+    "minimax-m3.1-flash": (0.15, 0.6, 0.015),
+    "minimax-m2.5": (0.3, 1.2, 0.06),
+    "kimi-k3.1-pro": (2.0, 10.0, 0.2),
+    "kimi-k3": (3.0, 15.0, 0.3),
+    "kimi-k2.6": (0.95, 4.0, 0.19),
+    "ministral-3-14b-instruct": (0.2, 0.2, 0.04),
+    "nvidia-nemotron-3.5-super-vl": (0.3, 0.65, 0.06),
+    "beam": (0.4, 1.2, 0.04),
+    "inkling-2-small": (0.3, 1.0, 0.03),
+    "glm-5.3": (1.4, 4.4, 0.26),
+    "glm-5.3-flash": (0.15, 0.5, 0.03),
+    "glm-5.2": (1.4, 4.4, 0.21),
+}
+
+CAPTURE_TIERS = {
+    "claude-haiku-5.5": ((100000, 0.5, 2.5, 0.05),),
+    "gpt-6.3-astra": ((272000, 16.0, 60.0, 0.8),),
+    "gpt-6.2-astra": ((272000, 16.0, 60.0, 0.8),),
+    "gpt-6.2-sol": ((272000, 4.0, 15.0, 0.2),),
+    "gpt-6.1-sol": ((272000, 4.0, 15.0, 0.2),),
+    "gpt-6.1-terra": ((272000, 2.0, 7.5, 0.1),),
+    "gpt-6-astra": ((272000, 20.0, 75.0, 2.0),),
+    "gpt-6-sol": ((272000, 4.0, 15.0, 0.4),),
+    "gpt-6-luna": ((272000, 0.2, 0.75, 0.02),),
+    "gpt-5.6-sol": ((272000, 10.0, 45.0, 1.0),),
+    "gpt-5.6-terra": ((272000, 4.0, 18.0, 0.4),),
+    "gpt-5.6-luna": ((272000, 0.4, 1.8, 0.04),),
+    "gpt-5.5": ((272000, 10.0, 45.0, 1.0),),
+    "gpt-5.4": ((272000, 5.0, 22.5, 0.5),),
+    "gpt-5.4-pro": ((272000, 60.0, 270.0, None),),
+}
+
+FIXTURE_PRICES = {
+    "claude-fable-5.1": (10.0, 50.0, 0.25),
+    "claude-fable-5": (10.0, 50.0, 1.0),
+    "claude-haiku-4.5": (1.0, 5.0, 0.1),
+    "claude-opus-5": (5.0, 25.0, 0.5),
+    "claude-opus-5-fast-mode": (10.0, 50.0, 1.0),
+    "claude-opus-4.8": (5.0, 25.0, 0.5),
+    "claude-opus-4.8-fast-mode": (10.0, 50.0, 1.0),
+    "claude-opus-4.7": (5.0, 25.0, 0.5),
+    "claude-opus-4.6": (5.0, 25.0, 0.5),
+    "claude-opus-4.5": (5.0, 25.0, 0.5),
+    "claude-sonnet-5": (2.0, 10.0, 0.2),
+    "claude-sonnet-4.6": (3.0, 15.0, 0.3),
+    "claude-sonnet-4.5": (3.0, 15.0, 0.3),
+    "trinity-large": (0.25, 0.9, 0.06),
+    "gpt-oss-120b": (0.055, 0.385, None),
+    "gpt-oss-20b": (0.05, 0.45, None),
+    "gpt-6-astra": (10.0, 50.0, 1.0),
+    "gpt-6-astra-fast-mode": (20.0, 100.0, 2.0),
+    "gpt-6-astra-flex-mode": (5.0, 25.0, 0.5),
+    "gpt-5.6-sol": (4.0, 20.0, 0.4),
+    "gpt-5.6-sol-fast-mode": (8.0, 40.0, 0.8),
+    "gpt-5.6-sol-flex-mode": (2.0, 10.0, 0.2),
+    "gpt-5.6-terra": (2.0, 12.0, 0.2),
+    "gpt-5.6-terra-fast-mode": (4.0, 24.0, 0.4),
+    "gpt-5.6-terra-flex-mode": (1.0, 6.0, 0.1),
+    "gpt-5.6-luna": (0.2, 1.2, 0.02),
+    "gpt-5.6-luna-fast-mode": (0.4, 2.4, 0.04),
+    "gpt-5.6-luna-flex-mode": (0.1, 0.6, 0.01),
+    "gpt-5.5": (5.0, 30.0, 0.5),
+    "gpt-5.5-fast-mode": (12.5, 75.0, 1.25),
+    "gpt-5.5-flex-mode": (2.5, 15.0, 0.25),
+    "gpt-5.4": (2.5, 15.0, 0.25),
+    "gpt-5.4-fast-mode": (5.0, 30.0, 0.5),
+    "gpt-5.4-flex-mode": (1.25, 7.5, 0.13),
+    "gpt-5.4-mini": (0.75, 4.5, 0.075),
+    "gpt-5.4-mini-fast-mode": (1.5, 9.0, 0.15),
+    "gpt-5.4-mini-flex-mode": (0.375, 2.25, 0.0375),
+    "gpt-5.4-nano": (0.2, 1.25, 0.02),
+    "gpt-5.4-nano-flex-mode": (0.1, 0.625, 0.01),
+    "gpt-5.4-pro": (30.0, 180.0, None),
+    "gpt-5.4-pro-flex-mode": (15.0, 90.0, None),
+    "gpt-5.3-codex": (1.75, 14.0, 0.175),
+    "gpt-5.3-codex-fast-mode": (3.5, 28.0, 0.35),
+    "gpt-5.2": (1.75, 14.0, 0.175),
+    "gpt-5.2-fast-mode": (3.5, 28.0, 0.35),
+    "gpt-5.2-flex-mode": (0.875, 7.0, 0.0875),
+    "gpt-5.2-pro": (21.0, 168.0, None),
+    "gpt-5": (1.25, 10.0, 0.125),
+    "gpt-5-fast-mode": (2.5, 20.0, 0.25),
+    "gpt-5-flex-mode": (0.625, 5.0, 0.0625),
+    "gpt-5-mini": (0.25, 2.0, 0.025),
+    "gpt-5-mini-fast-mode": (0.45, 3.6, 0.045),
+    "gpt-5-mini-flex-mode": (0.125, 1.0, 0.0125),
+    "gpt-5-nano": (0.05, 0.4, 0.005),
+    "gpt-5-nano-flex-mode": (0.025, 0.2, 0.0025),
+    "gpt-4.1": (2.0, 8.0, 0.5),
+    "gpt-4.1-fast-mode": (3.5, 14.0, 0.875),
+    "gpt-4o": (2.5, 10.0, 1.25),
+    "gpt-4o-fast-mode": (4.25, 17.0, 2.125),
+    "gpt-4o-mini": (0.15, 0.6, 0.075),
+    "gpt-4o-mini-fast-mode": (0.25, 1.0, 0.125),
+    "o1": (15.0, 60.0, 7.5),
+    "o3": (2.0, 8.0, 0.5),
+    "o3-fast-mode": (3.5, 14.0, 0.875),
+    "o3-flex-mode": (1.0, 4.0, 0.25),
+    "o3-mini": (1.1, 4.4, 0.55),
+    "qwen3.8-max": (2.0, 6.0, 0.2),
+    "qwen-3.5-397b-a17b": (0.55, 3.5, 0.111),
+    "deepseek-v4.1-flash": (0.3, 1.2, 0.006),
+    "deepseek-v4-pro-0813": (1.32, 3.96, 0.044),
+    "deepseek-v4-flash-0731": (0.08, 0.252, 0.0252),
+    "deepseek-v4-pro": (0.87, 1.74, 0.174),
+    "deepseek-v4-flash": (0.0679, 0.168, 0.0168),
+    "deepseek-v3.2": (0.25, 0.8, 0.075),
+    "gemma-4": (0.18, 0.5, 0.036),
+    "minimax-m2.5": (0.3, 1.2, 0.06),
+    "kimi-k3": (2.55, 12.95, 0.285),
+    "kimi-k2.6": (0.95, 4.0, 0.19),
+    "llama-4-maverick-17b-128e-instruct": (0.25, 0.87, None),
+    "ministral-3-14b-instruct": (0.2, 0.2, None),
+    "nemotron-3-ultra": (0.9, 1.7, None),
+    "nemotron-nano-3-omni": (0.5, 0.9, None),
+    "nemotron-nano-12b-v2-vl": (0.2, 0.6, None),
+    "mimo-v2.5-pro": (0.4, 1.5, 0.08),
+    "glm-5.3": (0.95, 3.4, 0.2),
+    "glm-5.3-flash": (0.15, 0.5, 0.03),
+    "glm-5.2": (0.7, 2.2, 0.105),
+}
+
+FIXTURE_TIERS = {
+    "claude-sonnet-4.5": ((200000, 6.0, 22.5, None),),
+    "gpt-6-astra": ((272000, 20.0, 75.0, 2.0),),
+    "gpt-5.6-sol": ((272000, 8.0, 30.0, 0.8),),
+    "gpt-5.6-terra": ((272000, 4.0, 18.0, 0.4),),
+    "gpt-5.6-luna": ((272000, 0.4, 1.8, 0.04),),
+    "gpt-5.5": ((272000, 10.0, 45.0, 1.0),),
+    "gpt-5.4": ((272000, 5.0, 22.5, 0.5),),
+    "gpt-5.4-pro": ((272000, 60.0, 270.0, None),),
+}
+
+
+def test_detect_capture_discounted_model_once(monkeypatch):
+    monkeypatch.setattr(detector, "fetch_soup", lambda url: load_capture())
+    ids = detector.detect(cfg())
+    assert ids.count("deepseek-v4.1-flash-1214") == 1
+    assert all("list-price" not in model_id for model_id in ids)
+    assert all("discounted-price" not in model_id for model_id in ids)
+
+
+@pytest.mark.parametrize("reverse_rows", [False, True])
+def test_scrape_capture_discounted_price_any_row_order(monkeypatch, reverse_rows):
+    soup = load_capture()
+    if reverse_rows:
+        soup = reverse_discount_rows(soup)
+    monkeypatch.setattr(scraper, "fetch_soup", lambda url: soup)
+    pricing = scraper.scrape(cfg(), "deepseek-v4.1-flash-1214")
+    assert pricing is not None
+    assert pricing.input_cost_per_token == pytest.approx(0.24 / 1e6)
+    assert pricing.output_cost_per_token == pytest.approx(0.96 / 1e6)
+    assert pricing.cache_read_cost_per_token == pytest.approx(0.0048 / 1e6)
+
+
+def test_capture_detects_and_scrapes_pinned_models(monkeypatch):
+    monkeypatch.setattr(detector, "fetch_soup", lambda url: load_capture())
+    assert detector.detect(cfg()) == CAPTURE_EXPECTED_IDS
+    monkeypatch.setattr(scraper, "fetch_soup", lambda url: load_capture())
+    prices = {}
+    tiers = {}
+    for model_id in CAPTURE_EXPECTED_IDS:
+        pricing = scraper.scrape(cfg(), model_id)
+        assert pricing is not None
+        rates, window_rates = pricing_outcome(pricing)
+        prices[model_id] = rates
+        if window_rates:
+            tiers[model_id] = window_rates
+    assert prices == CAPTURE_PRICES
+    assert tiers == CAPTURE_TIERS
+
+
+def test_fixture_detects_and_scrapes_pinned_models(monkeypatch):
+    monkeypatch.setattr(detector, "fetch_soup", lambda url: load_soup())
+    assert detector.detect(cfg()) == EXPECTED_IDS
+    monkeypatch.setattr(scraper, "fetch_soup", lambda url: load_soup())
+    prices = {}
+    tiers = {}
+    for model_id in EXPECTED_IDS:
+        pricing = scraper.scrape(cfg(), model_id)
+        assert pricing is not None
+        rates, window_rates = pricing_outcome(pricing)
+        prices[model_id] = rates
+        if window_rates:
+            tiers[model_id] = window_rates
+    assert prices == FIXTURE_PRICES
+    assert tiers == FIXTURE_TIERS
+
+
+def test_discounted_price_kind_beside_any_mode(monkeypatch):
+    body = (
+        PRICE_HEADER
+        + list_price_row("Fast Mode", "All prompts", ("0.40", "1.60", "0.02"))
+        + discounted_price_row("Fast Mode", "All prompts", ("0.32", "1.28", "0.016"))
+    )
+    soup = matrix_page(body=body)
+    monkeypatch.setattr(detector, "fetch_soup", lambda url: soup)
+    assert detector.detect(cfg()) == ["kimi-k3-fast-mode"]
+    monkeypatch.setattr(scraper, "fetch_soup", lambda url: soup)
+    pricing = scraper.scrape(cfg(), "kimi-k3-fast-mode")
+    assert pricing is not None
+    assert pricing.input_cost_per_token == pytest.approx(0.32 / 1e6)
+    assert pricing.output_cost_per_token == pytest.approx(1.28 / 1e6)
+    assert pricing.cache_read_cost_per_token == pytest.approx(0.016 / 1e6)
+
+
+def test_list_price_row_without_discounted_row_raises(monkeypatch):
+    body = PRICE_HEADER + list_price_row("Fast Mode", "All prompts", ("0.40", "1.60", "0.02"))
+    soup = matrix_page(body=body)
+    monkeypatch.setattr(detector, "fetch_soup", lambda url: soup)
+    with pytest.raises(FetchError, match="kimi-k3-fast-mode"):
+        detector.detect(cfg())
+    monkeypatch.setattr(scraper, "fetch_soup", lambda url: soup)
+    with pytest.raises(FetchError, match="kimi-k3-fast-mode") as excinfo:
+        scraper.scrape(cfg(), "kimi-k3-fast-mode")
+    assert "no discounted price row" in str(excinfo.value)
+
+
+def test_standard_list_price_row_without_discounted_row_raises(monkeypatch):
+    body = PRICE_HEADER + list_price_row("Standard", "All prompts", ("0.30", "1.20", "0.006"))
+    soup = matrix_page(body=body)
+    monkeypatch.setattr(detector, "fetch_soup", lambda url: soup)
+    with pytest.raises(FetchError, match="no discounted price row") as excinfo:
+        detector.detect(cfg())
+    assert "kimi-k3" in str(excinfo.value)
+    monkeypatch.setattr(scraper, "fetch_soup", lambda url: soup)
+    with pytest.raises(FetchError, match="no discounted price row") as excinfo:
+        scraper.scrape(cfg(), "kimi-k3")
+    assert "kimi-k3" in str(excinfo.value)
+
+
+def test_list_price_row_with_unpaired_prompt_length_raises(monkeypatch):
+    body = (
+        PRICE_HEADER
+        + list_price_row("Standard", "All prompts", ("0.30", "1.20", "0.006"))
+        + discounted_price_row("Standard", "All prompts", ("0.24", "0.96", "0.0048"))
+        + list_price_row("Standard", "> 272K tokens", ("0.60", "2.40", "0.012"))
+    )
+    soup = matrix_page(body=body)
+    monkeypatch.setattr(scraper, "fetch_soup", lambda url: soup)
+    with pytest.raises(FetchError, match="no discounted price row") as excinfo:
+        scraper.scrape(cfg(), "kimi-k3")
+    assert "kimi-k3" in str(excinfo.value)
+
+
+def test_unknown_price_kind_after_comma_raises(monkeypatch):
+    body = PRICE_HEADER + rate_row(
+        "Standard, promo price", "All prompts", "$3.00", "$15.00", "$0.30"
+    )
+    soup = matrix_page(body=body)
+    monkeypatch.setattr(detector, "fetch_soup", lambda url: soup)
+    with pytest.raises(FetchError, match="Standard, promo price") as excinfo:
+        detector.detect(cfg())
+    assert "kimi-k3" in str(excinfo.value)
+    monkeypatch.setattr(scraper, "fetch_soup", lambda url: soup)
+    with pytest.raises(FetchError, match="Standard, promo price"):
+        scraper.scrape(cfg(), "kimi-k3")
+
+
+@pytest.mark.parametrize("tag", ["del", "s", "strike"])
+@pytest.mark.parametrize("mode", ["Standard", "Standard, discounted price"])
+def test_struck_rate_cell_without_list_price_label_raises(monkeypatch, tag, mode):
+    body = PRICE_HEADER + rate_row(
+        mode,
+        "All prompts",
+        f"<{tag}>$0.30</{tag}>",
+        f"<{tag}>$1.20</{tag}>",
+        f"<{tag}>$0.006</{tag}>",
+    )
+    soup = matrix_page(body=body)
+    monkeypatch.setattr(detector, "fetch_soup", lambda url: soup)
+    with pytest.raises(FetchError, match="kimi-k3"):
+        detector.detect(cfg())
+    monkeypatch.setattr(scraper, "fetch_soup", lambda url: soup)
+    with pytest.raises(FetchError, match="kimi-k3"):
+        scraper.scrape(cfg(), "kimi-k3")
+
+
+@pytest.mark.parametrize(
+    "mode",
+    [
+        "Standard\N{FULLWIDTH COMMA}list price",
+        "Standard\N{FULLWIDTH COMMA}discounted price",
+        "Standard; list price",
+    ],
+)
+def test_price_kind_without_ascii_comma_raises(monkeypatch, mode):
+    body = PRICE_HEADER + rate_row(mode, "All prompts", "$0.30", "$1.20", "$0.006")
+    soup = matrix_page(body=body)
+    monkeypatch.setattr(detector, "fetch_soup", lambda url: soup)
+    with pytest.raises(FetchError) as excinfo:
+        detector.detect(cfg())
+    assert "kimi-k3" in str(excinfo.value)
+    assert mode in str(excinfo.value)
+    monkeypatch.setattr(scraper, "fetch_soup", lambda url: soup)
+    with pytest.raises(FetchError) as excinfo:
+        scraper.scrape(cfg(), "kimi-k3")
+    assert "kimi-k3" in str(excinfo.value)
+    assert mode in str(excinfo.value)
+
+
+def test_unpaired_list_price_row_with_blank_mode_slug_names_model(monkeypatch):
+    body = PRICE_HEADER + list_price_row("\N{CHECK MARK}", "All prompts", ("0.30", "1.20", "0.006"))
+    soup = matrix_page(body=body)
+    monkeypatch.setattr(detector, "fetch_soup", lambda url: soup)
+    with pytest.raises(FetchError, match="no discounted price row") as excinfo:
+        detector.detect(cfg())
+    assert "kimi-k3" in str(excinfo.value)
+    assert "kimi-k3-" not in str(excinfo.value)
+
+
+def test_discounted_long_context_rows_emit_discounted_window_rates(monkeypatch):
+    body = (
+        PRICE_HEADER
+        + list_price_row("Standard", "All prompts", ("0.30", "1.20", "0.006"))
+        + discounted_price_row("Standard", "All prompts", ("0.24", "0.96", "0.0048"))
+        + list_price_row("Standard", "> 272K tokens", ("0.60", "2.40", "0.012"))
+        + discounted_price_row("Standard", "> 272K tokens", ("0.48", "1.92", "0.0096"))
+    )
+    soup = matrix_page(body=body)
+    monkeypatch.setattr(scraper, "fetch_soup", lambda url: soup)
+    pricing = scraper.scrape(cfg(), "kimi-k3")
+    assert pricing is not None
+    assert pricing.input_cost_per_token == pytest.approx(0.24 / 1e6)
+    assert pricing.output_cost_per_token == pytest.approx(0.96 / 1e6)
+    assert pricing.cache_read_cost_per_token == pytest.approx(0.0048 / 1e6)
+    assert pricing.window_rates == (
+        {
+            "min_tokens": 272_000,
+            "input_mtok": 0.48,
+            "output_mtok": 1.92,
+            "cache_read_mtok": 0.0096,
+        },
+    )
+
+
+def test_module_docstrings_describe_discounted_models():
+    detector_doc = detector.__doc__ or ""
+    scraper_doc = scraper.__doc__ or ""
+    for doc in (detector_doc, scraper_doc):
+        assert "list price" in doc
+        assert "discounted price" in doc
+    assert "two rows" in detector_doc
+    assert "discounted price row is read" in scraper_doc
