@@ -6921,6 +6921,15 @@
       },
       "vendor": "anthropic"
     },
+    "openrouter/anthropic/claude-opus-5.6:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "anthropic/claude-opus-5.6:batch"
+        ]
+      },
+      "vendor": "anthropic"
+    },
     "openrouter/anthropic/claude-opus-5:batch": {
       "curated": false,
       "sources": {
@@ -6962,6 +6971,15 @@
       "sources": {
         "openrouter": [
           "anthropic/claude-sonnet-5.6"
+        ]
+      },
+      "vendor": "anthropic"
+    },
+    "openrouter/anthropic/claude-sonnet-5.6:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "anthropic/claude-sonnet-5.6:batch"
         ]
       },
       "vendor": "anthropic"
@@ -12707,6 +12725,15 @@
       "sources": {
         "openrouter": [
           "scaledown/summarize"
+        ]
+      },
+      "vendor": "scaledown"
+    },
+    "openrouter/scaledown/toolcall-fast": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "scaledown/toolcall-fast"
         ]
       },
       "vendor": "scaledown"

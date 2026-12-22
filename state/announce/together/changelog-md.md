@@ -8,6 +8,10 @@ Inference checkpoints saved before this change aren't in the model registry, so 
 See [Checkpoints and deployment](https://docs.together.ai/docs/post-training/supported-models.md#checkpoints-and-deployment) for details.
 ## Post-training: longer context on the DeepSeek V4.1 Flash single-node variants The [single-node variants](https://docs.together.ai/docs/post-training/supported-models.md#single-node-variants) of DeepSeek V4.1 Flash now train on up to 131,072 tokens per sample, up from 114,688, and their generators handle up to 135,168 tokens, up from 118,784: * `deepseek-ai/DeepSeek-V4.1-Flash-8xb200` * `deepseek-ai/DeepSeek-V4.1-Flash-1017-8xb200` * `deepseek-ai/DeepSeek-V4.1-Flash-1214-8xb200` Each generator replica of these variants holds up to 24 full-length samples at once, down from 27.
 Shorter samples still run up to 128 at a time.
+**December 21, 2026** ## Project-scoped billing usage [`GET /v1/billing/usage`](https://docs.together.ai/reference/billing-usage) now returns only the usage attributed to the project of the API key you call it with.
+If you call this endpoint with a project key for organization-wide reporting, switch to [`GET /v1/org/billing/usage`](https://docs.together.ai/reference/org-billing-usage) with an [organization API key](https://docs.together.ai/docs/administration/api-keys.md#organization-api-keys) or an organization admin's CLI session.
+It returns usage across all projects, plus charges that aren't attributed to a project, such as reservations, provisioned throughput, and model storage.
+See [Track costs](https://docs.together.ai/docs/administration/cost-tracking.md#pull-usage-with-the-api) for details.
 **December 18, 2026** ## Model deprecations The following models have been deprecated and are no longer available on serverless: * `reflection/Beam-1.0-501B-A23B`.
 Use `thinkingmachines/Inkling-2-Small` instead.
 `reflection/Beam-1.0-501B-A23B` remains available through on-demand [dedicated endpoints](https://docs.together.ai/docs/dedicated-endpoints.md).
