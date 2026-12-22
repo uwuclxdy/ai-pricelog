@@ -25,7 +25,7 @@ import re
 from collections.abc import Iterator
 from typing import NamedTuple
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 
 from ai_pricelog.config import ProviderCfg
 from ai_pricelog.web import (
@@ -65,11 +65,16 @@ _RANGE_CELL_RE = re.compile(r"Token\s*[<≤]|^No tiered pricing$|^flat-rate pric
 
 
 class InternationalRow(NamedTuple):
-    """one International-scope data row of a pricing table, cells aligned."""
+    """one International-scope data row of a pricing table, cells aligned.
+
+    `table` is the pricing table element the row sits in, so a caller can read
+    that table's own section note.
+    """
 
     model_id: str
     input_cell: str
     output_cell: str
+    table: Tag
 
 
 def _column(header: list[str], labels: tuple[str, ...]) -> int | None:
@@ -141,7 +146,7 @@ def international_rows(soup: BeautifulSoup, url: str) -> Iterator[InternationalR
             input_at, output_at = input_idx + shift, output_idx + shift
             if min(input_at, output_at) < 2 or len(cells) <= max(input_at, output_at):
                 continue
-            yield InternationalRow(cells[0].split()[0], cells[input_at], cells[output_at])
+            yield InternationalRow(cells[0].split()[0], cells[input_at], cells[output_at], table)
     if not found_pricing_table:
         raise FetchError(f"no pricing tables found on {url}")
 

@@ -10,9 +10,12 @@ from ai_pricelog.config import ProviderCfg
 from ai_pricelog.detectors import dashscope_page as dashscope_detect
 from ai_pricelog.pricing import to_mtok
 from ai_pricelog.scrapers import dashscope_page as dashscope_scrape
+from ai_pricelog.validate import load_schema_keys, validate_row
 from ai_pricelog.web import FetchError
 
 FIXTURES = Path(__file__).parent / "fixtures" / "dashscope_page"
+ROOT = Path(__file__).resolve().parents[1]
+SCHEMA_KEYS = load_schema_keys(ROOT)
 CN_URL = "https://help.aliyun.com/zh/model-studio/text-generation-model/"
 EN_URL = "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
 # the 2026-08-19 capture: `Input price` / `Output price` headers, every cell
@@ -588,6 +591,616 @@ def test_scrape_only_the_peak_cell_ids_carry_a_schedule(dashscope_cfg, monkeypat
     assert {windows[model_id] for model_id in carrying} == {((0, 1400),)}
 
 
+# --- the DeepSeek section's own schedule note -------------------------------
+
+_EN_DASH = "\N{EN DASH}"
+FIRST_WORDING_SENTENCE = (
+    "Peak hours are from 08:00 to 22:00 (UTC+8), and off-peak hours are from"
+    " 22:00 to 08:00 the next day (UTC+8)."
+)
+SECOND_WORDING_SENTENCE = (
+    "Peak hours are 08:00 to 22:00 UTC+8, and off-peak hours are from 22:00 UTC+8"
+    " to 08:00 the next day."
+)
+THIRD_WORDING_SENTENCE = (
+    f"Peak hours are 9:00{_EN_DASH}12:00 and 14:00{_EN_DASH}18:00,"
+    " Monday to Friday (UTC+8); all other times are off-peak hours."
+)
+WEEKEND_SENTENCE = (
+    "Weekends (including makeup workdays) and Chinese public holidays are off-peak all day."
+)
+LIVE_SCHEDULE_PARAGRAPH = (
+    "<p>Some models are billed by peak and off-peak pricing (see the peak and"
+    " off-peak unit prices marked in the table below): "
+    + THIRD_WORDING_SENTENCE
+    + " "
+    + WEEKEND_SENTENCE
+    + "</p>"
+)
+LIVE_SWITCH_SENTENCE = (
+    "DeepSeek-V4-Flash-0731 has been switched to peak and off-peak pricing since"
+    " 00:00 on 2026-08-17."
+)
+WEEKDAY_DAYS = ("monday", "tuesday", "wednesday", "thursday", "friday")
+# the five DeepSeek ids on the 2026-12-22 live page: ((off-peak in, out), (peak in, out))
+THIRD_WORDING_MODELS = {
+    "deepseek-v4.1-flash-1017": ((0.15, 0.6), (0.3, 1.2)),
+    "deepseek-v4.1-flash-1214": ((0.15, 0.6), (0.3, 1.2)),
+    "deepseek-v4.1-flash": ((0.15, 0.6), (0.3, 1.2)),
+    "deepseek-v4-pro-0813": ((0.66, 1.98), (1.32, 3.96)),
+    "deepseek-v4-flash-0731": ((0.22, 0.66), (0.44, 1.32)),
+}
+FIRST_SECOND_WORDING_MODELS = (
+    "deepseek-v4.1-flash-1017",
+    "deepseek-v4.1-flash",
+    "deepseek-v4-pro-0813",
+    "deepseek-v4-flash-0731",
+)
+
+
+def third_sentence(windows: str, days: str = "Monday to Friday", zone: str = " (UTC+8)") -> str:
+    return f"Peak hours are {windows}, {days}{zone}; all other times are off-peak hours."
+
+
+def serve_mutated_fixture(
+    monkeypatch: pytest.MonkeyPatch,
+    name: str,
+    replacements: tuple[tuple[str, str], ...],
+) -> None:
+    html = (FIXTURES / name).read_text()
+    for old, new in replacements:
+        assert old in html
+        html = html.replace(old, new, 1)
+    serve_html(monkeypatch, html)
+
+
+@pytest.mark.parametrize(("model_id", "expected"), THIRD_WORDING_MODELS.items())
+def test_third_wording_sets_weekday_peak_windows_on_live_fixture(
+    dashscope_cfg, monkeypatch, model_id, expected
+):
+    serve_pages(monkeypatch, en=LIVE_EN_FIXTURE)
+    pricing = dashscope_scrape.scrape(dashscope_cfg, model_id)
+    assert pricing is not None
+    off_rates, peak_rates = expected
+    assert pricing.peak_windows == ((100, 400), (600, 1000))
+    assert pricing.peak_days == WEEKDAY_DAYS
+    assert (
+        to_mtok(pricing.input_cost_per_token),
+        to_mtok(pricing.output_cost_per_token),
+    ) == off_rates
+    assert pricing.peak_input_cost_per_token is not None
+    assert pricing.peak_output_cost_per_token is not None
+    assert (
+        to_mtok(pricing.peak_input_cost_per_token),
+        to_mtok(pricing.peak_output_cost_per_token),
+    ) == peak_rates
+    row = store.build_row("dashscope", model_id, pricing, "2026-12-22", EN_URL, VERSION)
+    assert row["rates"] == {"input": off_rates[0], "output": off_rates[1]}
+    override = {
+        "rates": {"input": peak_rates[0], "output": peak_rates[1]},
+    }
+    assert row["overrides"] == [
+        {
+            **override,
+            "when": {"window": [100, 400], "days": list(WEEKDAY_DAYS), "timezone": "UTC"},
+        },
+        {
+            **override,
+            "when": {"window": [600, 1000], "days": list(WEEKDAY_DAYS), "timezone": "UTC"},
+        },
+    ]
+    validate_row(row, SCHEMA_KEYS)
+
+
+def test_first_and_second_wording_keep_everyday_peak_windows(dashscope_cfg, monkeypatch):
+    for replacement in (None, SECOND_WORDING_SENTENCE):
+        if replacement is None:
+            serve_pages(monkeypatch)
+        else:
+            serve_mutated_fixture(
+                monkeypatch, "model-pricing-intl.html", [(FIRST_WORDING_SENTENCE, replacement)]
+            )
+        for model_id in FIRST_SECOND_WORDING_MODELS:
+            pricing = dashscope_scrape.scrape(dashscope_cfg, model_id)
+            assert pricing is not None
+            assert pricing.peak_windows == ((0, 1400),)
+            assert pricing.peak_days == ()
+
+
+def test_deepseek_note_is_read_from_its_own_table_section(dashscope_cfg, monkeypatch):
+    html = (FIXTURES / LIVE_EN_FIXTURE).read_text()
+    assert LIVE_SCHEDULE_PARAGRAPH in html
+    assert LIVE_SWITCH_SENTENCE in html
+    assert "Off-peak hours are from 22:00 to 8:00 the next day (UTC+8)" in html
+    serve_html(monkeypatch, html.replace(LIVE_SCHEDULE_PARAGRAPH, "", 1))
+    with pytest.raises(FetchError, match="deepseek-v4.1-flash-1017") as exc:
+        dashscope_scrape.scrape(dashscope_cfg, "deepseek-v4.1-flash-1017")
+    message = str(exc.value)
+    assert "without an off-peak hours note" not in message
+    assert LIVE_SWITCH_SENTENCE in message
+    # the switch notice is the only remaining peak sentence: once it names no
+    # peak either, the section has no note to point at
+    without_peak = html.replace(LIVE_SCHEDULE_PARAGRAPH, "", 1).replace(
+        LIVE_SWITCH_SENTENCE, "The prices changed on 2026-08-17.", 1
+    )
+    serve_html(monkeypatch, without_peak)
+    with pytest.raises(FetchError, match="deepseek-v4.1-flash-1017") as exc:
+        dashscope_scrape.scrape(dashscope_cfg, "deepseek-v4.1-flash-1017")
+    assert "without an off-peak hours note" in str(exc.value)
+
+
+@pytest.mark.parametrize(
+    ("fixture", "replacements", "bad_sentence", "model_id"),
+    [
+        pytest.param(
+            "model-pricing-intl.html",
+            (
+                (
+                    FIRST_WORDING_SENTENCE,
+                    "Peak hours: 09:00 to 21:00 (UTC+8), and off-peak hours are from"
+                    " 22:00 to 08:00 the next day (UTC+8).",
+                ),
+            ),
+            "Peak hours: 09:00 to 21:00 (UTC+8), and off-peak hours are from 22:00 to"
+            " 08:00 the next day (UTC+8).",
+            "deepseek-v4.1-flash",
+            id="wrong-wording",
+        ),
+        pytest.param(
+            "model-pricing-intl-2026-12-22.html",
+            (
+                (
+                    THIRD_WORDING_SENTENCE,
+                    third_sentence(
+                        f"9:00{_EN_DASH}12:00 and 14:00{_EN_DASH}18:00", "Monday to Saturday"
+                    ),
+                ),
+            ),
+            third_sentence(f"9:00{_EN_DASH}12:00 and 14:00{_EN_DASH}18:00", "Monday to Saturday"),
+            "deepseek-v4.1-flash-1017",
+            id="another-day-set",
+        ),
+        pytest.param(
+            "model-pricing-intl-2026-12-22.html",
+            (
+                (
+                    THIRD_WORDING_SENTENCE,
+                    third_sentence(f"9:00{_EN_DASH}12:00 and 14:00{_EN_DASH}18:00", zone=""),
+                ),
+            ),
+            third_sentence(f"9:00{_EN_DASH}12:00 and 14:00{_EN_DASH}18:00", zone=""),
+            "deepseek-v4.1-flash-1017",
+            id="missing-offset",
+        ),
+        pytest.param(
+            "model-pricing-intl-2026-12-22.html",
+            (
+                (
+                    THIRD_WORDING_SENTENCE,
+                    third_sentence(
+                        f"9:00{_EN_DASH}12:00 and 14:00{_EN_DASH}18:00", zone=" (GMT+8)"
+                    ),
+                ),
+            ),
+            third_sentence(f"9:00{_EN_DASH}12:00 and 14:00{_EN_DASH}18:00", zone=" (GMT+8)"),
+            "deepseek-v4.1-flash-1017",
+            id="different-offset-form",
+        ),
+        pytest.param(
+            "model-pricing-intl.html",
+            (
+                (
+                    FIRST_WORDING_SENTENCE,
+                    "Peak hours are 08:00 to 22:00 (UTC+8), and off-peak hours are from"
+                    " 22:00 (UTC+8) to 08:00 the next day.",
+                ),
+            ),
+            "Peak hours are 08:00 to 22:00 (UTC+8), and off-peak hours are from 22:00"
+            " (UTC+8) to 08:00 the next day.",
+            "deepseek-v4.1-flash",
+            id="second-wording-parenthesized-offset",
+        ),
+        pytest.param(
+            "model-pricing-intl-2026-12-22.html",
+            (
+                (
+                    THIRD_WORDING_SENTENCE,
+                    third_sentence(
+                        f"9:00{_EN_DASH}12:00 and 14:00{_EN_DASH}18:00 and 19:00{_EN_DASH}20:00"
+                    ),
+                ),
+            ),
+            third_sentence(
+                f"9:00{_EN_DASH}12:00 and 14:00{_EN_DASH}18:00 and 19:00{_EN_DASH}20:00"
+            ),
+            "deepseek-v4.1-flash-1017",
+            id="third-window",
+        ),
+        pytest.param(
+            "model-pricing-intl-2026-12-22.html",
+            (
+                (
+                    THIRD_WORDING_SENTENCE,
+                    third_sentence(f"9:00{_EN_DASH}13:00 and 12:00{_EN_DASH}18:00"),
+                ),
+            ),
+            third_sentence(f"9:00{_EN_DASH}13:00 and 12:00{_EN_DASH}18:00"),
+            "deepseek-v4.1-flash-1017",
+            id="overlapping-windows",
+        ),
+        pytest.param(
+            "model-pricing-intl-2026-12-22.html",
+            (
+                (
+                    THIRD_WORDING_SENTENCE,
+                    third_sentence(f"9:00{_EN_DASH}12:00 and 18:00{_EN_DASH}14:00"),
+                ),
+            ),
+            third_sentence(f"9:00{_EN_DASH}12:00 and 18:00{_EN_DASH}14:00"),
+            "deepseek-v4.1-flash-1017",
+            id="backwards-window",
+        ),
+        pytest.param(
+            "model-pricing-intl-2026-12-22.html",
+            (
+                (
+                    THIRD_WORDING_SENTENCE,
+                    third_sentence(f"14:00{_EN_DASH}18:00 and 9:00{_EN_DASH}12:00"),
+                ),
+            ),
+            third_sentence(f"14:00{_EN_DASH}18:00 and 9:00{_EN_DASH}12:00"),
+            "deepseek-v4.1-flash-1017",
+            id="out-of-order-windows",
+        ),
+        pytest.param(
+            "model-pricing-intl.html",
+            (
+                (
+                    FIRST_WORDING_SENTENCE,
+                    "Peak hours are from 09:00 to 21:00 (UTC+8), and off-peak hours are from"
+                    " 22:00 to 08:00 the next day (UTC+8).",
+                ),
+            ),
+            "Peak hours are from 09:00 to 21:00 (UTC+8), and off-peak hours are from 22:00"
+            " to 08:00 the next day (UTC+8).",
+            "deepseek-v4.1-flash",
+            id="first-form-halves-disagree",
+        ),
+        pytest.param(
+            "model-pricing-intl.html",
+            (
+                (
+                    FIRST_WORDING_SENTENCE,
+                    "Peak hours are 09:00 to 21:00 UTC+8, and off-peak hours are from 22:00"
+                    " UTC+8 to 08:00 the next day.",
+                ),
+            ),
+            "Peak hours are 09:00 to 21:00 UTC+8, and off-peak hours are from 22:00 UTC+8"
+            " to 08:00 the next day.",
+            "deepseek-v4.1-flash",
+            id="second-form-halves-disagree",
+        ),
+        pytest.param(
+            "model-pricing-intl-2026-12-22.html",
+            ((WEEKEND_SENTENCE, "Saturdays are peak all day."),),
+            "Saturdays are peak all day.",
+            "deepseek-v4.1-flash-1017",
+            id="extra-day-rule",
+        ),
+        pytest.param(
+            "model-pricing-intl-2026-12-22.html",
+            (
+                (
+                    THIRD_WORDING_SENTENCE,
+                    f"{THIRD_WORDING_SENTENCE} Peak hours extend to 23:00 on Fridays.",
+                ),
+            ),
+            "Peak hours extend to 23:00 on Fridays.",
+            "deepseek-v4.1-flash-1017",
+            id="extra-hour-rule",
+        ),
+        pytest.param(
+            "model-pricing-intl.html",
+            (
+                (
+                    FIRST_WORDING_SENTENCE,
+                    f"{FIRST_WORDING_SENTENCE} Saturdays are off-peak all day.",
+                ),
+            ),
+            "Saturdays are off-peak all day.",
+            "deepseek-v4.1-flash",
+            id="extra-day-rule-first-form",
+        ),
+    ],
+)
+def test_unrecognized_schedule_note_raises_naming_model_and_sentence(
+    dashscope_cfg, monkeypatch, fixture, replacements, bad_sentence, model_id
+):
+    serve_mutated_fixture(monkeypatch, fixture, replacements)
+    with pytest.raises(FetchError) as exc:
+        dashscope_scrape.scrape(dashscope_cfg, model_id)
+    message = str(exc.value)
+    assert model_id in message
+    assert bad_sentence in message
+
+
+def schedule_with_extra(extra: str) -> str:
+    return LIVE_SCHEDULE_PARAGRAPH.removesuffix("</p>") + f" {extra}</p>"
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        pytest.param("Peak rates apply from 09:00 to 21:00 (UTC+8).", id="short-sentence"),
+        pytest.param("Off-peak is 22:00 to 08:00 (UTC+8).", id="off-peak-is-wording"),
+        pytest.param(
+            f"Peak pricing applies Monday to Friday 9:00{_EN_DASH}12:00 and"
+            f" 14:00{_EN_DASH}18:00 (UTC+8); all other times are off-peak.",
+            id="weekday-wording",
+        ),
+    ],
+)
+def test_reworded_note_names_the_sentence_and_model(dashscope_cfg, monkeypatch, sentence):
+    serve_mutated_fixture(
+        monkeypatch, LIVE_EN_FIXTURE, [(LIVE_SCHEDULE_PARAGRAPH, f"<p>{sentence}</p>")]
+    )
+    with pytest.raises(FetchError) as exc:
+        dashscope_scrape.scrape(dashscope_cfg, "deepseek-v4.1-flash-1017")
+    message = str(exc.value)
+    assert "deepseek-v4.1-flash-1017" in message
+    assert sentence in message
+
+
+@pytest.mark.parametrize(
+    ("fixture", "replacements", "bad_sentence"),
+    [
+        pytest.param(
+            LIVE_EN_FIXTURE,
+            ((LIVE_SCHEDULE_PARAGRAPH, schedule_with_extra("Peak rates also apply on Sat.")),),
+            "Peak rates also apply on Sat.",
+            id="sat-abbreviation",
+        ),
+        pytest.param(
+            LIVE_EN_FIXTURE,
+            ((LIVE_SCHEDULE_PARAGRAPH, schedule_with_extra("Peak rates apply until midnight.")),),
+            "Peak rates apply until midnight.",
+            id="midnight",
+        ),
+        pytest.param(
+            LIVE_EN_FIXTURE,
+            ((LIVE_SCHEDULE_PARAGRAPH, schedule_with_extra("Peak pricing applies daily.")),),
+            "Peak pricing applies daily.",
+            id="daily",
+        ),
+        pytest.param(
+            LIVE_EN_FIXTURE,
+            ((LIVE_SCHEDULE_PARAGRAPH, schedule_with_extra("Peak pricing ends at noon.")),),
+            "Peak pricing ends at noon.",
+            id="noon",
+        ),
+        pytest.param(
+            LIVE_EN_FIXTURE,
+            (
+                (
+                    LIVE_SCHEDULE_PARAGRAPH,
+                    schedule_with_extra("Peak rates apply from December 20 to January 5."),
+                ),
+            ),
+            "Peak rates apply from December 20 to January 5.",
+            id="month-dates",
+        ),
+        pytest.param(
+            LIVE_EN_FIXTURE,
+            ((LIVE_SCHEDULE_PARAGRAPH, schedule_with_extra("Peak pricing is off on Sun.")),),
+            "Peak pricing is off on Sun.",
+            id="sun-abbreviation",
+        ),
+        pytest.param(
+            "model-pricing-intl.html",
+            (
+                (
+                    FIRST_WORDING_SENTENCE,
+                    f"{FIRST_WORDING_SENTENCE} Peak pricing applies Mon{_EN_DASH}Fri.",
+                ),
+            ),
+            f"Peak pricing applies Mon{_EN_DASH}Fri.",
+            id="mon-fri-abbreviation",
+        ),
+        pytest.param(
+            LIVE_EN_FIXTURE,
+            (
+                (
+                    LIVE_SCHEDULE_PARAGRAPH,
+                    LIVE_SCHEDULE_PARAGRAPH + "<p>Public holidays are billed at peak rates.</p>",
+                ),
+            ),
+            "Public holidays are billed at peak rates.",
+            id="separate-paragraph",
+        ),
+    ],
+)
+def test_extra_peak_sentence_raises_naming_model_and_sentence(
+    dashscope_cfg, monkeypatch, fixture, replacements, bad_sentence
+):
+    model_id = (
+        "deepseek-v4.1-flash"
+        if fixture == "model-pricing-intl.html"
+        else "deepseek-v4.1-flash-1017"
+    )
+    serve_mutated_fixture(monkeypatch, fixture, replacements)
+    with pytest.raises(FetchError) as exc:
+        dashscope_scrape.scrape(dashscope_cfg, model_id)
+    message = str(exc.value)
+    assert model_id in message
+    assert bad_sentence in message
+
+
+def test_schedule_paragraph_accepts_only_the_printed_introduction(dashscope_cfg, monkeypatch):
+    bad_sentence = f"Some models are billed differently: {THIRD_WORDING_SENTENCE}"
+    serve_mutated_fixture(
+        monkeypatch,
+        LIVE_EN_FIXTURE,
+        [
+            (
+                "Some models are billed by peak and off-peak pricing"
+                " (see the peak and off-peak unit prices marked in the table below):",
+                "Some models are billed differently:",
+            )
+        ],
+    )
+    with pytest.raises(FetchError) as exc:
+        dashscope_scrape.scrape(dashscope_cfg, "deepseek-v4.1-flash-1017")
+    message = str(exc.value)
+    assert "deepseek-v4.1-flash-1017" in message
+    assert bad_sentence in message
+
+
+def test_schedule_paragraph_rejects_an_extra_sentence_whatever_its_words(
+    dashscope_cfg, monkeypatch
+):
+    extra = "This applies from tomorrow."
+    serve_mutated_fixture(
+        monkeypatch,
+        LIVE_EN_FIXTURE,
+        [(LIVE_SCHEDULE_PARAGRAPH, schedule_with_extra(extra))],
+    )
+    with pytest.raises(FetchError) as exc:
+        dashscope_scrape.scrape(dashscope_cfg, "deepseek-v4.1-flash-1017")
+    message = str(exc.value)
+    assert "deepseek-v4.1-flash-1017" in message
+    assert extra in message
+
+
+def test_weekend_sentence_must_be_in_the_monday_to_friday_paragraph(dashscope_cfg, monkeypatch):
+    split = (
+        LIVE_SCHEDULE_PARAGRAPH.removesuffix(" " + WEEKEND_SENTENCE + "</p>")
+        + "</p>"
+        + f"<p>{WEEKEND_SENTENCE}</p>"
+    )
+    serve_mutated_fixture(monkeypatch, LIVE_EN_FIXTURE, [(LIVE_SCHEDULE_PARAGRAPH, split)])
+    with pytest.raises(FetchError) as exc:
+        dashscope_scrape.scrape(dashscope_cfg, "deepseek-v4.1-flash-1017")
+    message = str(exc.value)
+    assert "deepseek-v4.1-flash-1017" in message
+    assert WEEKEND_SENTENCE in message
+
+
+@pytest.mark.parametrize(
+    "replacement",
+    [
+        pytest.param(
+            "DeepSeek-V4-Pro-0813 has been switched to peak and off-peak pricing"
+            " since 14:30 on 2026-09-01.",
+            id="second-form-other-model-date-time",
+        ),
+        pytest.param(
+            "DeepSeek-V4-Pro-0813 switched to the peak/off-peak pricing model at 2026-09-01 14:30.",
+            id="first-form-other-model-date-time",
+        ),
+    ],
+)
+def test_switch_notice_accepts_other_model_date_and_time(dashscope_cfg, monkeypatch, replacement):
+    serve_mutated_fixture(monkeypatch, LIVE_EN_FIXTURE, [(LIVE_SWITCH_SENTENCE, replacement)])
+    pricing = dashscope_scrape.scrape(dashscope_cfg, "deepseek-v4.1-flash-1017")
+    assert pricing is not None
+    assert pricing.peak_windows == ((100, 400), (600, 1000))
+    assert pricing.peak_days == WEEKDAY_DAYS
+
+
+@pytest.mark.parametrize(
+    "replacement",
+    [
+        pytest.param(
+            "DeepSeek-V4-Flash-0731 switched to peak pricing at 2026-08-17 00:00.",
+            id="missing-off-peak-half",
+        ),
+        pytest.param(
+            "DeepSeek-V4-Flash-0731 is billed at peak rates on weekends.",
+            id="extra-rule",
+        ),
+    ],
+)
+def test_switch_notice_in_another_wording_names_the_sentence(
+    dashscope_cfg, monkeypatch, replacement
+):
+    serve_mutated_fixture(monkeypatch, LIVE_EN_FIXTURE, [(LIVE_SWITCH_SENTENCE, replacement)])
+    with pytest.raises(FetchError) as exc:
+        dashscope_scrape.scrape(dashscope_cfg, "deepseek-v4.1-flash-1017")
+    message = str(exc.value)
+    assert "deepseek-v4.1-flash-1017" in message
+    assert replacement in message
+
+
+def test_weekend_sentence_is_accepted_only_beside_the_weekday_form(dashscope_cfg, monkeypatch):
+    serve_pages(monkeypatch, en=LIVE_EN_FIXTURE)
+    pricing = dashscope_scrape.scrape(dashscope_cfg, "deepseek-v4.1-flash-1017")
+    assert pricing is not None
+    assert pricing.peak_days == WEEKDAY_DAYS
+    row = store.build_row(
+        "dashscope", "deepseek-v4.1-flash-1017", pricing, "2026-12-22", EN_URL, VERSION
+    )
+    assert [override["when"]["days"] for override in row["overrides"]] == [
+        list(WEEKDAY_DAYS),
+        list(WEEKDAY_DAYS),
+    ]
+    for wording in (
+        f"{FIRST_WORDING_SENTENCE} {WEEKEND_SENTENCE}",
+        f"{SECOND_WORDING_SENTENCE} {WEEKEND_SENTENCE}",
+    ):
+        serve_mutated_fixture(
+            monkeypatch, "model-pricing-intl.html", [(FIRST_WORDING_SENTENCE, wording)]
+        )
+        with pytest.raises(FetchError) as exc:
+            dashscope_scrape.scrape(dashscope_cfg, "deepseek-v4.1-flash")
+        assert "deepseek-v4.1-flash" in str(exc.value)
+        assert WEEKEND_SENTENCE in str(exc.value)
+
+
+@pytest.mark.parametrize(
+    "windows",
+    [
+        pytest.param(f"7:00{_EN_DASH}10:00 and 14:00{_EN_DASH}18:00", id="crosses-utc-midnight"),
+        pytest.param(f"2:00{_EN_DASH}4:00 and 14:00{_EN_DASH}18:00", id="moves-to-previous-day"),
+    ],
+)
+def test_weekday_note_whose_utc_window_crosses_midnight_raises(dashscope_cfg, monkeypatch, windows):
+    sentence = third_sentence(windows)
+    serve_mutated_fixture(monkeypatch, LIVE_EN_FIXTURE, [(THIRD_WORDING_SENTENCE, sentence)])
+    with pytest.raises(FetchError) as exc:
+        dashscope_scrape.scrape(dashscope_cfg, "deepseek-v4.1-flash-1017")
+    message = str(exc.value)
+    assert "deepseek-v4.1-flash-1017" in message
+    assert sentence in message
+    assert "midnight" in message
+
+
+def test_live_fixture_only_the_five_peak_ids_carry_weekday_overrides(dashscope_cfg, monkeypatch):
+    serve_pages(monkeypatch, en=LIVE_EN_FIXTURE)
+    soup = BeautifulSoup((FIXTURES / LIVE_EN_FIXTURE).read_text(), "html.parser")
+    for row in dashscope_detect.international_rows(soup, EN_URL):
+        pricing = dashscope_scrape.scrape(dashscope_cfg, row.model_id)
+        if pricing is None:
+            continue
+        if row.model_id in THIRD_WORDING_MODELS:
+            assert pricing.peak_windows == ((100, 400), (600, 1000))
+            assert pricing.peak_days == WEEKDAY_DAYS
+        else:
+            assert pricing.peak_windows == ()
+            assert pricing.peak_days == ()
+
+
+def test_module_docstring_names_the_schedule_source_and_wordings():
+    doc = dashscope_scrape.__doc__ or ""
+    assert "DeepSeek section" in doc
+    assert "Monday to Friday" in doc
+    assert "public holidays" in doc
+    assert "weekday price" in doc
+    assert "the first two wordings state both halves" not in doc
+    assert "the first wording states both halves or the off-peak half alone" in doc
+    assert "switch notices" in doc
+    assert "in which no sentence mentions `peak`" in " ".join(doc.split())
+
+
 # every International row's input and output cell of the fixtures, as the
 # parser at 705c7cd1 priced them (measured 2026-11-18): a grammar change keeps
 # every value here. the peak cells keep the per-cell first amount; scrape
@@ -813,7 +1426,9 @@ def test_every_listed_id_keeps_its_scraped_row(dashscope_cfg, monkeypatch):
 
 # every id of the 2026-12-22 live capture with an International-scope row,
 # at its outcome at 04098aa7 except qwen3.7-plus, which now reads its
-# `20% discount` cells; rows built with the row version and the capture date
+# `20% discount` cells, and the five DeepSeek peak ids, which read the
+# Monday to Friday schedule note in their own section; rows built with the
+# row version and the capture date
 LIVE_ROWS = {
     "qwen4-max": ({"input": 1.5, "output": 4.5}, []),
     "qwen3.8-max": ({"input": 2.0, "output": 6.0}, []),
@@ -879,8 +1494,20 @@ LIVE_ROWS = {
         [
             {
                 "rates": {"input": 0.3, "output": 1.2},
-                "when": {"window": [0, 1400], "timezone": "UTC"},
-            }
+                "when": {
+                    "window": [100, 400],
+                    "days": list(WEEKDAY_DAYS),
+                    "timezone": "UTC",
+                },
+            },
+            {
+                "rates": {"input": 0.3, "output": 1.2},
+                "when": {
+                    "window": [600, 1000],
+                    "days": list(WEEKDAY_DAYS),
+                    "timezone": "UTC",
+                },
+            },
         ],
     ),
     "deepseek-v4.1-flash-1214": (
@@ -888,8 +1515,20 @@ LIVE_ROWS = {
         [
             {
                 "rates": {"input": 0.3, "output": 1.2},
-                "when": {"window": [0, 1400], "timezone": "UTC"},
-            }
+                "when": {
+                    "window": [100, 400],
+                    "days": list(WEEKDAY_DAYS),
+                    "timezone": "UTC",
+                },
+            },
+            {
+                "rates": {"input": 0.3, "output": 1.2},
+                "when": {
+                    "window": [600, 1000],
+                    "days": list(WEEKDAY_DAYS),
+                    "timezone": "UTC",
+                },
+            },
         ],
     ),
     "deepseek-v4.1-flash": (
@@ -897,8 +1536,20 @@ LIVE_ROWS = {
         [
             {
                 "rates": {"input": 0.3, "output": 1.2},
-                "when": {"window": [0, 1400], "timezone": "UTC"},
-            }
+                "when": {
+                    "window": [100, 400],
+                    "days": list(WEEKDAY_DAYS),
+                    "timezone": "UTC",
+                },
+            },
+            {
+                "rates": {"input": 0.3, "output": 1.2},
+                "when": {
+                    "window": [600, 1000],
+                    "days": list(WEEKDAY_DAYS),
+                    "timezone": "UTC",
+                },
+            },
         ],
     ),
     "deepseek-v4-pro": ({"input": 2.4, "output": 4.8}, []),
@@ -907,8 +1558,20 @@ LIVE_ROWS = {
         [
             {
                 "rates": {"input": 1.32, "output": 3.96},
-                "when": {"window": [0, 1400], "timezone": "UTC"},
-            }
+                "when": {
+                    "window": [100, 400],
+                    "days": list(WEEKDAY_DAYS),
+                    "timezone": "UTC",
+                },
+            },
+            {
+                "rates": {"input": 1.32, "output": 3.96},
+                "when": {
+                    "window": [600, 1000],
+                    "days": list(WEEKDAY_DAYS),
+                    "timezone": "UTC",
+                },
+            },
         ],
     ),
     "deepseek-v4-flash-0731": (
@@ -916,8 +1579,20 @@ LIVE_ROWS = {
         [
             {
                 "rates": {"input": 0.44, "output": 1.32},
-                "when": {"window": [0, 1400], "timezone": "UTC"},
-            }
+                "when": {
+                    "window": [100, 400],
+                    "days": list(WEEKDAY_DAYS),
+                    "timezone": "UTC",
+                },
+            },
+            {
+                "rates": {"input": 0.44, "output": 1.32},
+                "when": {
+                    "window": [600, 1000],
+                    "days": list(WEEKDAY_DAYS),
+                    "timezone": "UTC",
+                },
+            },
         ],
     ),
     "kimi-k3.1-pro": ({"input": 2.0, "output": 10.0}, []),
@@ -962,7 +1637,9 @@ LIVE_ROWS = {
 }
 
 
-def test_live_capture_rows_keep_their_base_outcome_except_qwen37_plus(dashscope_cfg, monkeypatch):
+def test_live_capture_rows_keep_their_base_outcome_except_promo_and_peak_schedule(
+    dashscope_cfg, monkeypatch
+):
     serve_pages(monkeypatch, en=LIVE_EN_FIXTURE)
     soup = BeautifulSoup((FIXTURES / LIVE_EN_FIXTURE).read_text(), "html.parser")
     rows = {}

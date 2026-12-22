@@ -494,7 +494,7 @@ def test_prompt_carries_the_2026_11_18_page_shapes():
         "`Input unit price` / `Output unit price`",
         "0.4 x 0.8 = 0.32",
         "never its alias's promo",
-        "`window` `[0, 1400]`",
+        "`window` `[100, 400]`",
         '`<template data-mint="manifest">`',
         "in its Mintlify manifest when the flight payload carries no table",
         "14 per-family tables",
