@@ -1,6 +1,6 @@
 Release Notes | DigitalOcean Documentation Docs Platform Products Reference Support Sign Up Release Notes Give Feedback For AI agents: The documentation index is at https://docs.digitalocean.com/llms.txt .
 Markdown versions of pages use the same URL with index.html.md in place of the HTML page (for example, append index.html.md to the directory path instead of opening the HTML document).
-Release Notes Last verified 30 Jul 2026 Ask about this page Open in Claude Open in ChatGPT Copy page as Markdown View page as Markdown Set up agent Release notes track incremental improvements and major releases for the DigitalOcean cloud platform.
+Release Notes Generated on 22 Dec 2026 Ask about this page Open in Claude Open in ChatGPT Copy page as Markdown View page as Markdown Set up agent Release notes track incremental improvements and major releases for the DigitalOcean cloud platform.
 This page lists notes from the last 90 days .
 For AI tools, prefer Recent Release Notes ( /release-notes/recent/ or JSON ).
 For the full history, see the release notes archive .
@@ -15,7 +15,44 @@ As of 11 December 2026, the Standard Edition restrictions apply only to a small 
 The original timeline has shifted, and the restrictions apply to all accounts when the rollout finishes.
 Basic - Shared CPU plans for Advanced Edition, originally announced for 15 October 2026, aren’t available yet.
 Learn more on PostgreSQL and MySQL Plan Changes Beginning 15 October 2026 .
-December 2026 16 December You can now use TLS 1.3 to encrypt traffic between Droplets and Network File Storage shares.
+December 2026 21 December The following Anthropic model is now available on DigitalOcean Inference for serverless inference : Claude Opus 5.6 For more information, see the Available Models page .
+The following Anthropic model is now available on DigitalOcean Inference for serverless inference : Claude Sonnet 5.6 For more information, see the Available Models page .
+18 December You can now retrieve your team’s effective resource limits with the DigitalOcean API.
+Send a GET request to /v2/account/resource_limits to list the same limits shown on the Control Panel Resource Limits page.
+For more information, see How to View Resource Limits for Teams .
+Action Gateway automatically corrects some tool arguments, such as numbers in quotes, without another model turn.
+If the arguments still fail validation, the tool error tells the model what to fix.
+See Input Schema Repair and Tool Errors for an example.
+The following DeepSeek model is now available on DigitalOcean Inference for serverless inference : DeepSeek V4.1 Flash 1214 For more information, see the Available Models page .
+New billing endpoints in the DigitalOcean API let you manage spend alerts , track costs grouped by dimension , preview your month-to-date invoice , and view your account standing , bandwidth usage , and payment methods .
+You can also view your prepaid wallets , configure auto-reload , preview a deposit , make a deposit , and list past deposits .
+To set up spend alerts, see How to Manage Spend Alerts Using the API .
+We have updated the following buildpack for App Platform: Node.js buildpack : We updated the buildpack from version 384 to 386 and added Node.js version 26.15.1 .
+If your repository contains a checked-in node_modules directory, the build prints a warning to the build output.
+npm apps with a lockfile and a checked-in node_modules directory now get a clean install of their dependencies instead of npm rebuild .
+bower_components is no longer cached by default.
+Builds now print deprecation warnings for npm versions older than 10, for Yarn 2 and Yarn 3, and for pnpm versions older than 10.
+17 December In public preview , you can now add users to DigitalOcean Managed Valkey database clusters using the API, each with its own password and access control list (ACL) rules.
+Additional users let you rotate credentials without downtime.
+For details, see How to Manage Valkey Users .
+We have updated the following buildpacks for App Platform: Python buildpack : We updated the buildpack from version 362 to 365 .
+The 3.15 version alias now resolves to 3.15.3 and the 3.14 alias to 3.14.11 .
+We also updated pip to 26.3 , Pipenv to 2026.12.2 , Poetry to 2.5.2 , and uv to 0.13.11 .
+Ruby buildpack : We updated the buildpack from version 368 to 369 .
+This is an internal update with no change to the supported Ruby versions.
+Node.js buildpack : We updated the buildpack from version 380 to 384 and added Node.js versions 22.24.0 , 24.23.0 , 24.24.0 , 26.14.0 , and 26.15.0 .
+The buildpack now turns off npm audit and funding notices by setting the NPM_CONFIG_AUDIT and NPM_CONFIG_FUND environment variables to false during the build, instead of writing a global npm configuration file.
+A project .npmrc file no longer overrides these settings.
+To turn the notices back on, set NPM_CONFIG_AUDIT or NPM_CONFIG_FUND to true as a build-time environment variable.
+Go buildpack : We updated the buildpack from version 240 to 241 and added Go versions 1.26.12 and 1.27.5 .
+The 1.26 and 1.27 version aliases now resolve to 1.26.12 and 1.27.5 , respectively.
+.NET buildpack : We updated the buildpack from version 50 to 64 .
+This adds support for .NET SDK versions across .NET 8 through .NET 11 (most recently 8.0.134, 8.0.428, 9.0.124, 9.0.321, 10.0.116, 10.0.405, and 11.0.101), defaults file-based apps without an explicit target framework to .NET 11, and displays an end-of-support warning for apps using .NET 8 or .NET 9.
+We recommend upgrading to .NET 10 or later.
+PHP buildpack : We updated the buildpack from version 303 to 304 and added PHP versions 8.2.37 , 8.3.38 , 8.4.29 , and 8.5.14 .
+We also added the ext-amqp 2.3.0, ext-blackfire 2026.12.2, ext-event 4.0.2, ext-grpc 1.86.1, ext-mongodb 2.6.0, ext-newrelic 12.15.0.45, and ext-phalcon 5.24.1 extensions, and updated Apache to 2.4.72 , nginx to 1.30.9 , and Composer to 2.2.34 and 2.11.4 .
+Composer 2.11 is now used for bootstrapping, so composer.lock files using config.policy are no longer incorrectly reported as out of date.
+16 December You can now use TLS 1.3 to encrypt traffic between Droplets and Network File Storage shares.
 You don’t need to change the share, and Droplets that mount it without TLS keep working.
 For more information, see How to Mount a Network File Storage Share with TLS .
 15 December DigitalOcean is available as a provider in Stripe Projects .
@@ -376,29 +413,6 @@ Valkey 8 remains available for new and existing clusters.
 For version support, see Valkey version support and end-of-life dates .
 The following Anthropic model is now available on DigitalOcean Inference for serverless inference and Agent Development Kit: Claude Sonnet 5.5 For more information, see the Available Models page .
 25 September The following NVIDIA model is now available on DigitalOcean Inference for serverless inference and Agent Development Kit: Nemotron 3 Diarization For more information, see the Available Models page .
-23 September The following TypeSafe AI model is now available on DigitalOcean Inference for inference: Jev For more information, see the Available Models page .
-22 September VPC subnets and routes are now in public preview .
-Subnets let you add IP ranges to an existing VPC network, and resources in a VPC’s subnets can reach each other.
-Routes let you direct a subnet’s traffic to targets you manage, such as a Droplet acting as a firewall or VPN gateway.
-Droplets need routing information to reach resources in other subnets, the same way they do for VPC peering.
-A Droplet created before its VPC had more than one subnet needs its network service restarted .
-A Droplet created before 2 October 2024, or one using a custom base image, needs its routes added manually .
-Manage subnets and routes using the DigitalOcean API.
-The Control Panel does not support them yet.
-See How to Manage VPC Subnets and How to Manage Routes .
-DigitalOcean Insights is now enabled by default when you create a new DigitalOcean Managed Agents resource.
-Insights is in private preview .
-The following Anthropic model is now available on DigitalOcean Inference for serverless inference , Agent Development Kit, and agents : Claude Opus 5.5 For more information, see the Available Models page .
-The following OpenAI models are now available on DigitalOcean Inference for serverless inference : GPT-6 Sol GPT-6 Luna For more information, see the Available Models page .
-21 September Managed Agents is now available in public preview for all users.
-Managed Agents is a set of services that gives every agent its own microVM execution environment and governed tool access so that developers can scale agentic work without having to build and maintain infrastructure themselves.
-Developers can pick from agent harnesses that they already use (like Claude Code or agents built with frameworks like LangGraph and Hermes), securely connect it to more than 16,000 tools and have their agents do meaningful work in seconds, from the Control Panel or the DigitalOcean CLI.
-Teams can also register custom OCI images as sandbox templates with Bring-Your-Own-Template (BYOT).
-DigitalOcean Harness Runtime combines the functionality of a lightweight microVM, built-in tools like chromium and a coding sandbox needed by agents to do work.
-The product also offers rich lifecycle APIs that persist conversational history and working state across sessions, along with pause/resume/fork semantics so that developers can control costs and adapt workflows to the nonlinear quirks of agentic work.
-Action Gateway gives agents governed access to 16,000+ tools through a single managed MCP endpoint.
-This includes DigitalOcean-maintained tools such as Web Search, Web Fetch, Browser Automation, and DigitalOcean infrastructure management APIs, along with connectors for platforms like GitHub, HubSpot, Stripe, Snowflake, and more.
-Teams can also extend the catalog with their own MCP servers and internal tools.
 Release Notes Regional Availability Accounts Teams Organizations Pricing Stripe Projects Billing AI Assistant public Support DDoS Protection Product Lifecycle Stages Resource Limits Service-Level Agreements Security on DigitalOcean DigitalOcean IP ranges (CSV) In this article...
 Release Notes Company About Careers Blog Legal Privacy Policy Trust Platform Docs Docs Home API Reference CLI Reference Release Notes llms.txt Trust Platform Community Tutorials Q&A Write for DOnations Currents Research Legal Code of Conduct Support Support Center Report Abuse © 2026 DigitalOcean, LLC.
 All rights reserved We can't find any results for your search.
