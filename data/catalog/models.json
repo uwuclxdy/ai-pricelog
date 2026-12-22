@@ -13323,6 +13323,15 @@
       },
       "vendor": "z-ai"
     },
+    "openrouter/z-ai/glm-5.3:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "z-ai/glm-5.3:tee"
+        ]
+      },
+      "vendor": "z-ai"
+    },
     "openrouter/z-ai/glm-5.4": {
       "curated": false,
       "sources": {
