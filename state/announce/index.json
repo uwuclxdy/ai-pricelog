@@ -92,7 +92,7 @@
     "https://docs.together.ai/docs/changelog.md": {
       "file": "state/announce/together/changelog-md.md",
       "sha256": "0258c35c3d3fbc90d292ca31f933fcc73bf5135bc758c39432df551cee462ae9",
-      "fetched": "2026-12-22T18:00:41Z"
+      "fetched": "2026-12-22T19:00:20Z"
     },
     "https://www.together.ai/blog/rss.xml": {
       "file": "state/announce/together/rss-xml.md",
@@ -129,8 +129,8 @@
     },
     "https://developers.googleblog.com/feeds/posts/default": {
       "file": "state/announce/google/default.md",
-      "sha256": "e98c9dfc8803d1dfbe70cb02b16d9b97fe24b06c00f8ecc8ee9e04799cb84c18",
-      "fetched": "2026-12-22T04:00:28Z"
+      "sha256": "6eed782041f47b149fc7eb9d42edcf8e8a0c7aa8b27cda284b098b03e22a2c52",
+      "fetched": "2026-12-22T19:00:20Z"
     }
   },
   "cloudflare": {
