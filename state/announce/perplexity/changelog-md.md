@@ -4,6 +4,17 @@ endpoint: https://docs.perplexity.ai/.well-known/search?q={query} method: GET do
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **GPT Image 2 sunsets on February 10, 2027** `openai/gpt-image-2` is deprecated.
+It sunsets on February 10, 2027.
+From that date, this model is not available on the Orchestrator API.
+If you call this model ID, change to `openai/gpt-image-2.6-sunburst` or `openai/gpt-image-2.6-flare` before that date.
+The three models have the same rates per token: \$5.00 per million input tokens, \$30.00 per million output tokens, and \$1.25 per million cached input tokens.
+The number of output tokens for an image can be different between models, so the cost of an image can change.
+See [Image Generation](https://docs.perplexity.ai/docs/orchestrator/image-generation.md) and [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md#image-models).
+**December 2026** **Orchestrator API: `amazon/ergo-1.0` turns strict mode off above its strict function tool limits** `amazon/ergo-1.0` limits strict function tools per request: 70 function tools that set `strict: true`, and 16 union-typed parameters in total across the schemas of those tools.
+When a request is above a limit, the Orchestrator API turns strict mode off for every function tool in that request, and the request does not fail.
+Validate tool call arguments in your code.
+See [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
 **December 2026** **Claude Opus 5.6 and Claude Sonnet 5.6 on the Agent API and Orchestrator API** As of December 21, 2026, the Agent API and the Orchestrator API support `anthropic/claude-opus-5-6` and `anthropic/claude-sonnet-5-6`, Anthropic's Claude Opus 5.6 and Claude Sonnet 5.6.
 On the Orchestrator API, each model has a 1,000,000-token context window and returns up to 128,000 output tokens.
 Pricing matches Claude Opus 5.5 and Claude Sonnet 5.5.
