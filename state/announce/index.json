@@ -77,8 +77,8 @@
     },
     "https://mistral.ai/news/rss": {
       "file": "state/announce/mistral/rss.md",
-      "sha256": "76ba61e53ca1744bfd123e26efb6dc89c0932f1a68cb469fd1a641186444b6c5",
-      "fetched": "2026-12-22T04:00:28Z"
+      "sha256": "7dd4d780fcd4205a2909790e617ad0b4ab44780ae02ddfb9f67542f1b5bf0721",
+      "fetched": "2026-12-22T18:00:41Z"
     }
   },
   "perplexity": {
@@ -91,8 +91,8 @@
   "together": {
     "https://docs.together.ai/docs/changelog.md": {
       "file": "state/announce/together/changelog-md.md",
-      "sha256": "e94d551d0e8e491f1031c94d394fb2d9a06946bf9fdd45b6e7e93d0f3ceefe32",
-      "fetched": "2026-12-22T14:00:23Z"
+      "sha256": "0258c35c3d3fbc90d292ca31f933fcc73bf5135bc758c39432df551cee462ae9",
+      "fetched": "2026-12-22T18:00:41Z"
     },
     "https://www.together.ai/blog/rss.xml": {
       "file": "state/announce/together/rss-xml.md",
@@ -103,8 +103,8 @@
   "novita": {
     "https://novita.ai/docs/changelog": {
       "file": "state/announce/novita/changelog.md",
-      "sha256": "febbcb622b6e783af3ff083e79cc48945e1087e246de110ab347ce39e4d61239",
-      "fetched": "2026-12-22T14:00:23Z"
+      "sha256": "c84fff824fbe0e92f0e8956e1dd21e6582a788735b0965a4701d8db577c24027",
+      "fetched": "2026-12-22T18:00:41Z"
     }
   },
   "fireworks": {
