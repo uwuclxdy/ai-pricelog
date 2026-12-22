@@ -364,6 +364,7 @@ def test_scrape_paid_header_with_trailing_star_is_read(monkeypatch):
         "*[`gemini-x`](/docs/models/gemini-x)*",
         "Rates for this model.",
         "> **Note:** rates below are standard",
+        "[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-x)",
     ],
 )
 def test_scrape_single_table_under_prose_or_a_link_prices_as_standard(monkeypatch, leadin):

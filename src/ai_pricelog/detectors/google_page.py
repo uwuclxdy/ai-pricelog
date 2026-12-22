@@ -6,8 +6,9 @@ the pricing page serves beside its Angular shell. sections open with
 plain tier line (`Standard`, `Batch`, `Flex`, `Priority`, `Contributor`)
 names the tier of the next raw HTML `<table>` block even across a note, and
 any other label right above a table (`Turbo`, `Batch API:`, `**Batch**`,
-`<b>Batch</b>`, `Priority (preview)`) names that table's tier; a model link
-or a sentence or quoted note of more than three words names none.
+`<b>Batch</b>`, `Priority (preview)`) names that table's tier; a model link,
+or a text of more than three words that ends a sentence or opens a quote or a
+link, names none.
 sections with a single table may leave its tier unnamed. each table block
 holds `<tr>` rows of `<th>`/`<td>` cells whose text sits on its own lines and
 breaks with trailing spaces or a trailing backslash.
@@ -134,8 +135,8 @@ def _tier_label(line: str) -> str:
 
 def _table_label(lines: list[str], start: int) -> str | None:
     """the label directly above the table at `lines[start]`: its preceding
-    paragraph, whatever its markup. a model link, and a sentence or quoted
-    note of more than three words, are no label."""
+    paragraph, whatever its markup. a model link is no label, nor is a text of
+    more than three words that ends a sentence or opens a quote or a link."""
     end = start - 1
     while end >= 0 and not lines[end].strip():
         end -= 1
@@ -145,7 +146,8 @@ def _table_label(lines: list[str], start: int) -> str | None:
     text = " ".join(line.strip() for line in lines[begin + 1 : end + 1])
     if _MODEL_LINK_RE.search(text):
         return None
-    if (text.endswith((".", "!", "?")) or text.startswith(">")) and len(text.split()) > 3:
+    note = text.endswith((".", "!", "?")) or text.startswith((">", "["))
+    if note and len(text.split()) > 3:
         return None
     return _tier_label(text) or None
 
