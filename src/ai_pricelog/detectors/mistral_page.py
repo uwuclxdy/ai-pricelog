@@ -1,12 +1,12 @@
-"""mistral model detection from the model-cards index + pricing pages.
+"""mistral model detection from the models index + pricing pages.
 
-the cards page lists every model card; the pricing page carries the priced
-set, so both are read (the cards index alone under-seeds). both pages are
-static SSR; every model links to ``/models/<slug>``. ids emit as raw page
-slugs; the scraper's ``dedup_keys`` maps a slug to the stored spellings
-(dashed dated tails compact, the ministral generation segment drops), and
-the pipeline settles on whichever spelling has a stored row. deduped,
-cards-page order first, then pricing-page rows.
+the models page lists every model and the pricing page carries the priced
+set; both are read so a pricing-page model missing from the models page still
+seeds. both pages are static SSR; every model links to ``/models/<slug>``.
+ids emit as raw page slugs; the scraper's ``dedup_keys`` maps a slug to the
+stored spellings (dashed dated tails compact, the ministral generation
+segment drops), and the pipeline settles on whichever spelling has a stored
+row. deduped, models-page order first, then pricing-page rows.
 """
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ def _page_slugs(soup: BeautifulSoup, url: str) -> list[str]:
 
 
 def detect(cfg: ProviderCfg) -> list[str]:
-    """current model ids as raw page slugs, cards page first, then pricing.
+    """current model ids as raw page slugs, models page first, then pricing.
 
     the pricing page is the priced set; a pricing page without model links
     raises, so a redesign cannot silently shrink the seed.
@@ -72,8 +72,9 @@ def detect(cfg: ProviderCfg) -> list[str]:
 def detect_priced(cfg: ProviderCfg) -> list[str]:
     """page slugs from the pricing page only: the priced set.
 
-    absence keys on this set, so a model still carded but no longer priced
-    counts absent while the cards index keeps over-seeding candidates.
+    absence keys on this set, so a model still listed on the models index but
+    no longer priced counts absent while the models index keeps over-seeding
+    candidates.
     """
     soup = fetch_soup(cfg.scraper_url)
     return _page_slugs(soup, cfg.scraper_url)
