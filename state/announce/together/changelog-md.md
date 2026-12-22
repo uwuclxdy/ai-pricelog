@@ -5,6 +5,13 @@ endpoint: https://docs.together.ai/.well-known/search?q={query} method: GET docu
 Use `thinkingmachines/Inkling-2-Small` instead.
 `reflection/Beam-1.0-501B-A23B` remains available through on-demand [dedicated endpoints](https://docs.together.ai/docs/dedicated-endpoints.md).
 See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration options.
+**December 18, 2026** ## Fine-tuning: LoRA jobs on most base models no longer build a merged model On most base models, new fine-tuning jobs that train a [low-rank adapter (LoRA)](https://docs.together.ai/docs/fine-tuning/lora-vs-full.md) now produce only the adapter, without a merged model.
+The platform merges the adapter into the base model when you deploy the job on a dedicated endpoint.
+LoRA jobs that continue from an earlier checkpoint or start from a Hugging Face model still build a merged model.
+For a job without a merged model, a download that omits `checkpoint` returns the adapter, and `checkpoint=merged` returns a 404 error.
+Together CLI 3.6.0 and earlier request the merged model by default, so upgrade the CLI or pass `--checkpoint-type adapter`.
+To get merged weights, download the adapter and merge it into the base model yourself.
+See [Choose a checkpoint type](https://docs.together.ai/docs/fine-tuning/deployment.md#choose-a-checkpoint-type) for details.
 **December 17, 2026** ## Post-training: DeepSeek V4.1 Flash 1214 `deepseek-ai/DeepSeek-V4.1-Flash-1214` is now available for [post-training](https://docs.together.ai/docs/post-training/overview.md).
 It trains low-rank adapters (LoRAs) with the same limits as DeepSeek V4.1 Flash 1017, under two model IDs: * `deepseek-ai/DeepSeek-V4.1-Flash-1214`: trains on two B200 nodes, with a maximum context of 163,840 tokens.
 * `deepseek-ai/DeepSeek-V4.1-Flash-1214-8xb200`: the [single-node variant](https://docs.together.ai/docs/post-training/supported-models.md#single-node-variants), which trains on one B200 node, with a maximum context of 114,688 tokens.
@@ -39,6 +46,11 @@ In the SDKs, switch from `client.organization.usage.costs.list()` to the new met
 Project API keys get a 403.
 * **No `organization_id` parameter:** The key identifies the organization.
 See [Get organization billing usage](https://docs.together.ai/reference/org-billing-usage.md) for details.
+## Together Python SDK and CLI 3.7.0 **What's new:** * **Fine-tuning downloads from the model registry:** [`tg fine-tuning download`](https://docs.together.ai/reference/cli/finetune#download-model-weights) now downloads a checkpoint from the model registry as a directory of files, instead of as one `.tar.zst` archive.
+Without `--output-dir`, it names the directory after the checkpoint's model object ID.
+For a checkpoint without a registry copy, the command fails with `This checkpoint is not in the model registry.` * **Config release channels:** [`tg models configs`](https://docs.together.ai/reference/cli/models#configs-list) shows each config revision's release channels in a new **Channels** column.
+The new `--channel` flag takes `stable`, the default, which lists the revisions that published deployment profiles pin.
+* **Billing usage in the SDK:** `client.organization.billing.list_usage()` returns your organization's line items from the [billing usage API](https://docs.together.ai/reference/org-billing-usage.md) (`GET /v1/org/billing/usage`).
 **December 10, 2026** ## New serverless models The following models are now available on [serverless](https://docs.together.ai/docs/serverless/models.md): * `deepseek-ai/DeepSeek-V4.1-Flash-1017-spot`: 1,000,000 context length, NVFP4 quantization, function calling, and structured outputs.
 Pricing: \$0.20 input / \$0.80 output / \$0.004 cached input (per 1M tokens).
 **December 9, 2026** ## Model deprecations The following models have been deprecated and are no longer available on serverless: * `deepseek-ai/DeepSeek-V4-Pro-0813`.
