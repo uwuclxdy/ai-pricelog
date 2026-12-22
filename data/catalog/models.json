@@ -8697,6 +8697,15 @@
       },
       "vendor": "langchain"
     },
+    "openrouter/levanto/sage2": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "levanto/sage2"
+        ]
+      },
+      "vendor": "levanto"
+    },
     "openrouter/liquid/d1": {
       "curated": false,
       "sources": {
