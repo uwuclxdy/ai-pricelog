@@ -8136,6 +8136,15 @@
       },
       "vendor": "google"
     },
+    "openrouter/google/gemini-helium:batch": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "google/gemini-helium:batch"
+        ]
+      },
+      "vendor": "google"
+    },
     "openrouter/google/gemini-nano-banana-2.1": {
       "curated": false,
       "sources": {
