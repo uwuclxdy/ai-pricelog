@@ -63,6 +63,7 @@
 {"schema":4,"source":"fireworks","model_id":"minimax-m2.7","observed_at":"2026-08-29","rates":{"input":0.3,"output":1.2,"cache_read":0.06},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"minimax-m2.7","observed_at":"2026-08-30","removed":true,"rates":{"input":0.3,"output":1.2,"cache_read":0.06}}
 {"schema":4,"source":"fireworks","model_id":"minimax-m3","observed_at":"2026-08-29","rates":{"input":0.3,"output":1.2,"cache_read":0.06},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
+{"schema":4,"source":"fireworks","model_id":"minimax-m4","observed_at":"2026-12-17","rates":{"input":0.8,"output":3.1,"cache_read":0.05},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"muse-glimmer-30b","observed_at":"2026-08-29","rates":{"input":0.35,"output":1.5,"cache_read":0.04},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
 {"schema":4,"source":"fireworks","model_id":"muse-glimmer-30b","observed_at":"2026-10-15","removed":true,"rates":{"input":0.35,"output":1.5,"cache_read":0.04}}
 {"schema":4,"source":"fireworks","model_id":"muse-spark-open","observed_at":"2026-10-20","rates":{"input":1.25,"output":4.25,"cache_read":0.15},"provenance":{"url":"https://docs.fireworks.ai/serverless/pricing"}}
