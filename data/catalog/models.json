@@ -1541,6 +1541,15 @@
       },
       "vendor": null
     },
+    "databricks/bge-large-priority": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "bge-large-priority"
+        ]
+      },
+      "vendor": null
+    },
     "databricks/deepseek-v4.1-flash": {
       "curated": false,
       "sources": {
@@ -1549,6 +1558,60 @@
         ]
       },
       "vendor": "deepseek"
+    },
+    "databricks/deepseek-v4.1-flash-1017": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "deepseek-v4.1-flash-1017"
+        ]
+      },
+      "vendor": "deepseek"
+    },
+    "databricks/deepseek-v4.1-flash-1017-fast": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "deepseek-v4.1-flash-1017-fast"
+        ]
+      },
+      "vendor": "deepseek"
+    },
+    "databricks/deepseek-v4.1-flash-1017-priority": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "deepseek-v4.1-flash-1017-priority"
+        ]
+      },
+      "vendor": "deepseek"
+    },
+    "databricks/deepseek-v4.1-flash-1214": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "deepseek-v4.1-flash-1214"
+        ]
+      },
+      "vendor": "deepseek"
+    },
+    "databricks/deepseek-v4.1-flash-1214-fast": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "deepseek-v4.1-flash-1214-fast"
+        ]
+      },
+      "vendor": "deepseek"
+    },
+    "databricks/gemma-3-12b-it-priority": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "gemma-3-12b-it-priority"
+        ]
+      },
+      "vendor": "google"
     },
     "databricks/glm-5.2-priority": {
       "curated": false,
@@ -1595,11 +1658,47 @@
       },
       "vendor": "zai"
     },
+    "databricks/glm-5.4": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "glm-5.4"
+        ]
+      },
+      "vendor": "zai"
+    },
+    "databricks/gpt-oss-120b-priority": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "gpt-oss-120b-priority"
+        ]
+      },
+      "vendor": "openai"
+    },
+    "databricks/gpt-oss-20b-priority": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "gpt-oss-20b-priority"
+        ]
+      },
+      "vendor": "openai"
+    },
     "databricks/gte": {
       "curated": false,
       "sources": {
         "databricks": [
           "gte"
+        ]
+      },
+      "vendor": null
+    },
+    "databricks/gte-priority": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "gte-priority"
         ]
       },
       "vendor": null
@@ -1622,11 +1721,101 @@
       },
       "vendor": "moonshot"
     },
+    "databricks/kimi-k3.1-pro": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "kimi-k3.1-pro"
+        ]
+      },
+      "vendor": "moonshot"
+    },
+    "databricks/kimi-k3.1-pro-fast": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "kimi-k3.1-pro-fast"
+        ]
+      },
+      "vendor": "moonshot"
+    },
+    "databricks/kimi-k3.1-pro-priority": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "kimi-k3.1-pro-priority"
+        ]
+      },
+      "vendor": "moonshot"
+    },
+    "databricks/llama-3.1-8b-instruct-priority": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "llama-3.1-8b-instruct-priority"
+        ]
+      },
+      "vendor": "meta"
+    },
+    "databricks/llama-3.3-70b-instruct-priority": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "llama-3.3-70b-instruct-priority"
+        ]
+      },
+      "vendor": "meta"
+    },
+    "databricks/llama-4-maverick-priority": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "llama-4-maverick-priority"
+        ]
+      },
+      "vendor": "meta"
+    },
+    "databricks/openjev-qwen3.5-4b": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "openjev-qwen3.5-4b"
+        ]
+      },
+      "vendor": null
+    },
+    "databricks/openjev-qwen3.5-4b-priority": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "openjev-qwen3.5-4b-priority"
+        ]
+      },
+      "vendor": null
+    },
     "databricks/qwen3-embedding-0.6b": {
       "curated": false,
       "sources": {
         "databricks": [
           "qwen3-embedding-0.6b"
+        ]
+      },
+      "vendor": null
+    },
+    "databricks/qwen3-embedding-0.6b-priority": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "qwen3-embedding-0.6b-priority"
+        ]
+      },
+      "vendor": null
+    },
+    "databricks/qwen3-next-80b-a3b-instruct-priority": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "qwen3-next-80b-a3b-instruct-priority"
         ]
       },
       "vendor": null
