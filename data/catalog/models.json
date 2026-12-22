@@ -11478,6 +11478,24 @@
       },
       "vendor": "poolside"
     },
+    "openrouter/prime-intellect/intellect-4": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "prime-intellect/intellect-4"
+        ]
+      },
+      "vendor": "prime-intellect"
+    },
+    "openrouter/prime-intellect/intellect-4:free": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "prime-intellect/intellect-4:free"
+        ]
+      },
+      "vendor": "prime-intellect"
+    },
     "openrouter/prism-ml/ternary-bonsai-2-27b": {
       "curated": false,
       "sources": {
