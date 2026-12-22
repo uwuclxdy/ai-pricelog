@@ -4029,6 +4029,24 @@
       },
       "vendor": "google"
     },
+    "google/gemini-helium": {
+      "curated": false,
+      "sources": {
+        "google": [
+          "gemini-helium"
+        ]
+      },
+      "vendor": "google"
+    },
+    "google/gemini-live-1": {
+      "curated": false,
+      "sources": {
+        "google": [
+          "gemini-live-1"
+        ]
+      },
+      "vendor": "google"
+    },
     "google/gemini-nano-banana-2.1": {
       "curated": false,
       "sources": {
