@@ -288,33 +288,47 @@ def test_detect_ignores_tables_outside_provider_sections(monkeypatch):
     ],
     ids=["section-without-testid", "section-with-another-testid", "link-outside-any-section"],
 )
-def test_model_id_outside_the_provider_sections_raises(monkeypatch, stray):
+@pytest.mark.parametrize("read", ["detect", "scrape"])
+def test_model_id_outside_the_provider_sections_raises(monkeypatch, stray, read):
     # a listed model no table reader sees would count as absent
     feed_page(monkeypatch, page_html(section(table_html([data_row("vendor/model")])), stray))
-    with pytest.raises(FetchError, match="data-model-id outside a provider table"):
-        detector.detect(make_cfg())
-
-
-def test_model_id_beside_the_table_in_its_section_raises(monkeypatch):
-    chunk = table_html([data_row("vendor/model")]) + "<a data-model-id='vendor/lost'>lost</a>"
-    feed_page(monkeypatch, page_html(section(chunk)))
-    with pytest.raises(FetchError, match="data-model-id outside a provider table"):
-        detector.detect(make_cfg())
+    with pytest.raises(FetchError, match="data-model-id 'vendor/lost' outside a provider table"):
+        read_page(read)
 
 
 @pytest.mark.parametrize("read", ["detect", "scrape"])
-def test_second_header_row_raises(monkeypatch, read):
+def test_model_id_beside_the_table_in_its_section_raises(monkeypatch, read):
+    chunk = table_html([data_row("vendor/model")]) + "<a data-model-id='vendor/lost'>lost</a>"
+    feed_page(monkeypatch, page_html(section(chunk)))
+    with pytest.raises(FetchError, match="data-model-id 'vendor/lost' outside a provider table"):
+        read_page(read)
+
+
+def read_page(read: str) -> object:
+    if read == "detect":
+        return detector.detect(make_cfg())
+    return scraper.scrape(make_cfg(), "vendor/model")
+
+
+@pytest.mark.parametrize("read", ["detect", "scrape"])
+@pytest.mark.parametrize("cell", ["th", "td"])
+@pytest.mark.parametrize("place", ["thead", "own-tbody", "same-tbody"])
+def test_second_header_row_raises(monkeypatch, place, cell, read):
     # a second header row can rename the columns the first one bound
     swapped = {"Input(/Mt)": "Output(/Mt)", "Output(/Mt)": "Input(/Mt)"}
-    second = "".join(f"<th>{swapped.get(label, label)}</th>" for label in HEADERS)
-    feed_page(
-        monkeypatch, section_page(table_html([f"<tr>{second}</tr>", data_row("vendor/model")]))
-    )
-    with pytest.raises(FetchError, match="second header row"):
-        if read == "detect":
-            detector.detect(make_cfg())
-        else:
-            scraper.scrape(make_cfg(), "vendor/model")
+    labels = [swapped.get(label, label) for label in HEADERS]
+    second = "<tr>" + "".join(f"<{cell}>{label}</{cell}>" for label in labels) + "</tr>"
+    row = data_row("vendor/model")
+    if place == "thead":
+        table = table_html([row]).replace("</tr></thead>", f"</tr>{second}</thead>")
+        assert second in table
+    elif place == "own-tbody":
+        table = table_html_groups([second], [row])
+    else:
+        table = table_html([second, row])
+    feed_page(monkeypatch, section_page(table))
+    with pytest.raises(FetchError, match=r"second header row \['Model', "):
+        read_page(read)
 
 
 @pytest.mark.parametrize("model_id", sorted(EXPECTED_RATES))
