@@ -1187,6 +1187,9 @@
 {"schema":4,"source":"openrouter","model_id":"intfloat/e5-base-v2","observed_at":"2026-10-26","modality":"embeddings","rates":{"input":0.005,"output":0.0},"limits":{"context":512},"provenance":{"name":"E5-Base-v2"}}
 {"schema":4,"source":"openrouter","model_id":"intfloat/e5-large-v2","observed_at":"2026-10-26","modality":"embeddings","rates":{"input":0.01,"output":0.0},"limits":{"context":512},"provenance":{"name":"E5-Large-v2"}}
 {"schema":4,"source":"openrouter","model_id":"intfloat/multilingual-e5-large","observed_at":"2026-10-26","modality":"embeddings","rates":{"input":0.01,"output":0.0},"limits":{"context":512},"provenance":{"name":"Multilingual-E5-Large"}}
+{"schema":4,"source":"openrouter","model_id":"inworld/inworld-stt-1.5","observed_at":"2026-12-22","modality":"transcription","rates":{"input":27.7778,"output":0.0},"provenance":{"name":"STT-1.5"}}
+{"schema":4,"source":"openrouter","model_id":"inworld/inworld-tts-2","observed_at":"2026-12-22","modality":"speech","rates":{"input":20.0,"output":0.0},"provenance":{"name":"TTS-2"}}
+{"schema":4,"source":"openrouter","model_id":"inworld/inworld-tts-2-flash","observed_at":"2026-12-22","modality":"speech","rates":{"input":15.0,"output":0.0},"provenance":{"name":"TTS-2 Flash"}}
 {"schema":4,"source":"openrouter","model_id":"jaredpalmer/kev-4b","observed_at":"2026-10-26","modality":"decisions","rates":{"input":0.042,"output":0.0},"limits":{"context":8192},"provenance":{"name":"Kev 4B"}}
 {"schema":4,"source":"openrouter","model_id":"juice/juice-1","observed_at":"2026-12-15","rates":{"input":4.0,"output":22.0},"limits":{"context":32000},"provenance":{"name":"Juice 1"}}
 {"schema":4,"source":"openrouter","model_id":"juice/juice-1","observed_at":"2026-12-16","rates":{"input":3.2,"output":17.6},"limits":{"context":32000},"provenance":{"name":"Juice 1"}}
