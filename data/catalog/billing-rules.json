@@ -619,6 +619,16 @@
       "citation": [
         "https://docs.together.ai/docs/changelog.md"
       ]
+    },
+    {
+      "id": "perplexity-openai-gpt-image-2-sunset-2027-02-10",
+      "provider": "perplexity",
+      "effective": "2027-02-10",
+      "timezone": "UTC",
+      "statement": "the changelog's December 2026 entry 'GPT Image 2 sunsets on February 10, 2027' deprecates openai/gpt-image-2 on the Perplexity Orchestrator API: it sunsets on 2027-02-10, from that date it is not available on the Orchestrator API, and callers must change to openai/gpt-image-2.6-sunburst or openai/gpt-image-2.6-flare before then. all three models carry the same per-token rates: $5.00 per million input tokens, $30.00 per million output tokens and $1.25 per million cached input tokens, though a different number of output tokens per image can change the cost of an image. the entry names no cutoff instant; UTC is the recorded frame. the perplexity detector keys only perplexity/-prefixed Agent API catalog rows and no perplexity store row is keyed by this rule; the index stores openai/gpt-image-2 as an openrouter row, whose listing is unaffected",
+      "citation": [
+        "https://docs.perplexity.ai/docs/resources/changelog.md"
+      ]
     }
   ]
 }
