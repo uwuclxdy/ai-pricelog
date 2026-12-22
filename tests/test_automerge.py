@@ -494,6 +494,30 @@ def test_merge_drops_a_channel_every_branch_deleted(tmp_path):
     assert any('"deepseek-v4-pro"' in line for line in shard_lines(repo))
 
 
+def test_merge_lands_a_branch_whose_channel_directory_the_base_dropped(tmp_path):
+    # the base dropped the source's only channel after the branch was cut, so
+    # git's merge leaves no directory for the file the branch's index still names
+    repo, _bare = build_repo(tmp_path)
+    url = "https://example.com/changelog"
+    commit_announce(repo, {"scaleway": {url: "old prose"}}, "2026-09-18")
+    git(repo, "push", "origin", "main")
+    make_branch(
+        repo,
+        "pricelog/alpha-00000000",
+        [make_row("deepseek", "deepseek-v4-flash", "2026-08-31", 0.05)],
+    )
+    commit_announce(repo, {}, "2026-09-19")
+    git(repo, "push", "origin", "main")
+    assert not (repo / "state" / "announce" / "scaleway").exists()
+
+    _sha, results = automerge.merge_branches(
+        ["pricelog/alpha-00000000"], repo, pr.PrRunner(), "main", push=False
+    )
+
+    assert [result.appended for result in results] == [1]
+    assert_announce_round_trips(repo)
+
+
 def test_merge_holds_a_needs_human_channel_at_the_base_copy(tmp_path):
     # a channel the pass flagged needs-human must not land via a yes-marked
     # sibling carrying the same fresh snapshot: the merge holds it at the

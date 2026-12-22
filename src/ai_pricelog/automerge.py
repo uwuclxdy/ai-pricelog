@@ -63,10 +63,9 @@ as a merged PR. the step passes only branches the pass marked
   again; the conflict markers git leaves in the billing pin when HEAD and a
   branch both changed it while the rules stayed unchanged, or in an announce
   file HEAD and a branch carrying no index both changed while no index in
-  effect names a channel; a channel file written into a source directory the
-  in-flight tree lacks (an earlier merge of the burst pruned it); a merge base
-  that moved because the branch shares commits with an earlier branch of the
-  burst; and git's own failures. after the last merge commit, the README stats
+  effect names a channel; a merge base that moved because the branch shares
+  commits with an earlier branch of the burst; and git's own failures. after
+  the last merge commit, the README stats
   refresh can still refuse the push on an input the pre-flight does not
   check (among them the README's stats blocks, and a HEAD-side catalog or
   shard input the pre-flight leaves alone, which the refresh's own read
@@ -515,6 +514,13 @@ def _announce_index(
     return data
 
 
+def _write_announce_file(repo_root: Path, file: str, text: str) -> None:
+    # git removes a source's directory with its last file, when the base or the
+    # branch dropped the channel this write lays back down
+    (repo_root / file).parent.mkdir(parents=True, exist_ok=True)
+    (repo_root / file).write_text(text, encoding="utf-8")
+
+
 def _merge_announce(
     runner: pr.PrRunner,
     repo_root: Path,
@@ -572,7 +578,7 @@ def _merge_announce(
                             f"branch {branch}: announce channel {source!r}/{url!r} file"
                             f" {file!r} is missing from {base_sha}"
                         ) from exc
-                    (repo_root / file).write_text(text, encoding="utf-8")
+                    _write_announce_file(repo_root, file, text)
                     named.add(file)
                     resolved.setdefault(source, {})[url] = dict(base_entry)
                 continue
@@ -595,7 +601,7 @@ def _merge_announce(
                     # while the base still held it: the merged tree lacks it and
                     # the base's stale copy is pruned, never re-written
                     continue
-                (repo_root / file).write_text(text, encoding="utf-8")
+                _write_announce_file(repo_root, file, text)
                 named.add(file)
                 resolved.setdefault(source, {})[url] = dict(base_entry)
                 continue
@@ -618,15 +624,15 @@ def _merge_announce(
                     f" is missing from {winner_rev}"
                 ) from exc
             resolved_file = newest_entry["file"]
-            (repo_root / resolved_file).write_text(text, encoding="utf-8")
+            _write_announce_file(repo_root, resolved_file, text)
             named.add(resolved_file)
             resolved.setdefault(source, {})[url] = {
                 "file": resolved_file,
                 "sha256": winner_entry["sha256"],
                 "fetched": winner_entry["fetched"],
             }
-    (repo_root / ANNOUNCE_INDEX).write_text(
-        json.dumps(resolved, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    _write_announce_file(
+        repo_root, ANNOUNCE_INDEX, json.dumps(resolved, ensure_ascii=False, indent=2) + "\n"
     )
     tree = repo_root / ANNOUNCE_DIR
     for path in tree.rglob("*"):
