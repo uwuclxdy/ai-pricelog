@@ -3181,6 +3181,15 @@
       },
       "vendor": "alibaba"
     },
+    "fireworks/ultramarine-1-flash": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "ultramarine-1-flash"
+        ]
+      },
+      "vendor": null
+    },
     "fireworks/ultramarine-1-flash-us": {
       "curated": false,
       "sources": {
