@@ -8904,6 +8904,15 @@
       },
       "vendor": "meta"
     },
+    "openrouter/meta/muse-image-2": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "meta/muse-image-2"
+        ]
+      },
+      "vendor": "meta"
+    },
     "openrouter/meta/muse-spark-1.1": {
       "curated": false,
       "sources": {
@@ -8954,6 +8963,15 @@
       "sources": {
         "openrouter": [
           "meta/muse-spark-open"
+        ]
+      },
+      "vendor": "meta"
+    },
+    "openrouter/meta/muse-video-2": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "meta/muse-video-2"
         ]
       },
       "vendor": "meta"
