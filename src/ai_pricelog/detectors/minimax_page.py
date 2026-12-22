@@ -1,6 +1,9 @@
 """detect MiniMax language models from the models-intro page.
 
 reads https://platform.minimax.io/docs/guides/models-intro.md (static markdown).
+the docs print legacy models inside a quoted accordion (`> | ... |`, two marks
+deep for the pricing page's language tables), so each line's leading quote marks
+are dropped first.
 language tables list each model as a link in the first cell, either markdown or
 an html <a> tag (the 2026-09-28 restructure wraps preview models in <a>); only
 ids matching ^MiniMax-M\\d[\\w.-]*$ qualify: a version digit must follow
@@ -61,6 +64,7 @@ _BARE_ID_RE = re.compile(
     _ID_LEFT_EDGE + r"(?:MiniMax[-\s])?M\d[\w.-]*?" + _ID_RIGHT_EDGE, re.IGNORECASE
 )
 _TAG_RE = re.compile(r"<[^>]*>")
+_QUOTE_MARKS_RE = re.compile(r"^(?:> ?)+", re.MULTILINE)
 
 
 def _model_name(cell: str) -> str:
@@ -102,9 +106,14 @@ def _row_model_id(row: list[str]) -> str | None:
     return match.group(0) if match else None
 
 
+def without_quote_marks(text: str) -> str:
+    """the page text with each line's leading blockquote marks dropped."""
+    return _QUOTE_MARKS_RE.sub("", text)
+
+
 def detect(cfg: ProviderCfg) -> list[str]:
     """current MiniMax-M ids, page order; unreadable tables/rows detect-skip."""
-    text = fetch_text(cfg.detector_url)
+    text = without_quote_marks(fetch_text(cfg.detector_url))
     blocks = markdown_pipe_blocks(text)
     if not blocks:
         raise FetchError(f"no pipe lines found on {cfg.detector_url}")

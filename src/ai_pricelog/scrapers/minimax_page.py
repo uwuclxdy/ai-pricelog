@@ -1,6 +1,7 @@
 """scrape MiniMax pay-as-you-go pricing.
 
-reads https://platform.minimax.io/docs/guides/pricing-paygo.md (static markdown).
+reads https://platform.minimax.io/docs/guides/pricing-paygo.md (static markdown),
+with quote marks dropped as in detection.
 token-priced tables have a header `Model | Input | Output | ...`, matched on
 folded headings (case, whitespace, &/and), so a recased header still scrapes
 and a `**Model / API**` table stays out. the live page bolds each header name
@@ -42,7 +43,13 @@ from __future__ import annotations
 import re
 
 from ai_pricelog.config import ProviderCfg
-from ai_pricelog.detectors.minimax_page import _ID_LEFT_EDGE, _ID_RIGHT_EDGE, _LINK_RE, _TAG_RE
+from ai_pricelog.detectors.minimax_page import (
+    _ID_LEFT_EDGE,
+    _ID_RIGHT_EDGE,
+    _LINK_RE,
+    _TAG_RE,
+    without_quote_marks,
+)
 from ai_pricelog.pricing import Pricing
 from ai_pricelog.web import (
     FetchError,
@@ -134,7 +141,7 @@ def _is_pricing_table(table: list[list[str]]) -> bool:
 
 
 def scrape(cfg: ProviderCfg, model_id: str) -> Pricing | None:
-    text = fetch_text(cfg.scraper_url)
+    text = without_quote_marks(fetch_text(cfg.scraper_url))
     url = cfg.scraper_url
     tables = extract_markdown_tables(text)
     for table in tables:

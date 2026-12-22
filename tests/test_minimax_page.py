@@ -40,6 +40,66 @@ def feed_fixtures(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(minimax_scrape, "fetch_text", feed)
 
 
+@pytest.fixture
+def live_pages(monkeypatch: pytest.MonkeyPatch) -> None:
+    # whole pages captured 2026-12-22: both print the legacy models' tables
+    # inside a quoted accordion
+    pages = {
+        "models-intro.md": (FIXTURES / "models-intro-2026-12-22.md").read_text(),
+        "pricing-paygo.md": (FIXTURES / "pricing-paygo-2026-12-22.md").read_text(),
+    }
+
+    def feed(url: str) -> str:
+        return pages[url.rsplit("/", 1)[1]]
+
+    monkeypatch.setattr(minimax_detect, "fetch_text", feed)
+    monkeypatch.setattr(minimax_scrape, "fetch_text", feed)
+
+
+def test_detect_reads_the_quoted_legacy_table(minimax_cfg, live_pages, caplog):
+    assert minimax_detect.detect(minimax_cfg) == [
+        "MiniMax-M4",
+        "MiniMax-M4-Highspeed",
+        "MiniMax-M3.1-Flash",
+        "MiniMax-M3",
+    ]
+    assert not caplog.records
+
+
+@pytest.mark.parametrize(
+    ("model_id", "rates"),
+    [
+        ("MiniMax-M4", (0.8, 3.1, 0.05)),
+        ("MiniMax-M4-Highspeed", (1.6, 6.2, 0.1)),
+        ("MiniMax-M3.1-Flash", (0.15, 0.6, 0.015)),
+        ("MiniMax-M3", (0.3, 1.2, 0.06)),
+    ],
+)
+def test_scrape_prices_every_live_model(minimax_cfg, live_pages, model_id, rates):
+    pricing = minimax_scrape.scrape(minimax_cfg, model_id)
+    assert pricing is not None
+    assert (
+        pricing.input_cost_per_token,
+        pricing.output_cost_per_token,
+        pricing.cache_read_cost_per_token,
+    ) == pytest.approx([rate / 1e6 for rate in rates], rel=1e-9)
+
+
+@pytest.mark.parametrize(
+    ("line", "read"),
+    [
+        ("> | a |", "| a |"),
+        ("> > | a |", "| a |"),
+        (">>| a |", "| a |"),
+        ("| a > b |", "| a > b |"),
+        ("| > 512k |", "| > 512k |"),
+        (">", ""),
+    ],
+)
+def test_quote_marks_drop_only_from_the_line_start(line, read):
+    assert minimax_detect.without_quote_marks(f"{line}\n{line}") == f"{read}\n{read}"
+
+
 def test_detect_returns_language_models_in_page_order(minimax_cfg, feed_fixtures):
     assert minimax_detect.detect(minimax_cfg) == [
         "MiniMax-M3.1-Flash-Preview",
