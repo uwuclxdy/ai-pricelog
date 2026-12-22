@@ -589,6 +589,16 @@
       "citation": [
         "https://docs.perplexity.ai/docs/resources/changelog.md"
       ]
+    },
+    {
+      "id": "novita-open-source-llm-retirement-2026-12-31",
+      "provider": "novita",
+      "effective": "2026-12-31",
+      "timezone": "UTC",
+      "statement": "the changelog's December 31, 2026 Model Deprecation Notice (Open-Source LLMs) retires ten legacy open-source LLM and embedding models from the Novita platform at 10:00 UTC on Dec 31, 2026: deepseek/deepseek-v4-pro (to deepseek/deepseek-v4-pro-0813), stepfun/step-3.7-flash and stepfun/step-5-preview (to stepfun/step-5), zai-org/glm-4.6 and zai-org/glm-4.5-air (to zai-org/glm-5.4), tencent/hy3 (to tencent/hy4), and qwen/qwen-mt-plus, inclusionai/ling-3.0-flash-sante, inclusionai/ling-3.0-flash-fin and baai/bge-m3 with no replacement: after the cutoff API requests to the retired ids return an error, so their stored novita rows' rates stop applying from that instant. the notice states the 10:00 UTC cutoff explicitly, so UTC is the recorded frame",
+      "citation": [
+        "https://novita.ai/docs/changelog"
+      ]
     }
   ]
 }
