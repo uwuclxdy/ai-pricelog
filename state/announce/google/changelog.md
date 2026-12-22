@@ -169,7 +169,7 @@ Breaking API changes include function calling and `thought_signature` validation
 ## October 30, 2026 {#10-30-2026} * **Computer Use generally available (GA)**: Released the [Computer Use](/docs/computer-use) tool to general availability (GA) across the Interactions and GenerateContent APIs.
 ## October 27, 2026 {#10-27-2026} * **Gemini API CLI (`gemini-api`) beta**: Released the [Gemini API CLI](/docs/cli) (`gemini-api`), a stateless, zero-dependency command-line client for AI coding agents, scripts, and CI pipelines.
 Use `gemini-api` on the [Interactions API](/docs/interactions-overview) to generate text and media, analyze files, and run [Gemini managed agents](/docs/agents).
-See the [Gemini API CLI guide](/docs/cli) to get started.
+See the [Gemini API CLI guide](/docs/cli) to get started, and [GitHub Releases](https://github.com/google-gemini/gemini-api-cli/releases) for ongoing CLI release notes.
 ## October 26, 2026 {#10-26-2026} * **Generate Content API storage on by default**: New projects using the Generate Content API (`generateContent`, `streamGenerateContent`, and `batchGenerateContent`) on the paid tier now store requests by default (`store=true`), matching the Interactions API.
 Existing projects keep their current setting.
 To opt out, set `store=false` on individual requests or turn off Generate Content API logging in the **Settings** panel of the [Logs and Datasets](/logs) dashboard.
