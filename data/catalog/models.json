@@ -3251,6 +3251,15 @@
       },
       "vendor": "zai"
     },
+    "fireworks/glm-5.3-flash-ultra-fast-preview": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "glm-5.3-flash-ultra-fast-preview"
+        ]
+      },
+      "vendor": "zai"
+    },
     "fireworks/glm-5.3-flash-us": {
       "curated": true,
       "name": "GLM 5.3 Flash (US)",

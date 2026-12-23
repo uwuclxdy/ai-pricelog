@@ -110,8 +110,8 @@
   "fireworks": {
     "https://docs.fireworks.ai/updates/changelog": {
       "file": "state/announce/fireworks/changelog.md",
-      "sha256": "1016f5992d5372af6dd2f2e0f19a513b37b23934ffee56a9f445c4d0437e8492",
-      "fetched": "2026-12-22T04:00:28Z"
+      "sha256": "0b3253befeb6ee4ce77b1c5e4c88485a6f1f076f7d741500177c2e2c1302680f",
+      "fetched": "2026-12-23T13:00:24Z"
     }
   },
   "cohere": {
