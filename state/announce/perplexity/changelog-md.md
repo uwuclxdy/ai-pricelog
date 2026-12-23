@@ -4,6 +4,10 @@ endpoint: https://docs.perplexity.ai/.well-known/search?q={query} method: GET do
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Agent API: `medium` effort uses `medium@2026-11-11.0` again** As of December 22, 2026, the `medium` effort level resolves to `medium@2026-11-11.0`, which uses `openai/gpt-6-luna`.
+`medium@2026-12-17.0` (`perplexity/hydra-1-flash`) stays available as a pinned version.
+Pass `effort: "medium@2026-12-17.0"` to use it.
+See [Effort](https://docs.perplexity.ai/docs/agent-api/effort.md).
 **December 2026** **GPT Image 2 sunsets on February 10, 2027** `openai/gpt-image-2` is deprecated.
 It sunsets on February 10, 2027.
 From that date, this model is not available on the Orchestrator API.
@@ -27,6 +31,8 @@ See [Agent API Models](https://docs.perplexity.ai/docs/agent-api/models.md) and 
 **December 2026** **Agent API: `medium` effort now uses Hydra 1 Flash** The `medium` effort level now resolves to `medium@2026-12-17.0`, powered by `perplexity/hydra-1-flash` (`reasoning.effort: "low"`, `temperature: 0.3`, `top_p: 0.9`, `max_steps: 8`, `max_output_tokens: 524288`, `web_search` with `max_results: 12`, `max_tokens: 2500`, `max_tokens_per_page: 500`, and `fetch_url` with `max_urls: 1`).
 Call `effort: "medium"` to pick up the update automatically, or pin `effort: "medium@2026-11-11.0"` to stay on the previous `openai/gpt-6-luna` configuration.
 See [Effort](https://docs.perplexity.ai/docs/agent-api/effort.md).
+**Update:** As of December 22, 2026, `effort: "medium"` resolves to `medium@2026-11-11.0` again.
+To use the configuration in this entry, pass `effort: "medium@2026-12-17.0"`.
 **December 2026** **Gemini Helium on the Agent API and Orchestrator API** As of December 18, 2026, the Agent API and the Orchestrator API support `google/gemini-helium`, Google's Gemini Helium.
 The model has a 1,048,576-token context window and returns up to 65,536 output tokens.
 On the Orchestrator API, it requires usage Tier 1.
@@ -148,6 +154,11 @@ OpenAI sunsets GPT-5 mini and GPT-5 nano on December 11, 2026.
 See [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations).
 If you call one of these model IDs on the Orchestrator API, change to a different model.
 For current models, see [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
+**December 2026** **Agent API: `high` and `xhigh` now include the browser tool** The `high` and `xhigh` effort levels now resolve to `high@2026-12-10.0` and `xhigh@2026-12-10.0`.
+Both versions add the [`browser`](https://docs.perplexity.ai/docs/agent-api/tools/browser) tool to their default tools alongside their existing tools (`web_search`, `fetch_url`, and `sandbox` on `high`; `web_search`, `finance_search`, and `sandbox` on `xhigh`).
+In both effort levels, `browser` is programmatic-only: the model calls it from [Code Mode](https://docs.perplexity.ai/docs/agent-api/tools/code-mode.md) programs, and requests that set `tool_choice` to `{"type": "browser"}` return HTTP 400.
+Pin `high@2026-12-01.0` or `xhigh@2026-12-01.0` to keep the previous tool set without `browser`.
+See [Effort](https://docs.perplexity.ai/docs/agent-api/effort.md#pinning-an-effort-level-version).
 **December 2026** **Agent API: browser tool** Add `{"type": "browser"}` to `tools` to give the model a web browser.
 The model opens pages, reads them, clicks, types, takes screenshots, and downloads files.
 The response records each browser call as an `mcp_call` item.
@@ -216,6 +227,8 @@ See [Time Machine](https://docs.perplexity.ai/docs/agent-api/tools/web-search.md
 * **Unchanged:** The model and medium reasoning effort.
 Pin `high@2026-11-11.0` to keep direct tool calls and the earlier limits.
 See [Effort](https://docs.perplexity.ai/docs/agent-api/effort.md#pinning-an-effort-level-version).
+**Update:** As of December 22, 2026, `high` resolves to `high@2026-12-10.0`, which adds the `browser` tool.
+To use the tool set in this entry, pass `effort: "high@2026-12-01.0"`.
 **December 2026** **Gemini 4 Carbon on the Orchestrator API** `google/gemini-4-carbon` is now available on the Orchestrator API for organizations on usage tier 1 and higher.
 The rates are \$4.00 per million input tokens, \$20.00 per million output tokens, and \$0.20 per million cache-read tokens.
 The context window is 1,048,576 tokens, and the maximum output is 65,536 tokens.
@@ -231,6 +244,8 @@ For `xhigh`, the model calls `web_search`, `finance_search`, and `sandbox` only 
 The model, high reasoning effort, the 300-step limit, and context compaction settings are unchanged.
 Pin `xhigh@2026-11-18.0` to keep direct tool calls.
 See [Effort](https://docs.perplexity.ai/docs/agent-api/effort.md#pinning-an-effort-level-version).
+**Update:** As of December 22, 2026, `xhigh` resolves to `xhigh@2026-12-10.0`, which adds the `browser` tool.
+To use the `xhigh` tool set in this entry, pass `effort: "xhigh@2026-12-01.0"`.
 **December 2026** **OpenAI shuts down three GPT-5 models on December 11, 2026** OpenAI shuts down `gpt-5`, `gpt-5-mini`, and `gpt-5-nano` on December 11, 2026.
 See [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations).
 If you call one of these model IDs on the Agent API or the Orchestrator API, change to a different model before that date: * `openai/gpt-5` * `openai/gpt-5-mini` * `openai/gpt-5-nano` For current models, see [Agent API Models](https://docs.perplexity.ai/docs/agent-api/models.md) and [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
