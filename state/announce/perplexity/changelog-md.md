@@ -4,6 +4,33 @@ endpoint: https://docs.perplexity.ai/.well-known/search?q={query} method: GET do
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Higher token limits for DeepSeek V4.1 Flash and GLM 5.3 Flash** As of December 23, 2026, the per-organization limits of 1,000,000 tokens per minute and 5,000,000 tokens per hour on `perplexity/deepseek-v4.1-flash` and `perplexity/glm-5.3-flash` no longer apply.
+The two models now use the token limits for your usage tier, starting at 5,000,000 tokens per minute and 300,000,000 tokens per hour at Tier 0.
+On the Agent API, the change applies to `perplexity/glm-5.3-flash`.
+See [Orchestrator API Rate Limits](https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md#orchestrator-api-rate-limits) and [Agent API Token Rate Limits](https://docs.perplexity.ai/docs/admin/rate-limits-usage-tiers.md#agent-api-token-rate-limits).
+**December 2026** **DeepSeek V4.1 Flash 1214 has a 1,048,576-token context window** As of December 23, 2026, `perplexity/deepseek-v4.1-flash-1214` has a 1,048,576-token context window on the Orchestrator API.
+The context window was 262,144 tokens.
+`perplexity/deepseek-v4.1-flash` keeps its 262,144-token context window.
+See [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md).
+**December 2026** **Orchestrator API: `thinking.display` accepts `updates` on `/messages`** As of December 23, 2026, `POST /orchestrator/v1/messages` accepts `updates` as a `thinking.display` value, in addition to `summarized` and `omitted`.
+Any other value returns HTTP 400.
+See [Create Message](https://docs.perplexity.ai/api-reference/gateway-messages-post.md).
+**December 2026** **Seedance 2.6 on the Orchestrator API** As of December 23, 2026, the Orchestrator API supports `bytedance/seedance-2-6`, ByteDance's Seedance 2.6, for video generation at `POST /orchestrator/v1/videos/generations`.
+It takes the same request parameters as `bytedance/seedance-2-5`: from 4 to 30 seconds at 720p or 1080p, with an optional input image.
+`bytedance/seedance-2-6` costs \$0.2528 per second at 720p and \$0.622 per second at 1080p.
+It is available on usage Tier 1 and above.
+It is available on the Orchestrator API only, not on the Agent API.
+`bytedance/seedance-2-5` is still available, and its prices do not change.
+See [Video Generation](https://docs.perplexity.ai/docs/orchestrator/video-generation.md) and [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md#video-models).
+**December 2026** **`flex` service tier on Google Gemini models** As of December 23, 2026, the Agent API and the Orchestrator API apply the `flex` service tier to Google Gemini models.
+Set `service_tier` to `flex` to pay 0.5× the listed token rates.
+The response shows `"service_tier": "flex"`.
+A `flex` request can take longer than a default request.
+It can also return HTTP 429 with the message `upstream model is overloaded, please try again later` and a `Retry-After` header when a default request to the same model succeeds.
+The `priority` tier does not apply to Google Gemini models.
+In the [Batch API](https://docs.perplexity.ai/docs/agent-api/batch.md#billing), requests to Google Gemini models run on `flex`.
+Starting 20 to 24 hours after the batch was created, requests that start or resume run on the standard tier at their normal price.
+See [Agent API Models](https://docs.perplexity.ai/docs/agent-api/models.md#service-tiers) and [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models.md#billing).
 **December 2026** **Agent API: `medium` effort uses `medium@2026-11-11.0` again** As of December 22, 2026, the `medium` effort level resolves to `medium@2026-11-11.0`, which uses `openai/gpt-6-luna`.
 `medium@2026-12-17.0` (`perplexity/hydra-1-flash`) stays available as a pinned version.
 Pass `effort: "medium@2026-12-17.0"` to use it.
