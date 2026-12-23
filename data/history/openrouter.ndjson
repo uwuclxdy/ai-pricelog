@@ -3035,6 +3035,7 @@
 {"schema":4,"source":"openrouter","model_id":"scaledown/summarize","observed_at":"2026-10-13","rates":{"input":0.04,"output":0.0},"limits":{"context":1000000},"provenance":{"name":"Summarize"}}
 {"schema":4,"source":"openrouter","model_id":"scaledown/toolcall-fast","observed_at":"2026-12-22","rates":{"input":0.04,"output":0.0},"limits":{"context":100000},"provenance":{"name":"Toolcall Fast"}}
 {"schema":4,"source":"openrouter","model_id":"scaledown/toolcall-fast","observed_at":"2026-12-23","removed":true,"rates":{"input":0.04,"output":0.0},"limits":{"context":100000}}
+{"schema":4,"source":"openrouter","model_id":"scaledown/toolcall-fast","observed_at":"2026-12-23","rates":{"input":0.04,"output":0.0},"limits":{"context":100000},"provenance":{"name":"Toolcall Fast"}}
 {"schema":4,"source":"openrouter","model_id":"scaledown/toolcall-fast:free","observed_at":"2026-12-15","rates":{"input":0.0,"output":0.0},"limits":{"context":100000},"provenance":{"name":"Toolcall Fast (free)"}}
 {"schema":4,"source":"openrouter","model_id":"scaledown/toolcall-fast:free","observed_at":"2026-12-22","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":100000}}
 {"schema":4,"source":"openrouter","model_id":"scaledown/toolcall:free","observed_at":"2026-12-01","rates":{"input":0.0,"output":0.0},"limits":{"context":1000000},"provenance":{"name":"Toolcall (free)"}}
