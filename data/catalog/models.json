@@ -1982,6 +1982,15 @@
       },
       "vendor": "zai"
     },
+    "deepinfra/glm-5.4": {
+      "curated": false,
+      "sources": {
+        "deepinfra": [
+          "glm-5.4"
+        ]
+      },
+      "vendor": "zai"
+    },
     "deepinfra/kimi-k3.1-pro": {
       "curated": false,
       "sources": {
