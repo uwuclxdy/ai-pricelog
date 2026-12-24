@@ -46,8 +46,8 @@
     },
     "https://platform.kimi.ai/docs/llms.txt": {
       "file": "state/announce/moonshot/llms-txt.md",
-      "sha256": "2bbd8cef851fba89a49737497206a7414b5bb0ad299c436382c08e6331901844",
-      "fetched": "2026-12-22T14:00:23Z"
+      "sha256": "787cfdef31462c6776780cace73ab27da54f291f445e1d285613896a8d38a14b",
+      "fetched": "2026-12-24T21:00:22Z"
     }
   },
   "minimax": {
@@ -84,8 +84,8 @@
   "perplexity": {
     "https://docs.perplexity.ai/docs/resources/changelog.md": {
       "file": "state/announce/perplexity/changelog-md.md",
-      "sha256": "b35a27396909d2fac78ff6dcd4dbf24288199baa021928ad3010dbb0347d9ac6",
-      "fetched": "2026-12-23T01:00:24Z"
+      "sha256": "a970a002ceec81ae4f8ebb78f1cf2e69d4d030a690528876ba56c5121f16930c",
+      "fetched": "2026-12-24T21:00:22Z"
     }
   },
   "together": {
@@ -143,8 +143,8 @@
   "digitalocean": {
     "https://docs.digitalocean.com/release-notes/": {
       "file": "state/announce/digitalocean/release-notes.md",
-      "sha256": "90b1f8f607bdba2d5cdf40036d64a9e038fd64b06da2ddbd897a16f58f702837",
-      "fetched": "2026-12-23T02:00:25Z"
+      "sha256": "1802d19d09f8a768c3033b49ee6697fa839e449bc097870147ee8fc9e6906492",
+      "fetched": "2026-12-24T21:00:22Z"
     }
   },
   "databricks": {
