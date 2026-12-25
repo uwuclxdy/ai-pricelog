@@ -1087,6 +1087,7 @@
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it","observed_at":"2026-12-10","rates":{"input":0.2,"output":0.4},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it","observed_at":"2026-12-18","rates":{"input":0.1,"output":0.34,"cache_read":0.1},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it","observed_at":"2026-12-22","rates":{"input":0.2,"output":0.4},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B"}}
+{"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it","observed_at":"2026-12-25","rates":{"input":0.069,"output":0.115,"cache_read":0.034},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:batch","observed_at":"2026-08-29","rates":{"input":0.39,"output":0.97},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B (batch)"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:batch","observed_at":"2026-09-18","removed":true,"rates":{"input":0.39,"output":0.97},"limits":{"context":262144}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:free","observed_at":"2026-08-26","rates":{"input":0.0,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B (free)"}}
