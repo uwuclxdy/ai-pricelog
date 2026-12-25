@@ -394,4 +394,4 @@ It is different from products such as Kimi Membership and Kimi Code — please d
 - [Terms of Service for Kimi OpenPlatform](https://platform.kimi.ai/docs/agreement/modeluse.md): Review the rules for accounts, API usage, billing, data, compliance, and the rights and obligations of Kimi Open Platform users.
 - [Kimi OpenPlatform Privacy Policy](https://platform.kimi.ai/docs/agreement/userprivacy.md): Learn how Kimi Open Platform collects, uses, stores, shares, and protects personal information and how users can exercise their data rights.
 - [Platform Changelog](https://platform.kimi.ai/docs/platform-changelog.md): Review historical Kimi Open Platform feature releases, model launches, product improvements, and issue fixes.
-## OpenAPI Specs - [openapi](/docs/admin-api/openapi.yaml) - [openapi](/docs/hosted-agents/openapi.yaml) - [openapi](/docs/openapi.json) ## Optional - [Playground](https://platform.kimi.ai/playground)
+## OpenAPI Specs - [openapi](/docs/admin-api/openapi.yaml) - [openapi](/docs/hosted-agents/openapi.yaml) - [openapi](/docs/openapi.json) ## Optional - [Playground](https://platform.kimi.ai/console/projects/playground)
