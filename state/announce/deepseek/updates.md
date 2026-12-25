@@ -1,5 +1,5 @@
-Change Log | DeepSeek API Docs Skip to main content DeepSeek V4.1 Flash has been updated to version V4.1-Flash-1214, with comprehensive enhancement of agent capabilities, focusing on long-horizon complex tasks.
-Click for details .
+Change Log | DeepSeek API Docs Skip to main content The Search API now supports image search: text-to-image and image-to-image search.
+Click to view the guide .
 DeepSeek API Docs Resources Integrations API Status FAQ English English 中文（中国） DeepSeek Platform 中 Quick Start API Guides API Reference News Change Log Change Log Change Log On this page Copy Markdown Copy Markdown Open Markdown Change Log Date: 2026-12-14 ​ DeepSeek-V4.1-Flash-1214 Update ​ DeepSeek V4.1 Flash was jointly trained on NVIDIA and Ascend 950DT GPUs and has been updated to the latest version DeepSeek-V4.1-Flash-1214.
 The new model is now live across Web, App & API.
 The API calling method and pricing remain unchanged — simply use deepseek-flash to access the latest model.
