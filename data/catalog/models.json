@@ -10371,6 +10371,15 @@
       },
       "vendor": "moonshotai"
     },
+    "openrouter/moonshotai/kimi-k3.2-flash": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "moonshotai/kimi-k3.2-flash"
+        ]
+      },
+      "vendor": "moonshotai"
+    },
     "openrouter/moonshotai/kimi-k3:batch": {
       "curated": false,
       "sources": {
