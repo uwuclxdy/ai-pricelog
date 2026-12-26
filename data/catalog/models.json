@@ -13323,6 +13323,15 @@
       },
       "vendor": "tencent"
     },
+    "openrouter/tencent/hy4.1-flash:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "tencent/hy4.1-flash:tee"
+        ]
+      },
+      "vendor": "tencent"
+    },
     "openrouter/thedrummer/cydonia-24b-v4.1": {
       "curated": false,
       "sources": {
