@@ -3298,6 +3298,15 @@
       },
       "vendor": "zai"
     },
+    "fireworks/glm-5.4": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "glm-5.4"
+        ]
+      },
+      "vendor": "zai"
+    },
     "fireworks/hy4-flash": {
       "curated": false,
       "sources": {
