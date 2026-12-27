@@ -7965,6 +7965,15 @@
       },
       "vendor": "deepseek"
     },
+    "openrouter/deepseek/deepseek-v3.2:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "deepseek/deepseek-v3.2:tee"
+        ]
+      },
+      "vendor": "deepseek"
+    },
     "openrouter/deepseek/deepseek-v4-flash-0731:batch": {
       "curated": false,
       "sources": {
