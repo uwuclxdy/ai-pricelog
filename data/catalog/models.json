@@ -9480,6 +9480,15 @@
       },
       "vendor": "meta"
     },
+    "openrouter/meta/muse-glimmer-1.5:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "meta/muse-glimmer-1.5:tee"
+        ]
+      },
+      "vendor": "meta"
+    },
     "openrouter/meta/muse-glimmer-30b:batch": {
       "curated": false,
       "sources": {

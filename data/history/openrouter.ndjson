@@ -1096,6 +1096,7 @@
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:tee","observed_at":"2026-12-10","rates":{"input":0.096,"output":0.296,"cache_read":0.05664},"limits":{"context":131072},"provenance":{"name":"Gemma 4 31B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:tee","observed_at":"2026-12-18","rates":{"input":0.12,"output":0.37,"cache_read":0.0708},"limits":{"context":131072},"provenance":{"name":"Gemma 4 31B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:tee","observed_at":"2026-12-22","rates":{"input":0.096,"output":0.296,"cache_read":0.05664},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B (TEE)"}}
+{"schema":4,"source":"openrouter","model_id":"google/gemma-4-31b-it:tee","observed_at":"2026-12-27","rates":{"input":0.095,"output":0.29,"cache_read":0.05605},"limits":{"context":262144},"provenance":{"name":"Gemma 4 31B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"google/lyria-3-clip-preview","observed_at":"2026-08-26","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Lyria 3 Clip Preview"}}
 {"schema":4,"source":"openrouter","model_id":"google/lyria-3-clip-preview","observed_at":"2026-12-15","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"unmapped":{"request":"0.04"},"provenance":{"name":"Lyria 3 Clip Preview"}}
 {"schema":4,"source":"openrouter","model_id":"google/lyria-3-pro-preview","observed_at":"2026-08-26","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Lyria 3 Pro Preview"}}
@@ -1343,6 +1344,8 @@
 {"schema":4,"source":"openrouter","model_id":"meta/muse-ember-1.1:free","observed_at":"2026-12-08","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Muse Ember 1.1 (free)"}}
 {"schema":4,"source":"openrouter","model_id":"meta/muse-ember-1.1:free","observed_at":"2026-12-16","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":1048576}}
 {"schema":4,"source":"openrouter","model_id":"meta/muse-glimmer-1.5","observed_at":"2026-12-19","rates":{"input":0.3,"output":1.2,"cache_read":0.04},"limits":{"context":1048576},"provenance":{"name":"Muse Glimmer 1.5"}}
+{"schema":4,"source":"openrouter","model_id":"meta/muse-glimmer-1.5","observed_at":"2026-12-27","rates":{"input":0.29,"output":1.2,"cache_read":0.039},"limits":{"context":1048576},"provenance":{"name":"Muse Glimmer 1.5"}}
+{"schema":4,"source":"openrouter","model_id":"meta/muse-glimmer-1.5:tee","observed_at":"2026-12-27","rates":{"input":0.3,"output":1.2,"cache_read":0.039},"limits":{"context":1048576},"provenance":{"name":"Muse Glimmer 1.5 (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"meta/muse-glimmer-30b","observed_at":"2026-08-26","rates":{"input":0.35,"output":1.5,"cache_read":0.04},"limits":{"context":131072},"provenance":{"name":"Muse Glimmer 30B"}}
 {"schema":4,"source":"openrouter","model_id":"meta/muse-glimmer-30b","observed_at":"2026-08-29","rates":{"input":0.3,"output":1.2,"cache_read":0.04},"limits":{"context":131072},"provenance":{"name":"Muse Glimmer 30B"}}
 {"schema":4,"source":"openrouter","model_id":"meta/muse-glimmer-30b","observed_at":"2026-09-03","rates":{"input":0.3,"output":1.1,"cache_read":0.04},"limits":{"context":131072},"provenance":{"name":"Muse Glimmer 30B"}}
