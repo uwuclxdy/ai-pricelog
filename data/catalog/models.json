@@ -6141,6 +6141,15 @@
       },
       "vendor": "inclusionai"
     },
+    "novita/inclusionai/ling-3.3-flash": {
+      "curated": false,
+      "sources": {
+        "novita": [
+          "inclusionai/ling-3.3-flash"
+        ]
+      },
+      "vendor": "inclusionai"
+    },
     "novita/kwaipilot/kat-coder-pro": {
       "curated": false,
       "sources": {
