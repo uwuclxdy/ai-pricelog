@@ -5907,6 +5907,15 @@
       },
       "vendor": "moonshot"
     },
+    "moonshot/kimi-k3.2-flash": {
+      "curated": false,
+      "sources": {
+        "moonshot": [
+          "kimi-k3.2-flash"
+        ]
+      },
+      "vendor": "moonshot"
+    },
     "moonshot/moonshot-v1-128k": {
       "curated": false,
       "sources": {
