@@ -3,6 +3,8 @@ Results are returned in Markdown.
 endpoint: https://platform.kimi.ai/docs/.well-known/search?q={query} method: GET documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/ --- > ## Documentation Index > Fetch the complete documentation index at: https://platform.kimi.ai/docs/llms.txt > Use this file to discover all available pages before exploring further.
 # Platform Changelog > Review historical Kimi Open Platform feature releases, model launches, product improvements, and issue fixes.
 This page is updated periodically with Kimi Open Platform product updates and related documentation changes.
+**December 2026** ### 🚀 Kimi K3.2 Flash launched Kimi's first Flash model, `kimi-k3.2-flash`, is now available with a 1M-token context window and native image and video input, balancing speed, cost, and performance.
+See [Kimi K3.2 Flash](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md) and [Model Inference Pricing](https://platform.kimi.ai/docs/pricing/chat.md).
 **November 2026** ### 🔒 Privacy Policy update Updated the [Privacy Policy](https://platform.kimi.ai/docs/agreement/userprivacy.md) with revised disclosures on how we collect, use, and share personal information, and the rights and choices available to users.
 ### 🤖 GitHub repository resources for Hosted Agents When creating a session or trigger, you can now mount public or private GitHub repositories and specify a branch, full commit SHA, and mount path.
 Agents can read code, modify files, and run tests directly, making this suitable for code review, bug fixes, and code migration tasks.
