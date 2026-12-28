@@ -629,6 +629,16 @@
       "citation": [
         "https://docs.perplexity.ai/docs/resources/changelog.md"
       ]
+    },
+    {
+      "id": "perplexity-deepseek-v4-1-flash-1017-sunset-2027-01-15",
+      "provider": "perplexity",
+      "effective": "2027-01-15",
+      "timezone": "UTC",
+      "statement": "the changelog's December 2026 entry 'DeepSeek V4.1 Flash 1017 sunsets on January 15, 2027' deprecates DeepSeek V4.1 Flash 1017 on the Perplexity Orchestrator API: perplexity/deepseek-v4.1-flash serves DeepSeek V4.1 Flash 1017, which sunsets on 2027-01-15, and after that date it is not available on the Orchestrator API; callers of perplexity/deepseek-v4.1-flash must change to perplexity/deepseek-v4.1-flash-1214 (DeepSeek V4.1 Flash 1214) before then, and the two model IDs have the same rates: $0.30 per million input tokens, $1.20 per million output tokens and $0.006 per million cached input tokens. the entry names no timezone; UTC is the recorded frame. the perplexity detector keys only perplexity/-prefixed Agent API catalog rows and no perplexity store row is keyed by this rule",
+      "citation": [
+        "https://docs.perplexity.ai/docs/resources/changelog.md"
+      ]
     }
   ]
 }
