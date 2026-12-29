@@ -1,7 +1,12 @@
 --- agent: instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages.
 Results are returned in Markdown.
 endpoint: https://docs.together.ai/.well-known/search?q={query} method: GET documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/ --- > ## Documentation Index > Fetch the complete documentation index at: https://docs.together.ai/llms.txt > Use this file to discover all available pages before exploring further.
-# Changelog **December 22, 2026** ## Post-training: multi-LoRA deployment for DeepSeek V4.1 Flash 1214 Low-rank adapters (LoRAs) trained on `deepseek-ai/DeepSeek-V4.1-Flash-1214` or its single-node variant `deepseek-ai/DeepSeek-V4.1-Flash-1214-8xb200` in [post-training](https://docs.together.ai/docs/post-training/overview.md) now register against `deepseek-ai/DeepSeek-V4.1-Flash-1214-MXFP4`.
+# Changelog **December 28, 2026** ## Fine-tuning files are deleted after 90 days without use Fine-tuning and calibration files are now deleted 90 days after they were last used.
+A file counts as used when it's uploaded, downloaded, previewed, or used by a fine-tuning or FP4 job.
+Deleting a file removes its contents and keeps its record, so `tg files retrieve` still shows it and the error for a deleted file names the date it was deleted.
+To use a deleted file again, upload it again and use the new file ID.
+See [Zero data retention](https://docs.together.ai/docs/administration/zero-data-retention.md#what-together-still-retains) and [Files](https://docs.together.ai/reference/cli/files.md#delete) for details.
+**December 22, 2026** ## Post-training: multi-LoRA deployment for DeepSeek V4.1 Flash 1214 Low-rank adapters (LoRAs) trained on `deepseek-ai/DeepSeek-V4.1-Flash-1214` or its single-node variant `deepseek-ai/DeepSeek-V4.1-Flash-1214-8xb200` in [post-training](https://docs.together.ai/docs/post-training/overview.md) now register against `deepseek-ai/DeepSeek-V4.1-Flash-1214-MXFP4`.
 You can [attach them to a multi-LoRA deployment](https://docs.together.ai/docs/post-training/multi-lora-deployment.md) of that model and choose an adapter per request.
 These adapters can't deploy with `--merge`.
 Inference checkpoints saved before this change aren't in the model registry, so they can't be deployed.
