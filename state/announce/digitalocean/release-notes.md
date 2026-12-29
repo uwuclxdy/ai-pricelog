@@ -1,6 +1,6 @@
 Release Notes | DigitalOcean Documentation Docs Platform Products Reference Support Sign Up Release Notes Give Feedback For AI agents: The documentation index is at https://docs.digitalocean.com/llms.txt .
 Markdown versions of pages use the same URL with index.html.md in place of the HTML page (for example, append index.html.md to the directory path instead of opening the HTML document).
-Release Notes Generated on 23 Dec 2026 Ask about this page Open in Claude Open in ChatGPT Copy page as Markdown View page as Markdown Set up agent Release notes track incremental improvements and major releases for the DigitalOcean cloud platform.
+Release Notes Generated on 29 Dec 2026 Ask about this page Open in Claude Open in ChatGPT Copy page as Markdown View page as Markdown Set up agent Release notes track incremental improvements and major releases for the DigitalOcean cloud platform.
 This page lists notes from the last 90 days .
 For AI tools, prefer Recent Release Notes ( /release-notes/recent/ or JSON ).
 For the full history, see the release notes archive .
@@ -9,12 +9,6 @@ Due to the high frequency of its updates, we keep a separate changelog for Kuber
 Until then, there is no additional charge for making a Droplet snapshot available in multiple regions.
 See Snapshots pricing .
 Learn more on Droplet Snapshot Regional Copy Pricing Beginning 1 January 2027 .
-Beginning 15 October 2026 for accounts that have never created a PostgreSQL or MySQL database cluster and 30 November 2026 for all accounts, PostgreSQL and MySQL Standard Edition no longer offer plans with more than 4 GiB of RAM or support standby and read-only nodes.
-Existing clusters are not affected.
-As of 11 December 2026, the Standard Edition restrictions apply only to a small subset of accounts.
-The original timeline has shifted, and the restrictions apply to all accounts when the rollout finishes.
-Basic - Shared CPU plans for Advanced Edition, originally announced for 15 October 2026, aren’t available yet.
-Learn more on PostgreSQL and MySQL Plan Changes Beginning 15 October 2026 .
 December 2026 21 December The following Anthropic model is now available on DigitalOcean Inference for serverless inference : Claude Opus 5.6 For more information, see the Available Models page .
 The following Anthropic model is now available on DigitalOcean Inference for serverless inference : Claude Sonnet 5.6 For more information, see the Available Models page .
 18 December You can now retrieve your team’s effective resource limits with the DigitalOcean API.
@@ -387,34 +381,6 @@ You cannot deploy any new agents with ADK.
 Agents already deployed with ADK continue to run normally and you are billed for model usage.
 If you are using a DigitalOcean-hosted model, you are charged for those model keys .
 Migration guidance and end-of-support timeline will be published in the future.
-September 2026 30 September You can no longer install extensions on PostgreSQL Advanced Edition clusters with CREATE EXTENSION .
-The pre-installed pg_repack , pg_stat_statements , pgaudit , plpgsql , and vector extensions remain available.
-To request another extension, contact support .
-See Supported PostgreSQL Extensions .
-Organization owners and admins can now view and adjust resource limits for every team in their organization from the new Resource limits tab of the organization dashboard.
-The tab shows per-resource usage and limits for each team, supports inline edits within each team’s tier maximum, and lets you request increases beyond the maximum on a team’s behalf.
-For more information, see How to Manage Resource Limits for Organization Teams .
-The following OpenAI model is now available on DigitalOcean Inference for serverless inference and Agent Development Kit: GPT-6.1 Sol For more information, see the Available Models page .
-You can now set how long your DigitalOcean session remains active before you need to sign in again.
-On the My Account page , the Session duration setting accepts whole-number values from 1 hour to 30 days and applies to all browsers and devices where you’re signed in.
-29 September Isolated Worker Nodes for DigitalOcean Kubernetes (DOKS) are now in general availability .
-Every worker node in an isolated cluster runs without a public IPv4 address, so nodes are removed from the public internet at the network level rather than only protected by a firewall.
-Outbound traffic, including node provisioning and container image pulls, routes through a VPC NAT Gateway, and other resources in the same VPC reach the nodes over private addresses.
-The Kubernetes API server stays publicly reachable so you can still manage the cluster.
-You can enable isolation only when you create a cluster running Kubernetes 1.36 or later.
-Released v1.175.0 of doctl , the official DigitalOcean CLI.
-This release deprecates the doctl gradient commands.
-doctl gradient agent commands have no CLI replacement.
-To manage agents, use the control panel or API .
-doctl gradient knowledge-base commands work but will be removed in a future release.
-Use doctl knowledge-base instead.
-To list models, regions, and OpenAI keys, use the doctl serverless-inference commands.
-28 September Valkey 9 is now available for database clusters .
-New clusters use Valkey 9 by default.
-Valkey 8 remains available for new and existing clusters.
-For version support, see Valkey version support and end-of-life dates .
-The following Anthropic model is now available on DigitalOcean Inference for serverless inference and Agent Development Kit: Claude Sonnet 5.5 For more information, see the Available Models page .
-25 September The following NVIDIA model is now available on DigitalOcean Inference for serverless inference and Agent Development Kit: Nemotron 3 Diarization For more information, see the Available Models page .
 Release Notes Regional Availability Accounts Teams Organizations Pricing Stripe Projects Billing AI Assistant public Support DDoS Protection Product Lifecycle Stages Resource Limits Service-Level Agreements Security on DigitalOcean DigitalOcean IP ranges (CSV) In this article...
 Release Notes Company About Careers Blog Legal Privacy Policy Trust Platform Docs Docs Home API Reference CLI Reference Release Notes llms.txt Trust Platform Community Tutorials Q&A Write for DOnations Currents Research Legal Code of Conduct Support Support Center Report Abuse © 2026 DigitalOcean, LLC.
 All rights reserved We can't find any results for your search.
