@@ -3442,6 +3442,15 @@
       },
       "vendor": "meta"
     },
+    "fireworks/muse-spark-open-ultra-fast-preview": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "muse-spark-open-ultra-fast-preview"
+        ]
+      },
+      "vendor": "meta"
+    },
     "fireworks/nvidia-nemotron-3-ultra-preview": {
       "curated": false,
       "sources": {

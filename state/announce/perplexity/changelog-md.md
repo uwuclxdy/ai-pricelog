@@ -4,6 +4,13 @@ endpoint: https://docs.perplexity.ai/.well-known/search?q={query} method: GET do
 # Changelog > Updates to the Perplexity API platform.
 > [!TIP] > > Have a feature request?
 Post it in the [Feature Requests](https://community.perplexity.ai/c/ideas/11) category on our community forum.
+**December 2026** **Orchestrator API: the request size limit is 128 MiB** The request body for [Create Chat Completion](https://docs.perplexity.ai/api-reference/gateway-chat-completions-post.md), [Create Message](https://docs.perplexity.ai/api-reference/gateway-messages-post.md), and [Create Response](https://docs.perplexity.ai/api-reference/gateway-responses-post.md) can now be up to 128 MiB (134,217,728 bytes).
+The limit was 32 MiB.
+The limit covers the whole body, including inline base64 data such as images.
+A larger body returns HTTP `413`.
+The response body can be an HTML page instead of a JSON error object, so check the status code.
+A model can accept less than this limit.
+For example, `anthropic/claude-haiku-4-5` returns HTTP `400` with the message `Input is too long.` when the body is approximately 32 MB or larger.
 **December 2026** **Decisions API: pplx-decider-flash-v1.2 removed from the model lists** `pplx-decider-flash-v1.2` sunsets on December 28, 2026.
 The Decisions API model lists, the pricing page, the API reference, and the pricing calculator do not include it.
 If you call `pplx-decider-flash-v1.2`, change to `pplx-decider-flash-v1.3`.
