@@ -3355,6 +3355,7 @@
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small","observed_at":"2026-11-27","rates":{"input":0.15,"output":0.5,"cache_read":0.03},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Small"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small","observed_at":"2026-12-11","rates":{"input":0.3,"output":1.0,"cache_read":0.03},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Small"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small","observed_at":"2026-12-16","rates":{"input":0.15,"output":0.5,"cache_read":0.03},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Small"}}
+{"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small","observed_at":"2026-12-29","rates":{"input":0.19,"output":1.5},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Small"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small:free","observed_at":"2026-11-09","rates":{"input":0.0,"output":0.0},"limits":{"context":1048576},"provenance":{"name":"Inkling 2 Small (free)"}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small:free","observed_at":"2026-11-19","removed":true,"rates":{"input":0.0,"output":0.0},"limits":{"context":1048576}}
 {"schema":4,"source":"openrouter","model_id":"thinkingmachines/inkling-2-small:tee","observed_at":"2026-12-21","rates":{"input":0.3,"output":1.0,"cache_read":0.03},"limits":{"context":524288},"provenance":{"name":"Inkling 2 Small (TEE)"}}
