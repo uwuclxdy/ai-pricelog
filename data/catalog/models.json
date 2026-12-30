@@ -1604,6 +1604,15 @@
       },
       "vendor": "deepseek"
     },
+    "databricks/deepseek-v4.1-flash-1214-priority": {
+      "curated": false,
+      "sources": {
+        "databricks": [
+          "deepseek-v4.1-flash-1214-priority"
+        ]
+      },
+      "vendor": "deepseek"
+    },
     "databricks/gemma-3-12b-it-priority": {
       "curated": false,
       "sources": {
