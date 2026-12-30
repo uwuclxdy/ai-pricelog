@@ -3415,6 +3415,15 @@
       },
       "vendor": "moonshot"
     },
+    "fireworks/kimi-k3.2-flash": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "kimi-k3.2-flash"
+        ]
+      },
+      "vendor": "moonshot"
+    },
     "fireworks/minimax-m3.1-flash": {
       "curated": false,
       "sources": {
