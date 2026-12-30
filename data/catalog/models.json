@@ -3460,6 +3460,15 @@
       },
       "vendor": "nvidia"
     },
+    "fireworks/nvidia-nemotron-3.5-super-vl": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "nvidia-nemotron-3.5-super-vl"
+        ]
+      },
+      "vendor": "nvidia"
+    },
     "fireworks/openai-gpt-oss-120b": {
       "curated": false,
       "sources": {
