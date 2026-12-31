@@ -13980,6 +13980,15 @@
       },
       "vendor": "z-ai"
     },
+    "openrouter/z-ai/glm-5.4:tee": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "z-ai/glm-5.4:tee"
+        ]
+      },
+      "vendor": "z-ai"
+    },
     "perplexity/hydra-1-flash": {
       "curated": false,
       "sources": {
