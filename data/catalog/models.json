@@ -2967,6 +2967,15 @@
       },
       "vendor": "moonshot"
     },
+    "digitalocean/kimi-k3.2-flash": {
+      "curated": false,
+      "sources": {
+        "digitalocean": [
+          "kimi-k3.2-flash"
+        ]
+      },
+      "vendor": "moonshot"
+    },
     "digitalocean/llama-4-maverick-17b-128e-instruct": {
       "curated": false,
       "sources": {
