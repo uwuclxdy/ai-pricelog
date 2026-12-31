@@ -1,7 +1,7 @@
 /* ============================================================
-   pricelog-ui - design tokens
+   design tokens
    Dark by default, and still full of light.
-   Neutrals hold hue 280 (Catppuccin lavender haze), never grey.
+   Neutrals hold hue 268 (indigo night), never grey.
    Every ratio in the comments measured, not estimated.
    ============================================================ */
 
@@ -53,39 +53,92 @@
 
   /* ---- Surfaces. The page is NOT the darkest thing possible;
      raising the floor is what makes a dark theme feel airy.
-     Surfaces rise TOWARD the light, wells sink below. ---- */
-  --well:      oklch(0.215 0.020 280);   /* inputs, code, tracks  */
-  --bg:        oklch(0.255 0.024 280);   /* the page              */
-  --surface-1: oklch(0.300 0.024 280);   /* cards, menus          */
-  --surface-2: oklch(0.345 0.026 280);   /* hover, nested         */
-  --surface-3: oklch(0.395 0.028 280);   /* pressed, selected     */
+     Surfaces rise TOWARD the light, wells sink below. Every surface holds the
+     sky's own hue at the sky's chroma, so a hovered or pressed surface over
+     the sky reads as the sky's indigo, never as a slate grey beside it. ---- */
+  --well:      oklch(0.215 0.030 268);   /* inputs, code, tracks  */
+  --bg:        oklch(0.255 0.034 268);   /* the page              */
+  --surface-1: oklch(0.300 0.036 268);   /* cards, menus          */
+  --surface-2: oklch(0.345 0.038 268);   /* hover, nested         */
+  --surface-3: oklch(0.395 0.040 268);   /* pressed, selected     */
 
-  /* The sky: one light above the page, the page hue drifted toward the accent,
-     painted on body::after as a radial ground 780px tall. The stops are
-     declared grounds, never an alpha over the page, so each is a measured pair.
-     On the peak: --text 9.89, --text-2 7.13, --text-3 5.37, --text-4 4.62:1,
-     --accent-text 7.73. On the mid: 10.87 / 7.84 / 5.90 / 5.08, --accent-text
-     8.50. NO HEADROOM: --text-4 falls under 4.5:1 once the ground passes
-     L 0.31, so the peak never rises. */
-  --sky-peak:  oklch(0.305 0.040 252);
-  --sky-mid:   oklch(0.278 0.032 262);
+  /* The sky: the page ground is one gradient down the whole document, painted
+     on the root, dusk at the top falling to ink within the first screen. The
+     stops are declared grounds, never an alpha over the page, so each is a
+     measured pair. The top stop is the lightest stop, and a glass card can sit
+     at the very top of a page, so that composite is what floors every light
+     text step on the sky: "the lit top" is the brightest point the lights
+     paint on the stop with the grain's lift on it, "the lit card" a hovered
+     glass card over it. A far cloud's pen line is lighter still than the top
+     stop, and floors bare text (measured at --cloud-pen). */
+  --sky-peak:  oklch(0.390 0.035 268);   /* #3d4558, 0     */
+  --sky-high:  oklch(0.334 0.051 268);   /* #2b3551, 140px */
+  --sky-mid:   oklch(0.264 0.036 268);   /* #1d2437, 360px */
+  --sky-low:   oklch(0.216 0.029 268);   /* #141927, 640px */
+  /* light's warm band above the foot; dusk runs straight from --sky-low to
+     ink, so its band is the foot itself and the stop lands on the foot */
+  --sky-glow:  oklch(0.163 0.026 268);
+  --sky-foot:  oklch(0.163 0.026 268);   /* #090d19, the foot */
+  --ground: linear-gradient(to bottom, var(--sky-peak) 0%, var(--sky-high) 140px, var(--sky-mid) 360px, var(--sky-low) 640px, var(--sky-glow) 100%, var(--sky-foot) 100%);
+  /* the lights over the top of the ground: an indigo glow and two blush
+     lights, each held at the floor the lit card leaves. The brightest point
+     they paint, evaluated as the gradients themselves at 390, 1440 and 2560
+     wide, is the lit top. The glow sits at 0.02, the faintest candidate alpha,
+     and keeps the lit card's margin; 0.04 erodes it. */
+  --sky-lights:
+    radial-gradient(70% 520px at 50% -180px, oklch(0.696 0.059 268 / 0.02), transparent 72%),
+    radial-gradient(62% 420px at 18% -120px, oklch(0.950 0.015 55 / 0.009), transparent 68%),
+    radial-gradient(62% 420px at 84% -140px, oklch(0.950 0.015 55 / 0.007), transparent 68%);
+  /* The lights' box stops where the last one fades out: -180px + 72% of
+     520px is 194.4px, and the box only ever painted transparency below it.
+     The drift keyframe keeps its 780px travel, so the glow crosses the view
+     at the same scroll offsets while the empty rest of the box is never
+     rastered. Light's low glow reaches 768px, so that theme keeps 780px. */
+  --sky-lights-h: 196px;
+  /* A fine static grain over the sky, so the gradient's 8-bit steps read as
+     texture rather than bands: a two-level grey tile laid on the ground with
+     an overlay blend, so it moves a ground both ways by at most its two table
+     values and has no clock. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0.488 0.512'/%3E%3CfeFuncG type='discrete' tableValues='0.488 0.512'/%3E%3CfeFuncB type='discrete' tableValues='0.488 0.512'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23g)'/%3E%3C/svg%3E");
+  /* The clouds behind the page and on the boot stage (ui.js draws them): a flat
+     plate under an ink line up close, cut paper in the middle, a thin pen line
+     far off; the plate and the paper each have a second, warmer one that stays
+     on the night's side of violet. Every tone is opaque, so a cloud's tone is
+     the ground itself for whatever text crosses it, one cloud over another
+     included. A card adds light to what lies behind it, and --text-4 on a soft
+     row in a card over a plate is the pair that holds the plates down. The pen
+     stands out by its hue: --text-4 barely clears the floor on it. */
+  --cloud:             oklch(0.368 0.072 260);   /* the plate: --text-4 on --cloud: 6.04:1 */
+  --cloud-blush:       oklch(0.370 0.074 280);   /* the warmer plate: --text-4 on --cloud-blush: 6.07:1 */
+  --cloud-rim:         oklch(0.140 0.038 262);   /* the ink line, under every ground: --text-4 on --cloud-rim: 11.40:1 */
+  --cloud-paper:       oklch(0.325 0.058 264);   /* the paper: --text-4 on --cloud-paper: 7.15:1 */
+  --cloud-paper-blush: oklch(0.350 0.062 284);   /* the warmer paper: --text-4 on --cloud-paper-blush: 6.57:1 */
+  --cloud-pen:         oklch(0.436 0.118 268);   /* the pen line: --text-4 on --cloud-pen: 4.62:1 */
+  /* The boot intro's lit cloud, brighter than the sky's top stop like the pen
+     line: it never sits under text, only over the intro's own veil, and its
+     status strip reads by the strip's dark body. --well on --cloud-lit: 5.62:1 */
+  --cloud-lit:   oklch(0.660 0.050 268);
   /* The accent band's ground, the page's closing ask: the page tone turned
-     toward the sapphire. --text 11.26, --text-2 8.12, --text-3 6.11, --text-4
-     5.26:1, --accent-text 8.81, and --accent as a fill 7.21 against it. */
-  --band-accent: oklch(0.265 0.050 242);
+     toward the sapphire and held near the indigo, past halfway from the
+     accent's hue to the page's, so the band reads as the palette's own.
+     --text on --band-accent: 13.12:1, --text-2 on --band-accent: 10.51:1,
+     --text-3 on --band-accent: 9.60:1, --text-4 on --band-accent: 8.64:1,
+     --accent-text on --band-accent: 9.61:1, --accent on --band-accent: 7.15:1. */
+  --band-accent: oklch(0.270 0.052 260);
 
   /* The system draws its own scrollbar, so the thumb is a graphic this file owns
-     and it clears 3:1 on every ground a scroller has: 5.20:1 on --well, 4.68 on
-     --bg, 4.05 on --surface-1, 3.43 on a --surface-2 hover tint. --surface-3, the
-     colour the retired native rule used, measures 1.67:1 on --bg. */
-  --scrollbar-thumb: oklch(0.640 0.028 280);
+     and it clears 3:1 on every ground a scroller has, the page's own bar over
+     the sky included. --scrollbar-thumb on --well: 8.13:1, --scrollbar-thumb on
+     --bg: 7.32:1, --scrollbar-thumb on --surface-1: 6.33:1, --scrollbar-thumb on
+     --surface-2: 5.36:1. */
+  --scrollbar-thumb: oklch(0.759 0.040 268);   /* #a6b0cb */
 
   /* Lines are a fallback, not the separation device */
-  --line:      oklch(0.345 0.026 280);
-  --line-soft: oklch(0.310 0.024 280);
+  --line:      oklch(0.345 0.038 268);
+  --line-soft: oklch(0.3379 0.036 268);   /* between rows: 1.15:1 on --surface-1, 1.33:1 on --bg */
 
   /* ---- Elevation. A lit top edge plus a dark contact shadow, both in-hue.
-     Never rgb(0 0 0): black shadow on lavender goes muddy.
+     Never rgb(0 0 0): black shadow on the indigo page goes muddy.
 
      A DARK PAGE HAS NO ROOM FOR A WIDE SOFT SHADOW. The page sits 46/255 on
      the blue channel, so a shadow has 46 levels of headroom, and a wide blur
@@ -102,106 +155,166 @@
      Measured on a 300x140 card, blue channel against --bg, deepest pixel and
      the width of that last 1-level band:
        --elev-1      23 levels under, 11 beside; band 3px under, 2px beside
-       --elev-2      23 / 12;  band 7 / 6
        --elev-float  34 / 18;  band 8 / 6
-     The shipped v1 set measured 9 / 5 with a 15px band, which is the ring.
+     9 / 5 with a 15px band is a ring.
 
      DEPTH IS NOT WHAT DRAWS THE CORNER, REACH IS. --elev-1's outer coat ran
      `0 8px 16px -6px` and its footprint reached 21px under the card, 13 beside
      and 18 out of the corner on the diagonal, so the far end of the footprint
      closed as a curve tracing the box and the corner read as a smear. Depth was
      never the problem: at `0 4px 8px -4px` the deepest pixel moves 24 to 23 and
-     the reach halves to 10 / 6 / 10. Her call 2026-09-06, candidate 4a.
+     the reach halves to 10 / 6 / 10.
 
      THE EDGE IS WHAT THE EYE READS AS THE CARD STARTING, not the tone step.
-     A card sits .045 L over the page and .065 is not available: the fourth
-     text step falls to 4.40:1 on it. So separation is bought on the edge and
-     the contact instead, where no colour moves and no ratio re-derives.
+     A card sits .045 L over the page, and the separation inside that step is
+     bought on the edge instead, where no colour moves and no ratio re-derives.
      Measured on a card at --surface-1: --lit-1 paints 18 sRGB levels of lift
      along the top, --lit-2 21.
 
-     A CARD CARRIES A DRAWN LINE. `.card` and `.stat-card` take `--card-line`,
-     a crisp 1px line drawn outside the box (box-shadow 0 0 0 1px, zero blur,
-     content box unchanged), her pick in the 2026-10-07 combo. A card at rest
-     wears the one line and no coat. Every other raised surface keeps the straight --lit-1,
-     and glass keeps --glass-edge. The line is a hairline, not a graphic, so it
-     is not held to a 3:1 floor; measured with tools/contrast.mjs against the
-     card's own fill and every surface it sits on, tightest first: sky peak
-     2.03:1, --surface-1 (the fill) 2.08:1, sky mid 2.24:1, --band-accent
-     2.32:1, --bg 2.41:1, --well 2.67:1. */
+     A CARD CARRIES AN INK OUTLINE AND, BY DEFAULT, NOTHING UNDER IT. Every
+     in-flow container takes `--card-line` (the card, the stat card, the tier,
+     the notices, the table and accordion shells, the page-state card; the marked tier draws it
+     in --accent) as a 2px outline drawn outside the box (a box-shadow spread,
+     zero blur, content box unchanged): --cel-card. Buttons and chips wear the
+     same ink as a 2px border over --cel-rest, the hard offset that says "you
+     can press this". The line is the ink, the boundary of every control, so it
+     is a graphic held to 3:1 on every ground it meets.
+     --ink on --surface-1: 9.21:1, --ink on --bg: 10.65:1, --ink on --well:
+     11.82:1.
+     Every other raised surface keeps the straight --lit-1, and glass keeps
+     --glass-edge. */
   --lit-1: inset 0 1px 0 0 oklch(1 0 0 / 0.085);
   --lit-2: inset 0 1px 0 0 oklch(1 0 0 / 0.100);
-  --card-line: oklch(0.48 0.032 280);
-  --contact-1: 0 1px 2px -1px oklch(0.11 0.025 280 / 0.72),
-               0 2px 4px -1px oklch(0.11 0.025 280 / 0.66),
-               0 4px 8px -4px oklch(0.11 0.025 280 / 0.60);
-  --contact-2: 0 1px 2px -1px oklch(0.11 0.025 280 / 0.66),
-               0 4px 8px -2px oklch(0.11 0.025 280 / 0.62),
-               0 10px 18px -8px oklch(0.11 0.025 280 / 0.58);
+  --ink: oklch(0.870 0.036 268);   /* #cad4ed, indigo-white */
+  --card-line: var(--ink);
+  /* the shadow tone: the sky's own hue at the shade a cel shadow takes, so a
+     shadow reads as the page showing under the control, never as black */
+  --cel: oklch(0.409 0.035 268);   /* #424a5e */
+  /* The hard shadow stays within a pixel of where it rests while the control
+     moves: the hover offset grows by the lift, the press offset shrinks by the
+     press, both on the transform's own curve. A container takes the 2px outline
+     alone, lifted or not; --cel-cloud is that outline over the hard offset, for
+     .card-cloud, the shadow a page may add under the box it is about. */
+  --cel-rest: 3px 3px 0 0 var(--cel);
+  --cel-hover: 5px 5.5px 0 0 var(--cel);
+  --cel-press: 1px 1px 0 0 var(--cel);
+  --cel-card: 0 0 0 2px var(--card-line);
+  --cel-card-hover: 0 0 0 2px var(--card-line);
+  --cel-cloud: 0 0 0 2px var(--card-line), 6px 6px 0 2px var(--cel);
+  --contact-1: 0 1px 2px -1px oklch(0.11 0.025 268 / 0.72),
+               0 2px 4px -1px oklch(0.11 0.025 268 / 0.66),
+               0 4px 8px -4px oklch(0.11 0.025 268 / 0.60);
+  --contact-2: 0 1px 2px -1px oklch(0.11 0.025 268 / 0.66),
+               0 4px 8px -2px oklch(0.11 0.025 268 / 0.62),
+               0 10px 18px -8px oklch(0.11 0.025 268 / 0.58);
   --elev-1: var(--lit-1), var(--contact-1);
-  --elev-2: var(--lit-2), var(--contact-2);
   --elev-float: var(--lit-2),
-                0 2px 4px -1px oklch(0.09 0.022 280 / 0.72),
-                0 6px 12px -3px oklch(0.09 0.022 280 / 0.68),
-                0 14px 22px -10px oklch(0.09 0.022 280 / 0.66);
-  --backdrop: oklch(0.16 0.02 280 / 0.66);
+                0 2px 4px -1px oklch(0.09 0.022 268 / 0.72),
+                0 6px 12px -3px oklch(0.09 0.022 268 / 0.68),
+                0 14px 22px -10px oklch(0.09 0.022 268 / 0.66);
+  --backdrop: oklch(0.16 0.02 268 / 0.66);
 
   /* ---- Glass. Real background blur, on the surfaces something passes behind:
-     the mobile topbar, the stuck section header, the floating panels, and a
-     panel over the scrim. The navbar is opaque in both of its states. The scrim
-     itself stays a flat tint.
+     the navbar, the mobile topbar, the stuck section header, the floating
+     panels, a panel over the scrim, and the scrims themselves, which run the
+     same blur and saturation over --backdrop so the page frosts under every
+     overlay; and on the surfaces the sky passes behind, the cards and the
+     docked sidebar, at their own lighter veil (--card-frost, --card-glass).
 
      NEITHER THE ALPHA NOR THE BAR TONE IS TASTE. A glass surface takes on part
      of whatever is behind it, and on a dark page that is nearly always dark, so
-     a surface tinted with --surface-1 reads as an opaque slab whatever the blur
-     (the 0.90 first material moved 22 levels over a white plate and two or
-     three over real content: every panel read as "not blurred"). Bars therefore
-     tint with --bg: a bar is the page held still, and content passing under it
-     is the only thing that says a surface is there. Panels keep the raised
-     tone at the clearest alpha the dim ramp allows: --text-2 holds 4.67:1 on
-     the worst case at 0.86 and fails at 0.82 (4.09:1), so 0.86 is the
-     floor. On that worst case, a white plate composited through the panel,
-     --text holds 6.48:1, --glass-dim 4.67, --glass-danger 4.62. The panel
-     moves 35.7 sRGB levels black to white, the measured (1 - alpha) * 255
-     identity confirmed on a plate. Filter chains do not buy the floor back:
-     crushing the backdrop enough to protect it crushes the blur with it,
-     measured across nine chains. ---- */
-  --glass-bar-tint: oklch(0.255 0.024 280 / 0.90);
-  /* the bar re-floors the same tokens as a panel, since the glass block names
-     both: --text-3/--text-4/--text-placeholder become --glass-dim, --danger
-     becomes --glass-danger, --text-disabled becomes --glass-disabled. Measured
-     over the bar's worst plate (white through 0.90 of the page colour): --text-2
-     6.21:1, --glass-danger 6.14:1, --glass-disabled 4.34:1. */
-  --glass-tint: oklch(0.300 0.024 280 / 0.86);
-  --glass-blur: 22px;
-  --glass-sat:  1.25;
-  --glass-dim:  oklch(0.800 0.030 280);   /* --text-3 and --text-4 on a panel:
-     4.67:1 on the worst case; unlifted, .720 / .680 fall to 3.52 / 3.03 */
-  --glass-danger: oklch(0.84 0.140 15);   /* 4.62:1 on the panel worst case.
-     --danger is 3.31:1 there, and the round-1 value L 0.78 fell to 4.04 at
-     0.86, so the re-floor moves with the alpha */
-  --glass-disabled: oklch(0.700 0.030 280);   /* 3.27:1 on the panel worst case.
-     --text-disabled falls to 2.49 there, and the opacity: 0.45 costume this
-     replaces measured 2.17, which is what the panel had been shipping */
-  /* A translucent tint over a translucent surface composites twice and drifts 21
-     levels with the backdrop: --accent-text on it measures 4.40:1. The same mix
-     laid down opaque holds one tone and 5.95:1 on a panel. This is the accent's
-     share of that opaque fill; the glass block mixes --accent-quiet from it onto
-     each surface's own --glass-ground, so a bar's fill reads the bar's tone. */
+     a surface tinted with --surface-1 looks like an opaque slab whatever the
+     blur (the 0.90 first material moved 22 levels over a white plate and two or
+     three over real content: every panel looked unblurred). Bars therefore
+     tint with the sky's own foot: a bar is the page held still, and content
+     passing under it is the only thing that says a surface is there. Panels
+     keep the raised tone at the clearest alpha the ramp still supports. On the
+     worst case, a white plate composited through the panel (#565B6A), --text-3
+     and --text-4 fall under the text floor, so both take a glass step;
+     --glass-danger and --glass-disabled take theirs there too. The
+     panel moves 56 sRGB levels black to white on a painted plate, the
+     (1 - alpha) * 255 identity. The dialog is one composite further in: the
+     scrim's 0.66 tint frosts the page first, and over a white page the panel
+     paints #323848, where every glass step holds its floor. Filter chains do
+     not buy the floor back: crushing
+     the backdrop enough to protect it crushes the blur with it, measured
+     across nine chains. ---- */
+  /* the bars (the navbar, the mobile topbar, the stuck section header) are the
+     ink of the sky's foot held at 0.72, so the sky and the content under a bar
+     read through it in either state. The bar re-floors the same tokens as a
+     panel, since the glass block names both: --text-2 becomes --glass-text-2,
+     --text-3/--text-4/--text-placeholder become --glass-dim, --danger becomes
+     --glass-danger, --text-disabled becomes --glass-disabled. The bar's worst
+     plate is white through the 0.72 tint (#4E515A); every one of those pairs
+     holds its floor there. */
+  --glass-bar-tint: oklch(0.163 0.026 268 / 0.72);
+  --glass-tint: oklch(0.300 0.036 268 / 0.78);
+  /* one frost for every glass surface, bars, cards and panels: a blur moves
+     no worst-plate ratio, which composites a flat plate */
+  --glass-blur: 18px;
+  --glass-sat:  1.35;
+  /* Cards frost the sky: an indigo veil at 0.055, denser at 0.065 under a
+     hovered interactive card. Only the sky and its clouds pass behind an
+     in-flow card, so its worst case is the lit top, the brightest point of the
+     sky any cloud leaves, where the page ramp still clears at rest and on the
+     lit card. */
+  --card-glass:       oklch(0.870 0.036 268 / 0.055);
+  --card-glass-hover: oklch(0.870 0.036 268 / 0.065);
+  /* Pre-blurred cards: the sky script bakes each cloud's blurred copy behind
+     the card, so a card lays only the veil that carries the blurred sky to
+     the live blur's look, at rest and under a hovered interactive card. Every
+     text step keeps its floor on it, over any stop of the sky and any cloud. */
+  --card-frost:       oklch(0.718 0.123 264 / 0.08);
+  --card-frost-hover: oklch(0.733 0.122 264 / 0.095);
+  /* every second body row of a table, the ink's own tone held soft: the body
+     ramp sits on it over --surface-1 in both themes */
+  --row-soft: oklch(0.870 0.036 268 / 0.05);
+  /* --text-2 on a panel: the page value already clears the text floor on the
+     panel's worst plate, so the glass step is the page's own */
+  --glass-text-2: var(--text-2);
+  --glass-dim:  oklch(0.870 0.030 268);   /* --text-3 and --text-4 on a panel:
+     this step clears the text floor on the worst case; unlifted, the page
+     value does not */
+  --glass-danger: oklch(0.945 0.140 15);   /* clears the text floor on the
+     panel worst case, where --danger does not; the re-floor moves with the
+     alpha */
+  --glass-disabled: oklch(0.750 0.030 268);   /* holds the 3:1 graphics floor on
+     the panel worst case; --text-disabled does not */
+  /* the two darkest series on a glass surface. On the panel's worst plate the
+     page values fall under the 3:1 graphics floor, so the two take their own
+     glass step at the lowest L that clears it; the other two clear as declared.
+     The opaque chart keeps the page ramp. */
+  --glass-series-1: oklch(0.743 0.110 238);
+  --glass-series-2: oklch(0.760 0.130 42);
+  /* --accent-text bare on a glass surface falls under the text floor on the
+     panel worst case, so it re-floors like the text steps: same hue, the
+     lowest L that clears the floor on the panel and in the dialog one
+     composite further in. */
+  --glass-accent-text: oklch(0.870 0.115 238);
+  /* --accent as a graphic on glass clears the 3:1 graphics floor on the panel
+     worst case, so the glass step is the page's own here, as it is in light. */
+  --glass-accent: var(--accent);
+  /* A translucent tint over a translucent surface composites twice and drifts
+     with the backdrop. The same mix laid down opaque holds one tone on a page
+     panel and on a glass one (the re-floored --glass-accent-text on it). This
+     is the accent's share of that opaque fill; the glass block mixes
+     --accent-quiet from it onto each surface's own --glass-ground, so a bar's
+     fill reads the bar's tone. */
   --glass-quiet-share: 16%;
   /* --danger-text on a glass surface, where --danger is already --glass-danger:
      the hover and press tints mix opaque onto the surface (--tint-ground), so
-     the plate behind it no longer moves them. On the panel 5.64 / 4.74:1, on
-     the bar 6.55 / 5.38, the menu hover 6.50; 0.86 leaves the panel press at
-     4.52, so 0.88 holds a margin over the floor. */
-  --glass-danger-text: oklch(0.88 0.140 15);
-  /* what every translucent tint in components.css mixes onto. Transparent, so
-     off glass a tint paints exactly as `X p%, transparent` did. A glass surface
-     sets its own tone here, turning each tint inside it into an opaque mix the
-     backdrop cannot move; every rule that paints an opaque ground resets it to
-     transparent, so a tint nested in that ground composites over it. One value
-     for both themes. */
-  --tint-ground: transparent;
+     the plate behind it no longer moves them. --glass-danger already clears its
+     own press, so the step is the one the page takes: the tinted label stays
+     lighter than the resting one. */
+  --glass-danger-text: oklch(0.955 0.140 15);
+  /* what every translucent tint in components.css mixes onto. The page's own
+     ground is the moving sky, so on the bare page a tint lays opaque on the
+     raised tone: a chip, never a composite over a gradient no ratio can be
+     taken on. A glass surface sets its own tone here, turning each tint inside
+     it into an opaque mix the backdrop cannot move; every rule that paints an
+     opaque ground resets it to transparent, so a tint nested in that ground
+     composites over it. One value for both themes. */
+  --tint-ground: var(--surface-1);
   /* the same glass tone for a tint painted OUTSIDE its own box (an invalid
      field's ring): an opaque ground resets --tint-ground on itself, but its
      ring lands on whatever surrounds it, so no rule resets this one */
@@ -214,68 +327,101 @@
      tone difference from its backdrop, since it takes that backdrop on, so the
      edge is what says where the pane starts. Still a hairline. */
   --glass-edge: oklch(1 0 0 / 0.10);
-  /* a dimmed icon is a graphic against the surface it sits on: on the dark
-     glass panel 0.85 leaves a text-3 icon at 2.99:1, under the 3:1 floor, so
-     the glass block lifts this to 0.90: 3.15 dark and 3.89 light for the
-     dimmest icons on the panel worst cases */
+  /* a dimmed icon is a graphic against the surface it sits on: the re-floored
+     text-3 tone clears the 3:1 graphics floor on the panel worst cases, where
+     this 0.7 would not, and it clears it on the lit card too. The glass
+     block's 0.90 is also the light page's own value, so an icon does not
+     change as it crosses onto glass there */
   --icon-dim: 0.7;
 
-  /* ---- Text. Nothing is pure white; purity reads as hard. ---- */
-  --text:   oklch(0.900 0.030 280);   /* 11.70:1 on --bg */
-  --text-2: oklch(0.800 0.030 280);   /*  8.43:1 */
-  --text-3: oklch(0.720 0.030 280);   /*  6.35:1 */
-  --text-4: oklch(0.680 0.030 280);   /*  5.47:1, the floor */
-  /* the hint inside a control. One step under --text-4 so a placeholder does
-     not read as a typed value or as metadata: 4.99:1 on --well. */
-  --text-placeholder: oklch(0.630 0.030 280);
-  /* a control that cannot act, her call 2026-09-02, replacing the opacity: 0.45
-     ten declarations across twelve component classes rode. It takes the 3:1 graphics floor rather than the 4.5:1
-     text floor, so it can sit a real step under --text-4: 4.99:1 on --well, 4.50
-     on --bg, 3.89 on --surface-1, 3.29 on the --surface-2 a disabled fill takes.
-     Dark shares the placeholder's value on purpose, since both say "present, not
-     live" and this ramp has exactly one step down there. Light does not: its
-     placeholder is pinned to --text-4 by the text floor, and a disabled label
-     pinned with it would read as enabled metadata, which is the whole defect. */
-  --text-disabled: oklch(0.630 0.030 280);
+  /* ---- Text. Nothing is pure white; purity reads as hard. One ramp on every
+     ground, floored on the lit card (the sky block above). Four steps, each
+     its own value, so a state that moves one step (an off legend key under
+     the pointer) paints a change. The ratio beside each is its --bg pair; the
+     measure matrix holds the lit top and the lit card floors. ---- */
+  --text:   oklch(0.952 0.016 268);   /* #eaeffa, --text on --bg: 13.74:1 */
+  --text-2: oklch(0.880 0.030 268);   /* #cfd7ec, --text-2 on --bg: 11.00:1 */
+  --text-3: oklch(0.852 0.034 268);   /* #c5cee5, --text-3 on --bg: 10.05:1 */
+  --text-4: oklch(0.820 0.038 268);   /* #b9c4de, --text-4 on --bg: 9.04:1, the floor */
+  /* the hint inside a control. Steps under --text-4 so a placeholder does not
+     read as a typed value or as metadata: --text-placeholder on --well: 5.01:1. */
+  --text-placeholder: oklch(0.630 0.030 268);
+  /* a control that cannot act, replacing the opacity: 0.45 ten declarations
+     across twelve component classes rode. It takes the 3:1 graphics floor
+     rather than the text floor, so it sits a step under --text-4. A bare
+     form's disabled control sits on the sky, not on a plate, and the lit card
+     is the ground that binds it. --text-disabled on --well: 7.60:1,
+     --text-disabled on --bg: 6.84:1, --text-disabled on --surface-1: 5.92:1,
+     --text-disabled on --surface-2: 5.01:1. */
+  --text-disabled: oklch(0.740 0.030 268);
 
-  /* ---- Accent: Catppuccin sapphire. The break in the overcast. ---- */
-  --accent:       oklch(0.76 0.110 238);   /* 7.49:1 as text on --bg */
-  --accent-hover: oklch(0.82 0.115 238);   /* brighter in dark      */
-  --accent-press: oklch(0.70 0.105 238);
-  --accent-text:  oklch(0.82 0.115 238);   /* 9.15:1 as type, the only accent as text */
-  --accent-quiet: oklch(0.76 0.110 238 / 0.16);
+  /* ---- Accent: Catppuccin sapphire, the break in the overcast; the one filled
+     button takes her eye blue (--eye) instead. ---- */
+  --accent:       oklch(0.76 0.110 238);   /* --accent on --bg: 7.49:1, --accent on --surface-3: 4.47:1 */
+  --accent-hover: oklch(0.88 0.095 238);   /* a hovered text link, a step over --accent-text */
+  --accent-press: oklch(0.73 0.105 238);
+  --accent-text:  oklch(0.85 0.100 238);   /* --accent-text on --bg: 10.06:1, the only accent as text */
+  --focus-ring:   var(--accent);   /* --focus-ring on --cel: 4.21:1 */
+  /* opaque on the raised tone, the root's --tint-ground, for the same reason.
+     Mixed in oklch, so the hue walks from the accent's toward the surface's
+     indigo by the surface's share: a selection fill reads as the palette's
+     own, while the marks keep the full accent */
+  --accent-quiet: color-mix(in oklch, var(--accent) var(--glass-quiet-share), var(--surface-1));
   --accent-line:  oklch(0.76 0.110 238 / 0.38);
   --accent-glow:  0 0 10px 0 oklch(0.76 0.110 238 / 0.55);
-  --on-accent:    oklch(0.22 0.020 280);   /* 8.22:1 on the fill */
+  --on-accent:    oklch(0.22 0.020 268);   /* --on-accent on --accent: 8.21:1, --on-accent on --accent-press: 7.37:1 */
+  /* Her eye blue: the one filled button, the theme eye's iris. White on it
+     reads under the text floor in both themes, so its label is the ink of the
+     sky's foot: --ink-on-eye on --eye: 5.74:1. */
+  --eye:        oklch(0.640 0.173 250.6);   /* #1e8ff0 */
+  --ink-on-eye: oklch(0.163 0.026 268);     /* #090d19 */
+  /* her white fur: the eye toggle's white and glint, one value in both themes */
+  --fur: oklch(0.993 0.007 97);   /* #fefdf8 */
 
-  /* no on-colour: identity rule 7 makes accent-2 annotation only, never a fill,
+  /* the dark counterpart of the light accent-label remix: no dark rule reads
+     it, the remix is light-only, but the token is declared in both themes */
+  --accent-label: color-mix(in srgb, var(--accent) 70%, var(--text) 30%);
+
+  /* no on-colour: accent-2 is annotation only, never a fill,
      so the pair it would sit on cannot exist */
-  --accent-2:    oklch(0.72 0.130 42);     /* editorial, 6.09:1, once per screen */
+  --accent-2:    oklch(0.855 0.086 48);    /* #ffbf9e, editorial, once per screen */
 
-  /* The brand mark's ring: rose, the identity accent. A 2px graphic on the
-     .sona, held to the 3:1 graphics floor on every bar surface it sits on;
-     measured with tools/contrast.mjs: surface-1 6.06:1, well 7.78:1, --bg
-     7.01:1, sky peak 5.93:1 dark; 5.16 / 4.20 / 4.59 / 5.16 light. */
-  --brand-ring: oklch(0.76 0.110 340);
+  /* The brand mark's ring is the ink outline every control and card wears, so
+     the mark is one more inked shape, never a second accent. A 2px graphic on
+     the .sona, held to the 3:1 graphics floor on every bar surface and sky
+     ground it sits on: its pairs are --ink's, above. */
+  --brand-ring: var(--ink);
 
-  /* ---- Status. Levelled under --text so no pill outshouts a title. ---- */
-  --success: oklch(0.80 0.130 150);   /* 8.89:1 */
-  --warning: oklch(0.84 0.110  90);   /* 9.68:1 */
-  --danger:  oklch(0.72 0.140  15);   /* 5.98:1 */
-  /* the danger label on its own hover and press tint: --danger there falls to
-     4.04 / 3.49:1 on surface-1, because label and tint are one hue. Lightness
-     stepped, chroma held: 6.04 / 5.16:1 on --bg, 5.27 / 4.55 on surface-1, and
-     5.76 on .menu-item.danger's 10 percent hover. */
-  --danger-text: oklch(0.81 0.140  15);
-  --on-danger:  oklch(0.22 0.02  15); /* 6.58:1 on the fill */
-  --info: var(--accent);              /* folded in: it was the same hue */
+  /* ---- Status. Levelled under --text so no pill outshouts a title; each
+     clears the text floor on the lit card. ---- */
+  --success: oklch(0.84 0.120 150);   /* --success on --bg: 10.11:1 */
+  --warning: oklch(0.84 0.110  90);   /* --warning on --bg: 9.67:1 */
+  --danger:  oklch(0.86 0.090  15);   /* --danger on --bg: 9.75:1 */
+  /* the danger label on its own hover and press tint, a step lighter than the
+     resting label because label and tint are one hue: the tinted label keeps
+     the text floor on the 16 and 24 percent tints over surface-1. */
+  --danger-text: oklch(0.90 0.070  15);
+  --on-danger:  oklch(0.22 0.02  15); /* --on-danger on --danger: 10.74:1 */
+  /* the status grounds: a notice and the validation summary on their own hue,
+     at the raised tone's lightness, so the panel reads as its status on the
+     indigo page rather than as a neutral navy. A mix of the status into
+     --surface-1 cannot get there: the surface's own chroma holds the hue at 268
+     until the share lifts the ground past the text's floor. --text on
+     --success-quiet: 11.66:1, --text-2 on --success-quiet: 9.34:1, --success on
+     --success-quiet: 8.58:1, --text on --warning-quiet: 11.85:1, --text-2 on
+     --warning-quiet: 9.49:1, --warning on --warning-quiet: 8.34:1, --text on
+     --danger-quiet: 12.06:1, --text-2 on --danger-quiet: 9.66:1, --danger on
+     --danger-quiet: 8.56:1, --accent-text on --danger-quiet: 8.84:1. */
+  --success-quiet: oklch(0.300 0.040 150);
+  --warning-quiet: oklch(0.300 0.036  90);
+  --danger-quiet:  oklch(0.300 0.042  15);
 
   /* ---- Chart series. Four slots; the ORDER is the CVD mechanism, and what it
      buys is that each dichromat's CLOSEST pair never lands on adjacent slots.
      Simulated (Vienot, Brettel & Mollon 1999) and measured as oklab distance:
-     protan's closest pair is 1-3 at 0.0355 with orange sitting between them,
-     deutan's is 2-4 at 0.0516 with mauve sitting between them, and the closest
-     pair a legend does put side by side is 3-4 at 0.1666 / 0.1419. A fifth
+     protan's closest pair is 1-3 at 0.0670 with orange sitting between them,
+     deutan's is 2-4 at 0.0461 with mauve sitting between them, and the closest
+     pair a legend does put side by side is 3-4 at 0.1583 / 0.1563. A fifth
      series is a legend problem, not a palette problem, and yellow and red never
      join a series: they read as status.
 
@@ -288,19 +434,21 @@
 
      Slot 3 is mauve rather than the sky it shipped as. Sky measured 0.0955 from
      sapphire in normal vision, 2.5x closer than any other pair, and the two read
-     as one series; mauve puts the ramp's worst normal-vision pair at 0.1411.
-     Measured on --surface-1 (WCAG 1.4.11, 3:1 graphics floor):
-     5.21 / 5.27 / 6.62 / 6.45:1. Re-measure if --surface-1 moves. ---- */
-  --chart-series-1: oklch(0.70 0.110 238);   /* sapphire */
-  --chart-series-2: oklch(0.72 0.130 42);    /* orange   */
-  --chart-series-3: oklch(0.78 0.100 305);   /* mauve    */
+     as one series; mauve puts the ramp's worst normal-vision pair at 0.1553.
+     Measured on --surface-1, a chart's opaque ground (WCAG 1.4.11, 3:1
+     graphics floor): --chart-series-1 on --surface-1: 5.82:1, --chart-series-2
+     on --surface-1: 5.88:1, --chart-series-3 on --surface-1: 8.16:1,
+     --chart-series-4 on --surface-1: 6.44:1. Re-measure if --surface-1
+     moves. ---- */
+  --chart-series-1: oklch(0.73 0.110 238);   /* sapphire */
+  --chart-series-2: oklch(0.75 0.130 42);    /* orange   */
+  --chart-series-3: oklch(0.84 0.085 305);   /* mauve    */
   --chart-series-4: oklch(0.75 0.120 150);   /* green    */
 
-  /* ---- Radius. Softer than v1's 1px, which rendered as 0. ---- */
-  --r-1: 10px;   /* controls        */
-  --r-2: 14px;   /* cards, menus, icon tiles */
-  --r-3: 18px;   /* modals, sheets  */
-  --r-4: 24px;   /* KPI tiles       */
+  /* ---- Radius ---- */
+  --r-1: 12px;   /* controls, and the small shapes: sona, icon tile, tooltip, segmented control */
+  --r-2: 20px;   /* cards, menus, popovers, modals */
+  --r-dock: 24px;   /* a card docked to a phone's bottom edge; no shipped part takes it yet */
   --r-pill: 999px;
 
   /* ---- Motion. Duration follows distance. ---- */
@@ -310,18 +458,20 @@
   --dur-near:  180ms;   /* under 12px: toast, popover, tooltip */
   --dur-far:   260ms;   /* a panel's worth: sheet, accordion   */
   --dur-cross: 360ms;   /* across the viewport: drawer         */
-  --dur-slide: 440ms;   /* sliding indicators only             */
+  --dur-slide: 440ms;   /* no reader: the inks run --ink-settle */
   --stagger:    40ms;   /* per item, capped at 6               */
   --dur-out:      calc(var(--dur-tint) * 0.6);  /* exits run at 0.6x */
   --dur-out-near: calc(var(--dur-near) * 0.6);
   --dur-out-far:  calc(var(--dur-far)  * 0.6);
 
-  /* ---- The jelly press (2026-10-07 combo). A spring settle, NOT a travel
-     distance, so it takes no --dur-* slot: --press-dur is how long the wobble
-     takes to settle, and --press-spring is the 320/18 spring sampled over
-     49 points as a linear() curve, normalized to settle at 1. ---- */
-  --press-dur: 380ms;
-  --press-spring: linear(0, 2.0833% 0.0098, 4.1667% 0.0372, 6.2500% 0.0793, 8.3333% 0.1334, 10.4167% 0.1970, 12.5000% 0.2675, 14.5833% 0.3428, 16.6667% 0.4208, 18.7500% 0.4996, 20.8333% 0.5777, 22.9167% 0.6538, 25.0000% 0.7267, 27.0833% 0.7954, 29.1667% 0.8592, 31.2500% 0.9176, 33.3333% 0.9702, 35.4167% 1.0168, 37.5000% 1.0574, 39.5833% 1.0919, 41.6667% 1.1205, 43.7500% 1.1435, 45.8333% 1.1613, 47.9167% 1.1740, 50.0000% 1.1823, 52.0833% 1.1865, 54.1667% 1.1871, 56.2500% 1.1845, 58.3333% 1.1793, 60.4167% 1.1718, 62.5000% 1.1626, 64.5833% 1.1520, 66.6667% 1.1404, 68.7500% 1.1281, 70.8333% 1.1155, 72.9167% 1.1028, 75.0000% 1.0904, 77.0833% 1.0783, 79.1667% 1.0668, 81.2500% 1.0560, 83.3333% 1.0461, 85.4167% 1.0370, 87.5000% 1.0289, 89.5833% 1.0217, 91.6667% 1.0155, 93.7500% 1.0103, 95.8333% 1.0060, 97.9167% 1.0026, 1);
+  /* ---- The press. A pose, NOT a travel distance, so it takes no --dur-*
+     slot. A light press lands fast and lets go fast: --press-in carries a
+     control into its pressed pose, --press-dur back out of it (and into the
+     hover lift), both on --press-spring, the arrival curve, which decelerates
+     with no overshoot, so the squish reads as a tap rather than a wobble. ---- */
+  --press-in: 80ms;
+  --press-dur: 150ms;
+  --press-spring: var(--ease-out);
 
   /* ---- Type. 9 distinct steps; 11px and 12px are real tokens. ---- */
   --t-1: 11px; --t-2: 12px; --t-3: 14px; --t-4: 16px;
@@ -336,9 +486,8 @@
   --page-w: 1200px;   /* .page column; one override retunes a build */
   /* prose measure, MEASURED against loaded Onest at --t-4 rather than estimated.
      A line that runs the full page column is a line nobody finishes, and erring
-     short is the safer side of 66. The width sweep behind the value, five
-     candidates against two samples, is in references/rhythm.md; it lived here
-     too and the two copies had already drifted apart on one sample. */
+     short is the safer side of 66. The value won a sweep of five widths against
+     two samples. */
   --page-narrow: 528px;
   --navbar-h: 56px;   /* the navbar's own height, and nothing else reads it as an offset */
   --topbar-h: 52px;   /* the mobile bar's own height */
@@ -367,69 +516,126 @@
 }
 
 /* Radius preset: sharp is the opt-in variant, real 0 */
-[data-radius="sharp"] { --r-1: 0px; --r-2: 0px; --r-3: 0px; --r-4: 0px; }
+[data-radius="sharp"] { --r-1: 0px; --r-2: 0px; --r-dock: 0px; }
 
 /* ---- Light theme (Latte). EVERY colour and elevation token is
-   re-declared, because a partial override is the bug that broke
-   v1's light theme: its tints were mixed from the dark accent.
+   re-declared, because a partial override
+   leaves tints mixed from the dark accent.
    Ratios measured against THIS block's --bg. ---- */
 [data-theme="light"] {
   color-scheme: light;
 
-  --surface-3: oklch(0.905 0.010 275);   /* pressed: light goes DOWN */
-  /* 3.58:1 on --well, 3.92 on --bg, 4.40 on --surface-1, 3.69 on the hover tint */
-  --scrollbar-thumb: oklch(0.570 0.010 275);
-  --surface-2: oklch(0.935 0.008 275);   /* hover                    */
-  --well:      oklch(0.925 0.008 275);
-  --bg:        oklch(0.955 0.006 275);
-  --surface-1: oklch(0.995 0.003 275);   /* cards still rise         */
-  /* Light falls onto a light page too: the top goes whiter, which only raises
-     every text ratio there. On the peak: --text 13.46, --text-4 5.55:1,
-     --accent-text 5.68; on the mid 12.72 / 5.25 / 5.37. The peak sits at the
-     card's own lightness, so a card under it separates on the drawn line
-     alone. */
-  --sky-peak:  oklch(0.995 0.008 240);
-  --sky-mid:   oklch(0.975 0.007 255);
-  /* --text 11.17, --text-2 6.94, --text-3 4.92, --text-4 4.61:1, --accent-text
-     4.72; --accent as a fill 3.82 against it, over the 3:1 graphics floor */
-  --band-accent: oklch(0.930 0.030 238);
+  --surface-3: oklch(0.905 0.016 268);   /* pressed: light goes DOWN */
+  /* --scrollbar-thumb on --well: 5.34:1, --scrollbar-thumb on --bg: 5.85:1,
+     --scrollbar-thumb on --surface-1: 6.57:1, --scrollbar-thumb on --sky-peak:
+     3.36:1 */
+  --scrollbar-thumb: oklch(0.476 0.037 268);   /* #535c72 */
+  --surface-2: oklch(0.935 0.013 268);   /* hover                    */
+  --well:      oklch(0.925 0.013 268);
+  --bg:        oklch(0.955 0.010 268);
+  --surface-1: oklch(0.995 0.004 268);   /* cards still rise         */
+  /* Periwinkle to cream. The top stop is the darkest point of the light sky:
+     the cream lights and the clouds only lighten it, so every dark step is
+     floored there. Past the top band each stop also holds a pixel floor, so a
+     viewport-tall app shell keeps the periwinkle. The two cream stops are her
+     fur's warm white, not the sky's hue. */
+  --sky-peak:  oklch(0.783 0.051 268);   /* #aab8da */
+  --sky-high:  oklch(0.813 0.046 268);   /* #b5c2e1 */
+  --sky-mid:   oklch(0.868 0.029 268);   /* #cbd3e7 */
+  --sky-low:   oklch(0.919 0.013 268);   /* #e0e4ed */
+  --sky-glow:  oklch(0.950 0.015 55);    /* #f7ece5 */
+  --sky-foot:  oklch(0.993 0.007 97);    /* #fefdf8 */
+  --ground: linear-gradient(to bottom, var(--sky-peak) 0%, var(--sky-high) max(24%, 260px), var(--sky-mid) max(46%, 520px), var(--sky-low) max(68%, 760px), var(--sky-glow) max(86%, 860px), var(--sky-foot) 100%);
+  --sky-lights:
+    radial-gradient(50% 420px at 18% -60px, oklch(0.993 0.007 97 / 0.96), transparent 68%),
+    radial-gradient(50% 420px at 84% -90px, oklch(0.993 0.007 97 / 0.86), transparent 68%),
+    radial-gradient(48% 340px at 54% 530px, oklch(0.950 0.015 55 / 0.6), transparent 70%);
+  --sky-lights-h: 780px;
+  --grain: none;
+  /* every tone reads at or over the lightness of the sky's top stop, the light
+     sky's darkest point, so that stop stays the darkest ground under text. The
+     ink sits right on it and stands out by its hue; the pen is her fur's warm
+     white, and the paper a step under the plates, so the near clouds lead */
+  --cloud:             oklch(0.972 0.013 266);   /* the plate: --text-4 on --cloud: 8.44:1 */
+  --cloud-blush:       oklch(0.965 0.026 74);    /* the warmer plate: --text-4 on --cloud-blush: 8.26:1 */
+  --cloud-rim:         oklch(0.785 0.105 268);   /* the ink line, the floor: --text-4 on --cloud-rim: 4.61:1 */
+  --cloud-paper:       oklch(0.925 0.034 270);   /* the paper: --text-4 on --cloud-paper: 7.33:1 */
+  --cloud-paper-blush: oklch(0.930 0.040 66);    /* the warmer paper: --text-4 on --cloud-paper-blush: 7.41:1 */
+  --cloud-pen:         oklch(0.990 0.010 97);    /* the pen line: --text-4 on --cloud-pen: 8.91:1 */
+  /* the intro's lit cloud is her fur's white; its strip reads by the ink */
+  --cloud-lit:   var(--fur);
+  /* --text on --band-accent: 15.74:1, --text-2 on --band-accent: 8.72:1,
+     --text-3 on --band-accent: 8.17:1, --text-4 on --band-accent: 7.45:1,
+     --accent-text on --band-accent: 7.54:1, --accent on --band-accent: 5.36:1,
+     over the 3:1 graphics floor */
+  --band-accent: oklch(0.930 0.032 264);
 
-  --line:      oklch(0.890 0.012 275);   /* barely there, 1.22:1     */
-  --line-soft: oklch(0.920 0.010 275);
+  --line:      oklch(0.890 0.017 268);   /* barely there: --line on --bg: 1.22:1 */
+  --line-soft: oklch(0.920 0.014 268);
 
-  --text:   oklch(0.300 0.020 275);   /* 11.98:1 */
-  --text-2: oklch(0.420 0.020 275);   /*  7.44:1 */
-  --text-3: oklch(0.500 0.018 275);   /*  5.27:1 */
-  --text-4: oklch(0.515 0.016 275);   /*  4.94:1 on --bg, 4.52:1 on --well, the floor */
-  /* 4.52:1 on --well is the floor already; light has no headroom under it, so
-     the placeholder holds --text-4's value and the dark block alone dims. */
-  --text-placeholder: oklch(0.515 0.016 275);
-  /* the 3:1 floor is what buys the step the 4.5:1 one denies the placeholder:
-     3.23:1 on --surface-3, 3.44 on --well, 3.54 on --surface-2, 3.76 on --bg,
-     4.23 on --surface-1 */
-  --text-disabled: oklch(0.580 0.016 275);
+  /* floored on the sky's top stop, its darkest point; four steps, each its
+     own value, as in the dark block. */
+  --text:   oklch(0.163 0.026 268);   /* #090d19, --text on --bg: 16.96:1, --text on --sky-peak: 9.74:1 */
+  --text-2: oklch(0.364 0.036 268);   /* #363e52, --text-2 on --bg: 9.40:1, --text-2 on --sky-peak: 5.40:1 */
+  --text-3: oklch(0.380 0.036 268);   /* #3a4256, --text-3 on --bg: 8.81:1, --text-3 on --sky-peak: 5.05:1 */
+  --text-4: oklch(0.402 0.035 268);   /* #40485c, --text-4 on --bg: 8.03:1, --text-4 on --sky-peak: 4.61:1, the floor */
+  /* the placeholder sits only inside a control, on --well, where it clears a
+     step lighter than --text-4: --text-placeholder on --well: 4.51:1 */
+  --text-placeholder: oklch(0.515 0.016 268);
+  /* a bare form's disabled control sits on the sky: the step darkens until it
+     clears the 3:1 graphics floor on the top stop and stays lighter than
+     --text-3, so it still reads off. --text-disabled on --sky-peak: 3.44:1,
+     --text-disabled on --surface-3: 5.15:1, --text-disabled on --well: 5.47:1,
+     --text-disabled on --surface-2: 5.64:1, --text-disabled on --bg: 5.99:1,
+     --text-disabled on --surface-1: 6.73:1 */
+  --text-disabled: oklch(0.470 0.020 268);
 
-  --accent:       oklch(0.55 0.140 238);   /* 4.60:1 under --on-accent; 4.09:1 as text */
-  --accent-hover: oklch(0.49 0.135 238);
-  --accent-press: oklch(0.44 0.125 238);
-  --accent-text:  oklch(0.50 0.130 238);   /* 5.06:1 as type; accent as text fails 4.5 */
-  --accent-quiet: oklch(0.55 0.140 238 / 0.12);
-  --accent-line:  oklch(0.55 0.140 238 / 0.34);
-  --accent-glow:  0 0 10px 0 oklch(0.55 0.140 238 / 0.30);
+  /* the accent deepens and turns toward her eye blue: it is the blue that
+     clears the 3:1 graphics floor as a mark on the bare top stop, where eye
+     blue does not */
+  --accent:       oklch(0.48 0.180 255);   /* --on-accent on --accent: 6.50:1, --accent on --sky-peak: 3.32:1 */
+  --accent-hover: oklch(0.39 0.150 255);
+  --accent-press: oklch(0.35 0.130 255);
+  --accent-text:  oklch(0.40 0.150 255);   /* --accent-text on --bg: 8.13:1, --accent-text on --sky-peak: 4.66:1 */
+  /* the ring crosses a control's hard shadow, where the accent itself falls
+     under the 3:1 graphics floor. --focus-ring on --cel: 3.45:1,
+     --focus-ring on --sky-peak: 4.66:1 */
+  --focus-ring:   var(--accent-text);
+  --accent-quiet: color-mix(in oklch, var(--accent) var(--glass-quiet-share), var(--surface-1));
+  --accent-line:  oklch(0.48 0.180 255 / 0.34);
+  --accent-glow:  0 0 10px 0 oklch(0.48 0.180 255 / 0.30);
   --on-accent:    oklch(0.995 0.003 238);
+  --eye:        oklch(0.620 0.194 254);   /* #0985f6 */
+  --ink-on-eye: oklch(0.163 0.026 268);   /* #090d19 */
+  --fur: oklch(0.993 0.007 97);   /* #fefdf8 */
 
-  --accent-2:    oklch(0.52 0.150 42);     /* 5.16:1 */
+  /* THE light accent-label remix, declared once so every reader of it shares
+     one value and the glass block can re-floor it onto --glass-accent-text. */
+  --accent-label: color-mix(in srgb, var(--accent) 70%, var(--text) 30%);
 
-  --brand-ring: oklch(0.55 0.140 340);
+  --accent-2:    oklch(0.410 0.140 42);    /* --accent-2 on --bg: 8.21:1, --accent-2 on --sky-peak: 4.71:1.
+     One step deeper than the first value, because the light sky's top stop dithers a level darker
+     than it is declared, and this step keeps its headroom there. */
 
-  --success: oklch(0.50 0.150 150);   /* 4.85:1 */
-  --warning: oklch(0.50 0.130  90);   /* 5.25:1 */
-  --danger:  oklch(0.52 0.190  15);   /* 5.36:1 */
-  /* hover / press: 5.25 / 4.61:1 on --bg, 5.87 / 5.10 on surface-1, 6.49 on
-     .menu-item.danger's hover; --danger there falls to 4.14 / 3.63 on --bg */
-  --danger-text: oklch(0.46 0.190  15);
+  /* the ink outline, as in the dark block */
+  --brand-ring: var(--ink);
+
+  --success: oklch(0.38 0.110 150);   /* --success on --bg: 8.32:1, --success on --sky-peak: 4.77:1 */
+  --warning: oklch(0.39 0.090  75);   /* --warning on --bg: 8.54:1, --warning on --sky-peak: 4.90:1 */
+  --danger:  oklch(0.41 0.170  20);   /* --danger on --bg: 8.33:1, --danger on --sky-peak: 4.78:1 */
+  /* hover / press label: the tinted pair keeps the text floor on the 16 and 24
+     percent tints over surface-1 */
+  --danger-text: oklch(0.37 0.160  20);
   --on-danger:  oklch(0.995 0.003  15);
-  --info: var(--accent);
+  /* the status grounds a step under the raised tone, inside sRGB: --text on
+     --success-quiet: 17.40:1, --text-2 on --success-quiet: 9.64:1, --success on
+     --success-quiet: 8.53:1, --text on --warning-quiet: 17.20:1, --text-2 on
+     --warning-quiet: 9.53:1, --warning on --warning-quiet: 8.66:1, --text on
+     --danger-quiet: 16.33:1, --text-2 on --danger-quiet: 9.05:1, --danger on
+     --danger-quiet: 8.02:1, --accent-text on --danger-quiet: 7.82:1. */
+  --success-quiet: oklch(0.960 0.030 150);
+  --warning-quiet: oklch(0.960 0.034  80);
+  --danger-quiet:  oklch(0.945 0.024  20);
 
   /* The lit edge flips to the underside: light falls from above, so
      on a light page the visible edge is the shadow, not the highlight.
@@ -439,93 +645,110 @@
      geometry is shared because a component must not change depth on a toggle.
      Measured on a 300x140 card, blue channel against --bg, deepest pixel and
      the last 1-level band: --elev-1 30 under / 13 beside, band 2 / 2;
-     --elev-2 32 / 14, band 3 / 2; --elev-float 42 / 19, band 5 / 3. */
+     --elev-float 42 / 19, band 5 / 3. */
 
   /* The underside line is a mid tone on a near-white card, so an alpha buys
      fewer levels here than dark's white on --surface-1: at 0.10 it painted 15
      against dark's 18. The two themes are matched on the PAINTED delta rather
      than on each other's alphas, measured on a card: 0.125 lands 18, 0.145
-     lands 21. Matched in sRGB levels, her call 2026-09-04, not in oklab: a
+     lands 21. Matched in sRGB levels, not in oklab: a
      perceptual match wants 0.165, which reaches 93 percent of --line-soft's
      own step on a card and starts reading as a drawn line rather than a lit
      edge. */
-  --lit-1: inset 0 -1px 0 0 oklch(0.55 0.03 275 / 0.125);
-  --lit-2: inset 0 -1px 0 0 oklch(0.55 0.03 275 / 0.145);
-  /* the card line is a hairline, not a graphic, so no 3:1 floor applies;
-     measured with tools/contrast.mjs against every surface a card sits on,
-     tightest first: --well 1.99:1, --band-accent 2.03:1, --bg 2.18:1,
-     --sky-mid 2.31:1, --surface-1 2.45:1, --sky-peak 2.45:1. */
-  --card-line: oklch(0.72 0.020 275);
-  --contact-1: 0 1px 2px -1px oklch(0.55 0.03 275 / 0.26),
-               0 2px 4px -1px oklch(0.55 0.03 275 / 0.23),
-               0 4px 8px -4px oklch(0.55 0.03 275 / 0.21);
-  --contact-2: 0 1px 2px -1px oklch(0.55 0.03 275 / 0.24),
-               0 4px 8px -2px oklch(0.55 0.03 275 / 0.21),
-               0 10px 18px -8px oklch(0.55 0.03 275 / 0.19);
+  --lit-1: inset 0 -1px 0 0 oklch(0.55 0.03 268 / 0.125);
+  --lit-2: inset 0 -1px 0 0 oklch(0.55 0.03 268 / 0.145);
+  /* the ink outline, the boundary of every control and container.
+     --ink on --surface-1: 19.06:1, --ink on --bg: 16.96:1, --ink on --well:
+     15.50:1, --ink on --sky-peak: 9.74:1 */
+  --ink: oklch(0.163 0.026 268);   /* #090d19 */
+  --card-line: var(--ink);
+  /* under the lightness of --sky-peak, the light sky's darkest ground, so it is
+     a shadow at every height of the page. --cel on --sky-peak: 1.35:1 */
+  --cel: oklch(0.700 0.070 268);   /* #8c9dcb */
+  --cel-rest: 3px 3px 0 0 var(--cel);
+  --cel-hover: 5px 5.5px 0 0 var(--cel);
+  --cel-press: 1px 1px 0 0 var(--cel);
+  --cel-card: 0 0 0 2px var(--card-line);
+  --cel-card-hover: 0 0 0 2px var(--card-line);
+  --cel-cloud: 0 0 0 2px var(--card-line), 6px 6px 0 2px var(--cel);
+  --contact-1: 0 1px 2px -1px oklch(0.55 0.03 268 / 0.26),
+               0 2px 4px -1px oklch(0.55 0.03 268 / 0.23),
+               0 4px 8px -4px oklch(0.55 0.03 268 / 0.21);
+  --contact-2: 0 1px 2px -1px oklch(0.55 0.03 268 / 0.24),
+               0 4px 8px -2px oklch(0.55 0.03 268 / 0.21),
+               0 10px 18px -8px oklch(0.55 0.03 268 / 0.19);
   --elev-1: var(--lit-1), var(--contact-1);
-  --elev-2: var(--lit-2), var(--contact-2);
   --elev-float: var(--lit-2),
-                0 2px 4px -1px oklch(0.55 0.03 275 / 0.26),
-                0 6px 12px -3px oklch(0.55 0.03 275 / 0.23),
-                0 14px 22px -10px oklch(0.55 0.03 275 / 0.21);
-  --backdrop: oklch(0.45 0.02 275 / 0.32);
+                0 2px 4px -1px oklch(0.55 0.03 268 / 0.26),
+                0 6px 12px -3px oklch(0.55 0.03 268 / 0.23),
+                0 14px 22px -10px oklch(0.55 0.03 268 / 0.21);
+  --backdrop: oklch(0.45 0.02 268 / 0.32);
 
-  /* Glass. The same split the dark block ships: bars tint with --bg, panels
-     hold surface-1 at the clearest alpha the ramp allows. Worst case on a light
-     page is black behind the panel; composited through it, --text holds 10.76:1,
-     --text-2 6.68, the dim step 4.72 at 0.500 (re-measured twice 2026-09-02,
-     independently) and --danger 4.81. The shipped --text-4 value 0.515 measures
-     4.44 there, so it joins the dim step. 0.90 is 25.5 sRGB levels black to
-     white. --accent-text stays bound to its opaque quiet fill: 4.89:1 on a
-     panel's, but 4.38 on a bar's own, so every accent label that can sit on a
-     bar carries a mix: the shared light remix at 4.98, `.btn-primary`'s own
-     at 6.27.
-
-     The bar alpha is the floor, not a preference. At 0.92 the bar re-floors
-     --text-3/--text-4/--text-placeholder to --glass-dim, which measured 4.41:1
-     over black, and --glass-danger 4.48:1, both under 4.5:1. At 0.93 both clear:
-     --glass-dim 4.52:1 and --glass-danger 4.59:1 over black, and --glass-disabled
-     3.22:1 over the 3:1 floor. Her call 2026-10-07. */
-  --glass-bar-tint: oklch(0.955 0.006 275 / 0.93);
-  --glass-tint: oklch(0.995 0.003 275 / 0.90);
-  --glass-dim:  oklch(0.500 0.018 275);
+  /* Glass. Panels hold surface-1 at the clearest alpha the ramp allows; bars
+     are the mark's white fur at 0.82; cards frost the sky at 0.52, so the clouds read through them. Worst case on a light page
+     is black behind the panel or bar; composited through it, the panel
+     (#C5C6C7) and the bar (#D0CFCB) hold every text step's floor. A card's
+     backdrop is only ever the sky, never content, and the top stop is its
+     darkest point: the page ramp clears there at rest and hovered. */
+  --glass-bar-tint: oklch(0.993 0.007 97 / 0.82);
+  --glass-tint: oklch(0.995 0.004 268 / 0.78);
+  --card-glass:       oklch(0.993 0.007 97 / 0.52);
+  --card-glass-hover: oklch(0.993 0.007 97 / 0.6);
+  /* Pre-blurred cards: the veil laid over the sky's baked blurred clouds.
+     Every text step keeps its floor on it, over any stop and any cloud. */
+  --card-frost:       oklch(0.987 0.001 197 / 0.54);
+  --card-frost-hover: oklch(0.987 0.001 197 / 0.62);
+  /* --text-3 and --text-4 sit on it over --surface-1 */
+  --row-soft: oklch(0.870 0.036 268 / 0.38);
+  /* The light page ramp is floored on the periwinkle top stop, which is darker
+     than either glass plate, so every page value already clears the panel and
+     the bar over black and each glass step is the page's own. */
+  --glass-text-2: var(--text-2);
+  --glass-dim:  var(--text-3);
   --glass-danger: var(--danger);
   --glass-danger-text: var(--danger-text);
-  /* light needs no lift here: --text-disabled already measures 3.37:1 on the
-     panel worst case, where dark's falls to 2.49 */
   --glass-disabled: var(--text-disabled);
+  --glass-series-1: var(--chart-series-1);
+  --glass-series-2: var(--chart-series-2);
+  --glass-accent-text: var(--accent-text);
+  --glass-accent: var(--accent);
   --glass-quiet-share: 12%;
   --glass-line-share: 34%;
-  --glass-edge: oklch(0.45 0.03 275 / 0.12);
+  --glass-edge: oklch(0.45 0.03 268 / 0.12);
 
   /* A light page has less room under a dim than a dark one: at the 0.7 the dark
-     block ships, --text-4 measures 2.79:1 on --bg and 2.98 on --surface-1 here,
-     both under the 3:1 graphics floor, and --text-3 2.90 / 3.10. Lifted to the
-     same 0.90 the glass block uses, which takes the worst of those to 4.04, and
-     means an icon does not change when it crosses onto a glass panel. */
+     block ships, --text-3 and --text-4 fall under the 3:1 graphics floor on the
+     top stop. Lifted to the glass block's own dim, which clears it on the top
+     stop, --bg and --surface-1, which means an icon does not change when it
+     crosses onto a glass panel. */
   --icon-dim: 0.90;
 
-  /* Chart series on the light surface-1: 5.81 / 5.80 / 5.12 / 5.55:1. Slot 3 is
-     mauve here too: against sky the 1-3 pair measured 0.0790 in oklab and now
-     measures 0.1556.
+  /* Chart series on the light --surface-1: --chart-series-1 on --surface-1:
+     6.91:1, --chart-series-2 on --surface-1: 6.85:1, --chart-series-3 on
+     --surface-1: 9.37:1, --chart-series-4 on --surface-1: 6.63:1. Slot 3 is
+     mauve here too, the worst normal-vision pair 1-3 at 0.1526.
 
-     SLOTS 1 AND 4 ARE HELD AT THE sRGB BOUNDARY, her call 2026-09-02. At their
-     old chromas the browser clipped them (slot 1's linear red measured -0.0182,
-     slot 4's -0.0020), so the declared values named colours nobody saw and every
-     distance taken from a declaration overstated the gap. The gamut runs out at
-     C 0.1110 for slot 1 and 0.1378 for slot 4 at these lightnesses and hues;
-     both sit under that with a little margin; the sRGB check reds on any slot
-     outside the gamut, on every run. */
-  --chart-series-1: oklch(0.50 0.110 238);
-  --chart-series-2: oklch(0.52 0.150 42);
-  --chart-series-3: oklch(0.55 0.150 305);
-  --chart-series-4: oklch(0.50 0.135 150);
+     SLOTS 1 AND 4 ARE HELD INSIDE THE sRGB BOUNDARY: a clipped slot names a
+     colour nobody sees, and every distance taken from its declaration
+     overstates the gap; the sRGB check reds on any slot outside the gamut, on
+     every run. */
+  --chart-series-1: oklch(0.46 0.100 238);
+  --chart-series-2: oklch(0.48 0.140 42);
+  --chart-series-3: oklch(0.41 0.150 305);
+  --chart-series-4: oklch(0.46 0.122 150);
 }
 
-/* ---- Optional categorical palette (Catppuccin accent ramp) ----
+/* ---- Optional categorical palette (from the Catppuccin accent ramp) ----
    For category coding only: per-language dots, syntax, tags, multi-series charts.
    NOT for status (use --success / --warning / --danger) and NOT for chrome.
-   Converted from the v1 hex ramp, computed not estimated. */
+   The dark values, and light mauve, red, maroon and blue: converted from a
+   hex ramp, computed not estimated. The other ten light values are that
+   ramp at a lower lightness, so every light mark clears the 3:1 graphics floor
+   on --well, as the language hues below do: hue kept, chroma cut only where the
+   darker tone leaves sRGB (peach, yellow, sky, sapphire). Sapphire and
+   rosewater go darker than the floor asks, because at the lightness of teal and
+   flamingo each pair looks like one colour. The worst light pair is measured
+   beside it below. */
 :root {
   --cat-rosewater: oklch(0.923 0.024 30);  --cat-flamingo: oklch(0.880 0.042 18);
   --cat-pink:      oklch(0.870 0.075 336); --cat-mauve:    oklch(0.787 0.119 305);
@@ -536,13 +759,13 @@
   --cat-blue:      oklch(0.766 0.111 260); --cat-lavender: oklch(0.817 0.091 277);
 }
 [data-theme="light"] {
-  --cat-rosewater: oklch(0.714 0.105 33);  --cat-flamingo: oklch(0.686 0.126 21);
-  --cat-pink:      oklch(0.726 0.174 338); --cat-mauve:    oklch(0.555 0.250 297);
+  --cat-rosewater: oklch(0.560 0.105 33);  --cat-flamingo: oklch(0.618 0.126 21);
+  --cat-pink:      oklch(0.625 0.174 338); --cat-mauve:    oklch(0.555 0.250 297);
   --cat-red:       oklch(0.550 0.216 20);  --cat-maroon:   oklch(0.625 0.197 20);
-  --cat-peach:     oklch(0.692 0.204 42);  --cat-yellow:   oklch(0.714 0.149 68);
-  --cat-green:     oklch(0.625 0.177 140); --cat-teal:     oklch(0.602 0.098 201);
-  --cat-sky:       oklch(0.682 0.145 235); --cat-sapphire: oklch(0.648 0.107 213);
-  --cat-blue:      oklch(0.559 0.226 262); --cat-lavender: oklch(0.664 0.175 273);
+  --cat-peach:     oklch(0.622 0.187 42);  --cat-yellow:   oklch(0.610 0.133 68);
+  --cat-green:     oklch(0.587 0.177 140); --cat-teal:     oklch(0.592 0.098 201);   /* worst light: --cat-green on --well: 3.12:1 */
+  --cat-sky:       oklch(0.597 0.126 235); --cat-sapphire: oklch(0.530 0.090 213);
+  --cat-blue:      oklch(0.559 0.226 262); --cat-lavender: oklch(0.613 0.175 273);
 }
 
 /* ---- Language hues (GitHub-recognizable categorical) ----
@@ -551,8 +774,8 @@
    lightness is re-derived per theme so every mark clears the 3:1 graphics
    floor on its theme's binding surface: dark marks are light and bind on the
    lightest surface a dark-theme mark can sit on (--surface-1); light marks
-   are dark and bind on the darkest light-theme surface (--well). Worst
-   measured: dark 3.1:1, light 3.1:1. */
+   are dark and bind on the darkest light-theme surface (--well); the worst
+   pair of each theme is measured beside it below. */
 :root {
   --cat-rust:       oklch(0.768 0.081  51);  --cat-javascript: oklch(0.896 0.153 102);
   --cat-typescript: oklch(0.569 0.078 220);  --cat-python:     oklch(0.573 0.102 247);
@@ -560,7 +783,7 @@
   --cat-go:         oklch(0.695 0.130 224);  --cat-html:       oklch(0.622 0.194  35);
   --cat-css:        oklch(0.585 0.104 300);  --cat-shell:      oklch(0.823 0.196 135);
   --cat-php:        oklch(0.579 0.091 272);  --cat-kotlin:     oklch(0.687 0.189 297);
-  --cat-qml:        oklch(0.639 0.189 139);  --cat-c:          oklch(0.575 0.020 280);
+  --cat-qml:        oklch(0.639 0.189 139);  --cat-c:          oklch(0.575 0.020 280);   /* worst dark: --cat-c on --surface-1: 3.12:1 */
   --cat-cpp:        oklch(0.661 0.206   7);  --cat-vue:        oklch(0.702 0.132 160);
   --cat-svelte:     oklch(0.654 0.234  34);  --cat-lua:        oklch(0.584 0.188 264);
   --cat-nix:        oklch(0.656 0.187 280);  --cat-dockerfile: oklch(0.573 0.029 220);
@@ -570,7 +793,7 @@
   --cat-rust:       oklch(0.609 0.081  51);  --cat-javascript: oklch(0.598 0.153 102);
   --cat-typescript: oklch(0.523 0.078 220);  --cat-python:     oklch(0.535 0.102 247);
   --cat-csharp:     oklch(0.540 0.179 141);  --cat-java:       oklch(0.604 0.123  69);
-  --cat-go:         oklch(0.588 0.130 224);  --cat-html:       oklch(0.622 0.194  35);
+  --cat-go:         oklch(0.588 0.130 224);  --cat-html:       oklch(0.622 0.194  35);   /* worst light: --cat-go on --well: 3.12:1 */
   --cat-css:        oklch(0.418 0.104 300);  --cat-shell:      oklch(0.585 0.196 135);
   --cat-php:        oklch(0.492 0.091 272);  --cat-kotlin:     oklch(0.622 0.189 297);
   --cat-qml:        oklch(0.586 0.189 139);  --cat-c:          oklch(0.450 0.020 280);
@@ -582,35 +805,45 @@
 
 /* ---- Base reset ---- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 16px; }
+/* The root paints the document-long sky, so it darkens (dark) or warms to
+   cream (light) down the whole page, with the grain laid over it; the body
+   steps aside so it does not cover it. */
+html {
+  font-size: 16px;
+  min-height: 100%;
+  background-image: var(--grain), var(--ground);
+  background-size: 128px 128px, auto;
+  background-blend-mode: overlay, normal;
+  /* a phone's own grey box over a held control; it inherits, so this one
+     line clears it from every element, and each control shows its own press */
+  -webkit-tap-highlight-color: transparent;
+}
 body {
   font-family: var(--font-sans);
   font-size: var(--t-3);
   line-height: 1.55;
   font-weight: 400;
   color: var(--text);
-  background: var(--bg);
+  background: none;
   accent-color: var(--accent);
   -webkit-font-smoothing: antialiased;
   text-wrap: pretty;
 }
-/* The sky: a 62% x 100% ellipse hung from the top centre, reaching --bg at its
-   own edge, so the 780px box draws no seam where it ends. It is its own layer
-   at z -2, under the dot grid, so it can move slower than the page: it drifts
-   up at a quarter of the scroll speed, her call 2026-09-30, and is gone once the
-   page has scrolled 3120px. Absolute by default, which scrolls it with the page,
-   so an engine with no scroll timeline and a reduced-motion reader both get the
-   plain ground. */
+/* The lights over the top of the sky, a box on its own layer at z -2,
+   under the clouds, so it can move slower than the page: it
+   drifts up at a quarter of the scroll speed, and is gone once the page has
+   scrolled 3120px. Absolute by default, which scrolls it with the page, so an
+   engine with no scroll timeline and a reduced-motion reader both get the
+   lights at rest. Its height is the painted extent of --sky-lights
+   (--sky-lights-h), so the transparent rest of the box is never rastered. */
 body::after {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 780px;
+  height: var(--sky-lights-h, 780px);
   z-index: -2;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 62% 100% at 50% 0%,
-      var(--sky-peak) 0%, var(--sky-mid) 42%, var(--bg) 100%);
+  background: var(--sky-lights);
 }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -638,7 +871,7 @@ button {
   text-align: inherit;
 }
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
   box-shadow: 0 0 0 1px var(--bg);
 }
@@ -654,7 +887,7 @@ a { color: var(--accent-text); text-decoration: none; }
    `text-decoration: none` in its base rule outranks this. At (0,1,1) it beat
    them all and underlined the sidebar rows, a `.btn` written as a link and every
    menu row; four components had already restated the reset on hover. */
-:where(a):hover { text-decoration: underline; text-underline-offset: 2px; }
+:where(a):is(:hover, :active) { text-decoration: underline; text-underline-offset: 2px; }
 h1, h2, h3, h4 { color: var(--text); text-wrap: balance; }
 h1 { font: 600 var(--t-8)/1.1 var(--font-sans); letter-spacing: -0.03em; }
 h2 { font: 600 var(--t-6)/1.15 var(--font-sans); letter-spacing: -0.02em; }

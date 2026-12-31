@@ -1,0 +1,125 @@
+{
+  "page": 1,
+  "updated": "2026-12-29",
+  "currency": "USD",
+  "units": {
+    "input": {"label": "Input", "per": "1M tokens", "tokens": true},
+    "cache_read": {"label": "Cached input", "per": "1M tokens", "tokens": true, "falls_back": "input"},
+    "output": {"label": "Output", "per": "1M tokens", "tokens": true},
+    "megapixel_seconds": {"label": "Megapixel seconds", "per": "megapixel-second"}
+  },
+  "kinds": {"chat": "Text", "video": "Video", "holograms": "Holograms"},
+  "sellers": {
+    "acme": {"name": "Acme", "maker": "acme"},
+    "resale": {"name": "Resale"}
+  },
+  "makers": {"acme": "Acme Labs"},
+  "models": [
+    {
+      "id": "nova-9",
+      "name": "Nova 9 with a name long enough to be cut off in every table there is",
+      "maker": "acme",
+      "kind": "chat",
+      "aliases": [{"id": "nova-latest", "from": "2026-09-01"}],
+      "offers": [
+        {
+          "seller": "acme", "model_id": "nova-9", "first": "2026-05-01", "since": "2026-08-01", "seen": "2026-12-29",
+          "url": "https://example.com/nova",
+          "facts": {"context": 200000, "output": 131072, "knowledge_cutoff": "2026-03", "open_weights": false},
+          "history": [
+            {"from": "2026-05-01", "to": "2026-08-01", "prices": {"input": 2, "output": 8}},
+            {
+              "from": "2026-08-01",
+              "prices": {"input": 1, "cache_read": 0.1, "output": 4},
+              "list": {"input": 2, "output": 8},
+              "conditions": [
+                {"when": {"region": "eu"}, "prices": {"input": 1.5}},
+                {"when": {"offer": "batch"}, "factor": 0.5},
+                {"when": {"offer": "fast"}, "factor": {"output": 3}},
+                {"when": {"input_tokens": {"above": 200000}}, "prices": {"input": 2}},
+                {"when": {"days": ["saturday", "sunday"], "except": [{"window": [1200, 2400]}]}, "prices": {"output": 3}}
+              ]
+            }
+          ]
+        },
+        {
+          "seller": "resale", "model_id": "acme/nova-9", "first": "2026-06-01", "since": "2026-06-01", "seen": "2026-12-29",
+          "via": "openrouter", "currency": "EUR", "url": "javascript:alert(1)",
+          "history": [
+            {
+              "from": "2026-06-01",
+              "prices": {"input": 0.9, "output": 3.5, "foo_bars": 7},
+              "conditions": [{"when": {"zodiac": "leo"}, "prices": {"input": 0.1}}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nova-9-ask",
+      "name": "</script><img src=x onerror=alert(1)>",
+      "maker": "acme",
+      "kind": "chat",
+      "offers": [
+        {
+          "seller": "acme", "model_id": "nova-9-ask", "first": "2026-12-20", "since": "2026-12-20", "seen": "2026-12-29",
+          "history": [{"from": "2026-12-20", "no_price": "on_request"}]
+        }
+      ]
+    },
+    {
+      "id": "nova-counted",
+      "name": "Nova Counted",
+      "kind": "chat",
+      "offers": [
+        {
+          "seller": "acme", "model_id": "nova-counted", "first": "2026-12-20", "since": "2026-12-20", "seen": "2026-12-29",
+          "history": [{"from": "2026-12-20", "prices": {"input": 1, "output": 2}, "counting": {"input": {"beyond": [{"above": 200000, "price": 5}]}}}]
+        }
+      ]
+    },
+    {
+      "id": "nova-film",
+      "name": "Nova Film",
+      "maker": "acme",
+      "kind": "video",
+      "offers": [
+        {
+          "seller": "acme", "model_id": "nova-film", "first": "2026-10-01", "since": "2026-10-01", "seen": "2026-12-29",
+          "history": [{"from": "2026-10-01", "prices": {"megapixel_seconds": 0.035}, "conditions": [{"when": {"resolution": "4k"}, "prices": {"megapixel_seconds": 0.07}}]}]
+        }
+      ]
+    },
+    {
+      "id": "nova-holo",
+      "name": "Nova Holo",
+      "maker": "acme",
+      "kind": "holograms",
+      "offers": [
+        {
+          "seller": "acme", "model_id": "nova-holo", "first": "2026-10-01", "since": "2026-10-01", "seen": "2026-12-29",
+          "history": [{"from": "2026-10-01", "prices": {"foo_bars": 3}}]
+        }
+      ]
+    },
+    {
+      "id": "nova-old",
+      "name": "Nova Old",
+      "maker": "acme",
+      "kind": "chat",
+      "offers": [
+        {
+          "seller": "acme", "model_id": "nova-old", "first": "2025-01-01", "since": "2025-01-01", "seen": "2026-02-01", "gone": "2026-02-01",
+          "history": [{"from": "2025-01-01", "to": "2026-02-01", "prices": {"input": 5, "output": 20}}]
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "nova-note", "seller": "acme", "models": ["nova-9"], "effective": "2026-08-01",
+      "text": "<b>Batch</b> requests cost half.", "links": ["https://example.com/batch", "javascript:alert(1)"]
+    }
+  ],
+  "files": [{"path": "index.json", "bytes": 739860, "about": "Current price of every model"}]
+}

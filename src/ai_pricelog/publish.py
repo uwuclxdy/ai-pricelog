@@ -13,7 +13,7 @@ import shutil
 from collections.abc import Mapping
 from pathlib import Path
 
-from ai_pricelog import models, site, stats, store, validate
+from ai_pricelog import models, site, site_data, stats, store, validate
 from ai_pricelog.store import _atomic_write
 
 _ORDER_KEYS = ("source", "model_id", "observed_at")
@@ -112,14 +112,12 @@ def _name(entry: Mapping[str, object] | None, row: dict[str, object], model_id: 
     return model_id
 
 
-def flat_text(payload: Mapping[str, object], *, compact: bool = False) -> str:
+def flat_text(payload: Mapping[str, object]) -> str:
     """The flat export's one serializer, so no second writer can drift from it.
 
-    `compact` is the page's data island: the same payload with no space after a
-    separator. Every form ends in a newline.
+    Every form ends in a newline.
     """
-    separators = (",", ":") if compact else None
-    return json.dumps(payload, ensure_ascii=False, separators=separators) + "\n"
+    return json.dumps(payload, ensure_ascii=False) + "\n"
 
 
 def build_flat(
@@ -136,8 +134,7 @@ def build_flat(
     `removed_at` stamped. Each entry carries the key's full `intervals`
     chain, so pricing any past day is a containment test.
 
-    Returns the root file's payload: `build_dist` hands the same object to the
-    page writer, so the page's island is the very data the file holds.
+    Returns the root file's payload, the very data the root file holds.
     """
     partition = store.current(rows)
     first_seen = partition["first_seen"]
@@ -243,7 +240,7 @@ def build_dist(
     if out.exists():
         shutil.rmtree(out)
     store.write_index(rows, out / "index.json", schema_version)
-    flat_payload = build_flat(rows, root, out, schema_version)
+    build_flat(rows, root, out, schema_version)
     for source, source_rows in grouped.items():
         shard = Path(store.shard_name(source))
         store.write_index(source_rows, out / "index" / shard.with_suffix(".json"), schema_version)
@@ -253,7 +250,7 @@ def build_dist(
     for catalog_file in sorted((root / Path(models.MODELS_FILE).parent).glob("*.json")):
         _copy(catalog_file, out / "catalog" / catalog_file.name)
     _copy(root / validate.SCHEMA_PATH, out / "schema" / Path(validate.SCHEMA_PATH).name)
-    site.render_site(flat_payload, out)
+    site.render_site(site_data.build(rows, root, out), out)
 
 
 def refresh_committed(rows: list[dict[str, object]], root: Path) -> None:
