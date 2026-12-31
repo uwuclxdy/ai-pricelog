@@ -3397,6 +3397,15 @@
       },
       "vendor": "moonshot"
     },
+    "fireworks/kimi-k3.1-pro-flex": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "kimi-k3.1-pro-flex"
+        ]
+      },
+      "vendor": "moonshot"
+    },
     "fireworks/kimi-k3.1-pro-ultra-fast-preview": {
       "curated": false,
       "sources": {
@@ -3411,6 +3420,15 @@
       "sources": {
         "fireworks": [
           "kimi-k3.1-pro-us"
+        ]
+      },
+      "vendor": "moonshot"
+    },
+    "fireworks/kimi-k3.2-flash-flex": {
+      "curated": false,
+      "sources": {
+        "fireworks": [
+          "kimi-k3.2-flash-flex"
         ]
       },
       "vendor": "moonshot"
