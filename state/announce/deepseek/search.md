@@ -134,4 +134,4 @@ Searches that call the Search API directly from the client are billed at the pri
 Rate Limits ​ For each account, the Search QPS limit is: API QPS Limit Search 100 Text search and image search share the same quota.
 The QPS (requests per second) limit is calculated at the account level, regardless of which API key is used, and is separate from the model concurrency limits.
 Requests above the account-level QPS limit receive HTTP 429.
-Previous Computer Use Next Web Fetch Authentication Text Search Request Response Image Search Request (text-to-image) Request (image-to-image) Response Errors Billing Rate Limits WeChat Official Account Community Email Discord Twitter More GitHub Copyright © 2026 DeepSeek, Inc.
+Previous Computer Use Next Web Fetch Authentication Text Search Request Response Image Search Request (text-to-image) Request (image-to-image) Response Errors Billing Rate Limits WeChat Official Account Community Email Discord Twitter More GitHub Copyright © 2027 DeepSeek, Inc.
