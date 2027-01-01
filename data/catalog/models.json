@@ -12855,6 +12855,15 @@
       },
       "vendor": "ricursiveai"
     },
+    "openrouter/river/river-1-base": {
+      "curated": false,
+      "sources": {
+        "openrouter": [
+          "river/river-1-base"
+        ]
+      },
+      "vendor": "river"
+    },
     "openrouter/runway/aleph-2": {
       "curated": false,
       "sources": {
