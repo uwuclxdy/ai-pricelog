@@ -1298,6 +1298,7 @@
 {"schema":4,"source":"openrouter","model_id":"meta-llama/llama-3.1-8b-instruct","observed_at":"2026-11-08","rates":{"input":0.02,"output":0.04},"limits":{"context":131072},"provenance":{"name":"Llama 3.1 8B Instruct"}}
 {"schema":4,"source":"openrouter","model_id":"meta-llama/llama-3.1-8b-instruct","observed_at":"2026-11-24","rates":{"input":0.05,"output":0.08,"cache_read":0.025},"limits":{"context":131072},"provenance":{"name":"Llama 3.1 8B Instruct"}}
 {"schema":4,"source":"openrouter","model_id":"meta-llama/llama-3.1-8b-instruct","observed_at":"2026-12-24","rates":{"input":0.02,"output":0.04},"limits":{"context":131072},"provenance":{"name":"Llama 3.1 8B Instruct"}}
+{"schema":4,"source":"openrouter","model_id":"meta-llama/llama-3.1-8b-instruct","observed_at":"2027-01-01","rates":{"input":0.05,"output":0.08,"cache_read":0.025},"limits":{"context":131072},"provenance":{"name":"Llama 3.1 8B Instruct"}}
 {"schema":4,"source":"openrouter","model_id":"meta-llama/llama-3.2-1b-instruct","observed_at":"2025-09-22","rates":{"input":0.005,"output":0.01},"limits":{"context":131072},"provenance":{"url":"https://arquivo.pt/wayback/20250922191342id_/https://openrouter.ai/api/v1/models"}}
 {"schema":4,"source":"openrouter","model_id":"meta-llama/llama-3.2-1b-instruct","observed_at":"2025-12-28","rates":{"input":0.027,"output":0.2},"limits":{"context":60000},"provenance":{"url":"https://arquivo.pt/wayback/20251228042826id_/https://openrouter.ai/api/v1/models"}}
 {"schema":4,"source":"openrouter","model_id":"meta-llama/llama-3.2-1b-instruct","observed_at":"2026-05-15","rates":{"input":0.027,"output":0.201},"provenance":{"url":"https://openrouter.ai/api/frontend/v1/stats/listed-pricing?permaslug=meta-llama/llama-3.2-1b-instruct&shape=v4&range=all"}}
@@ -2816,6 +2817,7 @@
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b","observed_at":"2026-12-09","rates":{"input":0.249,"output":2.43,"cache_read":0.09462},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b","observed_at":"2026-12-14","rates":{"input":0.32,"output":3.2},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b","observed_at":"2026-12-18","rates":{"input":0.45,"output":3.2,"cache_read":0.1},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B"}}
+{"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b","observed_at":"2027-01-01","rates":{"input":0.32,"output":3.2},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b:tee","observed_at":"2026-12-08","rates":{"input":0.25,"output":2.43,"cache_read":0.025},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b:tee","observed_at":"2026-12-08","rates":{"input":0.249,"output":2.43,"cache_read":0.0249},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B (TEE)"}}
 {"schema":4,"source":"openrouter","model_id":"qwen/qwen3.6-27b:tee","observed_at":"2026-12-09","rates":{"input":0.249,"output":2.43,"cache_read":0.09462},"limits":{"context":262144},"provenance":{"name":"Qwen3.6 27B (TEE)"}}
@@ -3403,6 +3405,7 @@
 {"schema":4,"source":"openrouter","model_id":"typesafe/jev-1.13","observed_at":"2026-10-26","modality":"decisions","rates":{"input":0.042,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Jev 1.13"}}
 {"schema":4,"source":"openrouter","model_id":"typesafe/jev-1.14","observed_at":"2026-10-26","modality":"decisions","rates":{"input":0.042,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Jev 1.14"}}
 {"schema":4,"source":"openrouter","model_id":"typesafe/jev-1.16","observed_at":"2026-12-16","modality":"decisions","rates":{"input":0.021,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Jev 1.16"}}
+{"schema":4,"source":"openrouter","model_id":"typesafe/jev-1.16","observed_at":"2027-01-01","modality":"decisions","rates":{"input":0.042,"output":0.0},"limits":{"context":262144},"provenance":{"name":"Jev 1.16"}}
 {"schema":4,"source":"openrouter","model_id":"typesafe/jev-router","observed_at":"2026-09-25","limits":{"context":1000000},"provenance":{"name":"Jev Router"}}
 {"schema":4,"source":"openrouter","model_id":"unbiased/pareto","observed_at":"2026-09-18","rates":{"input":2.5,"output":7.5,"cache_read":0.25},"limits":{"context":262144},"provenance":{"name":"Pareto"}}
 {"schema":4,"source":"openrouter","model_id":"unbiased/pareto","observed_at":"2026-10-15","removed":true,"rates":{"input":2.5,"output":7.5,"cache_read":0.25},"limits":{"context":262144}}
