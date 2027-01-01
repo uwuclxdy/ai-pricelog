@@ -1,5 +1,5 @@
-Release notes | SpaceXSI Docs API Grok Build Grok Bot Grok Search docs ⌘K API Console API Console Guides Get started Overview Quickstart Models Grok 4.7 Latest Pricing Release notes Image quality retirement (Nov 2) New Model retirement (May 15) Text and reasoning Images and video Voice Tools Files and collections Run in production SDKs and integrations Account and help API reference Inference API Collections API Management API Release notes Get started Release notes Copy for LLM · View as Markdown Create API key Meet grok-4.7 December December 14 Ramp limits Sudden sharp increases in usage on
-a model can return a 429 with code slow_ down .
+Release notes | SpaceXSI Docs API Grok Build Grok Bot Grok Search docs ⌘K API Console API Console Guides Get started Overview Quickstart Models Grok 5 Beta Pricing Release notes Image quality retirement (Nov 2) New Model retirement (May 15) Text and reasoning Images and video Voice Tools Files and collections Run in production SDKs and integrations Account and help API reference Inference API Collections API Management API Release notes Get started Release notes Copy for LLM · View as Markdown Create API key Meet Grok 5 December December 14 Ramp limits Sudden sharp increases in usage on a
+model can return a 429 with code slow_ down .
 See Rate limits .
 November November 19 grok-build-0.1 end of life grok-build-0.
 1 reached end of life on November 19, 2026 and is no longer served on the API.
@@ -46,7 +46,7 @@ encrypted_ content , even when include does not list it.
 It is also served on the US regional endpoint .
 Grok 4.7 Fast is the same model and costs 2x the standard token rates, or 1.5x for long-context requests.
 It's available only in Grok Build, not on the public xAI API, and is billed through your plan there.
-See the Grok 4.7 overview and the announcement .
+See the Grok 4.7 model page and the announcement .
 September 17 Grok Voice Transcribe 2.0 grok-voice-transcribe-2.
 0 is now available.
 Use grok-voice-transcribe-1.
@@ -210,5 +210,5 @@ Nov 4 API public beta We are happy to announce the immediate availability of our
 To get started, head to console.x.ai and sign up to create an account.
 We are excited to see what developers build using Grok.
 Previous Pricing Next Image quality retirement (Nov 2) Was this page helpful?
-Yes No Last updated December 16, 2026 Copy for LLM View as Markdown Was this page helpful?
+Yes No Last updated December 31, 2026 Copy for LLM View as Markdown Was this page helpful?
 Yes No
