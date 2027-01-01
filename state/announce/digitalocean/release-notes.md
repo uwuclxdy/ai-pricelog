@@ -1,6 +1,6 @@
 Release Notes | DigitalOcean Documentation Docs Platform Products Reference Support Sign Up Release Notes Give Feedback For AI agents: The documentation index is at https://docs.digitalocean.com/llms.txt .
 Markdown versions of pages use the same URL with index.html.md in place of the HTML page (for example, append index.html.md to the directory path instead of opening the HTML document).
-Release Notes Generated on 29 Dec 2026 Ask about this page Open in Claude Open in ChatGPT Copy page as Markdown View page as Markdown Set up agent Release notes track incremental improvements and major releases for the DigitalOcean cloud platform.
+Release Notes Generated on 1 Jan 2027 Ask about this page Open in Claude Open in ChatGPT Copy page as Markdown View page as Markdown Set up agent Release notes track incremental improvements and major releases for the DigitalOcean cloud platform.
 This page lists notes from the last 90 days .
 For AI tools, prefer Recent Release Notes ( /release-notes/recent/ or JSON ).
 For the full history, see the release notes archive .
@@ -9,7 +9,8 @@ Due to the high frequency of its updates, we keep a separate changelog for Kuber
 Until then, there is no additional charge for making a Droplet snapshot available in multiple regions.
 See Snapshots pricing .
 Learn more on Droplet Snapshot Regional Copy Pricing Beginning 1 January 2027 .
-December 2026 21 December The following Anthropic model is now available on DigitalOcean Inference for serverless inference : Claude Opus 5.6 For more information, see the Available Models page .
+December 2026 31 December The following Moonshot AI model is now available on DigitalOcean Inference for serverless inference : Kimi K3.2 Flash For more information, see the Available Models page .
+21 December The following Anthropic model is now available on DigitalOcean Inference for serverless inference : Claude Opus 5.6 For more information, see the Available Models page .
 The following Anthropic model is now available on DigitalOcean Inference for serverless inference : Claude Sonnet 5.6 For more information, see the Available Models page .
 18 December You can now retrieve your team’s effective resource limits with the DigitalOcean API.
 Send a GET request to /v2/account/resource_limits to list the same limits shown on the Control Panel Resource Limits page.
@@ -367,20 +368,6 @@ For more information, see How to Use a Custom Sandbox Template (BYOT) .
 DigitalOcean Harness Runtime now supports CrewAI agents.
 Package a CrewAI repository, declare kickoff inputs, connect a model and Action Gateway tools, and deploy your crew in an isolated sandbox.
 For more information, see How to Run a CrewAI Agent on DigitalOcean Harness Runtime .
-1 October You can now prepay for Serverless Inference and Managed Agents with the Inference and Agents balance, which no other products draw from.
-Add $5 to $500 at a time or turn on auto-reload from the Billing page.
-Funds do not expire.
-You can also pay for eligible usage at a discount with a monthly plan, now in public preview .
-See Inference and Agents Balance and How to Pay for Harness Runtime .
-The DigitalOcean API now supports querying Insights metrics and logs and managing alert rules and notification channels in public preview .
-For available operations and endpoint details, see the DigitalOcean Insights API Reference .
-DigitalOcean Insights is now available in public preview , providing dashboards, metrics, logs, traces, and metric alerts for supported DigitalOcean resources and regions.
-For more information, see DigitalOcean Insights .
-The Agent Development Kit (ADK), including the gradient-adk Python package and the gradient CLI, is deprecated.
-You cannot deploy any new agents with ADK.
-Agents already deployed with ADK continue to run normally and you are billed for model usage.
-If you are using a DigitalOcean-hosted model, you are charged for those model keys .
-Migration guidance and end-of-support timeline will be published in the future.
 Release Notes Regional Availability Accounts Teams Organizations Pricing Stripe Projects Billing AI Assistant public Support DDoS Protection Product Lifecycle Stages Resource Limits Service-Level Agreements Security on DigitalOcean DigitalOcean IP ranges (CSV) In this article...
 Release Notes Company About Careers Blog Legal Privacy Policy Trust Platform Docs Docs Home API Reference CLI Reference Release Notes llms.txt Trust Platform Community Tutorials Q&A Write for DOnations Currents Research Legal Code of Conduct Support Support Center Report Abuse © 2026 DigitalOcean, LLC.
 All rights reserved We can't find any results for your search.
