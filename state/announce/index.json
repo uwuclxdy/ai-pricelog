@@ -2,8 +2,8 @@
   "deepseek": {
     "https://api-docs.deepseek.com/updates/": {
       "file": "state/announce/deepseek/updates.md",
-      "sha256": "9b97d99962ad9096ace4b35bf2a129c3f1c6f0f98892d3b0de0d60571ef15e6c",
-      "fetched": "2026-12-29T09:00:24Z"
+      "sha256": "2d260b4e750a6f37132f43bc314717415a49594012b46a00a8d1f46c0ebab05d",
+      "fetched": "2027-01-01T18:00:15Z"
     },
     "https://api-docs.deepseek.com/sitemap.xml": {
       "file": "state/announce/deepseek/sitemap-xml.md",
@@ -12,8 +12,8 @@
     },
     "https://api-docs.deepseek.com/guides/search": {
       "file": "state/announce/deepseek/search.md",
-      "sha256": "801f6d24b2afdff268f79d80ce4209513b23edb407e64104678bb1032dd3f715",
-      "fetched": "2026-12-29T09:00:24Z"
+      "sha256": "2f4a0b45ad24478750d1a4b56bf037025e6f2928723195a347ad638ace0e8646",
+      "fetched": "2027-01-01T18:00:15Z"
     }
   },
   "zai": {
@@ -41,8 +41,8 @@
   "moonshot": {
     "https://platform.kimi.ai/docs/platform-changelog.md": {
       "file": "state/announce/moonshot/platform-changelog-md.md",
-      "sha256": "df29dd1249a238e48447009a350e6afc56e6b4198cfa146bb9219ab5e40be953",
-      "fetched": "2026-12-29T09:00:24Z"
+      "sha256": "acb70ae24bea30c761fe8cb3e0c03c43b33ea477371eb075d41ea0d0e2a07101",
+      "fetched": "2027-01-01T18:00:15Z"
     },
     "https://platform.kimi.ai/docs/llms.txt": {
       "file": "state/announce/moonshot/llms-txt.md",
@@ -58,15 +58,15 @@
     },
     "https://www.minimax.io/blog": {
       "file": "state/announce/minimax/blog.md",
-      "sha256": "435b43bfce2183528692902313f8c9f547d79f3b4133d5946f8d04444df4b068",
-      "fetched": "2026-12-22T11:00:25Z"
+      "sha256": "bacd9ffe9e0710621cf4e963714f7bf6c7ce7150fc423557957dbe467ceafd86",
+      "fetched": "2027-01-01T18:00:15Z"
     }
   },
   "xai": {
     "https://docs.x.ai/developers/release-notes": {
       "file": "state/announce/xai/release-notes.md",
-      "sha256": "cef06bbfa385092b30591c6bdd87899ab651f205d6470e88308a616e8ada4d13",
-      "fetched": "2026-12-22T04:00:28Z"
+      "sha256": "0004031ea9030489b2689644c23271e29950cb6d42b101f0503fb6a5a914751c",
+      "fetched": "2027-01-01T18:00:15Z"
     }
   },
   "mistral": {
@@ -84,15 +84,15 @@
   "perplexity": {
     "https://docs.perplexity.ai/docs/resources/changelog.md": {
       "file": "state/announce/perplexity/changelog-md.md",
-      "sha256": "7c5f360e8bd7d94214bba176158ca60ee9779f214ca71441b46c10920daa4552",
-      "fetched": "2026-12-29T09:00:24Z"
+      "sha256": "bbaa0ea168503c084c4d3e38757db048af6f2c3417446a46894568a459871c2d",
+      "fetched": "2027-01-01T18:00:15Z"
     }
   },
   "together": {
     "https://docs.together.ai/docs/changelog.md": {
       "file": "state/announce/together/changelog-md.md",
-      "sha256": "b69d102457fb41e137fd51a3337ebc20ff51dcf9a24fea7aca158fc4a2f4fa1e",
-      "fetched": "2026-12-29T09:00:24Z"
+      "sha256": "a7f9bbe1cd2aad036ccc0265368af749a7e6030b0701ca597c01306139240105",
+      "fetched": "2027-01-01T18:00:15Z"
     },
     "https://www.together.ai/blog/rss.xml": {
       "file": "state/announce/together/rss-xml.md",
@@ -103,15 +103,15 @@
   "novita": {
     "https://novita.ai/docs/changelog": {
       "file": "state/announce/novita/changelog.md",
-      "sha256": "c84fff824fbe0e92f0e8956e1dd21e6582a788735b0965a4701d8db577c24027",
-      "fetched": "2026-12-22T17:00:28Z"
+      "sha256": "9e426f665e5f63fe62e4736ecba45cbdf54a16a17100383b83cd6e1027e64815",
+      "fetched": "2027-01-01T18:00:15Z"
     }
   },
   "fireworks": {
     "https://docs.fireworks.ai/updates/changelog": {
       "file": "state/announce/fireworks/changelog.md",
-      "sha256": "6d9b6f4706aa28cba45caf673b653e75d727e4872ab0b4bdc85268263d73ef33",
-      "fetched": "2026-12-29T09:00:24Z"
+      "sha256": "46757033971ab6ecd0c13479f33ad9f01c6e1f244fcadd2f4d3cbce94bc04b3f",
+      "fetched": "2027-01-01T18:00:15Z"
     }
   },
   "cohere": {
@@ -143,8 +143,8 @@
   "digitalocean": {
     "https://docs.digitalocean.com/release-notes/": {
       "file": "state/announce/digitalocean/release-notes.md",
-      "sha256": "6af7034c4a134c92cfb7c8f477d996491b9f7fc79aeb24648ffd113059e5a4ef",
-      "fetched": "2026-12-29T09:00:24Z"
+      "sha256": "bf253aa63b2a86534c6bc4606f336ffc18b854b68e19173cd6cf692fad10137f",
+      "fetched": "2027-01-01T18:00:15Z"
     }
   },
   "databricks": {
